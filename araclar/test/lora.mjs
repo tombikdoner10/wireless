@@ -1,4 +1,4 @@
-// Kapı 5: Lora yerleşimi (G-027, K-007). Topaç ve fırlatmalarda Lora katı karoya gömülmemeli,
+// Lora kapısı: Lora yerleşimi (G-027, K-007). Topaç ve fırlatmalarda Lora katı karoya gömülmemeli,
 // kapalı arena/boss kapısının öbür yanına geçmemeli, seviye kenarında harita dışına girmemeli.
 // Kapılar test için elle kapatılır (alan başlamış ve bitmiş sayılır, düşman doğmaz); oyuncu ve Lora ölümsüz tutulur.
 // Çalıştırma: node araclar/test/lora.mjs [--tohum 1] [--dosya yol]
@@ -126,9 +126,32 @@ senaryo('bölüm 1 açık zemin: topaç', () => {
   return { ...y, sorun: ozet(kos(W, 60 * 3)) };
 });
 
+// açık havada topaç: Lora gerçekten Liam'ın çevresinde döner (yerleşim Lora'yı Liam'ın ortasına çekmiyor).
+// Liam yerden ~100 px yukarıda tutulur, çevresinde katı karo yoktur. Yarıçap açıldıktan sonraki 1 sn'de
+// Lora'nın ortası Liam'ın ortasına göre yatayda en az 2·38·0,9 px açılmalı ve iki yana da geçmeli.
+senaryo('bölüm 1 açık hava: topaç yörüngesi', () => {
+  const y = yeni(1), W = y.W, HAVA = 150;
+  yerlestir(W, 300, 272, 1); W.P.y = HAVA; W.P.onGround = false; W.Kr.y = 140;
+  const cx = W.P.x + W.P.w / 2, cy = W.P.y + W.P.h / 2;
+  if (gom(W, { x: cx - 70, y: cy - 50, w: 140, h: 100 })) throw new Error('kurulum: Liam\'ın çevresinde katı karo var');
+  if (!topacBaslat(W)) return { ...y, sorun: 'topaç başlamadı' };
+  const say = {}; let min = Infinity, max = -Infinity, ymin = Infinity, ymax = -Infinity;
+  for (let i = 0; i < 80; i++) {
+    kos(W, 1, null, () => { W.P.vy = 0; W.P.y = HAVA; }, say);
+    if (i < 20 || !W.Kr.spin) continue;
+    const dx = W.Kr.x + W.Kr.w / 2 - (W.P.x + W.P.w / 2), dy = W.Kr.y + W.Kr.h / 2 - (W.P.y + W.P.h / 2);
+    min = Math.min(min, dx); max = Math.max(max, dx); ymin = Math.min(ymin, dy); ymax = Math.max(ymax, dy);
+  }
+  const o = [];
+  if (ozet(say)) o.push(ozet(say));
+  if (!(max - min >= 2 * 38 * .9)) o.push(`yatay açıklık ${(max - min).toFixed(1)} px < ${(2 * 38 * .9).toFixed(1)} px`);
+  if (!(min < -30 && max > 30)) o.push(`Lora Liam'ın iki yanına geçmedi (göreli x ${min.toFixed(1)}..${max.toFixed(1)})`);
+  if (!(ymax - ymin >= 38 * .9)) o.push(`dikey açıklık ${(ymax - ymin).toFixed(1)} px < ${(38 * .9).toFixed(1)} px`);
+  return { ...y, sorun: o.length ? o.join('; ') : null };
+});
 if (sorunlar.length) {
   console.log(`LORA: KALDI (${sorunlar.length}/${senaryoSayisi} senaryo)`);
   for (const s of sorunlar) console.log('  - ' + s);
   process.exit(1);
 }
-console.log(`LORA: GEÇTİ (${senaryoSayisi} senaryo: kapıya yaslı topaç, kapıya doğru topaç fırlatma, seviye kenarı, açık zemin)`);
+console.log(`LORA: GEÇTİ (${senaryoSayisi} senaryo: kapıya yaslı topaç, kapıya doğru topaç fırlatma, seviye kenarı, açık zemin, açık hava yörüngesi)`);
