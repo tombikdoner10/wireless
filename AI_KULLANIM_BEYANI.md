@@ -45,8 +45,43 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 - **Seslerin kodu:** Ses efektleri ve ambiyans, dosya yerine Web Audio API ile çalışma anında üretiliyor. Ekibin tarif ettiği sesleri üreten bu kodu yapay zekâ yazdı.
 - **Müziğin oyuna yerleştirilmesi:** Yapay zekâ müzik üretmedi. Ahmet Ata Tuncer'in parçalarını ekibin belirlediği döngü noktalarından kesen, ek yerlerini yumuşatan ve seviyelerini eşitleyen betikleri ve oyundaki müzik geçişleriyle ses karışımının kodunu yapay zekâ yazdı.
 - **Metinlerin yazımı:** Ara sahne diyaloglarının, Lora'nın "gizli iç kayıtlarının", eğitim metinlerinin ve oyun içi repliklerin ilk taslaklarını ekibin hikâyesine ve yönlendirmesine göre yapay zekâ yazdı; hangilerinin kalacağını ekip seçti.
-- **Hata ayıklama ve test:** Yapay zekâ, oyunu tarayıcıda otomatik senaryolarla test edip hataları düzeltti, performans ölçümleri yaptı.
+- **Hata ayıklama ve test:** Yapay zekâ, oyunu tarayıcıda otomatik senaryolarla test edip hataları düzeltti, performans ölçümleri yaptı. Denge sayılarına dair karar vermedi; 12-13 Aralık'taki çalışması için aşağıdaki "Otonom ajan sistemi" bölümüne bakın.
 - **Belgeler:** README, GDD, bu beyan ve itch.io metni yapay zekâyla hazırlandı; ekip tarafından kontrol edildi.
+
+## Otonom ajan sistemi (12-13 Aralık)
+
+12 Aralık 2026 17:40'tan teslime kadar oyunun geliştirilmesinin bir bölümü, ekip sürekli başında olmadan, Claude modelleriyle çalışan otonom bir ajan sistemiyle yürütüldü. Sistemin kuralları `ajan/ANAYASA.md`'de yazılıdır; ajanlar bu kurallara bağlı çalışır.
+
+**Roller**
+
+| Rol | Model |
+|---|---|
+| Lider | Claude Fable 5.2 |
+| Yardımcı lider | Claude Opus 5.5 |
+| Oyun testçisi (alt ajan) | Claude, Sonnet sınıfı |
+| Uygulayıcı (alt ajan) | Claude, Opus sınıfı |
+| Kod inceleyici (alt ajan) | Claude, Opus sınıfı |
+| Belge yazarı (alt ajan) | Claude, Sonnet sınıfı |
+
+Alt ajanların modelleri `.claude/agents/` altındaki tanım dosyalarında `sonnet` ve `opus` olarak yazılıdır. Lider görev önceliğini ve kararları verir, birleştirme onayını verir. Yardımcı lider görev seçer, alt ajanlara görev yazar, çıktıları inceler ve kapıları koşar. Oyun testçisi ve kod inceleyici dosya yazmaz. Uygulayıcı `index.html` ve `araclar/` altında, belge yazarı kök dizindeki `.md` dosyalarında kendi ayrı çalışma kopyasında çalışır.
+
+**Ajanların kendi başına karar verdiği alan**
+
+Hata düzeltme, çökme ve kilitlenme giderme, performans, kod temizliği, mevcut efektlerin düzeltilmesi (görsel ve işitsel cila), belgelerin koda uydurulması ve test araçları.
+
+**Denge sayılarını ajanlar değiştirmez.** Ajanlar denge sayılarını yalnızca ölçer ve öneriyi gerekçesiyle `ajan/ONERILER.md`'ye yazar; karar ekibindir. Anayasada iki istisna vardır, ikisi de hata düzeltmesidir: kod ile GDD çelişiyorsa ve hangisinin doğru olduğu belliyse belge koda uydurulur; bir sayı oyunu bitirilemez yapıyorsa (kilitlenme, geçilemeyen yer) lider bunu düzeltir ve günlüğe yazar.
+
+**Ajanlara yasak olanlar**
+
+Yeni mekanik, yetenek, düşman türü, bölüm, yükseltme ya da kombo eklemek veya var olanı kaldırmak; hikâyeyi, ara sahne metinlerini, diyalogları, karakter adlarını ve sonları değiştirmek (yazım hatası düzeltmek serbesttir); kontrol tuşlarını değiştirmek; müzik dosyalarına dokunmak. Bu alanlarla ilgili fikirler `ajan/ONERILER.md`'ye öneri olarak yazılır, karar ekibindir.
+
+**Denetim**
+
+- `main` dalına yalnızca lider birleştirir.
+- Her değişiklik, birleştirilmeden önce otomatik kapılardan geçer (`node araclar/test/kapilar.mjs`: sözdizimi, oyunu tarayıcısız yükleyip botla oynayan duman testi, GDD tablosu ile kodun eşleşmesi).
+- Kod değişiklikleri ayrıca, yalnızca görevi ve farkı gören ayrı bir kod inceleyici ajanın (Claude) incelemesinden geçer. Her değişiklik için yetki sınırı denetimi de yapılır: fark yasak listesine girmemelidir.
+- Otomatik kapılar oynanışın ve görsel hataların yerini tutmaz; bu sınır anayasada da yazılıdır.
+- Kararlar `ajan/KARARLAR.md`'de, döngü kayıtları `ajan/GUNLUK.md`'de, iş listesi `ajan/GOREVLER.md`'de, ekibin kararını bekleyen öneriler `ajan/ONERILER.md`'de tutulur. Ajanların yaptığı değişikliklerin listesi `SURUM_GECMISI.md`'ye işlenecektir; commit geçmişi de korunur.
 
 ## Özet
 
@@ -59,4 +94,5 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 | Ses tasarımı | Tamamı | Sesleri üreten kod |
 | Görsel yön | Tamamı | Çizim kodu |
 | Kod | – | Tamamı |
-| Test ve denge | Oyun testi ve bütün kararlar | Otomatik test ve düzeltme |
+| Test ve denge | Oyun testi ve bütün denge kararları | Otomatik test, ölçüm ve hata düzeltme (12-13 Aralık'ta otonom ajan sistemiyle); denge kararı vermedi |
+| Ajan sistemi (12-13 Aralık) | Tasarım, hikâye ve denge kararları | Hata düzeltme, performans, kod temizliği, belgeleri koda uydurma, test araçları |

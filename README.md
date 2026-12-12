@@ -66,6 +66,9 @@ Bütün oyun kodu tek bir dosyada: `index.html`. Yanında yalnızca `muzik/` kla
 | `kaynak/muzik_orijinal/` | Ahmet Ata Tuncer'in ham müzik dosyaları |
 | `kaynak/muzik_proje/` | Müziklerin FL Studio proje dosyası (`oyunses.flp`) |
 | `araclar/muzik_isleme/` | Ham müzikleri `muzik/` klasörüne hazırlayan betikler (bkz. `OKU.md`) |
+| `ajan/` | Otonom ajan sisteminin kuralları, iş listesi, kararları, önerileri ve günlüğü |
+| `.claude/agents/` | Ajan sisteminin alt ajan tanımları |
+| `araclar/test/` | Oyunu tarayıcısız yükleyip sınayan otomatik test kapıları (`node araclar/test/kapilar.mjs`) |
 | `eski_surumler/` | Geliştirme sırasında saklanan eski sürümler (v19–v37); açıp oynanabilir |
 | `SURUM_GECMISI.md` | Sürümlerde neyin değiştiği |
 
