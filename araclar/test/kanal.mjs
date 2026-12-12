@@ -485,6 +485,35 @@ senaryo('denge ölçümü (bilgi): giriş enerjisi 30/50/70 × durmadan / %50 ya
   return { hatalar: [], sorun: o };
 });
 
+// K-018 denetimi (kalma koşulu): yukarıdaki kurulumla 8 tohum; odaya 50 enerjiyle gelen oyuncu %50 yavaş sürünse de,
+// kanalda 2 sn duraksasa da ölmez. (LC.dx 210 iken 50 + %50 yavaşta 8'de 5 ölüm ölçülmüştü.)
+senaryo('K-018: giriş 50 enerji, %50 yavaş → ölüm 0; giriş 50, 2 sn duraksama → ölüm 0 (8 tohum)', () => {
+  const o = [];
+  for (const [ad, kip] of [['%50 yavaş', n => n % 2 === 0], ['2 sn duraksama', n => !(n >= 60 && n < 180)]]) {
+    const satir = []; let olum = 0;
+    for (let t = 1; t <= 8; t++) {
+      const y = yeni(t), W = y.W, m = y.m, P = W.P, K = W.Kr;
+      yerlestir(W, y.x0 + 16, -6); W.pressed.KeyS = true; adimK(W);
+      if (!P.carry) { o.push(`kurulum: sırta alınamadı (${ad}, tohum ${t})`); continue; }
+      P.en = 50; K.hp = K.maxHp / 2;
+      bekle(W, () => cen(P).x >= m.mx - 16, 600, () => { W.keys.ArrowRight = true; }); tusBirak(W); bekle(W, () => Math.abs(P.vx) < 1, 30);
+      W.pressed.KeyS = true; adimK(W);
+      if (!W.S.lc) { o.push(`kurulum: mod açılmadı (${ad}, tohum ${t})`); continue; }
+      let n = 0;
+      for (; n < 30 * 60 && W.S.lc && W.S.mode === 'play'; n++) { W.keys.ArrowRight = kip(n); ad1(W); }
+      W.keys.ArrowRight = false;
+      const ol = W.S.mode === 'dead'; if (ol) olum++;
+      if (!ol && W.S.lc) o.push(`${ad}, tohum ${t}: 30 sn içinde vanaya varılmadı`);
+      satir.push(`t${t} ${ol ? 'ÖLDÜ' : P.en.toFixed(0)}`);
+      if (gomulme.length) o.push(...gomSonuc());
+      if (y.hatalar.length) o.push(`console.error ${y.hatalar[0].split('\n')[0]}`);
+    }
+    if (olum) o.push(`giriş 50, ${ad}: ${olum}/8 ölüm (${satir.join(', ')})`);
+    bilgi.push(`K-018, giriş 50, ${ad}: ölüm ${olum}/8; vanada kalan enerji ${satir.join(', ')}`);
+  }
+  return { hatalar: [], sorun: o };
+});
+
 // ---------- botlar ----------
 senaryo('duman botu kanal odasında: hata ve bozuk sayı yok; kapı kapalıyken takılır (bilgi)', () => {
   const y = yeni(), W = y.W, m = y.m, o = [];
