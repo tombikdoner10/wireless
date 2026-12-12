@@ -66,6 +66,24 @@ Bu belge bağlayıcıdır. Ajanlar burada yazanı uygular, fazlasını değil. B
 
 **Sayılar:** Lora'nın sürünme hızı, düşmanların gelme gecikmesi ve sayısı. M1'deki kural geçerli: uygulayıcı seçer, raporlanır, ekip ayarlayabilir.
 
+## M4: Alfalara imza saldırı (ekip isteği ve onayı, 13 Aralık 01:40)
+
+Ekip: "bosslara skiller ekleyelim, mekaniği biraz zevkli olsun." Lider dört alfaya birer imza saldırı önerdi, ekip "senin önerdiğin gibi" diye onayladı. Kuluçka'ya (5. bölüm) dokunulmaz.
+
+Ortak kurallar (bağlayıcı):
+- Her saldırı önceden belli olur: en az 0,6 sn hazırlık (duruş, renk/halka, mevcut `sfx.tele`), sonra saldırı. Hazırlığı gören oyuncu hasarsız kaçabilmeli; bu botla ölçülür.
+- Alfanın mevcut davranışı, canı (`GIANT`), hasar çarpanları ve kükremesi değişmez. İmza saldırı araya girer: bekleme süresiyle (öneri 5-7 sn) tekrarlanır, sersemleme ve kükreme sırasında başlamaz.
+- Saldırının hasarı alfanın kendi vuruş hasarını geçmez (yeni sayı; mevcut sayılar değişmez). Yeni sayılar tek bir tabloda (`SIG`) durur ve `ONERILER.md`'ye yazılır.
+- Yeni metin yok (ekranda yalnızca mevcut türden kısa uyarı yazısı gerekiyorsa lidere sorulur). Yeni ses yok; mevcut `sfx` kullanılır.
+- Sıra: koşucu (1. bölüm) → tükürücü (2) → kalkanlı (3) → şişkin (4). Biri `main`'e girmeden öbürüne başlanmaz. Donmaya (13:30) yetişmeyen alfa olduğu gibi kalır; son saldırının `main`'e giriş sınırı 12:00.
+
+Saldırılar:
+1. **Alfa Koşucu, uzun sıçrama:** eğilip hazırlanır, Liam'ın o anki yerine yay çizerek sıçrar; indiği yerde kısa bir an açık kalır (oyuncuya vuruş fırsatı). Hazırlık sırasında yer değiştiren oyuncu ıskalatır.
+2. **Alfa Tükürücü, asit yaylımı:** yukarı doğru birkaç asit damlası atar; damlalar düştüğü yerde kısa süre duran birikinti bırakır (mevcut asit/birikinti hasar kuralları). Düşeceği yerler düşmeden önce yerde işaretlenir.
+3. **Alfa Kalkanlı, hücum:** geri çekilip hazırlanır, düz bir hat boyunca koşar; duvara ya da arena kapısına çarparsa sersemler ve arkası açılır. Üstünden atlanabilir ya da atılmayla geçilebilir.
+4. **Alfa Şişkin, gaz halkası:** şişer, sonra yerden genişleyen bir halka salar; halka üstünden zıplanarak geçilir. Mevcut patlama davranışı değişmez.
+- Lora: imza saldırıların Lora'ya hasarı mevcut kurallara uyar (düşman vuruşu Lora'ya ne yapıyorsa o); Lora'yı tek vuruşta öldürecek bir şey olmaz.
+
 ## Metinler (ekip onayladı, 12 Aralık)
 
 Oyundaki her yazı ekibin kararıdır. Yeni mekaniklerin çalışması için en az şu üç ipucu cümlesi gerekir. Cümleleri lider yer tutucu olarak yazdı; **ekip 12 Aralık'ta bu haliyle kalmasını onayladı.** Aynen kullanılır:

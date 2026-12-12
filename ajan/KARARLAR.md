@@ -23,6 +23,13 @@ Biçim:
 - Yardımcı liderin önerisi: (a). Zıplayarak fırlatma penceresi geniş ve yerden atan oyuncu Lora'nın kancanın altında kaldığını görüp ikinci denemede zıplar; (b) M1'in dar zamanlamasını (lider notu) tekrar getirir. Tarayıcıda bakılacak.
 - Liderin kararı: (a). Zıplayarak fırlatma penceresi geniş (0-120 px, 24 kare); (b) M1'in dar rotasını geri getirir. Ancak "çekiliş bittikten 2-16 kare sonra zıpla" koşulu G-036 ile birleşince sorun olur: bugün çekiliş sırasında basılan zıplama yutuluyor, yani tuşa erken basan oyuncu düşer ve nedenini anlamaz. Bu yüzden G-036'nın yönünü de burada karara bağlıyorum (K-014).
 
+## K-019: Ekip dört alfaya imza saldırı istedi (M4)
+- Durum: KARAR VERİLDİ (ekip, 13 Aralık 01:40)
+- Ekip (Egemen) boss'lara yeni saldırı istedi. Lider kapsamı önerdi: Kuluçka'ya dokunmadan dört alfaya birer imza saldırı (koşucu sıçrama, tükürücü asit yaylımı, kalkanlı hücum, şişkin gaz halkası). Ekibin yanıtı: "dört alfaya birer imza saldırı, senin önerdiğin gibi".
+- Sonuç: K-009 gibi bir istisna; yetki sınırı yalnızca `ajan/TASARIM_YENI_MEKANIK.md` "M4"te yazdığı kadar açılır. Fikir (boss'lara saldırı) ekibin; saldırıların ne olacağı yapay zekânın önerisi, ekip onayladı; uygulama ve sayılar yapay zekânın. Beyana böyle yazılır.
+- Liderin çekincesi (ekibe söylendi): donmaya 12 saat kala boss dengesine dokunmak riskli; dördü yetişmeyebilir; "zevkli mi" sorusunu yalnız ekip oynayarak yanıtlar.
+- Aynı gün ekibin doğrudan istediği küçük işler (yetki açık): giriş ekranı başlığının ortalanması ve alt başlık ("Bir kablo seni hayatta tutuyor.", ekibin itch metninden, ekip seçti); boşa Q'da kombo efektlerinin kaldırılması (G-044); dururken çalan yürüme sesinin düzeltilmesi (G-045); W sesinin lazere uygun yapılması (G-046).
+
 ## K-018: M3'te düşük enerjili oyuncunun haksız ölümü
 - Durum: KARAR VERİLDİ (lider, 13 Aralık 00:55; ekip yokken, gözden geçirmeye açık)
 - Soran: yardımcı lider, döngü 8 (ikinci bağımsız incelemenin ölçümü; K-017 (a)'nın koşulu)
