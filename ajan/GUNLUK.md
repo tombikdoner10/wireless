@@ -19,11 +19,29 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 
 ## Sistem durumu
 
-- Son kararlı etiket: `kararli-13` (M1 kanca + M2 çatallanan yol; ikisi de 2. bölümde). Ekip henüz oynamadı; hissi kimse elle denemedi. Mekaniksiz son sürüm: `kararli-10` (aynı commit: `yedek-mekaniksiz`, yeni mekaniklerden önceki son sürüm). Ek olarak son seçim odağı (G-031) ve Lora'nın katı karoya yerleştirilmemesi (G-027). `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), ölen alfanın kükremesi (G-025), can çubuğu öfke işareti (G-030), yorum ve meta metni (G-005, G-020). Denge ve içerik aynı.
+- Son kararlı etiket: `kararli-14` (M1 kanca, M2 çatal, M3 kanal; üçü de 2. bölümde). Ekip hiçbirini henüz oynamadı. (M1 kanca + M2 çatallanan yol; ikisi de 2. bölümde). Ekip henüz oynamadı; hissi kimse elle denemedi. Mekaniksiz son sürüm: `kararli-10` (aynı commit: `yedek-mekaniksiz`, yeni mekaniklerden önceki son sürüm). Ek olarak son seçim odağı (G-031) ve Lora'nın katı karoya yerleştirilmemesi (G-027). `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), ölen alfanın kükremesi (G-025), can çubuğu öfke işareti (G-030), yorum ve meta metni (G-005, G-020). Denge ve içerik aynı.
 - Kalp atışı: lider oturumunda yaklaşık 20 dakikada bir çalışan oturum içi zamanlayıcı. Uygulama kapanırsa ya da lider oturumu sonlanırsa kaybolur; o durumda kullanıcı lider oturumuna "devam" yazmalı.
-- Döngü sayısı: 7
+- Döngü sayısı: 8
 
 ## Kayıtlar
+
+### Döngü 8: 12-13 Aralık 2026 (yardımcı lider)
+
+**Döngü içinde `main`'e giren:** G-036 (dal `worktree-agent-a6b9e21f8f99e81c0`, `7683b4c`; `hookPull`'da bayat zıplama tamponu silinir; yeni `ziplama.mjs`; lider 06dfca1, `kararli-13`). G-035 M2 belgeleri (dal `worktree-agent-afd9ff8db786ba043`, `f416d1f` + `aa6f600`).
+
+**G-036 süreci:** Uygulayıcı K-014'ün ikinci yarısını (çekilişte basılan zıplama bitişte çalışsın) ölçüp uygulamadı: bitişteki hava zıplaması vy -375 koyuyor, çekilişin çıkış hızı -405/-440; iki yorumda da pencere daralıyor (B'de "zıpla + çek" yapan oyuncu M1 ve M2'ye hiç çıkamıyor). K-015 (1) ile ikinci yarı geri alındı. İnceleme (haiku) ONAY; kapılar 86 sn.
+
+**Birleştirmeye hazır (İNCELEMEDE):** G-034 (M3, K-009, K-016, K-017, K-018), dal `worktree-agent-a2eb6b964c892dcae`, taban 94056a7, commitler `f300b73` (oda, mod, ızgara karo 6, vana), `b77d2b7` (kanal kapısı), `f18d17d` + `911f721` (boru üstünden giriş yok; modda kablo ızgaradan geçer), `579410f` (giriş karesinde öbür tuşlar silinir), `fefb240` (`LC.dx` 300, giriş enerjisi ölçümleri). Kapılar 9/9 GEÇTİ, 92 sn (yardımcı lider koşumu).
+
+**İnceleme turları:** (1) DÜZELTME GEREK: Lora yerdeyken Liam ızgara bloğunun üstünden moda girebiliyor, düşmanlar ona ulaşamıyor; kablo boru ve kapının üstünden çiziliyor. (2) DENGE KARARI GEREK: S ile aynı karede basılan E/R/A/W modda çalışıyor (atılma + hasar, Lora topacı); 50 enerjide %50 yavaş oyuncu 8 tohumun 5'inde ölüyor. `LC.dx` 300 önerildi (K-018). Liderin beş sorusu yanıtlandı: KRG penceresinde başka gövde yok; duraklatma/odak/ara sahne sorunsuz; `lcEnd` konumunda hasar ya da gömülme yok; boss yolunda kapı açık kalıyor. (3) ONAY (haiku). Notlar: 50 enerji ölçümleri yalnız bilgi satırı, assert değil (dx 210'a dönülse kapılar yeşil kalır); dx 300'de düşmanlar arena odasının son sütunlarında doğuyor (açık kapıdan yürüyüp geliyor).
+
+**Ölçüm (dx 300, Lora canı yarı, vanada kalan enerji):** giriş 70: durmadan 39, %50 yavaş 22, duraksama 30; giriş 50: 20, 8, 14; giriş 30: durmadan 5, yavaş ve duraksayan ölür (K-018 kalıntısı). 30 enerjili oyuncu vazgeçip dövüşüp yeniden denerse 8/8 kurtuluyor (vanada 3-7). Sayılar Ö-009'da.
+
+**İpucu (G-039 sınıfı):** M3 ipucu 70+ enerjide 64/64 tam; enerji 50 ve 35'te 48/48'de son cümle düşük enerji repliğiyle kesiliyor; 35 enerji + geride düşmanda 3/8'de hiç gösterilmiyor. G-039'a katılacak.
+
+**Tarayıcı (yardımcı lider, fefb240, 1280x720):** S ve Boşluk gerçek tuşla, yön tuşları basılı tutularak. Odada yürüyüp S ile moda giriş; Lora ızgarada sürünüyor, kamera izliyor, kablo ızgaranın içinden zemin hizasında; 1,5 sn sonra iki düşman ağzın ~300 px solunda doğup Liam'a geliyor; Boşluk ile vazgeçme: Lora kıvılcımla ağza, kapı kapalı; düşmanlar öldürüldü, Lora alındı, yeniden deneme 4,4 sn'de vana: kapı kalktı, `S.ck.m3=1`; Liam Lora'yı alıp borunun üstünden kapıyı geçti. İpucu cümlesi sıraya birebir girdi. Mod bittiğinde koşucu Liam'ın yanında oluyor; dövüşmeyen oyuncu hızla enerji kaybediyor (beklenen).
+
+**Diğer:** M3 brifi not klasöründe `m3-brif.md`. Kirli iki worktree (`agent-a36754628db16d2bb`, `agent-a09f177b355390cb5`) denetlendi: birleştirilmemiş özgün iş yok; lider kararıyla silinmedi. Kararlar: K-015, K-016, K-017, K-018. G-038, G-039, G-040 (lider M2 testi) eklendi. Ö-008 notu düzeltildi, Ö-009 eklendi.
 
 ### Döngü 7: 12-13 Aralık 2026 (yardımcı lider)
 

@@ -23,6 +23,23 @@ Biçim:
 - Yardımcı liderin önerisi: (a). Zıplayarak fırlatma penceresi geniş ve yerden atan oyuncu Lora'nın kancanın altında kaldığını görüp ikinci denemede zıplar; (b) M1'in dar zamanlamasını (lider notu) tekrar getirir. Tarayıcıda bakılacak.
 - Liderin kararı: (a). Zıplayarak fırlatma penceresi geniş (0-120 px, 24 kare); (b) M1'in dar rotasını geri getirir. Ancak "çekiliş bittikten 2-16 kare sonra zıpla" koşulu G-036 ile birleşince sorun olur: bugün çekiliş sırasında basılan zıplama yutuluyor, yani tuşa erken basan oyuncu düşer ve nedenini anlamaz. Bu yüzden G-036'nın yönünü de burada karara bağlıyorum (K-014).
 
+## K-018: M3'te düşük enerjili oyuncunun haksız ölümü
+- Durum: KARAR VERİLDİ (lider, 13 Aralık 00:55; ekip yokken, gözden geçirmeye açık)
+- Soran: yardımcı lider, döngü 8 (ikinci bağımsız incelemenin ölçümü; K-017 (a)'nın koşulu)
+- Ölçüm (8 tohum, ölüm sayısı): odaya 50 enerjiyle gelip %50 yavaş oynayan 8'de 5 ölüyor; 30 enerjiyle yavaş ya da 2 sn duraksayan 8'de 8. Durmadan sürünen 30 ve 50'de ölmüyor. Lora hiç hasar almıyor.
+- Karar: `LC.dx` 210 → 300 (düşmanların kanal ağzından uzaklığı; M3'ün kendi sayısı, mevcut dengeye dokunmaz). Sonuç: 50 enerjide yavaş oyuncu ölmüyor (kalan 8-9); 70 enerjide düşman yine Liam'a ulaşıyor (1 vuruş), yani gerilim duruyor. Reddedilenler: gecikmeyi 3 sn yapmak (düşman hiç ulaşmıyor, "Liam savunmasız" kararı boşa çıkar); yalnız yürüyen düşman (yine 8'de 4 ölüm); sürünme hızını artırmak (sürünme pozunu bozuyor).
+- Kabul edilen kalıntı: 30 enerjiyle gelip yavaş oynayan ya da duraksayan oyuncu her seçenekte ölüyor, çünkü ölüm düşmandan değil enerjinin tükenmesinden. Bu oyunun ana kuralı (enerji tükenir, kan gerekir) ve ekibin kararı ("Liam'ın enerjisi tükenir, oyuncu acele eder"). Çıkış yolu var: Boşluk ile vazgeçip gelen iki düşmanla dövüşmek kan verir. Ama oyuncunun bunu bilmesi gerekiyor ve ipucu bunu söylemiyor.
+- Yan etki: `dx` 300 ile düşmanlar bir önceki (arena) odasının son sütunlarında doğup açık kapıdan yürüyerek geliyor; kilitlenme ölçülmedi, yok.
+- Ekibe not: bu en zayıf nokta. Kanalda ölen 2. bölümü baştan oynar (K-017 a). Oynayıp ağır bulursanız seçenekler: odayı arenadan öne almak, odaya bir enerji eşyası koymak, mod sırasında tükenmeyi yavaşlatmak. Üçü de tasarım kararı; yapmadım.
+
+## K-017: M3 uygulamasında belgede yazmayan üç seçim
+- Durum: KARAR VERİLDİ (lider, 13 Aralık 00:10; ekip yokken, gözden geçirmeye açık)
+- Soran: yardımcı lider, döngü 8 (G-034; dal `worktree-agent-a2eb6b964c892dcae`)
+- (a) Oda sırası: kanal odası arenadan sonra (hook → fork → arena → duct → den), yani boss'tan hemen önceki oda. Brif "çataldan sonra" diyordu; `catal.mjs` çataldan hemen sonra arena beklediği için uygulayıcı arenadan sonraya koydu. Sonuç: kontrol noktası bölüm başında; kanalda ölen 2. bölümü baştan oynar; odada moda girmeden kan kaynağı yok. Öneri: kalsın (yer değiştirmek catal testini değiştirmeyi gerektirir, bu turda risk); ölümün maliyeti ekip oynayınca değerlendirilsin.
+- (b) Liam vurulunca mod bitmiyor (normal hasar, mod sürer). Belge "ona vururlarsa normal hasar alır" diyor; K-016 ve brif mod bitiş listesinde "Liam hasar alıp mod bozulursa" sayıyordu. Ölçüm: normal oyunda zaten 1 vuruş alınıyor; vuruş modu bitirseydi ilk denemede geçmek çok zorlaşırdı. Öneri: kalsın; K-016'daki ifade koşul olarak okunsun.
+- (c) Vazgeçip yeniden denemede canlı düşmanlar sayılıyor (birikme yok), ama öldürülenlerin yerine her denemede 2 düşman yeniden doğuyor (4 denemede 8). Kan/enerji kaynağı olarak kullanılabilir. Öneri: kalsın; her deneme enerji ve süre harcatıyor, bölüm sonu boss'a hazırlık için zararsız. İstenirse sınır (oda başına en çok N doğuş) küçük bir değişiklik.
+- Liderin kararı: Üçü de kalsın. (a) Oda arenadan sonra kalır: çalışan çatal testini bu saatte değiştirmek riskli. Bedeli: kanalda ölen oyuncu 2. bölümü baştan oynar; bu yüzden M3'te haksız ölüm olmaması birleştirme koşuludur (düşük enerjiyle gelen oyuncu için de ölçülsün: giriş enerjisi 30 ve 50 ile sonuç). (b) Liam vurulunca mod bitmez; belgenin sözü bu ("normal hasar alır"), K-016'daki "mod bozulursa" ifadesi benim fazladan yazdığım bir koşuldu, geri alıyorum. (c) Yeniden denemede düşmanların yeniden doğması kalır; vazgeçip dövüşmek düşük enerjili oyuncunun kan kaynağıdır ve (a)'nın bedelini hafifletir. Sınırsız kan toplama açığı kabul: her deneme süre ve enerji harcatıyor. Ekibe not: üçü de oynanışa dokunur; özellikle (a), yani kanalda ölmenin bölümü baştan başlatması, oynayınca değerlendirilmeli.
+
 ## K-016: M3'te "Liam'ın sığmadığı kanal" nasıl kurulur
 - Durum: KARAR VERİLDİ (lider, 12 Aralık 23:40; ekip yokken, gözden geçirmeye açık)
 - Soran: yardımcı lider, döngü 8 (M3 brifi hazırlanırken)
