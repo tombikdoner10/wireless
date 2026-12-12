@@ -105,6 +105,13 @@ Sıra ve işler (her biri ayrı dal, biri `main`'e girmeden öbürü başlamaz):
 - Aynı oda 3. ve 4. bölümde de birer kez üretilir (mekanik bir kez görülüp unutulmasın). 3-4. bölümde odanın dibinde o bölümün tehlikesi olabilir (ör. asit); bu ikinci adım, ilk dalda şart değil.
 - Vitrin odası ve çatal odası olduğu gibi kalır.
 
+**L2 DEĞİŞİKLİĞİ (K-027, 13 Aralık 02:00 civarı): zorunluluk yükseklikle değil, kancaya bağlı kapıyla sağlanır.** Ölçüm: oyunda kancasız çıkılamayan yükseklik yok (havada Q zinciri ve duvar zıplaması tavana kadar çıkarıyor; mevcut hareket sayıları değişmez). Yeni kural:
+- Tırmanış odasında üst zeminde kapalı bir kapı vardır; kapı yalnızca **Lora odanın kancasına tutunduğunda** kalıcı açılır (kanca kapıya bağlı bir kol gibi; M3 kapısıyla aynı kapı mantığı). Kancadan kapıya giden görünür bir hat/ışık izi bağı gösterir (L1'deki vana izi gibi; metin yok).
+- Oda yine tırmanış olarak kurulur: yüksek bir çıkıntı, tepesinde kanca; doğal yol Lora'yı kancaya fırlatıp çekilmek. Ustaca kancasız tırmanan oyuncu da kapıyı açmak için Lora'yı kancaya asmak zorundadır.
+- Ölçüt: Lora kancaya tutunmadan kapıdan geçmenin hiçbir yolu yok (M3 kapı ölçümleri gibi); Lora tutununca kapı açık kalır (Lora bırakılsa da); kilit yok: Lora üstte/altta, Liam üstte/altta bütün birleşimlerde ikisi de kapının ötesine geçebiliyor; özensiz botla fırlatma en geç 3 denemede tutunuyor; çekiliş sonunda Liam ek tuşsuz üst zemine konuyor (20'de en az 19).
+- Kontrol noktası/yeniden başlatma: kapı durumu M3 kapısıyla aynı kurala uyar.
+- "Kancasız 5.000 denemede 0 çıkış" ölçütü kaldırıldı.
+
 **L3. Tünel zenginleşsin.**
 - Kanal uzar (yaklaşık 1,5 katı) ve içine iki buhar püskürtücü konur: düzenli aralıkla açılıp kapanır (açılmadan önce görünür uyarı, mevcut `sfx.steam`). Açık buhara giren Lora hasar almaz, püskürtücünün gerisine itilir (zaman kaybı; Liam'ın enerjisi tükenirken). Oyuncu geçişi zamanlar: bulmaca artık "sağa bas" değil.
 - K-018 ölçümleri yeni uzunlukla yinelenir: gerçekçi akışta (ağza ~80 enerjiyle gelen) ortalama oyuncu ölmemeli; 50 enerjide %50 yavaş oyuncu ölmemeli. Gerekirse `LC` sayıları (düşman gecikmesi/uzaklığı) ayarlanır.
