@@ -35,12 +35,14 @@ function senaryo(ad, f) {
 }
 
 // her adımdan sonra K-016 denetimi: mod kapalı, Lora sırtta değilken katı karoya (ızgara dahil) değmez
-let gomulme = null;
+let gomulme = null, ipTepe = 1e9;
 function ad1(W) {
   adim(W);
   const K = W.Kr;
   if (W.L && W.L.m3 && !W.S.lc && !K.carried && W.S.mode !== 'title' && kutuKati(W, K) && gomulme) gomulme.push(`Lora katı karoda (x ${K.x.toFixed(1)}, y ${K.y.toFixed(1)}, mod ${W.S.mode})`);
   // modda Lora yalnız zeminde sürünür: zemin hizasından ayrılmaz, kablo gerilimi yok
+  // modda kablo noktaları kapı karosuna girmez (ip çarpışması ızgarayı geçer, kablo borunun ve kapının üstüne çıkmaz)
+  if (W.S.lc && gomulme && W.rope) { for (const p of W.rope) { if (T(W, Math.floor(p.x / TS), Math.floor(p.y / TS)) === 4) { gomulme.push(`modda kablo noktası kapı karosunda (x ${p.x.toFixed(0)}, y ${p.y.toFixed(0)})`); break; } } ipTepe = Math.min(ipTepe, ...W.rope.map(p => p.y)); }
   if (W.S.lc && gomulme && (Math.abs(K.y + K.h - ZEMIN) > .5 || K.ten > 0)) gomulme.push(`modda Lora zemin hizasında değil ya da kablo gerili (y ${K.y.toFixed(1)}, ten ${(K.ten || 0).toFixed(1)})`);
 }
 const adimK = (W, n = 1) => { for (let i = 0; i < n; i++) ad1(W); };
@@ -161,6 +163,11 @@ senaryo('giriş yok: bölge dışında S normal çalışır (sırta alma, fırla
   yerlestir(W, m.mx - 90, 60); W.pressed.ArrowUp = true; adimK(W, 4); if (W.P.onGround) o.push('kurulum: Liam zıplamadı');
   W.pressed.KeyS = true; adimK(W);
   if (W.S.lc) o.push('Liam havadayken mod açıldı (Lora yerde, ağızda)');
+  // Liam ızgara bloğunun üstünde durur, Lora ağızda yerde: S moda girmez
+  yerlestir(W, m.mx + 20, 0, 15 * TS); W.Kr.x = m.mx - W.Kr.w - 2; W.Kr.y = ZEMIN - W.Kr.h - .01; adimK(W, 3);
+  if (!(W.P.onGround && Math.abs(W.P.y + W.P.h - 15 * TS) < 1)) o.push('kurulum: Liam borunun üstünde durmuyor');
+  W.pressed.KeyS = true; adimK(W);
+  if (W.S.lc) o.push('Liam borunun üstündeyken (zeminde değil) mod açıldı');
   // kapı açıkken
   const y2 = yeni(), W2 = moda(y2); surun(W2);
   if (!y2.m.open) o.push('kurulum: vana açılmadı');
@@ -183,7 +190,10 @@ senaryo('sürünme: ← → ile kanal boyunca, sürünme pozu hızında; ↑ zı
   if (Math.abs(K.y - yk) > .01) o.push(`↑ Lora'yı oynattı (y ${yk.toFixed(1)} → ${K.y.toFixed(1)})`);
   const xs = K.x; W.keys.ArrowLeft = true; adimK(W, 20); W.keys.ArrowLeft = false;
   if (!(K.x < xs - 5)) o.push('← ile geri sürünmedi');
-  W.keys.ArrowRight = true; adimK(W, 150); W.keys.ArrowRight = false;
+  ipTepe = 1e9; W.keys.ArrowRight = true; adimK(W, 150); W.keys.ArrowRight = false;
+  if (!W.rope) o.push('kurulum: kosum rope açmıyor');
+  else if (ipTepe < 15 * TS - 8) o.push(`modda kablo borunun üstüne çıktı (en yüksek nokta y ${ipTepe.toFixed(0)}, boru üstü ${15 * TS})`);
+  bilgi.push(`sürünme: modda kablonun en yüksek noktası y ${ipTepe.toFixed(0)} (boru üstü ${15 * TS}, zemin ${ZEMIN}); Lora ağızdan ${(K.x - (m.mx - K.w - .5)).toFixed(0)} px ötede`);
   const kc = cen(K).x, pc = cen(P).x, cc = W.cam.x + 240;
   if (!(cc > pc + (kc - pc) * .4 && cc < kc + 20)) o.push(`kamera Lora'yı izlemiyor (kamera ortası ${cc.toFixed(0)}, Liam ${pc.toFixed(0)}, Lora ${kc.toFixed(0)})`);
   if (!(kc - pc > W.P.cableLen + 10)) o.push(`kablo boyu askıda değil gibi: Lora Liam'dan ${(kc - pc).toFixed(0)} px ötede (kablo ${W.P.cableLen})`);
