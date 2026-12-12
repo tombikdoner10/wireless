@@ -23,7 +23,7 @@ Oyuncu, güç hücresi sökülmüş savunma androidi **Liam**'ı yönetir. Liam'
 
 | Anlam | Oyundaki karşılığı |
 |---|---|
-| **Fiziksel olarak bağlı** | Liam ile Lora gerçek bir kabloyla birbirine bağlı. Kablo kısa: Lora'yı sürüklemek, Boşluk ile kendine çekmek, S ile sırtına alıp fırlatmak, R ile etrafında döndürmek. Bütün hareket ve dövüş bu bağ üzerine kurulu. |
+| **Fiziksel olarak bağlı** | Liam ile Lora gerçek bir kabloyla birbirine bağlı. Kablo kısa: Lora'yı sürüklemek, Boşluk ile kendine çekmek, S ile sırtına alıp fırlatmak, R ile etrafında döndürmek, fırlattığı Lora'yı kancaya tutundurup Boşluk ile ona çekilmek. Bütün hareket ve dövüş bu bağ üzerine kurulu. |
 | **Hayatta kalmak için bağımlı** | Liam'ın kendi güç hücresi yok. Enerjisinin tek kaynağı kablo; kan Lora'ya akar, akım Liam'a. Can barı olmaması bu bağımlılığı oyuncuya her saniye hissettiriyor: öldürmezsen sönersin. |
 | **Duygusal bağ** | Ara sahnelerdeki "BAĞ" göstergesi her bölüm %20'den %90'a yükseliyor. Liam, Lora'ya bağlanıyor. |
 | **Tutsaklık** | Sonda bu bağın Lora'nın kurduğu bir kontrol aracı olduğu ortaya çıkıyor. Bağ göstergesi kırmızıya döner ve "KONTROL" olur. Liam'a sevgi sandığı şey, onu yürüten zincirdi. |
@@ -50,6 +50,10 @@ Oyuncu, güç hücresi sökülmüş savunma androidi **Liam**'ı yönetir. Liam'
 | Sürükleme | (otomatik) | Lora kablo uzunluğu kadar arkandan sürüklenir. Zıplarken Lora sana doğru savrulur. |
 | Kendine çekme | Boşluk | Liam kabloya asılır, Lora ona doğru savrulur ve yolundaki zombileri biçer. Bekleme süresi 2 saniye. |
 | Sırta alma / fırlatma | S | Lora'nın yanındayken alınır; düşman yakında olsa da olur. Fırlattıktan sonra 2 saniye yeniden alınamaz (bekleme süresi S düğmesinde görünür). Sırttayken sadece W ve E kullanılır. Fırlatılan Lora düştüğü yeri sarsar. |
+| Kancaya tutunma | S (fırlatırken) | 2. bölümde işaretli kancalar var (tavandan sarkan halka; Lora yakınken hafifçe parlar). Fırlatılan Lora, halkanın 24 piksel yakınına girerse kancaya tutunur ve halkanın altında asılı kalır. Sürüklenen ya da çekilen Lora tutunmaz. |
+| Kancaya çekilme | Boşluk (Lora tutunuyorken) | Liam kancaya, yani Lora'ya doğru çekilir ve hızını koruyarak serbest kalır; havada zıplama hakkı yenilenir. Kancaya varınca ya da 0,6 saniye dolunca biter. Bekleme süresi Lora'yı çekmeyle aynıdır. Çekiliş hasar vermez. |
+
+**Kancadan bırakma.** Lora kancadan şu durumlarda ayrılır: S'ye basılırsa; kablo gerilir ya da takılma sıçraması çalışırsa (Liam kablo boyundan uzaklaşırsa); Lora hasar alırsa; bölüm yeniden yüklenirse. Bırakılan kancaya 0,5 saniye yeniden tutunulmaz. Liam çekiliş sırasında hasar alırsa çekiliş biter. Lora tutunuyorken R (topaç) çalışmaz. Kontrol noktasına dönüşte Lora yerde başlar.
 
 ### Yetenekler
 
@@ -162,6 +166,7 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 | 5 | Virüs Laboratuvarı (çekirdek) | Şişkin | Kuluçka | – |
 
 - Her bölüm el yapımı odaların rastgele birleşiminden oluşur: başlangıç, yeteneği tanıtan vitrin odası, parkur, kapıları kilitlenen arena, boss ve bölüm sonu.
+- 2. bölümde, yeteneği tanıtan galeri odasından sonra bir kanca vitrin odası gelir: çift zıplama ve duvar sekmesiyle çıkılamayan bir çıkıntı ve çıkıntıya çıkmak için kullanılan bir kanca (kanca çıkıntının sol altındadır). Oda ipucu olarak "Kancayı görüyor musun? Beni ona fırlat (S), sonra Boşluk ile kendini bana çek." cümlesini gösterir. Oda zorunlu değildir: zemin yolu açıktır. Çıkıntıya havada Q ile çift zıplama ve "Sıçrama İticileri" yükseltmesiyle üçlü zıplama da ulaşır.
 - Parkur havuzunda 10 oda var (tepe, çukurlar, tünelli yayla, salon, köprü, havza, iki katlı yıkık bina, adacıklar, üst geçit, kanyon). Bir bölüm yaklaşık 140 karo genişliğindedir.
 - Her odanın arkasında ortama özel büyük yapılar durur. Şehirde yıkık otoyol köprüsü, neon reklam panosu, yanık kule, vinç ve su kulesi; kanalizasyonda asit akıtan kanal ağzı, vana, asılı kafes ve kemerler; laboratuvarda içinde örnek yüzen tank, sunucu dolapları, robot kol ve reaktör halkası. Bu yapılar sisle soluklaşır ve hafif paralaksla kayar.
 - Zorluk; düşman sayısı, tür çeşitliliği, enerji tüketimi ve boss gücüyle artar.
@@ -231,4 +236,4 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 
 ## 9. Kontroller
 
-← → yürü · ↑ zıpla · ↓ in · Q dövüş · Boşluk çek · S sırta al / fırlat · W E R A yetenekler · Enter ilerle (ara sahnede Boşluk / Q de) · 1 / 2 / 3 yükseltme ve son seçimi · Esc / P duraklat (ara sahnede Esc atlar) · M ses · - / + müzik seviyesi · F tam ekran
+← → yürü · ↑ zıpla · ↓ in · Q dövüş · Boşluk çek (Lora kancadayken Liam ona çekilir) · S sırta al / fırlat (kancadaki Lora'yı bırakır) · W E R A yetenekler · Enter ilerle (ara sahnede Boşluk / Q de) · 1 / 2 / 3 yükseltme ve son seçimi · Esc / P duraklat (ara sahnede Esc atlar) · M ses · - / + müzik seviyesi · F tam ekran
