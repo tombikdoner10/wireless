@@ -17,6 +17,6 @@ Bu depo teslime kadar otonom bir ajan sistemiyle geliştiriliyor. **Herhangi bir
 node araclar/test/kapilar.mjs
 ```
 
-Sözdizimi, duman ve denge kapılarını koşar (yaklaşık 10 saniye). Oyunu tarayıcısız yükleyip iç durumuna erişmek için `araclar/test/kosum.mjs` (`oyunuYukle`, `bolumBaslat`, `adim`, `durumDenetle`); örnek kullanım `araclar/test/duman.mjs`.
+Sözdizimi, duman, denge ve akış kapılarını koşar (yaklaşık 10 saniye). Oyunu tarayıcısız yükleyip iç durumuna erişmek için `araclar/test/kosum.mjs` (`oyunuYukle`, `bolumBaslat`, `adim`, `durumDenetle`); örnek kullanım `araclar/test/duman.mjs`.
 
 Dışarıdan paket kurma; Node ve Python standart kitaplıkları yeter.

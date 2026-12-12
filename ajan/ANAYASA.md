@@ -58,17 +58,18 @@ Emin olunmayan durumda iş yasak sayılır ve lidere sorulur.
 
 ## Kapılar (birleştirme koşulu)
 
-Komut: `node araclar/test/kapilar.mjs` (yaklaşık 10 saniye). Üçü de geçmeli:
+Komut: `node araclar/test/kapilar.mjs` (yaklaşık 10 saniye). Hepsi geçmeli:
 
 1. **Sözdizimi** (`sozdizimi.mjs`).
 2. **Duman** (`duman.mjs`): oyun tarayıcısız yüklenir; beş bölüm botla oynanır, ölüm/yeniden başlama ve bütün ara sahneler çalıştırılır, çizim kodu sahte canvas üzerinde koşar. Hata, `console.error` ya da bozuk sayı varsa kalır.
 3. **Denge** (`denge.mjs`): GDD tablosu ile kod eşleşir.
+4. **Akış** (`akis.mjs`): beş boss, arena kapıları, pilon ve modül, 1→5 bölüm zinciri, iki son, boss dövüşünde ölüm. Oyuncu ışınlanır, düşmanlar tek vuruşta öldürülür; zorluk sınanmaz.
 
 Ek olarak:
 
-4. **Bağımsız inceleme** temiz (ya da bulguları giderilmiş).
-5. **Yetki denetimi:** fark yasak listesine girmiyor.
-6. **Küçük fark:** bir kod görevi tek bir sorunu çözer. İlgisiz düzenleme, toplu yeniden biçimlendirme, satır kırma yok; `index.html`'in satırları uzundur, olduğu gibi bırakılır.
+5. **Bağımsız inceleme** temiz (ya da bulguları giderilmiş).
+6. **Yetki denetimi:** fark yasak listesine girmiyor.
+7. **Küçük fark:** bir kod görevi tek bir sorunu çözer. İlgisiz düzenleme, toplu yeniden biçimlendirme, satır kırma yok; `index.html`'in satırları uzundur, olduğu gibi bırakılır.
 
 Kapılar otomatik denetimdir, oynanışın yerini tutmaz. Sahte canvas görsel hatayı yakalamaz; bot bölümü bitiremez. Bu sınırlar raporlarda gizlenmez.
 
