@@ -66,4 +66,4 @@ action, platformer, atmospheric, story-rich, zombies, robots, multiple-endings, 
 
 - **Ekip:** Egemen Ayvaz, Deniz Demir, Ahmet Ata Tuncer
 - **Müzik:** Ahmet Ata Tuncer
-- Oyunun fikri, mekaniklerin fikirleri, hikâye ve diyalog seçimleri, müzikler ve sesler ekibe aittir. Kod, ekibin tarifleri doğrultusunda **Claude (yapay zekâ)** ile yazıldı. Ayrıntılı beyan jam teslim formundaki yapay zekâ kullanım bölümünde ve projenin `AI_KULLANIM_BEYANI.md` dosyasında verildi; bu dosya itch.io'ya yüklenen pakette (`index.html` ve `muzik/`) yer almaz.
+- Oyunun fikri, mekaniklerin fikirleri, hikâye ve diyalog seçimleri, müzikler ve sesler ekibe aittir. Kod, ekibin tarifleri doğrultusunda **Claude (yapay zekâ)** ile yazıldı. Ayrıntılı beyan projenin kaynak deposundaki `AI_KULLANIM_BEYANI.md` dosyasındadır; bu dosya itch.io'ya yüklenen pakette (`index.html` ve `muzik/`) yer almaz.
