@@ -19,8 +19,8 @@ Kingdom Jam 2026 (tema: **The Bound**) için yapılmış, tarayıcıda çalışa
 | ↑ | Zıpla (havada bir kez daha zıplar, duvardan seker) |
 | ↓ | İnce platformdan in |
 | Q | Dört vuruşluk dövüş kombosu |
-| Boşluk | Lora'yı kendine çek (tek basış) |
-| S | Lora'nın yanındayken onu sırtına al; tekrar basınca fırlat (fırlattıktan sonra 2 sn yeniden alınamaz) |
+| Boşluk | Lora'yı kendine çek (tek basış). Lora bir kancaya tutunmuşken bunun yerine Liam kancaya çekilir |
+| S | Lora'nın yanındayken onu sırtına al; tekrar basınca fırlat (fırlattıktan sonra 2 sn yeniden alınamaz). 2. bölümdeki işaretli kancaya fırlatılan Lora tutunur; Lora kancadayken S onu bırakır |
 | W | Ark Mermisi (1. bölüm sonunda açılır) |
 | E | Faz Atılımı (2. bölüm sonunda açılır) |
 | R | Lora Topacı (3. bölüm sonunda açılır) |

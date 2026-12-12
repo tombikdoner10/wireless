@@ -4,6 +4,9 @@ Oyun, ekibin tarifleri ve oyun testleriyle Claude (yapay zekâ) tarafından adı
 
 Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrıntılı notları tutulmadı; bunların bir kısmının dosyaları `eski_surumler/` klasöründe duruyor.
 
+## v38 sonrası: 12-13 Aralık (otonom ajan sistemi)
+- **Kanca (M1):** 2. bölümde işaretli kancalar ve yeni bir vitrin odası. Fırlatılan Lora kancaya tutunur; Lora tutunuyorken Boşluk ile Liam ona çekilir. Yeni tuş yok. Jüri geri bildirimi üzerine ekibin onayladığı bir mekanik; ayrıntı `GDD.md`'de, tasarım kaydı `ajan/TASARIM_YENI_MEKANIK.md`'de.
+
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.
 - **Alfa Koşucu:**

@@ -48,6 +48,13 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 - **Hata ayıklama ve test:** Yapay zekâ, oyunu tarayıcıda otomatik senaryolarla test edip hataları düzeltti, performans ölçümleri yaptı. Denge sayılarına dair karar vermedi; 12-13 Aralık'taki çalışması için aşağıdaki "Otonom ajan sistemi" bölümüne bakın.
 - **Belgeler:** README, GDD, bu beyan ve itch.io metni yapay zekâyla hazırlandı; ekip tarafından kontrol edildi.
 
+## Jüri geri bildirimi ve yeni mekanikler (12 Aralık)
+
+12 Aralık'ta jüri, oyunun lineer olduğu ve Lora'nın edilgen kaldığı yönünde geri bildirim verdi. Ekip, lider yapay zekâdan fikir istedi; yapay zekâ beş seçenek sundu. Ekip bunlardan üçünü seçti ve dört tasarım sorusunu kendisi yanıtladı (kayıt: `ajan/KARARLAR.md`, K-009; tasarım: `ajan/TASARIM_YENI_MEKANIK.md`). M1 oyunda: Lora'yı işaretli bir kancaya fırlatma ve Boşluk ile Liam'ın ona çekilmesi.
+
+- **Ekibe ait:** Üç mekaniğin seçimi ve dört tasarım kararı (Lora yalnızca işaretli kancalara tutunur, Liam Boşluk ile Lora'ya çekilir, çatallanan yolun biçimi, Lora yönetilirken Liam'ın savunmasız olması). Oyundaki M1 ipucu cümlesini yapay zekâ yazdı, ekip onayladı.
+- **Yapay zekâya ait:** M1'in uygulaması (kod), ilk sayı değerleri (tutunma yarıçapı, çekiş süre sınırı, bırakma sonrası bekleme gibi; `ajan/ONERILER.md`, Ö-007, ekip ayarlayabilir) ve K-011'de listelenen on bir uygulama ayrıntısı. Ekip K-011'i henüz gözden geçirmedi.
+
 ## Otonom ajan sistemi (12-13 Aralık)
 
 12 Aralık 2026 17:40'tan teslime kadar oyunun geliştirilmesinin bir bölümü, ekip sürekli başında olmadan, Claude modelleriyle çalışan otonom bir ajan sistemiyle yürütüldü. Sistemin kuralları `ajan/ANAYASA.md`'de yazılıdır; ajanlar bu kurallara bağlı çalışır.
