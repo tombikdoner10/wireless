@@ -1172,7 +1172,7 @@ const kp=k.pull;kp.sp=Math.min(470*P.pullSp,kp.sp+1500*h*P.pullSp);kp.hop-=h;kp.
 const tx=P.x+P.w/2+P.face*12-k.w/2,ty=P.y+P.h-k.h-4,dx=tx-k.x,dy=ty-k.y,d=Math.hypot(dx,dy)||1;
 k.face=Math.sign(P.x-k.x)||k.face;
 k.vx=dx/d*kp.sp;k.vy=kp.hop>0?-330:dy/d*kp.sp-40;
-const x0=k.x;moveBody(k,h);
+const x0=k.x;k.dropT=ty>k.y+8?1:0;moveBody(k,h);k.dropT=0;
 if(k.hitWall&&kp.hop<=0)kp.hop=.22;
 if(Math.abs(k.x-x0)<kp.sp*h*.25)kp.stall+=h;else kp.stall=Math.max(0,kp.stall-h);
 if(kp.gT<=0){kp.gT=.03;kghosts.push({x:k.x,y:k.y,f:k.face,t:0})}
