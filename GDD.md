@@ -108,13 +108,13 @@ Bütün can ve hasar değerleri tek bir kural setinden gelir (kodda `BAL` ve `ZT
 |---|---|---|---|---|---|
 | 1 | Yürüyen | 36 | 12 | 3 | 9 |
 | 3 | Tükürücü | 37 | 13 | 3 | 8 |
-| 4 | Kalkanlı | 120 | 24 (hücum 26) | arkadan ~6 (önden kalkan %75 keser) | 5 |
+| 4 | Kalkanlı | 120 | 22 taban (pençe 18, hücum 24) | arkadan ~6 (önden kalkan %75 keser) | 5 (pençeyle 6) |
 | 5 | Yürüyen | 52 | 17 | 4 | 6 |
 | 5 | Şişkin (patlama) | 55 | 28 | 4 | 4 |
 
 | Boss | Can | En sert vuruş |
 |---|---|---|
-| Alfa Koşucu (1. bölüm sonu) | 440 | 14 (atılış), 11 (pençe) |
+| Alfa Koşucu (1. bölüm sonu) | 440 | 14 (atılış), 9 (pençe) |
 | Alfa Tükürücü (2. bölüm sonu) | 460 | 13 (tükürük), 10 (asit patlaması) |
 | Alfa Kalkanlı (3. bölüm sonu) | 680 | 28 |
 | Alfa Şişkin (4. bölüm sonu) | 800 | 31 |
@@ -131,6 +131,9 @@ Her bölümde yeni bir tür eklenir.
 | 3 | Tükürücü | Mesafeyi korur, oyuncunun gideceği yere asit tükürür. |
 | 4 | Kalkanlı | Önden gelen vuruşu bloklar. Arkasına geçmek ya da kalkanını kırmak gerekir. |
 | 5 | Şişkin | Ölünce patlar. |
+| 5 | Çığlıkçı (nadir; yalnızca 5. bölümde, bazı yerleşimlerde) | Saldırmaz. Çığlık atar; çevresindeki (130 piksele kadar) zombileri 7 saniye öfkelendirir, uyuyanları uyandırır. Önce onu öldürmek gerekir. |
+
+Çığlıkçı "her bölümde yeni bir tür" kuralına uymaz: yeni tür olarak değil, 5. bölümde bazı yerleşimlerde tek başına çıkar.
 
 ### Alfa boss'lar
 
