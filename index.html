@@ -1021,6 +1021,13 @@ const HK={r:24,hy:17,cd:.5,max:.6};
 function hookPut(x,y){const x0=Kr.x,y0=Kr.y;for(let i=1;i<=10;i++){const t=i/10,nx=x0+(x-x0)*t,ny=y0+(y-y0)*t;if(solBox(nx,ny,Kr.w,Kr.h))break;Kr.x=nx;Kr.y=ny}}
 function hookTry(){const c=cen(Kr);for(const hk of L.hooks){if(hk.cd>0||Math.hypot(c.x-hk.x,c.y-(hk.y+HK.hy+Kr.h/2))>=HK.r)continue;Kr.thrown=null;hookPut(hk.x-Kr.w/2,hk.y+HK.hy);Kr.vx=Kr.vy=0;Kr.yank=0;Kr.anchor=hk;sfx.grab();sparks(hk.x,hk.y,8,'#ffd27a',90);return true}return false}
 function hookRel(){const hk=Kr.anchor;if(!hk)return;Kr.anchor=null;hk.cd=HK.cd;Kr.vx=Kr.vy=0;if(P.hpull)hookEnd()}
+// Lora kancadayken Boşluk şimdi çeker mi (tuş etiketi de bunu sorar)
+function hpOk(){const p=P;return p.cd[4]<=0&&!p.atk&&p.dashT<=0&&p.beamT<=0&&p.harvT<=0&&!(p.spinT>0)&&p.hurtT<=0}
+// S şimdi fırlatırsa Lora hangi kancada asılı kalır: carryKey'in fırlatışı, updLora'nın uçuşu ve havadaki Liam'ın kablo koptu kuralı (updCable) 1/60 sn adımlarla yan etkisiz taklit edilir (Liam'ın yatay hızı sabit sayılır)
+function hookAim(){if(S.lc||!P.carry||Kr.spin||P.spinT>0||lcOk())return null;const hs=L.hooks.filter(hk=>hk.cd<=0&&Math.abs(hk.x-P.x)<480);if(!hs.length)return null;
+const ox=Kr.x,oy=Kr.y;let y=P.y-4;if(sol(tAt(Math.floor((P.x+P.w/2)/TS),Math.floor(y/TS))))y=P.y+P.h-Kr.h;loraYerles(P.x+P.w/2-Kr.w/2,y);const b={x:Kr.x,y:Kr.y,w:Kr.w,h:Kr.h,vx:P.face*P.cableLen*2.1+P.vx*.3,vy:-300,dropT:Kr.dropT};Kr.x=ox;Kr.y=oy;
+const p={x:P.x,y:P.y,w:P.w,h:P.h,vx:P.vx,vy:P.vy,dropT:P.dropT,onGround:P.onGround},h=1/60,pm=()=>{if(p.onGround&&p.vy>=0)return;if(!keys.ArrowUp&&p.vy<-120)p.vy+=G*1.3*h;p.vy+=G*h;moveBody(p,h)};
+for(let t=0;;){pm();t+=h;b.vy+=G*h;moveBody(b,h);const c=cen(b);for(const hk of hs)if(Math.hypot(c.x-hk.x,c.y-(hk.y+HK.hy+Kr.h/2))<HK.r){for(let n=0;n<120;n++){const f=p.x+p.w/2>hk.x?1:-1;if(!p.onGround&&Math.hypot(p.x+p.w/2-4-hk.x-f*3,p.y+p.h-15-(hk.y+HK.hy+Kr.h-11))-P.cableLen>4)return null;if(p.onGround)break;pm()}return hk}if(b.onGround||b.hitWall||t>2||inAcid(b))return null}}
 function hookPull(){P.hpull={t:0,sp:140};P.jumpBuf=0;P.atk=null;sfx.reel();S.shake=Math.max(S.shake,3);sparks(P.x+P.w/2,P.y+P.h/2,8,'#ffd27a',120)}
 function updHookPull(h){const p=P,u=p.hpull,k=Kr;u.t+=h;u.sp=Math.min(470*p.pullSp,u.sp+1500*h*p.pullSp);const dx=k.x+k.w/2-p.x-p.w/2,dy=k.y+k.h/2-p.y-p.h/2,d=Math.hypot(dx,dy)||1;p.face=Math.sign(dx)||p.face;p.vx=dx/d*u.sp;p.vy=dy/d*u.sp;if(Math.random()<.5)ghosts.push({x:p.x,y:p.y,f:p.face,t:0,pose:playerPose(p)});if(d<14||u.t>HK.max)hookEnd()}
 function hookEnd(){P.hpull=null;P.airJumps=0;P.coyote=0;P.cd[4]=P.cdMax[4]=P.pullCd}
@@ -1033,12 +1040,14 @@ S.hitstop=Math.max(S.hitstop,.06);S.shake=Math.max(S.shake,6);kick(dir,0,3);impa
 // M3 kanal (K-009, K-016): kanal ağzında S ile kontrol Lora'ya geçer (S.lc); Lora ← → ile sürünür, vanaya varınca kapı (L.m3.gc sütunu) kalıcı açılır, Boşluk vazgeçer.
 // sp sürünme hızı (px/sn; 55'in altı sürünme pozu), dl düşman gecikmesi (sn), n düşman sayısı, k türleri, dx düşmanların ağızdan uzaklığı (px), z ağız bölgesi (px)
 const LC={sp:48,dl:1.2,n:2,k:['runner','walker'],dx:300,z:56};
-function lcTry(){const m=L.m3;if(!m||m.open||S.lc||!P.onGround||P.atk||P.dashT>0||P.pull||P.hpull||P.harvT>0||P.spinT>0||Kr.thrown||Kr.pull||Kr.spin||Kr.anchor)return false;
-const fl=17*TS,o=P.carry?cen(P).x:cen(Kr).x,ok=Math.abs(P.y+P.h-fl)<1&&(P.carry||Kr.onGround&&Math.abs(Kr.y+Kr.h-fl)<1);if(!ok||o<m.mx-LC.z||o>m.mx)return false;
+function lcOk(){const m=L.m3;if(!m||m.open||S.lc||!P.onGround||P.atk||P.dashT>0||P.pull||P.hpull||P.harvT>0||P.spinT>0||Kr.thrown||Kr.pull||Kr.spin||Kr.anchor)return false;
+const fl=17*TS,o=P.carry?cen(P).x:cen(Kr).x,ok=Math.abs(P.y+P.h-fl)<1&&(P.carry||Kr.onGround&&Math.abs(Kr.y+Kr.h-fl)<1);return ok&&o>=m.mx-LC.z&&o<=m.mx}
+// S şimdi moda geçirir mi lcOk'ta (tuş etiketi de onu sorar)
+function lcTry(){if(!lcOk())return false;const m=L.m3,fl=17*TS;
 P.carry=false;Kr.carried=false;Kr.x=m.mx-Kr.w-.5;Kr.y=fl-Kr.h;Kr.vx=Kr.vy=0;Kr.yank=0;Kr.stuck=0;Kr.face=1;P.vx=0;P.qBuf=P.wBuf=P.pullBuf=P.jumpBuf=0;S.lc={t:0,sp:0};for(const k in pressed)delete pressed[k];sfx.grab();sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,8,'#ffd27a',90);return true}
 // mod biter: Lora kanal ağzına (boş konum) alınır, sonrası mevcut kurallar (K-016); ok: vana açıldı
 function lcEnd(ok){if(!S.lc)return;S.lc=null;const m=L.m3;sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,10,'#ffd27a',120);Kr.x=m.mx-Kr.w-.5;Kr.y=17*TS-Kr.h;Kr.vx=Kr.vy=0;Kr.yank=0;Kr.stuck=0;sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,10,'#ffd27a',120);sfx.grab();if(ok)m3Open(0)}
-function m3Open(q){const m=L.m3;m.open=true;for(let y=0;y<17;y++){const i=y*L.cols+m.gc;if(L.t[i]===4)L.t[i]=0}if(S.ck&&S.ck.stage===S.stage)S.ck.m3=1;if(!q){sfx.gate();S.shake=Math.max(S.shake,5)}}
+function m3Open(q){const m=L.m3;m.open=true;for(let y=0;y<17;y++){const i=y*L.cols+m.gc;if(L.t[i]===4)L.t[i]=0}if(S.ck&&S.ck.stage===S.stage)S.ck.m3=1;if(!q){sfx.gate();S.shake=Math.max(S.shake,5);const gx=m.gc*TS+TS/2;for(let i=0;i<16;i++)part({x:m.vx+R(-3,3),y:15*TS-8+R(-3,3),vx:R(-60,60),vy:R(-90,-20),life:1.4,s:Math.random()<.4?2:1,c:i%3?'#5ff6ff':'#ffffff',k:'suck',tx:gx,ty:R(10,16.5)*TS})}}
 // modda Liam'ın tuşları işlemez (updPlayer tuşsuz koşar); Boşluk vazgeçer ve o kare Liam'a normal gider
 function lcPl(h){if(pressed.Space){lcEnd(0);if(Math.hypot(Kr.x-P.x,Kr.y-P.y)<=30)delete pressed.Space;updPlayer(h);return}const kk=Object.assign({},keys);for(const k in keys)keys[k]=false;for(const k in pressed)delete pressed[k];try{updPlayer(h)}finally{Object.assign(keys,kk)}}
 function lcLora(k,h){const c=S.lc,ix=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);c.t+=h;k.vx=ix*LC.sp;if(ix)k.face=ix;k.vy=Math.min(k.vy+G*h,620);KRG=1;try{moveBody(k,h)}finally{KRG=0}
@@ -1083,7 +1092,7 @@ if(pressed.Space)p.pullBuf=.4;else if(p.pullBuf>0)p.pullBuf-=h;
 if(p.pull){p.pullBuf=0;const pu=p.pull;pu.t+=h;p.face=Math.sign(Kr.x+Kr.w/2-p.x-p.w/2)||p.face;
 if(pu.ph==='brace'){if(pu.t>=.2)startReel()}
 else if(!Kr.pull||pu.t>2.6)endPull(false)}
-else if(p.hpull||Kr.anchor){if(p.hpull)p.pullBuf=0;else if(p.pullBuf>0&&p.cd[4]<=0&&!p.atk&&p.dashT<=0&&p.beamT<=0&&p.harvT<=0&&!(p.spinT>0)&&p.hurtT<=0){p.pullBuf=0;hookPull()}else if(pressed.Space&&p.cd[4]>0){p.pullBuf=0;sfx.err();p.noEn[4]=.25}}
+else if(p.hpull||Kr.anchor){if(p.hpull)p.pullBuf=0;else if(p.pullBuf>0&&hpOk()){p.pullBuf=0;hookPull()}else if(pressed.Space&&p.cd[4]>0){p.pullBuf=0;sfx.err();p.noEn[4]=.25}}
 else if(p.pullBuf>0&&!p.carry&&!Kr.thrown&&!Kr.carried&&!Kr.spin&&p.cd[4]<=0&&p.onGround&&!p.atk&&p.dashT<=0&&p.beamT<=0&&p.harvT<=0&&!(p.spinT>0)&&p.hurtT<=0){if(kd>30){p.pullBuf=0;const wh=p.whipT>0;p.pull={ph:'brace',t:wh?.2:0,whip:wh};if(wh){p.whipT=0;comboFx('KABLO KIRBACI','#ffd27a')}p.face=Math.sign(Kr.x-p.x)||p.face;sfx.grab()}else if(pressed.Space){p.pullBuf=0;sfx.err();p.noEn[4]=.25}}
 else if(pressed.Space&&p.carry){p.pullBuf=0;sfx.err();if(lim('ctxt',500))txt(p.x+p.w/2,p.y-12,'LORA SIRTTA · SADECE W / E','#ffb34a')}
 else if(pressed.Space&&p.cd[4]>0){p.pullBuf=0;sfx.err();p.noEn[4]=.25}
@@ -1786,7 +1795,7 @@ if(S.mode==='dead'&&inBossFight()){const a=L.bossA;P=JSON.parse(S.bck.P);Kr=JSON
 $('#againBtn').textContent='Bölümden devam et';
 if(S.mode==='dead'&&S.ck){P=JSON.parse(S.ck.P);Kr=JSON.parse(S.ck.K);P.en=Math.max(P.en,70);Kr.hp=Kr.maxHp;S.stage=S.ck.stage;S.win=false;S.relic=null;S.pk=null;loadStage();S.slow=0;S.hitstop=0;S.mode='play';S.cardT=3.6;sayNow('Tekrar bağlandık. Bu sefer dikkatli ol.');cv.focus();return}
 $('#againBtn').textContent='Bölümden devam et';newGame();cv.focus()}
-function gameOver(t,s){if(S.mode!=='play')return;S.mode='dead';if(S.lc)lcEnd(0);$('#againBtn').textContent=inBossFight()?'Boss dövüşünü tekrar dene':'Bölümden devam et';S.deadT=0;sfx.boom();S.shake=14;
+function gameOver(t,s){if(S.mode!=='play')return;S.mode='dead';for(const k of['showhook','showfork','showduct'])delete S.said[k];if(S.lc)lcEnd(0);$('#againBtn').textContent=inBossFight()?'Boss dövüşünü tekrar dene':'Bölümden devam et';S.deadT=0;sfx.boom();S.shake=14;
 const pc_=cen(P);blood(pc_.x,pc_.y,24);sparks(pc_.x,pc_.y,30,'#ffd0a0',240);
 setTimeout(()=>{if(S.mode!=='dead')return;$('#deadT').textContent=t;$('#deadS').textContent=s;const m=Math.floor(S.time/60),sec=Math.floor(S.time%60);$('#deadStats').innerHTML=[[S.stage,'Bölüm'],[S.kills,'Zombi'],[Math.round(S.blood),'Kan'],[m+':'+String(sec).padStart(2,'0'),'Süre']].map(a=>`<div>${a[0]}<span>${a[1]}</span></div>`).join('');$('#dead').classList.add('on');$('#againBtn').focus()},900)}
 function openUpgrades(){
@@ -2347,6 +2356,13 @@ X0.strokeStyle='rgba(127,248,255,.6)';X0.lineWidth=.6;X0.stroke();X0.strokeStyle
 X0.strokeStyle='#bffaff';X0.lineWidth=1;X0.beginPath();X0.moveTo(ox,y+8);X0.lineTo(ox,y);X0.lineTo(ox+(side<0?10:-10),y);X0.stroke();
 X0.fillStyle='rgba(127,248,255,.5)';for(let i=0;i<6;i++)X0.fillRect(ox+(side<0?14+i*4:-16-i*4),y+h+2,2,1);
 fn();X0.restore()}
+// M5 L1 tuş etiketleri (K-020): mekanik o an çalışacaksa nesnenin yanında; dünya etiketleri üst panellerin altında ve replik kutusunun üstünde tutulur
+const KEYN={s:'S',sp:'Boşluk',lr:'← →'}; // etiketlerdeki tuş adları (tek yer)
+function keyTag(s,x,y,al,fix){X0.font=htF='600 7px "Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif';const w=Math.ceil(X0.measureText(s).width)+8,bx=Math.round(clamp(al==='right'?x-w:al==='center'?x-w/2:x,4,LW-4-w)),by=Math.round(fix?y:clamp(y,74,LH-76));box(bx,by-8,w,11,'rgba(8,10,12,.6)','rgba(226,201,146,.35)');ht(s,bx+w/2,by,7,'#ffd27a','center')}
+function drawKeyTags(cx,cy,sy){if(S.mode!=='play'||S.paused)return;if(S.lc){keyTag(KEYN.lr+' sürün · '+KEYN.sp+' vazgeç',LW/2,sy-11,'center',1);return}
+const hk=hookAim();if(hk)keyTag(KEYN.s+' fırlat',hk.x+8-cx,hk.y+3-cy,'left');
+else if(Kr.anchor&&!P.hpull&&!P.pull&&hpOk()){const r=cen(Kr).x<cen(P).x;keyTag(KEYN.sp+' çekil',(r?P.x+P.w+6:P.x-6)-cx,P.y+12-cy,r?'left':'right')}
+else if(lcOk())keyTag(KEYN.s+" Lora'yı gönder",L.m3.mx+4-cx,17*TS-22-cy,'left')}
 function drawHUD(cx,cy){
 const T=S.time;if(S.hitN>=3&&T-S.hitT<1.4){const k=T-S.hitT,a=clamp((1.4-k)*3,0,1),pop=k<.08?1+(.08-k)*4:1;X0.globalAlpha=a;ht(S.hitN+' VURUŞ',LW/2,36,Math.round((9+Math.min(S.hitN,25)*.12)*pop),S.hitN>=15?'#ffd27a':S.hitN>=8?'#e8ffff':'#9fdfe8','center');X0.globalAlpha=1}
 for(const t of texts){const a=1-t.t/.8,yy=t.y-cy-t.t*26-(t.t<.1?(.1-t.t)*40:0);X0.globalAlpha=Math.min(1,a*2.5);ht(t.s,Math.round(t.x-cx),Math.round(yy),t.big?9:7,t.c,'center')}X0.globalAlpha=1;
@@ -2375,6 +2391,7 @@ ht(s.h,x+3,sy+8,7,'#ffffff');
 if(cost)ht(String(cost),x+sw-2,sy+sw-2,6,can?'#a6e2e6':'#ff6a7a','right');
 if(P.carry&&i!==1&&i!==2&&i!==5){fr(x+1,sy+1,sw-2,sw-2,'rgba(0,0,0,.65)');pl(x+5,sy+5,x+sw-6,sy+sw-6,'#ff3a50',1)}
 ht(i===5&&P.carry?'Fırlat':s.n,x+12,sy+sw+8,6,'#a59390','center')}
+drawKeyTags(cx,cy,sy);
 if(P.carry){X0.globalAlpha=.75+.25*Math.sin(T*6);ht('LORA SIRTINDA · sadece W ve E · S: fırlat',LW/2,sy-12,7,'#e2c992','center');X0.globalAlpha=1}
 if(P.combo>0&&(P.atk||P.comboT>0)){for(let k=0;k<4;k++)fr(sx0+2+k*5,sy-5,4,2,k<P.combo?'#a6e2e6':'#2a3a40')}
 holo(LW-132,8,124,38,1,()=>{const m=Math.floor(S.time/60),sc=Math.floor(S.time%60),rx=LW-118,ry=27;
