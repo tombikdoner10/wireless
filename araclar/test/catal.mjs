@@ -64,7 +64,9 @@ function yerlestir(W, px, ayak = ZEMIN, face = 1, kdx = -2) {
   P.carry = false; W.S.hitstop = 0; tusBirak(W); adim(W, 3); W.S.hitstop = 0;
 }
 const doldur = W => { W.P.en = W.P.maxEn; W.Kr.hp = W.Kr.maxHp; };
-const adimD = (W, n = 1) => { for (let i = 0; i < n; i++) { doldur(W); adim(W); } };
+// izci: verilirse her adimD karesinden sonra çağrılır (üst yolun fırlatma kısmında vuruş saymak için)
+let izci = null;
+const adimD = (W, n = 1) => { for (let i = 0; i < n; i++) { doldur(W); adim(W); if (izci) izci(); } };
 function bekle(W, kosul, sinir, her) { for (let n = 0; n < sinir; n++) { if (kosul()) return n; if (her) her(n); doldur(W); adim(W); } return kosul() ? sinir : -1; }
 
 function sirtla(W) { for (let i = 0; i < 4 && !W.P.carry; i++) { W.pressed.KeyS = true; adimD(W); } return W.P.carry; }
@@ -151,12 +153,20 @@ senaryo('alt yol: kanca kullanmadan zeminden oda sonuna varılır (düşmanlar c
 
 // ---------- 2. üst yol ----------
 // H1: zıplayıp fırlatma + çekiliş + geç zıplama; ilk platformda yürü, Lora gelsin; H2: durarak fırlatma + çekiliş (yalnız sağ); son platformun sonuna yürü; in
-function ustYol(y) {
+// bekleSn: Liam önce H1'in fırlatma yerinde (kancanın 40 px solu) bu kadar bekler (enerji doldurulur, Lora'nın canı doldurulmaz)
+function ustYol(y, bekleSn = 0) {
   const W = y.W, P = W.P, K = W.Kr, o = [], adimlar = [];
-  let tut = false;
-  for (const [dx, hold, t] of [[-40, 30, 10], [-30, 30, 12], [-50, 30, 10], [-40, 6, 10]]) if (zipFirlat(y, y.H1, dx, hold, t)) { tut = true; adimlar.push(`H1 tutundu (Liam kancanın ${-dx} px solunda, zıplamanın ${t}. karesinde S)`); break; }
-  if (!tut) return { o: ['H1: zıplayıp fırlatmayla Lora kancaya tutunmadı'], adimlar };
-  const iz = { zemin: false, lhit: 0, phit: 0, kh: K.hp, ph: 0 };
+  let tut = false, onPh = 0, onLh = 0;
+  if (bekleSn) {
+    yerlestir(W, y.H1.x - 40); let ph = 0, kh = K.hp;
+    for (let i = 0; i < bekleSn * 60; i++) { P.en = P.maxEn; adim(W); if (P.hurtT > .2 && ph <= 0) onPh++; ph = P.hurtT; if (K.hp < kh) onLh++; kh = K.hp; }
+    adimlar.push(`H1 fırlatma yerinde ${bekleSn} sn beklendi`);
+  }
+  // fırlatma denemeleri sırasında: Liam vuruldu mu, Lora hasar aldı mı (adimD Lora'nın canını adımdan önce doldurur)
+  let ph1 = 0; izci = () => { if (P.hurtT > .2 && ph1 <= 0) onPh++; ph1 = P.hurtT; if (K.hp < K.maxHp) onLh++; };
+  try { for (const [dx, hold, t] of [[-40, 30, 10], [-30, 30, 12], [-50, 30, 10], [-40, 6, 10]]) if (zipFirlat(y, y.H1, dx, hold, t)) { tut = true; adimlar.push(`H1 tutundu (Liam kancanın ${-dx} px solunda, zıplamanın ${t}. karesinde S)`); break; } } finally { izci = null; }
+  if (!tut) return { o: ['H1: zıplayıp fırlatmayla Lora kancaya tutunmadı'], adimlar, iz: { lhit: onLh, phit: onPh } };
+  const iz = { zemin: false, lhit: onLh, phit: onPh, kh: K.hp, ph: 0 };
   const izle = () => { if (yerde(W)) iz.zemin = true; if (K.hp < iz.kh) iz.lhit++; iz.kh = K.hp; if (P.hurtT > .2 && iz.ph <= 0) iz.phit++; iz.ph = P.hurtT; };
   const adimI = n => { for (let i = 0; i < n; i++) { P.en = P.maxEn; adim(W); izle(); } };
   iz.kh = K.hp;
@@ -215,6 +225,23 @@ senaryo('üst yol: kancalarla zemine inmeden sonuna varılır; düşmanlar uyan�
     if (t === 1) bilgi.push(`üst yol, tohum 1: ${r.adimlar.join(' → ')}`);
     if (y.hatalar.length) o.push(`tohum ${t}: console.error ${y.hatalar[0].split('\n')[0]}`);
   }
+  return { hatalar: [], sorun: o };
+});
+// Oyuncu önce yerden fırlatmayı dener, başarısız olup zıplamaya geçer (K-013): bu sürede alt yolun düşmanları fırlatma yerine gelmemeli
+senaryo('üst yol, gecikmeli: Liam H1 fırlatma yerinde 3, 5, 8 sn bekledikten sonra da üst yol geçilir; düşmanlar gelmez, Liam ve Lora hasar almaz', () => {
+  const o = [], sat = [];
+  for (const sn of [3, 5, 8]) {
+    let ok = 0;
+    for (const t of [1, 2, 3]) {
+      const y = yeni(t, true), r = ustYol(y, sn), so = [...r.o];
+      if (r.iz) { if (r.iz.sonda) so.push('üst yolun sonundan önce zemine inildi'); if (r.iz.lhit) so.push(`Lora ${r.iz.lhit} kez hasar aldı`); if (r.iz.phit) so.push(`Liam ${r.iz.phit} kez vuruldu`); }
+      if (!r.adimlar.includes('üst yolun sonu')) so.push('üst yolun sonuna varılmadı');
+      if (so.length) o.push(`${sn} sn, tohum ${t}: ${so.join('; ')}`); else ok++;
+      if (y.hatalar.length) o.push(`${sn} sn, tohum ${t}: console.error ${y.hatalar[0].split('\n')[0]}`);
+    }
+    sat.push(`${sn} sn ${ok}/3`);
+  }
+  bilgi.push(`gecikmeli üst yol (düşmanlar canlı, hasarsız ve sona varan): ${sat.join(', ')}`);
   return { hatalar: [], sorun: o };
 });
 
@@ -284,7 +311,7 @@ senaryo('kancasız: Q\'suz zıplama, çift zıplama ve duvar sekmesi denemeleriy
   if (P.maxAir !== 1) throw new Error(`kurulum: maxAir ${P.maxAir}, 1 bekleniyordu`);
   const { b, komsu } = baslangiclar(y);
   let n = 0, enYuksek = 1e9, cikti = null, sekme = 0, gecersiz = 0;
-  for (const bas of b) for (const yon of [-1, 0, 1]) for (const kos of yon ? [0, 1] : [0]) for (const d of [null, 4, 8, 12, 16, 20, 22, 24, 28, 32, 36, 40, 44]) for (const sek of [0, 1]) {
+  for (const bas of b) for (const yon of [-1, 0, 1]) for (const kos of yon ? [0, 1] : [0]) for (const d of [null, ...Array.from({ length: 23 }, (_, i) => 2 + 2 * i)]) for (const sek of [0, 1]) {
     if (sek && d !== null && d !== 22) continue;
     n++;
     const r = deneme(y, bas, yon, kos, 1, (i, P) => { if (i === 0 || (d !== null && i === d)) W.pressed.ArrowUp = true; if (sek && i > 2) duvarSek(W, P); });
@@ -430,4 +457,4 @@ if (sorunlar.length) {
   process.exit(1);
 }
 for (const b of bilgi) console.log('  bilgi: ' + b);
-console.log(`ÇATAL: GEÇTİ (${senaryoSayisi} senaryo: oda ve ipucu, alt yol kancasız, üst yol kancalarla, kanca toleransları, kancasız çıkış (Q'suz, maxAir 1; Q zinciri ve maxAir 2 ölçüm), düşme ve kancada kalan Lora, düşmanlar ve asılı Lora, duman botu)`);
+console.log(`ÇATAL: GEÇTİ (${senaryoSayisi} senaryo: oda ve ipucu, alt yol kancasız, üst yol kancalarla (hemen ve 3/5/8 sn bekleyip), kanca toleransları, kancasız çıkış (Q'suz, maxAir 1; Q zinciri ve maxAir 2 ölçüm), düşme ve kancada kalan Lora, düşmanlar ve asılı Lora, duman botu)`);
