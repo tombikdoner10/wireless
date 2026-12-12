@@ -50,10 +50,10 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 
 ## Jüri geri bildirimi ve yeni mekanikler (12 Aralık)
 
-12 Aralık'ta jüri, oyunun lineer olduğu ve Lora'nın edilgen kaldığı yönünde geri bildirim verdi. Ekip, lider yapay zekâdan fikir istedi; yapay zekâ beş seçenek sundu. Ekip bunlardan üçünü seçti ve dört tasarım sorusunu kendisi yanıtladı (kayıt: `ajan/KARARLAR.md`, K-009; tasarım: `ajan/TASARIM_YENI_MEKANIK.md`). M1 oyunda: Lora'yı işaretli bir kancaya fırlatma ve Boşluk ile Liam'ın ona çekilmesi.
+12 Aralık'ta jüri, oyunun lineer olduğu ve Lora'nın edilgen kaldığı yönünde geri bildirim verdi. Ekip, lider yapay zekâdan fikir istedi; yapay zekâ beş seçenek sundu. Ekip bunlardan üçünü seçti ve dört tasarım sorusunu kendisi yanıtladı (kayıt: `ajan/KARARLAR.md`, K-009; tasarım: `ajan/TASARIM_YENI_MEKANIK.md`). M1 oyunda: Lora'yı işaretli bir kancaya fırlatma ve Boşluk ile Liam'ın ona çekilmesi. M2 oyunda: 2. bölümde çatallanan yol.
 
-- **Ekibe ait:** Üç mekaniğin seçimi ve dört tasarım kararı (Lora yalnızca işaretli kancalara tutunur, Liam Boşluk ile Lora'ya çekilir, çatallanan yolun biçimi, Lora yönetilirken Liam'ın savunmasız olması). Oyundaki M1 ipucu cümlesini yapay zekâ yazdı, ekip onayladı.
-- **Yapay zekâya ait:** M1'in uygulaması (kod), ilk sayı değerleri (tutunma yarıçapı, çekiş süre sınırı, bırakma sonrası bekleme gibi; `ajan/ONERILER.md`, Ö-007, ekip ayarlayabilir) ve K-011'de listelenen on bir uygulama ayrıntısı. Ekip K-011'i henüz gözden geçirmedi.
+- **Ekibe ait:** Üç mekaniğin seçimi ve dört tasarım kararı (Lora yalnızca işaretli kancalara tutunur, Liam Boşluk ile Lora'ya çekilir, çatallanan yolun biçimi, Lora yönetilirken Liam'ın savunmasız olması). Oyundaki M1 ipucu cümlesini yapay zekâ yazdı, ekip onayladı. M2 için ekibe ait: yolların farkı kararı (üst yol güvenli ve kansız, alt yol kanlı; K-009) ve onayladıkları ipucu cümlesi (yapay zekâ yazdı, ekip onayladı).
+- **Yapay zekâya ait:** M1'in uygulaması (kod), ilk sayı değerleri (tutunma yarıçapı, çekiş süre sınırı, bırakma sonrası bekleme gibi; `ajan/ONERILER.md`, Ö-007, ekip ayarlayabilir) ve K-011'de listelenen on bir uygulama ayrıntısı. Ekip K-011'i henüz gözden geçirmedi. M2 için yapay zekâya ait: M2'nin uygulaması, oda yerleşimi ve düşman yerleri (ilk sayılar `ajan/ONERILER.md`, Ö-008, ekip ayarlayabilir). K-012 ve K-013, lider yapay zekânın ekip yokken verdiği kararlardır; ekip bunları henüz gözden geçirmedi.
 
 ## Otonom ajan sistemi (12-13 Aralık)
 

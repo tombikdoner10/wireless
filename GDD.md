@@ -167,6 +167,10 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 
 - Her bölüm el yapımı odaların rastgele birleşiminden oluşur: başlangıç, yeteneği tanıtan vitrin odası, parkur, kapıları kilitlenen arena, boss ve bölüm sonu.
 - 2. bölümde, yeteneği tanıtan galeri odasından sonra bir kanca vitrin odası gelir: çift zıplama ve duvar sekmesiyle çıkılamayan bir çıkıntı ve çıkıntıya çıkmak için kullanılan bir kanca (kanca çıkıntının sol altındadır). Oda ipucu olarak "Kancayı görüyor musun? Beni ona fırlat (S), sonra Boşluk ile kendini bana çek." cümlesini gösterir. Oda zorunlu değildir: zemin yolu açıktır. Çıkıntıya havada Q ile çift zıplama ve "Sıçrama İticileri" yükseltmesiyle üçlü zıplama da ulaşır.
+- 2. bölümde kanca vitrin odasından sonra bir çatal odası gelir (44 karo genişliğinde). Yol ikiye ayrılır ve oda sonunda birleşir. Oda ipucu olarak "Yukarısı sessiz ama kan yok. Aşağısı kalabalık." cümlesini gösterir.
+  - **Üst yol:** iki kanca ve tek yönlü iki platformdan oluşur; düşman yoktur. Kanca fırlatmasıyla geçilir; kan kazanılmaz, enerji tükenmeye devam eder.
+  - **Alt yol:** zeminde 9 düşman (6 yürüyen, 3 koşucu) bulunur; arena kapısı yoktur. Kan kazanılır.
+  - Üst yola çift zıplama, duvar sekmesi ve normal zıplamayla çıkılamaz. Havada Q zinciriyle ve "Sıçrama İticileri" yükseltmesiyle çıkılabilir; Alt yol kancasız geçilir. Üstten düşen oyuncu alt yola iner ve devam eder.
 - Parkur havuzunda 10 oda var (tepe, çukurlar, tünelli yayla, salon, köprü, havza, iki katlı yıkık bina, adacıklar, üst geçit, kanyon). Bir bölüm yaklaşık 140 karo genişliğindedir.
 - Her odanın arkasında ortama özel büyük yapılar durur. Şehirde yıkık otoyol köprüsü, neon reklam panosu, yanık kule, vinç ve su kulesi; kanalizasyonda asit akıtan kanal ağzı, vana, asılı kafes ve kemerler; laboratuvarda içinde örnek yüzen tank, sunucu dolapları, robot kol ve reaktör halkası. Bu yapılar sisle soluklaşır ve hafif paralaksla kayar.
 - Zorluk; düşman sayısı, tür çeşitliliği, enerji tüketimi ve boss gücüyle artar.
