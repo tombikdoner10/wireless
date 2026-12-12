@@ -19,7 +19,7 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 
 ## Sistem durumu
 
-- Son kararlı etiket: `kararli-12` (M1 kanca + M2 çatallanan yol; ikisi de 2. bölümde). Ekip henüz oynamadı; hissi kimse elle denemedi. Mekaniksiz son sürüm: `kararli-10` (aynı commit: `yedek-mekaniksiz`, yeni mekaniklerden önceki son sürüm). Ek olarak son seçim odağı (G-031) ve Lora'nın katı karoya yerleştirilmemesi (G-027). `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), ölen alfanın kükremesi (G-025), can çubuğu öfke işareti (G-030), yorum ve meta metni (G-005, G-020). Denge ve içerik aynı.
+- Son kararlı etiket: `kararli-13` (M1 kanca + M2 çatallanan yol; ikisi de 2. bölümde). Ekip henüz oynamadı; hissi kimse elle denemedi. Mekaniksiz son sürüm: `kararli-10` (aynı commit: `yedek-mekaniksiz`, yeni mekaniklerden önceki son sürüm). Ek olarak son seçim odağı (G-031) ve Lora'nın katı karoya yerleştirilmemesi (G-027). `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), ölen alfanın kükremesi (G-025), can çubuğu öfke işareti (G-030), yorum ve meta metni (G-005, G-020). Denge ve içerik aynı.
 - Kalp atışı: lider oturumunda yaklaşık 20 dakikada bir çalışan oturum içi zamanlayıcı. Uygulama kapanırsa ya da lider oturumu sonlanırsa kaybolur; o durumda kullanıcı lider oturumuna "devam" yazmalı.
 - Döngü sayısı: 7
 
