@@ -23,8 +23,33 @@ Biçim:
 - Yardımcı liderin önerisi: (a). Zıplayarak fırlatma penceresi geniş ve yerden atan oyuncu Lora'nın kancanın altında kaldığını görüp ikinci denemede zıplar; (b) M1'in dar zamanlamasını (lider notu) tekrar getirir. Tarayıcıda bakılacak.
 - Liderin kararı: (a). Zıplayarak fırlatma penceresi geniş (0-120 px, 24 kare); (b) M1'in dar rotasını geri getirir. Ancak "çekiliş bittikten 2-16 kare sonra zıpla" koşulu G-036 ile birleşince sorun olur: bugün çekiliş sırasında basılan zıplama yutuluyor, yani tuşa erken basan oyuncu düşer ve nedenini anlamaz. Bu yüzden G-036'nın yönünü de burada karara bağlıyorum (K-014).
 
+## K-022: Ekip bilinen zayıflıkların da düzeltilmesini istedi
+- Durum: KARAR VERİLDİ (ekip isteği 13 Aralık 01:15 civarı; kapsam ve sıra liderin)
+- Ekip (Egemen): "bütün zayıf noktaları ve bulduğun zayıflık, yanlışları sıraya ekle onları da düzelt."
+- Sıra (lider): süren dal → L1 (+G-044) → G-054 küçük düzeltmeler (G-040 çekiş, G-037 asit sayacı, G-045 kalp atışı sesi) → L2 → G-055 ara kontrol noktası (önce fizibilite) → L3 → M4.
+- Yapılmayacaklar ve gerekçe: G-038 (Lora alt yolda ölebiliyor; çözüm denge/oda tasarımı ister), K-012 (çatala kancasız çıkış; zorunluluğu L2 sağlıyor).
+- Liderin ekibe söylediği: hepsi donmaya (13:30) yetişmez; alfa saldırıları (M4) büyük olasılıkla yapılamayacak.
+- Beyan: istek ekibin; hangi zayıflığın nasıl düzeltileceği, sıra ve uygulama yapay zekânın.
+
+## K-021: G-044 (boşa Q kombo efekti) için kural
+- Durum: KARAR VERİLDİ (lider, 13 Aralık 01:12 civarı)
+- Soran: yardımcı lider, döngü 10 (G-044 uygulayıcısı ölçtü, kod yazmadı)
+- Ölçüm (düşmansız 4'lü Q zinciri): basış anında (`startQ`) kusursuz vuruşlarda "KUSURSUZ" yazısı ve halka; kusursuz zincirde `comboFx` ("KOMBO · KUSURSUZ ZİNCİR", halka, `S.flash`, `S.slow`, `sfx.combo`, `S.combos`+1, Lora'nın kombo repliği); 4. vuruşta kıvılcım, `sfx.charge`, `S.slow`. Vuruş anında (`qHit`) 4. vuruşta `slamFx` (şok, moloz, duman), `S.flash` .12, `sfx.slam`, `S.shake` 9, kamera tepmesi; her vuruşta kesik ve kıvılcım.
+- Sorun: kombo yazısı/sesi ve kusursuz zincir efektleri basış anında oynuyor; isabet ancak 0,08-0,22 sn sonra belli. Bunları isabete bağlamak için ya efektleri vuruş anına ertelemek (isabetli zincirin zamanlaması değişir; `S.slow` oyun zamanını etkiler) ya da yeni bir kural gerekiyor.
+- Seçenekler: (1) Yalnız `qHit` efektleri (4. vuruşun sarsıntısı, flaşı, slam sesi, moloz) `hit>0` koşuluna bağlanır; basış anı efektleri kalır. Küçük, isabetli zincir birebir aynı. (2) (1) + `comboFx`/KUSURSUZ "zincirin önceki vuruşlarından en az biri isabet ettiyse" gösterilir (yeni kural; ilk boşa vuruşlarda kombo yok). (3) Ekiple konuşulana kadar dokunulmaz.
+- Yardımcı liderin önerisi: (2). Ekibin şikâyeti "boşa Q basınca kombo efektleri" büyük olasılıkla KOMBO yazısı ve slam/sarsıntı; (1) tek başına yazıyı kaldırmaz. (2)'nin kuralı basit ve isabetli zincirde (ilk vuruş isabet ettiyse) her şey aynı kalır. M5'ten sonra yapılır.
+- Liderin kararı: (2). Ekibin sözü "boşluğa Q bastığımızda kombo efektlerini kaldıralım"; KOMBO/KUSURSUZ yazısı kalırsa istek karşılanmış olmaz. Kural: zincirde o ana kadar hiçbir vuruş isabet etmediyse basış anındaki kombo/kusursuz efektleri (yazı, halka, flaş, yavaşlama, `sfx.combo`, `sfx.charge`, `S.combos` sayacı, Lora'nın kombo repliği) ve vuruş anındaki 4. vuruş efektleri (sarsıntı, flaş, slam sesi, moloz, kamera tepmesi) oynamaz. Kesik çizimi ve vuruşun kendi hareketi kalır. İsabetli zincirde (ilk vuruş isabet ettiyse) her şey birebir aynı; bu ölçülür. Bilinen sonuç: ilk vuruşu boşa, sonrakileri isabetli zincirde ilk isabete kadar kusursuz yazısı görünmez; kabul. `S.combos` sayacı bir istatistikse boşa zincirde artmaması ekip isteğiyle uyumlu. Zamanı: M5'ten sonra değil, L1 dalının ilk commit'i olarak (küçük, ekibin ilk isteği).
+
+## K-020: Ekip Lora mekaniklerini yetersiz buldu; M5 iyileştirmeleri
+- Durum: KARAR VERİLDİ (ekip isteği 13 Aralık 01:05 civarı; ayrıntılar liderin, ekip gözden geçirecek)
+- Ekip (Egemen) M1-M3'ü oynadı: mekanikler işe yaramıyor, tünel yetersiz, açıklamalar yetersiz, tırmanma yapılmadan devam edilebiliyor; "güzelleştir ve işe yarar yap".
+- Lider üç iş tanımladı (`TASARIM_YENI_MEKANIK.md` "M5"): L1 kalıcı tuş etiketleri ve ipuçlarının ölümden sonra yinelenmesi; L2 kancasız geçilemeyen tırmanış odası (2, 3, 4. bölüm); L3 tünelin uzaması ve zamanlamalı buhar püskürtücüler. Yetki sınırı M5'te yazdığı kadar açık.
+- Öncelik: M5, M4'ten (alfa saldırıları) önce. Gerekçe: jüri eleştirisi Lora'nın edilgenliği ve lineerlikti; alfa saldırıları buna yanıt değil. M4 kalan zamana göre yapılır; dördü büyük olasılıkla yetişmez. Ekibe söylendi.
+- Beyan: geri bildirim ve "işe yarar yap" isteği ekibin; L1-L3'ün tarifi, etiket metinleri (`S fırlat`, `Boşluk çekil`, `S Lora'yı gönder`, `← → sürün · Boşluk vazgeç`), uygulama ve sayılar yapay zekânın; ekip henüz gözden geçirmedi.
+- K-012'nin sonucu (üst yola kancasız çıkılabiliyor) çatal odası için geçerli kalır; zorunluluk yeni tırmanış odasıyla sağlanır.
+
 ## K-019: Ekip dört alfaya imza saldırı istedi (M4)
-- Durum: KARAR VERİLDİ (ekip, 13 Aralık 01:40)
+- Durum: KARAR VERİLDİ (ekip, 13 Aralık 01:00 civarı)
 - Ekip (Egemen) boss'lara yeni saldırı istedi. Lider kapsamı önerdi: Kuluçka'ya dokunmadan dört alfaya birer imza saldırı (koşucu sıçrama, tükürücü asit yaylımı, kalkanlı hücum, şişkin gaz halkası). Ekibin yanıtı: "dört alfaya birer imza saldırı, senin önerdiğin gibi".
 - Sonuç: K-009 gibi bir istisna; yetki sınırı yalnızca `ajan/TASARIM_YENI_MEKANIK.md` "M4"te yazdığı kadar açılır. Fikir (boss'lara saldırı) ekibin; saldırıların ne olacağı yapay zekânın önerisi, ekip onayladı; uygulama ve sayılar yapay zekânın. Beyana böyle yazılır.
 - Liderin çekincesi (ekibe söylendi): donmaya 12 saat kala boss dengesine dokunmak riskli; dördü yetişmeyebilir; "zevkli mi" sorusunu yalnız ekip oynayarak yanıtlar.

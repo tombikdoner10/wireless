@@ -66,7 +66,7 @@ Bu belge bağlayıcıdır. Ajanlar burada yazanı uygular, fazlasını değil. B
 
 **Sayılar:** Lora'nın sürünme hızı, düşmanların gelme gecikmesi ve sayısı. M1'deki kural geçerli: uygulayıcı seçer, raporlanır, ekip ayarlayabilir.
 
-## M4: Alfalara imza saldırı (ekip isteği ve onayı, 13 Aralık 01:40)
+## M4: Alfalara imza saldırı (ekip isteği ve onayı, 13 Aralık 01:00 civarı)
 
 Ekip: "bosslara skiller ekleyelim, mekaniği biraz zevkli olsun." Lider dört alfaya birer imza saldırı önerdi, ekip "senin önerdiğin gibi" diye onayladı. Kuluçka'ya (5. bölüm) dokunulmaz.
 
@@ -83,6 +83,34 @@ Saldırılar:
 3. **Alfa Kalkanlı, hücum:** geri çekilip hazırlanır, düz bir hat boyunca koşar; duvara ya da arena kapısına çarparsa sersemler ve arkası açılır. Üstünden atlanabilir ya da atılmayla geçilebilir.
 4. **Alfa Şişkin, gaz halkası:** şişer, sonra yerden genişleyen bir halka salar; halka üstünden zıplanarak geçilir. Mevcut patlama davranışı değişmez.
 - Lora: imza saldırıların Lora'ya hasarı mevcut kurallara uyar (düşman vuruşu Lora'ya ne yapıyorsa o); Lora'yı tek vuruşta öldürecek bir şey olmaz.
+
+## M5: Lora mekaniklerini işe yarar kılma (ekip geri bildirimi, 13 Aralık 01:05 civarı)
+
+Ekip üç mekaniği oynadı ve şunu söyledi: "Lora için getirdiğimiz mekanikler oyunda pek işe yaramıyor; güzelleştir ve işe yarar yap. Tünel kısmı yetersiz. Açıklamalar yetersiz. Lora ile tırmanma yapılmadan da devam edilebiliyor." Ayrıntıları lider belirledi (ekip "güzelleştir" dedi); ekip gözden geçirecek. Bu bölüm M4'ten ÖNCE yapılır (jüri eleştirisi Lora hakkındaydı).
+
+Sıra ve işler (her biri ayrı dal, biri `main`'e girmeden öbürü başlamaz):
+
+**L1. Açıklamalar (en önce; en ucuz ve en çok işe yarayan).**
+- Bağlama duyarlı tuş etiketi: oyuncu bir mekaniği kullanabilecek durumdayken ilgili nesnenin yanında küçük, kalıcı bir etiket çizilir (bir kez değil, her seferinde; tutorial bitince kaybolmaz). Etiketler yalnızca tuş adı ve tek fiil:
+  - Kanca menzilinde, Lora sırtta: kancanın yanında `S fırlat`. Lora kancada asılı: Liam'ın yanında `Boşluk çekil`.
+  - Kanal ağzında, kapı kapalı: ağzın yanında `S Lora'yı gönder`. Lora kanalda: ekranın altında `← → sürün · Boşluk vazgeç`.
+- Oda ipuçları (M1, M2, M3 cümleleri) ölümden sonra o odaya yeniden girildiğinde yeniden gösterilir (yalnız bu üç ipucu; öbür ipuçlarının davranışı değişmez).
+- M3 vanası ve kapısı arasındaki bağ görünür olsun: vana açılınca kapıya giden kısa bir ışık/kıvılcım izi (metin yok).
+- Yeni cümle yazılmaz; yukarıdaki etiketler dışında metin eklenmez. Etiketleri lider yazdı, ekip gözden geçirecek.
+
+**L2. Tırmanma zorunlu olsun.**
+- 2. bölümde, vitrin kanca odasından sonra yeni bir "tırmanış" odası: ilerlemek için aşılması gereken, kancasız hiçbir yolla (Q zinciri, çift zıplama yükseltmesi, atılma, duvar zıplaması dahil) çıkılamayan bir yükseklik; tepesinde kanca. Ölçüm: kancasız 5.000+ denemede 0 çıkış.
+- Affedici olmalı: çekiliş bittiğinde Liam ek tuş gerekmeden üst zemine konar (kanca duvarın tepesinin üstünde/ötesinde durur). Özensiz zamanlamalı botla (rastgele ±0,3 sn) 20 denemenin en az 19'u ilk çekilişte üstte bitmeli. Düşen oyuncu aşağıdan yeniden deneyebilmeli; Lora her zaman geri alınabilmeli; kilit olmamalı (Lora yukarıda Liam aşağıda, tersi, enerji az).
+- Odada düşman yok (öğrenme odası); oda kısa.
+- Aynı oda 3. ve 4. bölümde de birer kez üretilir (mekanik bir kez görülüp unutulmasın). 3-4. bölümde odanın dibinde o bölümün tehlikesi olabilir (ör. asit); bu ikinci adım, ilk dalda şart değil.
+- Vitrin odası ve çatal odası olduğu gibi kalır.
+
+**L3. Tünel zenginleşsin.**
+- Kanal uzar (yaklaşık 1,5 katı) ve içine iki buhar püskürtücü konur: düzenli aralıkla açılıp kapanır (açılmadan önce görünür uyarı, mevcut `sfx.steam`). Açık buhara giren Lora hasar almaz, püskürtücünün gerisine itilir (zaman kaybı; Liam'ın enerjisi tükenirken). Oyuncu geçişi zamanlar: bulmaca artık "sağa bas" değil.
+- K-018 ölçümleri yeni uzunlukla yinelenir: gerçekçi akışta (ağza ~80 enerjiyle gelen) ortalama oyuncu ölmemeli; 50 enerjide %50 yavaş oyuncu ölmemeli. Gerekirse `LC` sayıları (düşman gecikmesi/uzaklığı) ayarlanır.
+- G-041 (Lora ağzın soluna geçemez) korunur.
+
+Ortak: mevcut denge sayıları ve hikâye/diyalog metinleri değişmez; yeni sayılar `ONERILER.md`'ye; her iş için kalıcı test, bağımsız inceleme, tarayıcı denetimi.
 
 ## Metinler (ekip onayladı, 12 Aralık)
 
