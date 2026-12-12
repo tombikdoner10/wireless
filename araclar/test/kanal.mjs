@@ -69,7 +69,10 @@ function yerlestir(W, px, kdx = -8, ayak = ZEMIN) {
   const { P, Kr } = W;
   P.x = px; P.y = ayak - P.h - .01; P.vx = P.vy = 0; P.face = 1; P.cd = [0, 0, 0, 0, 0, 0, 0]; P.airJumps = 0; P.hpull = null; P.pull = null; P.pullBuf = 0; P.atk = null; P.combo = 0; P.comboT = 0; P.hurtT = 0; P.wallLock = 0; P.jumpBuf = 0; P.qBuf = 0; P.wBuf = 0; P.dashT = 0; P.spinT = 0; P.harvT = 0; P.inv = 0;
   Kr.x = px + kdx; Kr.y = ayak - Kr.h - .01; Kr.vx = Kr.vy = 0; Kr.pull = Kr.thrown = Kr.spin = null; Kr.carried = false; Kr.yank = 0; Kr.anchor = null; Kr.stuck = 0;
-  P.carry = false; W.S.hitstop = 0; tusBirak(W); adimK(W, 3); W.S.hitstop = 0;
+  P.carry = false; W.S.hitstop = 0; tusBirak(W);
+  // ışınlamadan sonra kablo noktalarını iki uç arasına diz (yoksa eski konumdan savrulur; ölçüm yanılır)
+  if (W.rope) W.rope.forEach((p, i, r) => { const t = i / (r.length - 1); p.x = p.px = cen(Kr).x + (cen(P).x - cen(Kr).x) * t; p.y = p.py = cen(Kr).y + (cen(P).y - cen(Kr).y) * t; });
+  adimK(W, 3); W.S.hitstop = 0;
 }
 // Lora sırtta, Liam kanal ağzının hemen solunda; S ile moda girer
 function moda(y) {
@@ -280,6 +283,27 @@ senaryo('modda Liam\'ın tuşları (Q, W, E, R, A, S, ↑, ↓) hiçbir şey yap
   return { hatalar: y.hatalar, sorun: [...o, ...gomSonuc()] };
 });
 
+senaryo('S ile aynı karede basılan tuşlar (Q, W, E, R, A, Boşluk, ↑) modda çalışmaz (sırttan ve yerden giriş)', () => {
+  const o = [], hat = [];
+  for (const yol of ['sırt', 'yer']) for (const tus of ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyA', 'Space', 'ArrowUp']) {
+    const y = yeni(), W = y.W, m = y.m, P = W.P, K = W.Kr;
+    if (yol === 'sırt') { yerlestir(W, m.mx - 100, -6); W.pressed.KeyS = true; adimK(W); if (!P.carry) { o.push(`${yol} ${tus}: kurulum: sırta alınamadı`); continue; } bekle(W, () => cen(P).x >= m.mx - 16, 120, () => { W.keys.ArrowRight = true; }); tusBirak(W); bekle(W, () => Math.abs(P.vx) < 1, 30); }
+    else yerlestir(W, m.mx - 40, 24);
+    P.unl = [1, 1, 1, 1, 1, 1, 1]; P.cd = [0, 0, 0, 0, 0, 0, 0]; P.en = 100;
+    const e = W.mkEnemy('walker', P.x - 40, ZEMIN, false); e.crouch = true; W.E.push(e); const hp0 = e.hp, x0 = P.x;
+    W.pressed.KeyS = true; W.pressed[tus] = true; adimK(W);
+    if (!W.S.lc) { o.push(`${yol} ${tus}: kurulum: mod açılmadı`); continue; }
+    W.S.lc.sp = 1;
+    const yap = new Set();
+    for (let k = 0; k < 60; k++) { if (P.dashT > 0) yap.add('atılma'); if (K.spin || P.spinT > 0) yap.add('topaç'); if (P.harvT > 0) yap.add('hasat'); if (P.atk) yap.add('Q'); if (W.proj.length) yap.add('mermi'); if (P.pull || K.pull) yap.add('çekiş'); if (!P.onGround) yap.add('zıplama'); if (e.hp !== hp0) yap.add('düşmana hasar'); adimK(W); }
+    if (Math.abs(P.x - x0) > 1) yap.add(`Liam ${(P.x - x0).toFixed(1)} px oynadı`);
+    if (!W.S.lc) yap.add('mod kapandı');
+    if (yap.size) o.push(`${yol} giriş + ${tus}: ${[...yap].join(', ')}`);
+    hat.push(...y.hatalar); if (gomulme.length) o.push(...gomSonuc());
+  }
+  return { hatalar: hat, sorun: o };
+});
+
 // ---------- duraklatma, odak ----------
 senaryo('duraklatma (Esc) ve odak kaybı: mod donar, sürdürülünce devam eder, bozulmaz', () => {
   const y = yeni(), W = moda(y), K = W.Kr, P = W.P, o = [], TUS = { preventDefault() {}, repeat: false };
@@ -465,5 +489,5 @@ senaryo('duman botu kanal odasında: hata ve bozuk sayı yok; kapı kapalıyken 
 
 for (const b of bilgi) console.log('  bilgi: ' + b);
 if (sorunlar.length) { console.error(`KANAL: KALDI (${sorunlar.length} sorun / ${senaryoSayisi} senaryo)`); for (const s of sorunlar) console.error(' - ' + s); process.exit(1); }
-console.log(`KANAL: GEÇTİ (${senaryoSayisi} senaryo: oda ve ipucu, ızgaranın yeri, giriş (sırtta, yerde, bölge dışı), sürünme ve kamera, vana ve kalıcılık, modsuz vana, vazgeçme ve yeniden deneme, modda Liam tuşları, duraklatma ve odak, ölüm ve dönüş (kapalı/açık), Lora ölümü, restart boss yolu / loadStage / bölüm geçişi, kapının modsuz geçilemezliği (5 yol), düşman ve mermi, denge ölçümü, duman botu)`);
+console.log(`KANAL: GEÇTİ (${senaryoSayisi} senaryo: oda ve ipucu, ızgaranın yeri, giriş (sırtta, yerde, bölge dışı), sürünme ve kamera, vana ve kalıcılık, modsuz vana, vazgeçme ve yeniden deneme, modda Liam tuşları, S ile aynı karede tuşlar, duraklatma ve odak, ölüm ve dönüş (kapalı/açık), Lora ölümü, restart boss yolu / loadStage / bölüm geçişi, kapının modsuz geçilemezliği (5 yol), düşman ve mermi, denge ölçümü, duman botu)`);
 process.exit(0);

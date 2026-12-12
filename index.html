@@ -1031,7 +1031,7 @@ S.hitstop=Math.max(S.hitstop,.06);S.shake=Math.max(S.shake,6);kick(dir,0,3);impa
 const LC={sp:48,dl:1.2,n:2,k:['runner','walker'],dx:210,z:56};
 function lcTry(){const m=L.m3;if(!m||m.open||S.lc||!P.onGround||P.atk||P.dashT>0||P.pull||P.hpull||P.harvT>0||P.spinT>0||Kr.thrown||Kr.pull||Kr.spin||Kr.anchor)return false;
 const fl=17*TS,o=P.carry?cen(P).x:cen(Kr).x,ok=Math.abs(P.y+P.h-fl)<1&&(P.carry||Kr.onGround&&Math.abs(Kr.y+Kr.h-fl)<1);if(!ok||o<m.mx-LC.z||o>m.mx)return false;
-P.carry=false;Kr.carried=false;Kr.x=m.mx-Kr.w-.5;Kr.y=fl-Kr.h;Kr.vx=Kr.vy=0;Kr.yank=0;Kr.stuck=0;Kr.face=1;P.vx=0;P.qBuf=P.wBuf=P.pullBuf=P.jumpBuf=0;S.lc={t:0,sp:0};sfx.grab();sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,8,'#ffd27a',90);return true}
+P.carry=false;Kr.carried=false;Kr.x=m.mx-Kr.w-.5;Kr.y=fl-Kr.h;Kr.vx=Kr.vy=0;Kr.yank=0;Kr.stuck=0;Kr.face=1;P.vx=0;P.qBuf=P.wBuf=P.pullBuf=P.jumpBuf=0;S.lc={t:0,sp:0};for(const k in pressed)delete pressed[k];sfx.grab();sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,8,'#ffd27a',90);return true}
 // mod biter: Lora kanal ağzına (boş konum) alınır, sonrası mevcut kurallar (K-016); ok: vana açıldı
 function lcEnd(ok){if(!S.lc)return;S.lc=null;const m=L.m3;sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,10,'#ffd27a',120);Kr.x=m.mx-Kr.w-.5;Kr.y=17*TS-Kr.h;Kr.vx=Kr.vy=0;Kr.yank=0;Kr.stuck=0;sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,10,'#ffd27a',120);sfx.grab();if(ok)m3Open(0)}
 function m3Open(q){const m=L.m3;m.open=true;for(let y=0;y<17;y++){const i=y*L.cols+m.gc;if(L.t[i]===4)L.t[i]=0}if(S.ck&&S.ck.stage===S.stage)S.ck.m3=1;if(!q){sfx.gate();S.shake=Math.max(S.shake,5)}}
