@@ -227,6 +227,28 @@ senaryo('vana: kapı kalıcı açılır, kontrol noktasına yazılır, mod kapan
   W.draw();
   return { hatalar: y.hatalar, sorun: [...o, ...gomSonuc()] };
 });
+// G-041: modda ← Lora'yı ağızdaki başlangıç konumunun soluna geçirmez (önceden arena ve çatal odalarına kadar sürünüyordu)
+senaryo('G-041: 10 sn ← basılı → Lora ağızda, hasar 0; sonra sağa sürünme ve vana süresi değişmez (4,43 sn)', () => {
+  const y = yeni(), W = moda(y), m = y.m, K = W.Kr, o = [], x0 = m.mx - K.w - .5, hp0 = K.hp;
+  let enSol = 1e9;
+  for (let k = 0; k < 600 && W.S.lc; k++) { W.P.en = W.P.maxEn; W.keys.ArrowLeft = true; ad1(W); enSol = Math.min(enSol, K.x); }
+  W.keys.ArrowLeft = false;
+  if (!W.S.lc) o.push(`10 sn içinde mod kapandı (mod ${W.S.mode})`);
+  if (enSol < x0 - .01) o.push(`Lora ağzın soluna geçti (en sol x ${enSol.toFixed(1)}, ağız konumu ${x0.toFixed(1)}; ${(x0 - enSol).toFixed(0)} px)`);
+  if (!agizda(W, m)) o.push(`10 sn ← sonunda Lora ağızda değil (x ${K.x.toFixed(1)})`);
+  if (K.hp < hp0) o.push(`Lora ${(hp0 - K.hp).toFixed(1)} hasar aldı`);
+  if (W.S.lc && Math.abs(K.vx) > .01) o.push(`ağızda kıstırılınca vx ${K.vx.toFixed(1)} (0 bekleniyordu)`);
+  // sürünme süresi düşmansız karşılaştırılır (Liam'a gelen vuruşun hitstop'u kare sayısını değiştirir)
+  if (W.S.lc) { W.S.lc.sp = 1; W.E.length = 0; }
+  const n1 = W.S.lc ? surun(W) : -1;
+  const y3 = yeni(), W3 = moda(y3); W3.S.lc.sp = 1; const nT = surun(W3);
+  if (n1 !== nT) o.push(`← sonrası (düşmansız) vana süresi ${(n1 / 60).toFixed(3)} sn, doğrudan düşmansız ${(nT / 60).toFixed(3)} sn`);
+  // doğrudan, düşmanlı (vana senaryosuyla aynı kurulum): 4,43 sn
+  const y2 = yeni(), W2 = moda(y2), n0 = surun(W2);
+  if (n0 < 0 || Math.abs(n0 / 60 - 4.43) > .005) o.push(`vana süresi ${(n0 / 60).toFixed(3)} sn (4,43 bekleniyordu)`);
+  bilgi.push(`G-041: 10 sn ←: Lora en sol x ağız konumunun ${(x0 - enSol).toFixed(1)} px solunda, hasar ${(hp0 - K.hp).toFixed(1)}; ardından düşmansız vana ${(n1 / 60).toFixed(2)} sn (doğrudan düşmansız ${(nT / 60).toFixed(2)}, düşmanlı ${(n0 / 60).toFixed(2)} sn)`);
+  return { hatalar: [...y.hatalar, ...y2.hatalar, ...y3.hatalar], sorun: [...o, ...gomSonuc()] };
+});
 senaryo('modsuz vana açılmaz: Lora modsuz vananın üstüne konsa da kapı kapalı kalır', () => {
   const y = yeni(), W = y.W, m = y.m, o = [];
   yerlestir(W, m.mx - 20, -6);
