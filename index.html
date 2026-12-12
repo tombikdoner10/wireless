@@ -733,6 +733,9 @@ if(b.vy>0){const ty=Math.floor((ny+b.h)/TS);for(let tx=x0;tx<=x1;tx++){const v=t
 else if(b.vy<0){const ty=Math.floor(ny/TS);for(let tx=x0;tx<=x1;tx++)if(sol(tAt(tx,ty))){ny=(ty+1)*TS;b.vy=0;break}}
 b.y=ny;
 }
+const solBox=(x,y,w,h)=>{for(let ty=Math.floor(y/TS);ty<=Math.floor((y+h-.01)/TS);ty++)for(let tx=Math.floor(x/TS);tx<=Math.floor((x+w-.01)/TS);tx++)if(sol(tAt(tx,ty)))return true;return false};
+// Lora'yı (x,y) köşesine P'nin ortasından doğru yürüyerek koyar; katı karoya değerse son boş noktada durur (kapıya/duvara gömülmez, ince duvarın ardına geçmez)
+function loraYerles(x,y){let x0=P.x+P.w/2-Kr.w/2;const y0=P.y+P.h/2-Kr.h/2;for(const dx of[0,-2,2,-4,4])if(!solBox(x0+dx,y0,Kr.w,Kr.h)){x0+=dx;break}let bx=x0,by=y0;for(let i=1;i<=20;i++){const t=i/20,nx=x0+(x-x0)*t,ny=y0+(y-y0)*t;if(solBox(nx,ny,Kr.w,Kr.h))break;bx=nx;by=ny}Kr.x=bx;Kr.y=by}
 const touchWall=(b,d)=>{const tx=Math.floor((d>0?b.x+b.w+1.5:b.x-1.5)/TS);for(let ty=Math.floor((b.y+3)/TS);ty<=Math.floor((b.y+b.h-4)/TS);ty++)if(sol(tAt(tx,ty)))return true;return false};
 const inAcid=b=>tAt(Math.floor((b.x+b.w/2)/TS),Math.floor((b.y+b.h-2)/TS))===3;
 const onPlat=b=>{const ty=Math.floor((b.y+b.h+1)/TS);return tAt(Math.floor((b.x+1)/TS),ty)===2||tAt(Math.floor((b.x+b.w-1)/TS),ty)===2};
@@ -929,11 +932,11 @@ function markBurst(c){S.zk=Math.max(S.zk||0,.035);sfx.slam();sfx.zdie();S.shake=
 txt(c.x,c.y-20,'KOMBO · KAN MÜHRÜ','#ff3a50',true);sayOnce('cmb_mark',pick(LINES.combo));S.combos=(S.combos||0)+1;Kr.blood=Math.min(Kr.maxBlood,Kr.blood+4);
 for(const o of E)if(o.alive&&Math.hypot(cen(o).x-c.x,cen(o).y-c.y)<64){const d=Math.sign(cen(o).x-c.x)||1;hurtEnemy(o,32,{x:c.x,dir:d,kb:240,type:'mark',big:1});if(o.alive&&o.type!=='boss')o.stun=Math.max(o.stun,.8)}}
 function spinThrow(){const s=Kr.spin,ix=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),d=ix||Math.sign(Math.cos(s.a))||P.face;Kr.spin=null;P.spinT=0;P.face=d;Kr.x=P.x+P.w/2-Kr.w/2+d*12;Kr.y=P.y-6;if(sol(tAt(Math.floor((Kr.x+Kr.w/2)/TS),Math.floor(Kr.y/TS))))Kr.y=P.y+P.h-Kr.h;
-Kr.vx=d*P.cableLen*2.6;Kr.vy=-320;Kr.thrown={hit:new Set(),t:0,boost:1.6};Kr.inv=.5;Kr.yank=0;P.throwT=.25;sfx.dash();sfx.grab();kick(d,0,3);comboFx('TOPAÇ FIRLATMA','#ffd27a')}
+loraYerles(Kr.x,Kr.y);Kr.vx=d*P.cableLen*2.6;Kr.vy=-320;Kr.thrown={hit:new Set(),t:0,boost:1.6};Kr.inv=.5;Kr.yank=0;P.throwT=.25;sfx.dash();sfx.grab();kick(d,0,3);comboFx('TOPAÇ FIRLATMA','#ffd27a')}
 function drawMarks(){const T=S.time;for(const e of E){if(!e.alive||!(e.markT>T))continue;const c=cen(e),r=e.w*.7+7,left=e.markT-T;if(left<1&&Math.floor(T*10)%2)continue;X.globalAlpha=.85;X.strokeStyle='#ff3a50';X.lineWidth=1;for(let i=0;i<4;i++){const a=T*3+i*1.5708;X.beginPath();X.arc(c.x,c.y,r,a,a+.9);X.stroke()}pc(c.x,e.y-6,1.4,'#ff3a50');X.globalAlpha=1;light(c.x,c.y,30,'#ff3a50',.35,.6)}}
 function nearFoe(r){const c=cen(P);return E.some(e=>e.alive&&e.awake&&Math.abs(cen(e).x-c.x)<r&&Math.abs(cen(e).y-c.y)<90)}
 function carryKey(){if(Kr.spin&&P.spinT>0&&Kr.spin.t>.1){spinThrow();return}if(P.spinT>0||Kr.spin)return;
-if(P.carry){P.carry=false;Kr.carried=false;Kr.x=P.x+P.w/2-Kr.w/2;Kr.y=P.y-4;if(sol(tAt(Math.floor((Kr.x+Kr.w/2)/TS),Math.floor(Kr.y/TS))))Kr.y=P.y+P.h-Kr.h;Kr.vx=P.face*P.cableLen*2.1+P.vx*.3;Kr.vy=-300;Kr.thrown={hit:new Set(),t:0};P.throwT=.25;P.cd[5]=P.cdMax[5]=2;sfx.dash();sfx.grab();kick(P.face,0,2);return}
+if(P.carry){P.carry=false;Kr.carried=false;Kr.x=P.x+P.w/2-Kr.w/2;Kr.y=P.y-4;if(sol(tAt(Math.floor((Kr.x+Kr.w/2)/TS),Math.floor(Kr.y/TS))))Kr.y=P.y+P.h-Kr.h;loraYerles(Kr.x,Kr.y);Kr.vx=P.face*P.cableLen*2.1+P.vx*.3;Kr.vy=-300;Kr.thrown={hit:new Set(),t:0};P.throwT=.25;P.cd[5]=P.cdMax[5]=2;sfx.dash();sfx.grab();kick(P.face,0,2);return}
 // sırta alma: düşman yakında olsa da olur, ama Lora'nın yanında olmak gerekir; fırlattıktan sonra 2 sn bekleme
 if(P.cd[5]>0){sfx.err();P.noEn[5]=.3;return}
 if(Kr.pull||Kr.thrown||P.pull||(P.atk&&P.atk.c===4))return;
@@ -947,7 +950,7 @@ for(let i=0;i<10;i++)part({x:c.x+R(-16,16),y:k.y+k.h,vx:R(-120,120),vy:R(-240,-8
 for(const e of E)if(e.alive&&Math.hypot(cen(e).x-c.x,cen(e).y-c.y)<46*(bo>1?1.45:1)){hurtEnemy(e,38*P.pullDmg*bo,{x:c.x,dir:Math.sign(cen(e).x-c.x)||1,kb:260,type:'boom',big:1});if(e.alive&&e.type!=='boss')e.stun=Math.max(e.stun,.9)}}
 function doR(){P.spinT=1.05*P.rDur/.8;Kr.spin={t:0,a:Math.atan2(cen(Kr).y-cen(P).y,cen(Kr).x-cen(P).x),hit:new Map(),gT:0};Kr.pull=null;Kr.yank=0;sfx.grab();sfx.dash();S.shake=Math.max(S.shake,5);txt(P.x+P.w/2,P.y-14,'LORA TOPACI','#ffd27a',true);sayNow(pick(['Tut beni!','Döndür!','Hepsini biçelim!']))}
 function updSpin(h){const s=Kr.spin;if(!s)return;s.t+=h;s.gT-=h;const c=cen(P),ease=Math.min(1,s.t/.15),Rr=lerp(10,38,ease),sp=lerp(8,22,Math.min(1,s.t/.3));s.a+=sp*h;
-const kx=c.x+Math.cos(s.a)*Rr,ky=c.y-2+Math.sin(s.a)*Rr*.5;Kr.x=kx-Kr.w/2;Kr.y=ky-Kr.h/2;Kr.vx=-Math.sin(s.a)*sp*Rr;Kr.vy=0;P.face=Math.cos(s.a)>0?1:-1;
+const kx=c.x+Math.cos(s.a)*Rr,ky=c.y-2+Math.sin(s.a)*Rr*.5;loraYerles(kx-Kr.w/2,ky-Kr.h/2);Kr.vx=-Math.sin(s.a)*sp*Rr;Kr.vy=0;P.face=Math.cos(s.a)>0?1:-1;
 if(s.gT<=0){s.gT=.025;kghosts.push({x:Kr.x,y:Kr.y,f:Kr.face,t:0})}if(Math.random()<.5)part({x:kx,y:ky,vx:Kr.vx*.1,vy:R(-30,30),life:.3,c:'#ffd27a',k:'spark'});if(P.onGround&&Math.random()<.3)dust(c.x,P.y+P.h,1);
 if(lim('whoosh',170))sfx.whoosh();
 for(const e of E){if(!e.alive)continue;const ec=cen(e),near=Math.hypot(ec.x-kx,ec.y-ky)<18+e.w*.6||Math.hypot(ec.x-c.x,ec.y-c.y)<50+e.w*.5;if(!near||(s.hit.get(e)||0)>s.t)continue;s.hit.set(e,s.t+.13);const d=Math.sign(ec.x-c.x)||1;hurtEnemy(e,16,{x:c.x,dir:-d,kb:70,type:'r',big:1});e.kb=-d*90;impact(ec.x,ec.y,'#ffd27a');S.hitstop=Math.max(S.hitstop,.02);S.shake=Math.max(S.shake,3);sfx.hit(1)}}
