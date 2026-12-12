@@ -307,14 +307,17 @@ senaryo('vitrin: Q\'suz zıplama, çift zıplama ve duvar sekmesiyle çıkılama
     }
     tusBirak(W);
   }
-  // komşu arenanın sol platformundan (çıkıntıya en yakın yüksek yer) sola zıplayıp çift zıplama
-  const a = W.L.arenas[0];
-  if (a) for (let d = 1; d <= 46; d++) for (const ax of [a.x0 + 2 * TS, a.x0 + 4 * TS]) {
-    deneme++; yerlestir(W, ax, -1, 20); P.y = 13 * TS - P.h - .01; P.onGround = false; W.Kr.x = ax + 20; W.Kr.y = 13 * TS - W.Kr.h - .01; adim(W, 3);
+  // komşu odaların (solda galeri, sağda çatal odası) zemin üstündeki durulabilen yüzeylerinden çıkıntıya doğru zıplayıp çift zıplama
+  const komsu = [];
+  for (const [k0, k1] of [[y.c0 - 36, y.c0 - 1], [y.c0 + 36, y.c0 + 71]]) for (let r = 3; r < 17; r++) { let b = -1; for (let c = k0; c <= k1 + 1; c++) { const v = c <= k1 ? T(W, c, r) : 0, ok = c <= k1 && (v === 1 || v === 2 || v === 5) && T(W, c, r - 1) === 0; if (ok && b < 0) b = c; if (!ok && b >= 0) { komsu.push({ r, s0: b, s1: c - 1 }); b = -1; } } }
+  if (!komsu.length) o.push('kurulum: komşu odalarda zemin üstü platform bulunamadı');
+  for (const u of komsu) { const yon = u.s0 > y.c0 ? -1 : 1; for (const ax of yon < 0 ? [u.s0 * TS, u.s0 * TS + 2 * TS] : [(u.s1 + 1) * TS - P.w - 1, (u.s1 - 1) * TS]) for (let d = 1; d <= 46; d++) {
+    deneme++; yerlestir(W, ax, yon, -20 * yon); P.y = u.r * TS - P.h - .01; P.onGround = false; W.Kr.x = ax - 20 * yon; W.Kr.y = u.r * TS - W.Kr.h - .01; adim(W, 3);
     if (!P.onGround) continue;
-    for (let i = 0; i < 120; i++) { W.keys.ArrowUp = true; W.keys.ArrowLeft = true; if (i === 0 || i === d) W.pressed.ArrowUp = true; doldur(W); adim(W); if (ustte(W, ck) && !cikti) cikti = `arena platformundan x ${ax} çift zıplama karesi ${d}`; }
+    for (let i = 0; i < 120; i++) { W.keys.ArrowUp = true; W.keys[yon < 0 ? 'ArrowLeft' : 'ArrowRight'] = true; if (i === 0 || i === d) W.pressed.ArrowUp = true; doldur(W); adim(W); if (ustte(W, ck) && !cikti) cikti = `komşu platformdan (satır ${u.r}, sütun ${u.s0}..${u.s1}) x ${ax} çift zıplama karesi ${d}`; }
     tusBirak(W);
-  }
+  } }
+  bilgi.push(`vitrin komşu platformları: ${komsu.map(u => `satır ${u.r} sütun ${u.s0 - y.c0}..${u.s1 - y.c0}`).join(', ')} (vitrine göre)`);
   if (cikti) o.push(`Q'suz zıplama/çift zıplamayla (maxAir 1) çıkıntıya çıkıldı: ${cikti}`);
   if (!(enYuksek > ck.y)) o.push(`Q'suz zıplama/çift zıplamayla (maxAir 1) ayak çıkıntı hizasına ulaştı (en yüksek ayak y ${enYuksek.toFixed(1)}, çıkıntı y ${ck.y})`);
   // duvar sekmesi: çıkıntının yatayda 14 karo çevresinde, çıkıntı satırının 3 üstünden zemine kadar katı karo (duvar) yok
