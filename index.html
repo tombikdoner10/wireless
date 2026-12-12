@@ -796,8 +796,9 @@ const kIntake=()=>({x:Kr.x+Kr.w/2-Kr.face*7,y:Kr.y+2});
 /* ---------- dialogue ---------- */
 function queueSay(a){(Array.isArray(a)?a:[a]).forEach(s=>S.sayQ.push(s))}
 function sayOnce(key,text){if(S.said[key])return;S.said[key]=1;queueSay(text)}
-function sayNow(text){S.sayQ=[];S.say={text,t:0,dur:2.2+text.length*.045}}
-function updSay(h){if(S.say){S.say.t+=h;if(S.say.t>S.say.dur)S.say=null}if(!S.say&&S.sayQ.length){const t=S.sayQ.shift();S.say={text:t,t:0,dur:2.2+t.length*.045}}}
+// h: oda ipucu. sayNow ipucunu kesmez, sıradan silmez: ipucu ekrandaysa ya da sıranın başında bekliyorsa replik ipucunun ardına girer (bekleyen ipucu hemen başlar)
+function sayNow(text,h){const k=S.sayQ.filter(q=>typeof q!=='string'),hs=S.say&&S.say.h;if(!hs&&!(k[0]&&k[0].h)){S.sayQ=k;S.say={text,t:0,dur:2.2+text.length*.045,h};return}S.sayQ=k.concat({text,h});if(!hs){S.say=null;updSay(0)}}
+function updSay(h){if(S.say){S.say.t+=h;if(S.say.t>S.say.dur)S.say=null}if(!S.say&&S.sayQ.length){const q=S.sayQ.shift(),t=typeof q==='string'?q:q.text;S.say={text:t,t:0,dur:2.2+t.length*.045,h:q.h}}}
 
 /* ---------- particles ---------- */
 function part(o){if(parts.length>1100)parts.splice(0,100);parts.push(Object.assign({x:0,y:0,vx:0,vy:0,t:0,life:.5,s:1,c:'#fff',g:0,k:'dot',drag:0},o))}
@@ -1466,7 +1467,7 @@ if(S.lc)lcPl(h);else updPlayer(h);updLora(h);updCable(h);
 for(const e of E)if(e.alive)updEnemy(e,h);
 E=E.filter(e=>e.alive);
 updProj(h);updOrbs(h);updPulses(h);updParts(h);updFx(h);updItems(h);updArenas(h);updStation(h);
-for(const hn of L.hints)if(S.cardT<.5&&P.x>hn.x-60&&P.x<hn.x+200&&!S.said[hn.id]){if(hn.ban)S.banner={s:hn.ban,t:0,c:'#ffd27a'};if(hn.ban)sayNow(hn.msg);else sayOnce(hn.id,hn.msg);S.said[hn.id]=1}
+for(const hn of L.hints)if(S.cardT<.5&&P.x>hn.x-60&&P.x<hn.x+200&&!S.said[hn.id]){if(hn.ban)S.banner={s:hn.ban,t:0,c:'#ffd27a'};if(hn.ban)sayNow(hn.msg,1);else S.sayQ.push({text:hn.msg,h:1});S.said[hn.id]=1}
 const a=L.bossA;if(a&&!a.started&&P.x>a.x0+110&&Kr.x>a.x0+24)spawnBoss();
 if(S.cardT<=0)P.en-=BAL.drain(S.stage)*(P.en<P.maxEn*.25?.62:1)*h;
 if(S.time-(S.lastKill||0)>7&&S.time-(S.huntT||0)>9&&!S.say&&E.some(e=>e.alive&&Math.abs(e.x-P.x)<520)){S.huntT=S.time;sayNow(pick(LINES.hunt))}
