@@ -1,0 +1,67 @@
+# itch.io Sayfası: Wireless
+
+## Yükleme adımları
+
+1. itch.io'da **Create new project** ile yeni bir proje aç.
+2. **Kind of project:** HTML.
+3. `index.html` dosyasını ve `muzik/` klasörünü birlikte bir zip'e koy (örneğin `wireless.zip`, yaklaşık 27 MB). `index.html` zip'in en üst seviyesinde olmalı, bir alt klasörün içinde değil. Zip'i yükle ve **This file will be played in the browser** kutusunu işaretle.
+4. **Embed options:**
+   - Viewport: **1280 × 720** (oyun 16:9).
+   - **Mobile friendly:** kapalı (klavye gerekir).
+   - **Fullscreen button:** açık.
+5. Kingdom Jam 2026 sayfasından **Submit your project** ile projeyi jam'e gönder.
+6. Kapak görseli için oyundan 630×500 bir ekran görüntüsü al. Ara sahnelerden ya da boss dövüşünden bir kare iyi olur.
+
+---
+
+## Kısa açıklama (tagline)
+
+Bir kablo seni hayatta tutuyor. Onu tutan elin kime ait olduğunu sonra öğreneceksin.
+
+## Açıklama
+
+*Kingdom Jam 2026 · Tema: The Bound*
+
+**2214.** NEKROZ-9 virüsü insanlığı bir haftada yuttu. Gövdeleri tek bir sinir ağıyla yöneten **Kuluçka**, şehri kararttı.
+
+Sen **Liam**'sın: güç hücresi sökülüp hurdalığa atılmış bir savunma androidi. Seni ayağa kaldıran, felçli tıbbi android **Lora** oldu. Aranızdaki kablo senin tek güç kaynağın. Lora zombilerin kanını akıma çevirir, akım kablodan sana akar.
+
+Öldürmezsen sönersin. Lora'yı bırakırsan sönersin. Ona güvenirsen... onu sonda göreceksin.
+
+Sonunda tek bir soru kalacak: seni hayatta tutan bağı koparacak mısın, yoksa sonsuza dek bağlı mı kalacaksın?
+
+## Oynanış
+
+- **Kablo ve enerji:** Can barın yok, sadece enerjin var. Zombilere vurdukça enerji kazanırsın, darbe yedikçe kaybedersin.
+- **Lora'yı taşı:** Lora yürüyemez. Onu kablonla sürükle, Boşluk ile kendine çekip yolundaki zombileri biç, S ile sırtına al ya da düşmanların üstüne fırlat.
+- **Akıcı dövüş:** Dört vuruşluk kombonun son vuruşu yere saplanan bir şimşek yarığı. Her bölüm sonunda yeni bir yetenek açılır: Ark Mermisi, Faz Atılımı, Lora Topacı, Kan Hasadı.
+- **Her bölümde yeni bir zombi türü** çıkar; bölüm sonunda onun dev "alfa" haliyle boss olarak savaşırsın. Alfalar canları yarıya inince öfkelenir.
+- **5 bölüm, sinematik ara sahneler ve iki son.** Liam ile Lora'nın arasındaki bağ her bölümde güçlenir. Ama ara sahnelerde dikkatli bak: Lora'nın gizli kayıtları bir şeyler saklıyor.
+- Yaklaşık 15–20 dakikalık tek oturumluk bir hikâye. Sonda vereceğin karardan sonra iki sonu da izleyebilirsin.
+
+## Kontroller
+
+| Tuş | İşlev |
+|---|---|
+| ← → | Yürü |
+| ↑ | Zıpla / çift zıpla / duvardan sek |
+| ↓ | İnce platformdan in |
+| Q | Dövüş kombosu |
+| Boşluk | Lora'yı kendine çek |
+| S | Yanındaki Lora'yı sırtına al / fırlat |
+| W · E · R · A | Bölüm sonlarında açılan yetenekler |
+| Enter | Ara sahnede ilerle |
+| Esc / P | Duraklat |
+| M | Ses |
+| - / + | Müzik seviyesi |
+| F | Tam ekran |
+
+## Etiketler
+
+action, platformer, atmospheric, story-rich, zombies, robots, multiple-endings, 2d
+
+## Yapımcılar ve yapay zekâ beyanı
+
+- **Ekip:** Egemen Ayvaz, Deniz Demir, Ahmet Ata Tuncer
+- **Müzik:** Ahmet Ata Tuncer
+- Oyunun fikri, mekaniklerin fikirleri, hikâye ve diyalog seçimleri, müzikler ve sesler ekibe aittir. Kod, ekibin tarifleri doğrultusunda **Claude (yapay zekâ)** ile yazıldı. Ayrıntılı beyan GitHub deposundaki `AI_KULLANIM_BEYANI.md` dosyasında.

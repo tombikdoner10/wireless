@@ -1,0 +1,86 @@
+# Sürüm Geçmişi: Wireless
+
+Oyun, ekibin tarifleri ve oyun testleriyle Claude (yapay zekâ) tarafından adım adım geliştirildi. Her sürüm claude.ai üzerinde yayınlandı.
+
+Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrıntılı notları tutulmadı; bunların bir kısmının dosyaları `eski_surumler/` klasöründe duruyor.
+
+## v38: Alfa bosslar yeniden
+- **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.
+- **Alfa Koşucu:**
+  - Yakındaki oyuncuya pençe savurur, uzaktakine atılır.
+  - Atılışın inişi zemini sarsar.
+  - Yarı canda öfkelenir: çift atılış ve ikili pençe.
+- **Alfa Tükürücü:**
+  - Yelpaze halinde asit atar.
+  - Üç saldırısından biri asit yağmurudur.
+  - Ona yapışana asit patlaması yapar.
+  - Yarı canda öfkelenir.
+- **Boss can çubuğu:** Kaybedilen can beyaz iz olarak kalır, faz eşikleri işaretlidir, öfkede yanıp söner.
+- **Ölçüm** (bossun dibinde kaçmadan vuran oyuncu, 20 sn; alfalar Kuluçka'dan kolay kalır):
+
+  | Boss | Önce | Sonra |
+  |---|---|---|
+  | Alfa Koşucu | 0 darbe | 6–8 darbe |
+  | Alfa Tükürücü | 5–6 darbe | 9–14 darbe |
+
+## v37: S kuralı, parıltı, düşman dengesi
+- **S tuşu:** Lora yalnızca yanındayken sırta alınır. Fırlattıktan sonra 2 saniye bekleme var.
+- **Parıltı:** Genel ışık haleleri, bloom, kılıç izleri ve ardıl görüntüler kısıldı.
+- **Düşman dengesi:**
+  - Bölüm başına can artışı %18'den %11'e indi.
+  - Elit canı ×2,2'den ×1,6'ya indi; elit çıkma şansı azaldı.
+  - Yürüyen, Kalkanlı ve Şişkin'in canı düştü.
+  - Kalkan önden gelen hasarın %88'i yerine %75'ini keser.
+- **İnfaz:** Yakın dövüşte canı %10'un altına inen normal zombi o vuruşta ölür.
+
+## v36: Epik Q, vahşet, optimizasyon
+- **Q kombosu:**
+  - Parlak, katmanlı kılıç hilalleri, vuruşta kana bulanır.
+  - Ardıl görüntüler.
+  - 4. vuruşta ışık sütunu, şok dalgası ve zemin çatlağı.
+- **Vahşet:**
+  - Kafa kopması ve fışkıran kan.
+  - 4. vuruşla parçalanma.
+  - Yayılan kan gölcükleri.
+  - Zombilerde yaralar, Liam'ın kana bulanması.
+  - Ekrana sıçrayan kan.
+- **Enerji:** Yaklaşık %35 daha hızlı tükenir.
+- **Yazılar:** Üst üste binmez.
+- **Optimizasyon:**
+  - Karakter çiziminde ara tuval geçişleri azaltıldı.
+  - Işık sayısı sınırlandı.
+  - Ekran kartı yetişemezse otomatik düşük kaliteye geçilir.
+  - Ölçüm (14 zombiye art arda Q): ortalama kare 20,8 ms'den 13,8 ms'ye indi.
+
+## v35: Dövüş efektleri ve şimşek
+- Yarı saydam kırmızı saldırı uyarısı.
+- Ölüm silueti.
+- Vuruş şok halkası.
+- Kısa kamera yakınlaşmaları.
+- 1. bölümde gökyüzü çakması.
+
+## v34: Boss dengesi ve büyük optimizasyon
+- **Bosslar:**
+  - 2. boss kolaylaştırıldı.
+  - Kuluçka zorlaştırıldı: 1900 can, üç evre, hücum saldırısı.
+- **Delici mermiyle art arda atışta yaşanan takılma giderildi:**
+  - Parçacıklar toplu çiziliyor.
+  - Kan lekeleri biriktirilip toplu işleniyor.
+  - Hasar sayıları birleştiriliyor.
+  - Vuruş donması sınırlandı.
+  - Ölçüm: ortalama kare 20,8 ms'den 7 ms'ye indi.
+
+## v33: Ses ayarları
+- 1. ve 2. bölüm müziği kısıldı; döngü ek yerindeki boşluk giderildi.
+- Efektler daha duyulur hale geldi.
+- Gök gürültüsü daha sık.
+- Q bekleme süresi 0,12 sn, Boşluk bekleme süresi 2 sn.
+
+## v32: Müzikler eklendi
+- Ahmet Ata Tuncer'in altı parçası menü, ara sahneler ve 1–5. bölümlere yerleştirildi.
+- Döngüler 130 BPM'e göre ölçü başına hizalandı, ek yerleri yumuşatıldı, seviyeler eşitlendi.
+- `araclar/muzik_isleme/` klasöründeki betiklerle yapıldı.
+
+## v31: Ortam sesleri
+- Uğultular korunarak ara sıra gelen gök gürültüsü, metal gıcırtısı ve uzak siren eklendi.
+- Müzik sistemi hazırlandı.

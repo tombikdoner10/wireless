@@ -1,0 +1,5 @@
+test.html
+dagitim/
+.claude/settings.local.json
+.claude/worktrees/
+__pycache__/

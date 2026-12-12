@@ -1,0 +1,229 @@
+# Wireless: Oyun Tasarım Belgesi (GDD)
+
+**Jam:** Kingdom Jam 2026
+**Tür:** 2D aksiyon platform, hikâye odaklı, iki sonlu
+**Platform:** Tarayıcı (HTML5 / WebGL tercihine uygun, kurulum gerektirmez)
+**Süre:** Yaklaşık 15–20 dakika
+**Tema:** The Bound
+**Ekip:** Egemen Ayvaz, Deniz Demir, Ahmet Ata Tuncer (müzik)
+
+---
+
+## 1. Konsept
+
+2214 yılında NEKROZ-9 virüsü insanlığı zombiye çevirmiştir. Enfekte gövdeleri tek bir sinir ağıyla yöneten **Kuluçka** şehri karartmıştır.
+
+Oyuncu, güç hücresi sökülmüş savunma androidi **Liam**'ı yönetir. Liam'ın tek güç kaynağı, felçli tıbbi android **Lora**'ya bağlı bir kablodur. Lora zombi kanını enerjiye çevirir. Liam ise yürüyemeyen Lora'yı sürükleyerek, taşıyarak ve fırlatarak Kuluçka'ya ulaştırmaya çalışır.
+
+**Tek cümlede:** Seni hayatta tutan kabloyu, seni kullanan biri tutuyorsa ne yaparsın?
+
+## 2. Tema bağlantısı
+
+"The Bound" oyunun bütün katmanlarında var; temayı bir süs olarak değil, oyunun kendisi olarak işliyoruz.
+
+| Anlam | Oyundaki karşılığı |
+|---|---|
+| **Fiziksel olarak bağlı** | Liam ile Lora gerçek bir kabloyla birbirine bağlı. Kablo kısa: Lora'yı sürüklemek, Boşluk ile kendine çekmek, S ile sırtına alıp fırlatmak, R ile etrafında döndürmek. Bütün hareket ve dövüş bu bağ üzerine kurulu. |
+| **Hayatta kalmak için bağımlı** | Liam'ın kendi güç hücresi yok. Enerjisinin tek kaynağı kablo; kan Lora'ya akar, akım Liam'a. Can barı olmaması bu bağımlılığı oyuncuya her saniye hissettiriyor: öldürmezsen sönersin. |
+| **Duygusal bağ** | Ara sahnelerdeki "BAĞ" göstergesi her bölüm %20'den %90'a yükseliyor. Liam, Lora'ya bağlanıyor. |
+| **Tutsaklık** | Sonda bu bağın Lora'nın kurduğu bir kontrol aracı olduğu ortaya çıkıyor. Bağ göstergesi kırmızıya döner ve "KONTROL" olur. Liam'a sevgi sandığı şey, onu yürüten zincirdi. |
+| **Bağın sınırı ("bound" = sınır)** | Kablonun uzunluğu Liam'ın gidebileceği sınırı belirler; geliştirmelerden biri bu sınırı genişletir. |
+| **Bir yere doğru giden ("bound for")** | İkisi de Kuluçka'ya doğru yolda; yolculuğun hedefi hikâyenin dönüm noktası. |
+
+**Final seçimi temanın kendisi:** *Bağı kopar* (kabloyu kes: virüs durur, ikisi de söner) ya da *Bağlı kal* (Lora'ya katıl: sonsuza dek kana bağlı bir savaş makinesi). Oyuncu, bütün oyun boyunca onu hayatta tutan bağın bedelini seçiyor.
+
+## 3. Çekirdek döngü
+
+1. **İlerle:** Lora'yı kablonla sürükleyerek parkurda ilerle. Kablo kısa; Lora takılırsa Boşluk ile kendine çek ya da S ile sırtına al.
+2. **Öldür:** Zombilere vurdukça enerji kazan. Vurulan zombi kan saçar, kan Lora'ya akar ve enerjiye dönüşür.
+3. **Hayatta kal:** Can barı yoktur, sadece enerji vardır. Darbe almak enerjiyi düşürür, enerji biterse Liam söner. Oyuncu sürekli saldırmaya zorlanır.
+4. **Boss'u yen:** Her bölüm, bir sonraki bölümün zombi türünün dev "alfa" haliyle biter.
+5. **Güçlen:** Bölüm sonunda Lora pilona götürülür; ortaya çıkan modül toplanınca yeni bir yetenek açılır.
+6. **Hikâyeyi gör:** Bölüm sonu ara sahnesi, ardından yeni yeteneğin eğitim sayfası gelir.
+
+## 4. Mekanikler
+
+### Kablo ve Lora
+
+| Eylem | Tuş | Açıklama |
+|---|---|---|
+| Sürükleme | (otomatik) | Lora kablo uzunluğu kadar arkandan sürüklenir. Zıplarken Lora sana doğru savrulur. |
+| Kendine çekme | Boşluk | Liam kabloya asılır, Lora ona doğru savrulur ve yolundaki zombileri biçer. Bekleme süresi 2 saniye. |
+| Sırta alma / fırlatma | S | Lora'nın yanındayken alınır; düşman yakında olsa da olur. Fırlattıktan sonra 2 saniye yeniden alınamaz (bekleme süresi S düğmesinde görünür). Sırttayken sadece W ve E kullanılır. Fırlatılan Lora düştüğü yeri sarsar. |
+
+### Yetenekler
+
+| Tuş | Yetenek | Açıldığı yer | Etkisi |
+|---|---|---|---|
+| Q | Dövüş kombosu | Başlangıç | 4 vuruş: kesik, ters kesik, tekme, yere saplanan şimşek yarığı. Arkadan vuruş kritik. |
+| W | Ark Mermisi | 1. bölüm sonu | 5'li seri atış; ısınma sistemi var. |
+| E | Faz Atılımı | 2. bölüm sonu | Düşmanların içinden geçip hasar verir. |
+| R | Lora Topacı | 3. bölüm sonu | Lora'yı 1 saniye etrafında döndürür; yakındakileri içe çekip vurur. |
+| A | Kan Hasadı | 4. bölüm sonu | Yakındaki zombileri dondurur, kanlarını doğrudan çeker. |
+
+### Bölüm sonu geliştirmeleri
+
+1. Hasar +%35
+2. Kablo +40 birim
+3. Bekleme süreleri −%30
+4. Kan Hasadı yeteneği
+
+### Ölüm ve kontrol noktası
+
+- Bölüm içinde ölürsen bölümün başından devam edersin.
+- Boss dövüşünde ölürsen dövüşün başından devam edersin.
+
+### Kombolar (yeni yetenek eklemeden)
+
+Kombolar yeni bir tuş ya da yetenek getirmez. Oyuncu zaten sahip olduğu hareketleri doğru sırayla veya doğru anda birleştirince ortaya çıkar. Hepsi temaya bağlıdır: Liam ile Lora arasındaki kablo, ritim ve zamanlama isteyen bir ortaklık gibi çalışır.
+
+| Kombo | Girdi | Etkisi | Açılma |
+|---|---|---|---|
+| Kusursuz Zincir | Q vuruşu değdiği an tekrar Q (tuşa basıp durmak sayılmaz) | Vuruş ×1,3; 2-3-4 kusursuzsa son vuruş ×1,5 | Baştan |
+| Kablo Kırbacı | Q Q Q (tekme) → 0,6 sn içinde Boşluk | Çekiş hazırlıksız başlar, Lora ×1,5 hasar verir ve daha hızlı savrulur, çekiş bekleme süresi yarıya iner | Baştan |
+| Kan Mührü | W ile vurulan zombi 3 sn işaretlenir; Q son vuruşu, Lora çekişi ya da fırlatmasıyla öldürülürse patlar | 64 px çapta 32 hasar, sersemletme, Lora'ya +4 kan; zincirleme patlayabilir | W ile |
+| Faz Düşüşü | Havada E → 0,55 sn içinde Q | Dördüncü vuruş anında gelir; alan ×1,5, hasar ×1,4, iki yöne yarık | E ile |
+| Topaç Fırlatma | R topacı dönerken S | Lora ileri fırlar; iniş hasarı ×1,6, alanı ×1,45 | R ile |
+
+Kombolar eğitim sayfalarında (sarı "KOMBO" satırları) ve duraklatma ekranında listelenir.
+
+**Q kombosunun kuralları:**
+- Kusursuz pencere açıldığında Liam'ın elinde küçük beyaz bir parıltı çakar; o anda Q'ya basmak kusursuz vuruştur.
+- Dördüncü vuruş (ezici darbe) yarıda kesilemez; ardından Q yalnızca 0,12 saniye bekler. Vuruşlar arasında 0,4 saniye içinde Q'ya basılırsa kombo devam eder. Önceden bu darbe yeni bir komboyla iptal edilip bekleme süresi atlanabiliyordu.
+- Darbe yiyince kombo ve kusursuz sayacı sıfırlanır.
+- Ekranın üstünde art arda vuruş sayacı çıkar (1,4 saniye içinde vuruş gelmezse sıfırlanır); 8 ve 15 vuruşta rengi değişir.
+
+## 5a. Denge modeli
+
+Bütün can ve hasar değerleri tek bir kural setinden gelir (kodda `BAL` ve `ZT` tabloları); gizli çarpan yoktur.
+
+- **Liam:** 100 enerji hem can hem kaynaktır. Darbeler enerjiyi doğrudan düşürür. Zaman içinde hızla azalır (saniyede 3,95'ten 5. bölümde 6,15'e); Liam ancak öldürdükçe hayatta kalır. Bir zombi öldürmek ortalama 15-45 enerji getirir. Enerji %25'in altına düşünce azalma %62'ye iner (son şans payı); bölüm başı yazısı ekrandayken enerji azalmaz.
+- **Enerji kazanımı:** Verilen gerçek hasara bağlıdır (ölmüş düşmana fazladan vurmak enerji vermez). Yakın dövüş tam, uzak menzilli Ark Mermisi yarım kazandırır, çünkü kan Lora'ya ulaşmaz. Böylece risk alan oyuncu ödüllendirilir.
+- **Bölüm ölçeklemesi:** Her bölümde düşman canı %11, hasarı %10 artar (5. bölümde can ×1,44, hasar ×1,40). Elitler can ×1,6, hasar ×1,25. Elit çıkma şansı bölüm başına %4 + %2,5 (5. bölümde %16,5).
+- **İnfaz:** Yakın dövüşte (Q, E) canı %10'un altına inen normal zombi o vuruşta ölür; son bir iki can için kovalamak gerekmez.
+- **Kalkan:** Kalkanlının kalkanı önden gelen hasarın %75'ini keser (önceden %88).
+- **Sıralama kuralı:** Sıradan düşman < alfa boss < Kuluçka. En sert vuruş her zaman son boss'undur.
+
+| Bölüm | Düşman | Can | Hasar | Kaç Q vuruşunda ölür | Liam'ı kaç darbede söndürür |
+|---|---|---|---|---|---|
+| 1 | Yürüyen | 36 | 12 | 3 | 9 |
+| 3 | Tükürücü | 37 | 13 | 3 | 8 |
+| 4 | Kalkanlı | 120 | 24 (hücum 26) | arkadan ~6 (önden kalkan %75 keser) | 5 |
+| 5 | Yürüyen | 52 | 17 | 4 | 6 |
+| 5 | Şişkin (patlama) | 55 | 28 | 4 | 4 |
+
+| Boss | Can | En sert vuruş |
+|---|---|---|
+| Alfa Koşucu (1. bölüm sonu) | 440 | 14 (atılış), 11 (pençe) |
+| Alfa Tükürücü (2. bölüm sonu) | 460 | 13 (tükürük), 10 (asit patlaması) |
+| Alfa Kalkanlı (3. bölüm sonu) | 680 | 28 |
+| Alfa Şişkin (4. bölüm sonu) | 800 | 31 |
+| Kuluçka (5. bölüm sonu) | 1900 | 36 (pençe), 38 (hücum) |
+
+## 5. Düşmanlar
+
+Her bölümde yeni bir tür eklenir.
+
+| Bölüm | Yeni tür | Davranış |
+|---|---|---|
+| 1 | Yürüyen | Yavaş, pençeyle saldırır. Saldırmadan önce kırmızı yanıp söner. |
+| 2 | Koşucu | Hızlı ve zayıf. Belli bir mesafeden atılır. |
+| 3 | Tükürücü | Mesafeyi korur, oyuncunun gideceği yere asit tükürür. |
+| 4 | Kalkanlı | Önden gelen vuruşu bloklar. Arkasına geçmek ya da kalkanını kırmak gerekir. |
+| 5 | Şişkin | Ölünce patlar. |
+
+### Alfa boss'lar
+
+Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle biter. Bu, yeni türün oyuncuya ilk kez gösterildiği an olur.
+
+- Alfalar sersemletilemez; arka arkaya vurulurlarsa kükreyip oyuncuyu geri fırlatırlar.
+- **Alfa Koşucu (1. bölüm):** Yakındaki oyuncuya kızıl uyarıdan sonra (0,38 sn) pençe savurur; uzaktaysa (250 piksele kadar) atılır. Atılışın inişi zemini sarsar ve yakında yerde duranı vurur. Canı yarıya inince öfkelenir: kükrer, oyuncuyu iter; daha hızlı yürür, iki kez arka arkaya atılır, pençeyi ikili savurur.
+- **Alfa Tükürücü (2. bölüm):** Mesafe korur ve yelpaze halinde 3 asit atar (öfkede 5). Her üç saldırısından biri asit yağmurudur: oyuncunun çevresine yüksekten 6 (öfkede 8) damla düşer. Ona yapışan oyuncuya kabarıp asit patlaması yapar (0,5 sn uyarı, 3,8 sn bekleme), iki yanına asit gölü bırakır. Canı yarıya inince öfkelenir; daha sık saldırır.
+- Alfalar her zaman Kuluçka'dan kolaydır. Ölçüm (bossun dibinde kaçmadan Q ile vuran oyuncu, 20 sn): Alfa Koşucu 0 → 6–8 darbe, Alfa Tükürücü 5–6 → 9–14 darbe (asit gölleri dahil), Kuluçka 4–7 darbe ama çok daha ağır.
+- **Boss can çubuğu:** Kaybedilen can kısa süre beyaz iz olarak kalır. Faz eşikleri çubukta işaretlidir (alfalarda %50, Kuluçka'da %60 ve %30). Öfke evresinde çubuk kırmızı yanıp söner ve yanında "ÖFKE" yazar.
+- 5. bölümün sonunda Kuluçka'nın kendisiyle savaşılır. Üç fazlıdır:
+  - **1. faz:** pençe, zemin sarsıntısı (iki yana dalga), asit yağmuru (5 damla), koşucu çağırma.
+  - **2. faz (%60 can):** "ÖFKE". Daha hızlı yürür ve saldırır, asit yağmuru 7 damla, 3 koşucu. Yeni saldırı **hücum**: Kuluçka geriye yaslanıp yerde kırmızı bir iz çizer (0,45 sn uyarı), sonra arenayı boydan boya koşar. Duvara çarpınca 1 saniye sersemler: karşılık verme penceresi.
+  - **3. faz (%30 can):** "ÇILGINLIK". Saldırılar daha da hızlanır, sarsıntı ikinci bir yavaş dalga daha bırakır, asit yağmuru 9 damla, 4 koşucu; hücum sonrası sersemleme 0,7 saniyeye iner.
+
+## 6. İlerleme ve yapı
+
+| Bölüm | Mekân | Yeni tür | Bölüm sonu boss'u | Açılan yetenek |
+|---|---|---|---|---|
+| 1 | Çürümüş Şehir | Yürüyen | Alfa Koşucu | W |
+| 2 | Kanalizasyon | Koşucu | Alfa Tükürücü | E |
+| 3 | Kanalizasyon (derin) | Tükürücü | Alfa Kalkanlı | R |
+| 4 | Virüs Laboratuvarı | Kalkanlı | Alfa Şişkin | A |
+| 5 | Virüs Laboratuvarı (çekirdek) | Şişkin | Kuluçka | – |
+
+- Her bölüm el yapımı odaların rastgele birleşiminden oluşur: başlangıç, yeteneği tanıtan vitrin odası, parkur, kapıları kilitlenen arena, boss ve bölüm sonu.
+- Parkur havuzunda 10 oda var (tepe, çukurlar, tünelli yayla, salon, köprü, havza, iki katlı yıkık bina, adacıklar, üst geçit, kanyon). Bir bölüm yaklaşık 140 karo genişliğindedir.
+- Her odanın arkasında ortama özel büyük yapılar durur. Şehirde yıkık otoyol köprüsü, neon reklam panosu, yanık kule, vinç ve su kulesi; kanalizasyonda asit akıtan kanal ağzı, vana, asılı kafes ve kemerler; laboratuvarda içinde örnek yüzen tank, sunucu dolapları, robot kol ve reaktör halkası. Bu yapılar sisle soluklaşır ve hafif paralaksla kayar.
+- Zorluk; düşman sayısı, tür çeşitliliği, enerji tüketimi ve boss gücüyle artar.
+- **Yükseltmeler:** 1-4. bölümlerin sonunda, bölüm sonu sahnesinden sonra Lora sistemleri günceller. Oyuncu üç rastgele karttan birini seçer (fare, Enter ya da 1/2/3). Havuzda 20 yükseltme var: kablo menzili, çekiş, kombo hasarı, kan sifonu, sırttan kritik, ark mermisi, faz atılımı, topaç, Lora'nın reaktörü, haznesi ve zırhı, Liam'ın şasi zırhı, çift zıplama ve kapasitör. Yalnızca açılmış yeteneklerin yükseltmeleri çıkar. Seçilen yükseltme kontrol noktasına kaydedilir, ölünce kaybolmaz.
+
+## 7. Hikâye ve anlatım
+
+- **Açılış ara sahnesi:** 2214, virüsün kaçışı, Kuluçka'nın yükselişi. Lora, Liam'ı hurdalıkta bulup kabloyla uyandırır ve onu Kuluçka'yı "durdurmaya" ikna eder.
+- **Bölüm sonu ara sahneleri:**
+  - Liam ile Lora arasında robotik bir aşk gelişir; ara sahnelerdeki "BAĞ" göstergesi %20'den %90'a çıkar.
+  - Her sahnenin sonunda kırmızı bir **"Lora · Gizli İç Kayıt"** görünür: Lora'nın Liam'ı bilinçli olarak kendine bağladığını ele veren ipuçları.
+- **İhanet:**
+  - Kuluçka ölünce Lora gerçek yüzünü gösterir. NEKROZ-9'u yönetmek için tasarlanan kendisidir; Kuluçka onun yerini çalmıştır.
+  - Liam'ı, Kuluçka'yı öldürsün diye kendine âşık etmiştir. Zombiler bu kez Lora'nın emriyle kalkar.
+  - Lora'nın sinyali ağa sadece Liam'ın çekirdeğinden ulaşır.
+
+### Seçim ve iki son
+
+- **Bağı kopar ("Sessizlik"):** Virüs durur, ağ çöker. Ama Liam'ın kendi güç hücresi olmadığı için ikisi de söner.
+- **Bağlı kal ("Sonsuz Av"):** Virüs yaşar. Liam kana bulanmış bir savaş makinesi olarak sonsuza dek zombi avlar ve yakıt arar.
+- Bir sonu izledikten sonra seçim ekranına dönülür; iki son da tek oyunda görülebilir.
+
+## 8. Görsel ve ses tasarımı
+
+### Görsel
+
+- Kodla çizilen, sisli ve soluk renkli, 2.5 boyutlu atmosferik bir stil. Zemin ve platformların üst ve yan yüzleri kameraya göre perspektifle değişir; arka plan ve ön plan alan derinliği bulanıklığıyla ayrışır: siluet karakterler, derinlikte kaybolan arka planlar, ışık huzmeleri ve film greni. Renk yalnızca önemli anlarda öne çıkar: kan, kablo akımı, Lora'nın kırmızı gözleri.
+- **Karakterler:** İskelet tabanlı animasyon. Yürüme, kombo, sırtta taşıma ve sürüklenme pozları var.
+- **Lora'nın sürünmesi:** Kollar ters kinematikle (IK) hesaplanır. Kollar sırayla öne uzanır, yere tutunur ve gövdeyi çeker; tutunan el yerde sabit kalır, kaymaz. Gövde her çekişte hafifçe öne atılır ve yükselir, bacaklar arkada cansız sürüklenir, her tutunuşta toz kalkar. Lora hızla sürüklenirken bu duruş kolları kabloya uzanmış bir sürüklenme pozuna geçer. Aynı animasyon tanışma ara sahnesinde ve hareket eğitiminde kullanılır.
+- **Mekânlar:**
+  - Şeytani bir gökyüzü, art deco binalar ve parallax sis katmanları.
+  - Her mekânın dev simge yapıları var: heykeller, dev vanalar, kuluçka tankları.
+  - Sahnede dinamik ışık, zemin gölgeleri, renk tonlaması ve film greni var.
+  - 1. bölümün açık havasında gök gürültüsünden hemen önce gökyüzü çakar (çift çakma, kısa bir şimşek çatalı), sahne de bir anlığına aydınlanır. Ses, uzaklığa göre gecikmeli gelir.
+- **Dövüş hissi:**
+  - Saldırmaya hazırlanan zombi düz kırmızıya boyanmaz; kırmızı bir kontur ve nabız gibi atan yarı saydam bir kızıllık alır, başının üstünde ünlem çıkar.
+  - Ölen zombinin koyu silueti vuruş yönüne devrilip yere çökerek yarım saniyede söner. Siluet ölüm anında bir kez küçük bir tuvale çizilir; sonraki karelerde yalnızca döndürülür (aynı anda en fazla 10).
+  - Yakın dövüş vuruşlarında darbe noktasında küçük bir şok halkası açılır (kritikte altın renkli ve büyük).
+  - **Q kombosu:** Her vuruş katmanlı, parlayan, ucu incelen bir hilal bırakır (1–2 camgöbeği/mor, 3 altın tekme). Vuruş bir düşmana değerse hilalin iç kenarı kana bulanır. Saldırı sırasında kombo rengindeki soluk ardıl görüntüler (en fazla 2) ve bir kılıç şeridi kalır. Parlamalar abartısız tutulur: genel ışık haleleri ve bloom oyun sırasında hafifletildi (ara sahneler aynı). 4. vuruşta Liam havalanır; inerken bir ışık sütunu düşer, iki yana şok dalgası yayılır, zemin çatlar, moloz ve toz savrulur. Kısa bir ağır çekim ve kamera yakınlaşması eşlik eder.
+  - **Vahşet:** Yakın dövüş öldürmelerinin %40'ında (tekmede ve arkadan kritikte her zaman) zombinin kafası kopar ve boynundan nabız gibi kan fışkırır. 4. vuruşla öldürülen zombi parçalanır. Kan gölcüğü ölümden sonra bir süre yayılır. Hasar alan zombilerin gövdesinde kanayan yaralar belirir. Liam yakın dövüşte öldürdükçe kana bulanır, üstünden kan damlar; bu yavaşça kurur. Çok yakından yapılan ağır öldürmelerde ekrana kan sıçrar (en sık 3,5 saniyede bir), ve akarak kaybolur.
+  - **Yazılar:** Aynı anda çıkan hasar sayıları ve bildirimler üst üste binmez, yukarı doğru dizilir.
+  - Kamera, öldürmelerde, kombo bitirişlerinde, Kan Mührü patlamasında, Kuluçka'nın sarsıntı ve hücum çarpmalarında ve boss ölümlerinde çok kısa bir an yakınlaşır (%1–7). Arayüz bu yakınlaşmadan etkilenmez.
+- **Vuruş hissi:** Hitstop, ekran sarsıntısı, kan parçacıkları ve slash efektleri.
+- **Işık sonrası işleme:** Parlak alanlar düşük çözünürlükte eşiklenip iki kademeli bir parıltı (bloom) olarak eklenir. Ara sahnelerde bu parıltı daha güçlüdür; ek olarak yatay mercek parlaması, camgöbeği-turuncu renk tonlaması, film greni ve her çekimde yavaş bir kamera yaklaşması vardır.
+- **Performans:** Oyun 60 adımlı sabit zaman adımıyla çalışır ve yalnızca durum değiştiğinde çizer; yüksek yenileme hızlı ekranlarda gereksiz kareler çizilmez. Çizim süresi uzun süre 11 ms'yi aşarsa oyun kendini düşük kaliteye alır: ekran çözünürlüğünü düşürür ve ikinci parıltı katmanını kapatır.
+- **Yoğun çatışma:** Parçacıklar renk ve saydamlığa göre gruplanıp toplu çizilir, ekran dışındakiler atlanır; ekranda çok parçacık varken yeni kan/kıvılcım sayısı kendiliğinden azalır (en fazla 1100). Yere düşen kan lekeleri biriktirilip saniyede ~8 kez topluca zemine işlenir. Aynı düşmana kısa sürede yapılan vuruşların hasar sayıları tek sayıda toplanır. Art arda öldürmelerde vuruş donması (hitstop) 0,4 saniyede en fazla ~0,14 saniyeyle sınırlıdır. Ölçüm (14 zombi, üçlü delici mermi): ortalama kare 20,8 ms → 7 ms.
+- **Karakter çizimi:** Gölge hacmi ve renk tonları doğrudan karakterin kendi tamponuna işlenir; ara tuvale gidip gelme sayısı azaldı. Kılıç hilalleri piksel piksel değil, tek bir yol olarak çizilir. Aynı anda en fazla 72 ışık çizilir; kalabalıkta sönük ve küçük ışıklar elenir. Ölçüm (14 zombiye art arda Q): ortalama kare 20,8 ms → 13,8 ms, uzun kareler 15 → 2–5.
+- **Otomatik kalite:** Çizim yavaşsa ya da ekran kartı yetişemiyorsa (oyun sırasında ortalama kare aralığı 30 ms'yi geçerse) çıkış çözünürlüğü düşürülür ve ikinci parlama katmanı kapanır.
+
+### Ses
+
+- Bütün efektler Web Audio ile çalışma anında üretilir. Müzikler Ahmet Ata Tuncer'in bu oyun için yaptığı parçalardır ve `muzik/` klasöründeki WAV dosyalarından gelir (aşağıya bakın).
+- Ton ciddi ve gerçekçidir: bip, melodi ya da "oyun" sesi yok. Sesler filtrelenmiş gürültü katmanlarından, alçak frekanslı darbelerden ve hafif bozulmadan kurulur; hepsi ortak bir yankı odasından ve sıkıştırıcıdan geçer.
+- Ark Mermisi üç katmanlıdır: keskin çatlama, alçak gövde ve kısa yankı kuyruğu. Her atışta ton hafifçe değişir.
+- Zombi iniltileri ve çığlıklar ses yolu (formant) filtreleriyle üretilir; kükremeler alçak ve hırıltılıdır.
+- Arayüz tıkları, ara sahne yazı tıkırtısı, enerji küresi, hazır bildirimi, zıplama, iniş, tekme ve hata sesleri kaldırıldı; Q savuruşu yalnızca güçlü vuruşlarda boğuk bir hışırtı çıkarır.
+- Bütün sesler bir alçak geçiren filtreden geçer, yankı koyu tutulur; metal çınlamaları ve darbeler alçak frekanslıdır. Düşük enerjide bip yerine kalp atışı gibi boğuk bir darbe duyulur.
+- Arka planda alçak bir uğultu ile rüzgâr benzeri bir doku sürekli çalar. Müzik çalarken bu katman biraz kısılır ama kapanmaz.
+- Ortam sesleri: 14–32 saniyede bir uzaktan ya da yakından yuvarlanan gök gürültüsü (küçük hoparlörlerde de duyulsun diye orta frekans katmanı var; gürlerken müzik bir anlığına geri çekilir), 35–70 saniyede bir uzak bir metal inlemesi, birkaç dakikada bir çok uzaktan duyulan boğuk bir siren. Hepsi müziğin arkasında, düşük seviyede kalır; duraklatma ve menülerde susar.
+- Müzik yerleşimi:
+  - Parçalar 130 BPM; döngüler tam ölçü sonunda biter.
+  - Hikâye teması (8 ölçü, 14,77 sn): ana menü, oyunun girişi ve bütün ara sahneler (son seçimi ekranı dahil).
+  - 1. bölüm: 8 ölçü (14,77 sn) · 2. bölüm: 16 ölçü (29,54 sn) · 3. bölüm: 16 ölçü (29,54 sn) · 4. bölüm: 12 ölçü (22,15 sn) · 5. bölüm: 24 ölçü (44,31 sn). Boss dövüşlerinde bölüm müziği sürer. 1. ve 2. bölüm müzikleri diğerlerinden 1,5 dB kısık.
+- Dosyalar döngü noktasında kesildi; döngü sonundan sonra çalan yankı ve sönüm döngü başının üstüne bindirildi (kesintisiz döngü). Hepsi aynı algılanan ses seviyesine (-20 LUFS) eşitlendi. Parçalar sayfa açılınca sırayla indirilir.
+- Karışım: müzik efektlerin altında durur; patlama, ezici darbe, kükreme, hasar alma gibi güçlü efektlerde müzik bir anlığına geri çekilir. Müzik çalarken uğultu katmanı müziğin yaklaşık 10 dB altına iner. Ölüm ekranında müzik kısılır, duraklatınca daha da kısılır. Sahne geçişlerinde parçalar yumuşakça birbirine geçer; aynı parçayı kullanan sahneler arasında müzik kesilmeden sürer.
+- Gizli kayıt sahnelerinin kendine ait, uyumsuz ve rahatsız edici bir tonu vardır.
+
+## 9. Kontroller
+
+← → yürü · ↑ zıpla · ↓ in · Q dövüş · Boşluk çek · S sırta al / fırlat · W E R A yetenekler · Enter ilerle · Esc / P duraklat · M ses · - / + müzik seviyesi · F tam ekran
