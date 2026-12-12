@@ -1320,7 +1320,7 @@ function ckRep(k,v){return k==='harv'||k==='pull'||k==='thrown'||k==='spin'||k==
 function nextStage(){S.stage=Math.min(5,S.stage+1);S.relic=null;S.pk=null;S.bck=null;S.stDone=false;Kr.pull=Kr.thrown=Kr.spin=null;P.harvT=0;P.spinT=0;safeLoad();try{saveCk()}catch(e){console.error(e)}S.mode='play';for(const k in pressed)delete pressed[k];P.pullBuf=0;P.qBuf=0;P.jumpBuf=0;cv.focus()}
 function showChoice(){S.mode='choice';CI=null;S.seen=S.seen||{};const m=Math.floor(S.time/60),sec=Math.floor(S.time%60);
 $('#choiceStats').innerHTML=[[S.kills,'Zombi'],[Math.round(S.blood),'Kan'],[m+':'+String(sec).padStart(2,'0'),'Süre']].map(a=>`<div>${a[0]}<span>${a[1]}</span></div>`).join('');
-for(const k of['A','B'])$('#end'+k+' .seen').textContent=S.seen[k]?'✓ izlendi':'';$('#choice').classList.add('on');setTimeout(()=>$('#endA').focus(),60)}
+for(const k of['A','B'])$('#end'+k+' .seen').textContent=S.seen[k]?'✓ izlendi':'';$('#choice').classList.add('on');cv.focus()}
 function pickEnd(k){if(S.mode!=='choice')return;$('#choice').classList.remove('on');sfx.up();playCine(k==='A'?'endA':'endB',()=>{S.seen=S.seen||{};S.seen[k]=1;showChoice()});cv.focus()}
 function drawTitle(){X=LO;LO.setTransform(HD,0,0,HD,0,0);LO.imageSmoothingEnabled=true;lights.length=0;const t=T2,GY=LH-30;
 cSky(['#070205','#12040a','#240810','#3e0f16','#62191a','#86301e']);
