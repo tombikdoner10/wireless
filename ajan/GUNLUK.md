@@ -17,11 +17,33 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 
 ## Sistem durumu
 
-- Son kararlı etiket: `kararli-4`. `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı süzülüyor (G-017), `restart` yalnızca ölüm ekranında çalışıyor (G-016), yorum ve meta metni (G-005). Denge ve içerik aynı.
+- Son kararlı etiket: `kararli-6`. `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), yorum ve meta metni (G-005). Denge ve içerik aynı.
 - Kalp atışı: lider oturumunda yaklaşık 20 dakikada bir çalışan oturum içi zamanlayıcı. Uygulama kapanırsa ya da lider oturumu sonlanırsa kaybolur; o durumda kullanıcı lider oturumuna "devam" yazmalı.
-- Döngü sayısı: 2
+- Döngü sayısı: 3
 
 ## Kayıtlar
+
+### Döngü 3: 12 Aralık 2026, yaklaşık 18:25-18:45 (yardımcı lider)
+
+Saatler bu oturumdaki `date` çıktısına göre.
+
+**Birleştirmeye hazır (hepsi İNCELEMEDE, kapılar geçti, bağımsız inceleme ONAY, `main`'e çakışmasız):**
+- G-018 (`e9c1981`): ölümden sonra kontrol noktasına dönüşte `S.slow`/`S.hitstop` sıfırlanıyor (boss ölümündeki ağır çekim taşınıyordu); boss yolunda parçacık, yazı ve iz dizileri de temizleniyor. `index.html`'de 2 satır.
+- G-020 (`5766311`): `GIANT` can yorumu koda uyduruldu (440/460); hiç çağrılmayan `winGame` silindi. Silinen fonksiyon oyunda hiç gösterilmeyen bir "Zafer" son metni taşıyordu; oyuncunun gördüğü bir şey değişmedi. `S.mode==='won'` kontrolleri artık ölü, dokunulmadı.
+- G-024 (`c766fae`): testlerde sahte Web Audio. `audioInit`, 45 `sfx` fonksiyonunun tamamı ve müziğin iki yolu artık kapılarda çalışıyor; tarayıcının hata fırlattığı kullanımlar kapıyı düşürüyor (bozulmuş kopyalarla denendi). Yalnızca `araclar/test/`. Kapılar yaklaşık 14-15 sn. Bulunan oyun hatası yok. Not: ses kurulumu rastgele sayı tükettiği için aynı tohum eski kayıtlardan farklı senaryo üretir.
+- G-015 (`3828a98`, `234bc7c`): GDD ve itch metninde kontroller; itch metnindeki yapay zekâ beyanı cümlesi doğrulanabilir hale getirildi.
+
+**Döngü içinde `main`'e girenler:** G-023 (ara sahnede tuş tekrarı ilerletmiyor, K-005) ve G-022 (GDD boss/denge anlatımı koda uyduruldu).
+
+**Tarayıcı turu (G-011'in devamı, yardımcı lider):** 2-5. bölümler ve dört boss dövüşü. Konsol hatası yok, görsel bozukluk görülmedi, kare süresi ortalama ~8,2 ms, p99 14,4 ms, 33 ms'yi geçen kare yok.
+
+**Test bulguları:**
+- T1 (yükseltme ve kontrol noktası): bulgu yok.
+- T3 (boss kodu): ölen alfanın kükremesi (G-025), Kuluçka girişinde faz atlanması (G-026).
+- T2 (Lora ve kablo): kalıcı kilitlenme bulunmadı. Topaç Lora'yı kapı karosuna gömüyor (G-027; yardımcı lider yeniden üretti), dar asit çukurunda çekme işe yaramıyor (G-028). Testçinin betikleri not klasöründe (`t2-betikler/`).
+- G-024 uygulayıcısının gözlemi: testler aynı tohumla aynı sonucu vermiyor, `sfx.beam` hiç çağrılmıyor (G-029).
+
+**Sınırlar:** Botlar ölümsüz koşturuldu; gerçek zorlukta oynanış ölçülmedi. Bölüm 5'in havuz odalarında kalın duvara gömülme denenmedi. Sahte ses işitsel hataları yakalamaz.
 
 ### Döngü 2: 12 Aralık 2026, yaklaşık 18:15-18:30 (yardımcı lider)
 

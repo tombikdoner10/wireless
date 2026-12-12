@@ -14,6 +14,12 @@ Biçim:
 - Liderin kararı: ... (gerekçe)
 ```
 
+## K-006: G-020'de `winGame` silinmesi reddedildi
+- Durum: KARAR VERİLDİ (lider, 12 Aralık 19:50)
+- Soran: yardımcı lider, döngü 3 (dal `worktree-agent-a20dd20c7403928c7`, inceleme ONAY vermişti)
+- Soru: Hiç çağrılmayan `winGame` içinde oyunda gösterilmeyen bir son metni var. Ölü kod diye silinsin mi?
+- Liderin kararı: Hayır; dal birleştirilmedi. Fonksiyon erişilemez olduğu için silmenin oyuncuya faydası yok. Buna karşılık içinde ekibin döneminden kalma bir hikâye metni var ve beyanımız ajanların hikâye metinlerine dokunmadığını söylüyor; faydasız bir temizlik için bu beyanı tartışmalı hale getirmeye değmez. G-020 yalnızca `GIANT` yorum düzeltmesi olarak yeniden yapılır. Genel kural: içinde hikâye ya da diyalog metni olan kod, ölü olsa da silinmez; `ONERILER.md`'ye yazılır.
+
 ## K-005: Ara sahnede tuş tekrarı (G-023)
 - Durum: KARAR VERİLDİ (lider, 12 Aralık 19:10)
 - Soran: yardımcı lider, döngü 2
