@@ -69,6 +69,10 @@ export function oyunuYukle({ dosya = path.join(KOK, 'index.html'), tohum = null,
   const html = fs.readFileSync(dosya, 'utf8');
   const { kod, satir } = betigiAyikla(html);
   const hatalar = [], uyarilar = [], ogeler = {}, dinleyiciler = {};
+  // oyunun gördüğü performance.now duvar saati değil adım saatidir (ms); her adim 1000/60 ms ilerletir.
+  // Böylece lim() gibi saate bakan kod koşudan koşuya aynı davranır, aynı tohum aynı sonucu verir.
+  // 1000'den başlar: tarayıcıda oynanış sırasında saat 0 olmaz (lim'de lastS[n]=0 "yok" sayılır).
+  const saat = { ms: 1000 };
   const sahte = ses ? sahteSesKur((tur, m) => hatalar.push(`ses ${tur}: ${m}`)) : null;
   const sb = {
     console: { log() {}, info() {}, debug() {}, warn: (...a) => uyarilar.push(a.map(String).join(' ')),
@@ -81,7 +85,7 @@ export function oyunuYukle({ dosya = path.join(KOK, 'index.html'), tohum = null,
     addEventListener: (t, f) => { (dinleyiciler[t] ||= []).push(f); }, removeEventListener() {},
     requestAnimationFrame: () => 0, cancelAnimationFrame() {},
     setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {},
-    performance: { now: () => performance.now() },
+    performance: { now: () => saat.ms },
     ResizeObserver: class { observe() {} disconnect() {} },
     Audio: class { play() { return Promise.resolve(); } pause() {} },
     devicePixelRatio: 1, location: { protocol: 'file:', search: '', hash: '', href: 'file:///index.html' },
@@ -95,6 +99,7 @@ export function oyunuYukle({ dosya = path.join(KOK, 'index.html'), tohum = null,
   }
   new vm.Script(kancaEkle(kod), { filename: 'index.html', lineOffset: satir }).runInContext(sb);
   const W = sb.__W;
+  W.__saat = saat;
   if (sahte) sesBagla(W, sahte, muzik);
   return { W, hatalar, uyarilar, dinleyiciler, sb, ses: sahte && W.__ses };
 }
@@ -114,9 +119,11 @@ function sesBagla(W, sahte, muzik) {
 
 // Ana döngünün yaptığı gibi bir adım at: adımdan sonra "pressed" temizlenir.
 // Ses açıksa ana döngüdeki (frame) gibi önce musTick çalışır ve AudioContext saati 1/60 sn ilerler.
+// Oyunun performance.now saati de her adımda 1/60 sn ilerler.
 export function adim(W, n = 1) {
   const ses = W.__ses;
   for (let i = 0; i < n; i++) {
+    W.__saat.ms += 1000 / 60;
     if (ses) { ses.ilerle(1 / 60); W.musTick(1 / 60); }
     W.step(1 / 60);
     if (!W.S.keepKeys) for (const k in W.pressed) delete W.pressed[k];
