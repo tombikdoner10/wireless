@@ -14,6 +14,13 @@ Biçim:
 - Liderin kararı: ... (gerekçe)
 ```
 
+## K-010: G-027 iki davranış farkıyla birleştirildi
+- Durum: KARAR VERİLDİ (lider, 12 Aralık)
+- Soran: yardımcı lider, döngü 5
+- Soru: K-007 "açık alanda yörünge birebir aynı" diyordu. Dalda iki fark kaldı: (1) Liam yerdeyken topacın alt yayında Lora zemine girmiyor, o karelerde Liam'a en çok 16-18 px yaklaşıyor; (2) duvara bitişikken fırlatmada Lora başın üstünden değil gövde hizasından çıkıyor, 48 px basamağın üstüne artık rastlantıyla çıkmıyor.
+- Karar: İkisi de kabul; birleştirildi (`kararli-10`). Zemin de katı karodur; eski davranış zemine gömülmeydi. Boş havada fark 0. İkinci fark bir gömülme rastlantısının kalkması. Hiçbir sayı değişmedi; topaç hasarı aynı ölçüldü. K-007'deki koşulu fazla katı yazmışım: doğrusu "katı karoya değmeyen yörünge aynı kalır" olmalıydı.
+- Ekibe not: topacın yerdeki görünüşünü ekranda kimse gözle görmedi; oynarken bakın.
+
 ## K-009: Ekip üç yeni mekaniği onayladı
 - Durum: KARAR VERİLDİ (kullanıcı/ekip, 12 Aralık yaklaşık 21:30)
 - Bağlam: Jüri oyuna baktı; oyunun lineer olduğunu ve Lora ile de bir şeyler yapılabileceğini söyledi (örnek: kollarıyla sallanma). Kullanıcı liderden fikir istedi; lider beş seçenek sundu ve 1 + 2'yi önerdi, 4'ü (Lora'yı yönetmek) süre ve risk nedeniyle önermedi.

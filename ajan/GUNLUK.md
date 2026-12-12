@@ -19,11 +19,23 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 
 ## Sistem durumu
 
-- Son kararlı etiket: `kararli-8`. `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), ölen alfanın kükremesi (G-025), can çubuğu öfke işareti (G-030), yorum ve meta metni (G-005, G-020). Denge ve içerik aynı.
+- Son kararlı etiket: `kararli-10` (aynı commit: `yedek-mekaniksiz`, yeni mekaniklerden önceki son sürüm). Ek olarak son seçim odağı (G-031) ve Lora'nın katı karoya yerleştirilmemesi (G-027). `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), ölen alfanın kükremesi (G-025), can çubuğu öfke işareti (G-030), yorum ve meta metni (G-005, G-020). Denge ve içerik aynı.
 - Kalp atışı: lider oturumunda yaklaşık 20 dakikada bir çalışan oturum içi zamanlayıcı. Uygulama kapanırsa ya da lider oturumu sonlanırsa kaybolur; o durumda kullanıcı lider oturumuna "devam" yazmalı.
-- Döngü sayısı: 4
+- Döngü sayısı: 5
 
 ## Kayıtlar
+
+### Döngü 5: 12 Aralık 2026 (yardımcı lider)
+
+**Döngü içinde `main`'e giren:** G-031 (son seçim ekranında odak son düğmesine verilmiyor, K-008). Yardımcı lider dalı worktree'den derlenen `test.html` ile tarayıcıda gerçek tuşlarla denetledi: ilk açılışta ve bir son izlenip dönüldüğünde odak tuvalde, fazladan Enter son seçmiyor (ara sahnenin son karesi de gerçek Enter ile geçildi); 1 ve 2 tuşları, fareyle tıklama çalışıyor; Tab odağı ilk son düğmesine taşıyor. Konsol hatası yok.
+
+**Birleştirmeye hazır (İNCELEMEDE):** G-027 (K-007), dal `worktree-agent-aea6e7f0d9b99745f`, commitler `0de2f8a` (kod ve kalıcı Lora kapısı) ve `565e8f5` (kapıya açık hava yörünge iddiası). Kapılar geçti (yaklaşık 30 sn); yeni Lora kapısı eski kodda 22/23 senaryoda kalıyor, yenisinde geçiyor; açık hava iddiası bilerek bozulmuş bir kopyada kalıyor. Bağımsız inceleme ONAY, bir koşulla (aşağıda). İkinci bağımsız denetim (oyun testçisi, önce/sonra): gömülme, kapı dışına geçme ve harita dışı gömülme her yerde 0'a indi; gerçek boss dövüşünde, ölüm ve `restart` sonrasında sorun yok; topaç hasarı aynı; yeni hata, NaN ya da `console.error` yok.
+
+**Lider kararı gereken iki davranış farkı (G-027):**
+- Liam zeminde dururken topaç: eski kodda yörüngenin alt yayı zemine 12 px giriyordu; yenisinde Lora zemine girmiyor, ama yürüyüş çapraz olduğu için o karelerde Liam'a doğru da yaklaşıyor (her turda yaklaşık 7 kare, en çok 16-18 px). Tamamen boş havada fark 0 px. K-007'deki "açık alanda yörünge birebir aynı" koşulu, Liam yerdeyken bu yüzden harfiyen sağlanmıyor.
+- Liam duvara ya da kapıya bitişikken fırlatma: Lora artık hedefe (başın üstü) değil Liam'ın ortası hizasında kalıyor. 48 px'lik bir basamağın dibinde, duvara 0-6 px kala topaç fırlatmada eski kod Lora'yı basamağın üstüne çıkarıyordu (büyük olasılıkla Lora'nın duvara 2 px gömülü başlamasından); yenisinde Lora duvarın dibinde kalıyor.
+
+**Sınırlar:** G-027'nin zemindeki yörünge farkı ekranda gözle görülmedi. Kare süresi Node'da gürültü düzeyinde aynı; tarayıcıda ölçülmedi.
 
 ### Döngü 4: 12 Aralık 2026 (yardımcı lider)
 
