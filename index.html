@@ -19,6 +19,7 @@ body{display:flex;align-items:center;justify-content:center;width:100vw;height:1
 .box h2{font:300 clamp(42px,8vw,92px)/1 'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 10px;color:#eceae6;letter-spacing:.12em;text-shadow:0 2px 24px rgba(0,0,0,.6)}
 #title{background:radial-gradient(ellipse 55% 45% at 50% 48%,rgba(0,0,0,.55),rgba(0,0,0,0) 70%)}
 .tbox{max-width:none}
+.tbox .tsub{margin:-16px 0 32px;color:#cdbfbb;letter-spacing:.22em;padding-left:.22em;font-size:clamp(12px,1.5vw,17px);text-shadow:0 0 12px rgba(0,0,0,.9)}
 .tbox h2{font-size:clamp(48px,9vw,120px);font-weight:200;letter-spacing:.42em;margin-bottom:34px;padding-left:.42em;color:#e8e6e2;text-shadow:0 0 40px rgba(0,0,0,.8);animation:tflick 7s infinite}
 .tbox button{font-size:18px;padding:12px 56px}
 @keyframes tflick{0%,91%,93%,96%,100%{opacity:1}92%,95%{opacity:.35}}
@@ -53,6 +54,7 @@ button:hover{background:rgba(232,230,226,.12);border-color:#e8e6e2}button:active
 <canvas id="c" tabindex="0" width="960" height="540"></canvas>
 <div class="ov on" id="title"><div class="box tbox">
 <h2>WIRELESS</h2>
+<p class="tsub">Bir kablo seni hayatta tutuyor.</p>
 <button id="startBtn">Uyan</button>
 </div></div>
 <div class="ov" id="upg"><div class="box wide">
