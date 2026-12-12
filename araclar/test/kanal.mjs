@@ -449,23 +449,38 @@ senaryo('düşman ızgaradan ve kapıdan geçmez; W mermisi ızgarada söner (bi
   return { hatalar: [...y.hatalar, ...y2.hatalar], sorun: [...o, ...gomSonuc()] };
 });
 
-// ---------- denge ölçümü (bilgi) ----------
-senaryo('denge ölçümü (bilgi): vanaya varış süresi, Liam\'ın enerjisi ve aldığı vuruş', () => {
+// ---------- denge ölçümü (bilgi; K-018) ----------
+// Liam odanın başından Lora sırtta yürür (enerji yürüyüşün başında verilir), ağızda S; Lora'nın canı yarı.
+// Sonuç vanaya varıştaki durum. Kalma koşulu: 70 enerji + durmadan sürünmede ölüm yok ve düşman Liam'a ulaşır (gerilim).
+senaryo('denge ölçümü (bilgi): giriş enerjisi 30/50/70 × durmadan / %50 yavaş / 2 sn duraksama; 70 + durmadan: düşman Liam\'a ulaşır', () => {
   const o = [];
-  for (const [ad, kip] of [['durmadan', n => true], ['%50 yavaş', n => n % 2 === 0], ['2 sn duraksama', n => !(n >= 60 && n < 180)]]) {
-    const satir = [];
+  for (const en0 of [30, 50, 70]) for (const [ad, kip] of [['durmadan', n => true], ['%50 yavaş', n => n % 2 === 0], ['2 sn duraksama', n => !(n >= 60 && n < 180)]]) {
+    const satir = []; let olum = 0;
     for (const t of [1, 2, 3]) {
-      const y = yeni(t), W = moda(y), P = W.P; P.en = 70; P.inv = 0;
-      let vur = 0, h0 = 0, n = 0;
-      for (; n < 30 * 60 && W.S.lc && W.S.mode === 'play'; n++) { W.keys.ArrowRight = kip(n); ad1(W); if (P.hurtT > h0 + .1) vur++; h0 = P.hurtT; }
+      const y = yeni(t), W = y.W, m = y.m, P = W.P, K = W.Kr;
+      yerlestir(W, y.x0 + 16, -6); W.pressed.KeyS = true; adimK(W);
+      if (!P.carry) { o.push(`kurulum: sırta alınamadı (tohum ${t})`); continue; }
+      P.en = en0; K.hp = K.maxHp / 2;
+      bekle(W, () => cen(P).x >= m.mx - 16, 600, () => { W.keys.ArrowRight = true; }); tusBirak(W); bekle(W, () => Math.abs(P.vx) < 1, 30);
+      const enG = P.en; W.pressed.KeyS = true; adimK(W);
+      if (!W.S.lc) { o.push(`kurulum: mod açılmadı (tohum ${t})`); continue; }
+      let vur = 0, h0 = 0, n = 0, yak = 1e9;
+      for (; n < 30 * 60 && W.S.lc && W.S.mode === 'play'; n++) {
+        W.keys.ArrowRight = kip(n); ad1(W); if (P.hurtT > h0 + .1) vur++; h0 = P.hurtT;
+        for (const e of W.E) if (e.alive && e.m3) yak = Math.min(yak, Math.abs(cen(e).x - cen(P).x));
+      }
       W.keys.ArrowRight = false;
-      const yakin = W.E.filter(e => e.alive && e.m3).map(e => Math.round(Math.abs(cen(e).x - cen(P).x)));
-      satir.push(`t${t} ${W.S.mode === 'dead' ? 'ÖLDÜ' : (n / 60).toFixed(2) + ' sn'}, enerji 70→${P.en.toFixed(0)}, ${vur} vuruş, düşman uzaklığı ${yakin.join('/')} px`);
-      if (W.S.mode === 'dead' && ad === 'durmadan') o.push(`durmadan sürünen oyuncuda Liam öldü (tohum ${t})`);
+      const ol = W.S.mode === 'dead'; if (ol) olum++;
+      satir.push(`t${t} ${ol ? 'ÖLDÜ' : P.en.toFixed(0)}`);
+      if (en0 === 70 && ad === 'durmadan') {
+        if (ol) o.push(`70 enerji, durmadan: Liam öldü (tohum ${t})`);
+        if (!(yak <= 24)) o.push(`70 enerji, durmadan: düşman Liam'a ulaşmadı (en yakın ${yak.toFixed(0)} px, tohum ${t})`);
+      }
+      if (t === 1 && en0 === 70 && ad === 'durmadan') bilgi.push(`denge ayrıntı, 70 + durmadan, t1: ağızda enerji ${enG.toFixed(0)}, vanaya ${(n / 60).toFixed(2)} sn, ${vur} vuruş, düşmanın Liam'a en yakın orta-orta uzaklığı ${yak.toFixed(0)} px`);
       if (gomulme.length) o.push(...gomSonuc());
       if (y.hatalar.length) o.push(`console.error ${y.hatalar[0].split('\n')[0]}`);
     }
-    bilgi.push(`denge, ${ad}: ${satir.join('; ')}`);
+    bilgi.push(`denge, giriş ${en0}, ${ad}: ölüm ${olum}/3; vanada kalan enerji ${satir.join(', ')}`);
   }
   return { hatalar: [], sorun: o };
 });
