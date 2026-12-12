@@ -997,7 +997,7 @@ const HK={r:24,hy:17,cd:.5,max:.6};
 function hookPut(x,y){const x0=Kr.x,y0=Kr.y;for(let i=1;i<=10;i++){const t=i/10,nx=x0+(x-x0)*t,ny=y0+(y-y0)*t;if(solBox(nx,ny,Kr.w,Kr.h))break;Kr.x=nx;Kr.y=ny}}
 function hookTry(){const c=cen(Kr);for(const hk of L.hooks){if(hk.cd>0||Math.hypot(c.x-hk.x,c.y-(hk.y+HK.hy+Kr.h/2))>=HK.r)continue;Kr.thrown=null;hookPut(hk.x-Kr.w/2,hk.y+HK.hy);Kr.vx=Kr.vy=0;Kr.yank=0;Kr.anchor=hk;sfx.grab();sparks(hk.x,hk.y,8,'#ffd27a',90);return true}return false}
 function hookRel(){const hk=Kr.anchor;if(!hk)return;Kr.anchor=null;hk.cd=HK.cd;Kr.vx=Kr.vy=0;if(P.hpull)hookEnd()}
-function hookPull(){P.hpull={t:0,sp:140};P.atk=null;sfx.reel();S.shake=Math.max(S.shake,3);sparks(P.x+P.w/2,P.y+P.h/2,8,'#ffd27a',120)}
+function hookPull(){P.hpull={t:0,sp:140};P.jumpBuf=0;P.atk=null;sfx.reel();S.shake=Math.max(S.shake,3);sparks(P.x+P.w/2,P.y+P.h/2,8,'#ffd27a',120)}
 function updHookPull(h){const p=P,u=p.hpull,k=Kr;u.t+=h;u.sp=Math.min(470*p.pullSp,u.sp+1500*h*p.pullSp);const dx=k.x+k.w/2-p.x-p.w/2,dy=k.y+k.h/2-p.y-p.h/2,d=Math.hypot(dx,dy)||1;p.face=Math.sign(dx)||p.face;p.vx=dx/d*u.sp;p.vy=dy/d*u.sp;if(Math.random()<.5)ghosts.push({x:p.x,y:p.y,f:p.face,t:0,pose:playerPose(p)});if(d<14||u.t>HK.max)hookEnd()}
 function hookEnd(){P.hpull=null;P.airJumps=0;P.coyote=0;P.cd[4]=P.cdMax[4]=P.pullCd}
 function pullHit(e){
