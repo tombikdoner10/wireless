@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wireless</title>
-<meta name="claude:search" content="Wireless, zombilerin istila ettiği bir gelecekte geçen atmosferik, sisli iki boyutlu aksiyon platform oyunu. İnsansı bir android, kabloyla bağlı olduğu felçli android Lora'yı arkasında sürükler; Boşluk'a basınca Lora'yı kendine çekip aradaki zombileri parçalar. Kan Lora'da enerjiye dönüşüp kablodan oyuncuya akar. Q ile dört vuruşluk dövüş kombosu, W E R bekleme süreli yetenekler, adacıklı parkurlar, arena kapıları, elit zombiler, geliştirmeler ve boss savaşı. Dead Cells benzeri zorlu roguelite.">
+<meta name="claude:search" content="Wireless, zombilerin istila ettiği bir gelecekte geçen atmosferik, sisli iki boyutlu aksiyon platform oyunu. İnsansı bir android, kabloyla bağlı olduğu felçli android Lora'yı arkasında sürükler; Boşluk'a basınca Lora'yı kendine çekip aradaki zombileri parçalar. Kan Lora'da enerjiye dönüşüp kablodan oyuncuya akar. Q ile dört vuruşluk dövüş kombosu, W E R A bekleme süreli yetenekler, adacıklı parkurlar, arena kapıları, elit zombiler, geliştirmeler ve boss savaşı. Beş bölümlük, kontrol noktalı zorlu aksiyon platform.">
 <style>
 :root{color-scheme:dark;--bg:#0b0709;--ink:#f0e6e2;--mut:#a59390;--blood:#d8263c;--cyan:#5ff6ff;--line:#3a2226}
 *{box-sizing:border-box;min-width:0}
@@ -286,9 +286,9 @@ const BIOMES=[
 ];
 /* ---------- denge ----------
  Tek kural seti: her düşmanın temel canı (hp) ve temel hasarı (dmg) ZT'de.
- Bölüm ilerledikçe: can  x(1 + 0.18*(bölüm-1))  -> 5. bölümde x1.72
+ Bölüm ilerledikçe: can  x(1 + 0.11*(bölüm-1))  -> 5. bölümde x1.44
                     hasar x(1 + 0.10*(bölüm-1))  -> 5. bölümde x1.40
- Elit: can x2.2, hasar x1.25.  Alfa boss: GIANT tablosu (can sabit, hasar = tür hasarı x bölüm x alfa çarpanı).
+ Elit: can x1.6, hasar x1.25.  Alfa boss: GIANT tablosu (can sabit, hasar = tür hasarı x bölüm x alfa çarpanı).
  Kuluçka (son boss) hasarı ölçeklenmez; saldırıları dmg tabanının katlarıdır ve oyundaki en sert vuruşlardır.
  Liam: 100 enerji = can. Darbe enerjiyi doğrudan düşürür. Verilen gerçek hasar enerji kazandırır. */
 const BAL={hp:st=>1+.11*(st-1),dm:st=>1+.1*(st-1),elHp:1.6,elDm:1.25,drain:st=>3.4+.55*st,gain:d=>Math.min(8,1.5+d*.16), // uzak (W) vuruşlar yarısını kazandırır: kan Lora'ya ulaşmaz
