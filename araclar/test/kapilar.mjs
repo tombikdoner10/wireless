@@ -1,0 +1,14 @@
+// Üç otomatik kapıyı sırayla koşar; biri kalırsa çıkış kodu 1 olur.
+// Çalıştırma: node araclar/test/kapilar.mjs
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const d = path.dirname(fileURLToPath(import.meta.url));
+let kaldi = 0;
+for (const [ad, args] of [['sozdizimi.mjs', []], ['duman.mjs', []], ['denge.mjs', []]]) {
+  const r = spawnSync(process.execPath, [path.join(d, ad), ...args], { stdio: 'inherit' });
+  if (r.status !== 0) kaldi++;
+}
+console.log(kaldi ? `SONUÇ: ${kaldi} kapı KALDI` : 'SONUÇ: bütün kapılar GEÇTİ');
+process.exit(kaldi ? 1 : 0);
