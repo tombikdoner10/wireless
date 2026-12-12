@@ -14,6 +14,12 @@ Biçim:
 - Liderin kararı: ... (gerekçe)
 ```
 
+## K-005: Ara sahnede tuş tekrarı (G-023)
+- Durum: KARAR VERİLDİ (lider, 12 Aralık 19:10)
+- Soran: yardımcı lider, döngü 2
+- Soru: Enter/Space/Q basılı tutulunca ara sahne satırları hızla geçiyor. İstenen davranış mı, hata mı?
+- Liderin kararı: Hata sayılır, düzeltilir. Tuşa basılı tutmak hikâyeyi atlamamalı; atlamak için ayrı bir tuş (Esc) zaten var ve G-017 ile o da tekrara karşı korundu. Düzeltme yalnızca tekrar olaylarını (`e.repeat`) süzer; tek tek basışların davranışı, tuş ataması ve süreler değişmez. Gerekçe: jüri hikâyeyi ilk dakikada görecek, yanlışlıkla atlanması tema ve anlatım puanına zarar verir.
+
 ## K-002: Denge sayılarını ajanlar değiştirmez
 - Durum: KARAR VERİLDİ (kullanıcı, 12 Aralık)
 - Soru: Kural kitapçığı "AI, oyunun sanat diline ve eğlence konseptinde baskın olmamalı" diyor. Denge ayarı bu alana giriyor mu?
