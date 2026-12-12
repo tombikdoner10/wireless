@@ -975,7 +975,7 @@ if(c==='Minus'||c==='NumpadSubtract')musVol(-.1);if(c==='Equal'||c==='NumpadAdd'
 if(S.mode==='cine'){if(c==='Escape')endCine();else if(c==='Enter'||c==='NumpadEnter'||c==='Space'||c==='KeyQ'){e.preventDefault();advCine(false)}}
 else if(S.mode==='choice'){if(c==='Digit1'||c==='Numpad1')pickEnd('A');else if(c==='Digit2'||c==='Numpad2')pickEnd('B')}
 else if(S.mode==='title'&&(c==='Enter'||c==='NumpadEnter')){e.preventDefault();start()}
-else if((S.mode==='dead'||S.mode==='won')&&(c==='Enter'||c==='NumpadEnter')&&$('#dead').classList.contains('on')){restart()}
+else if((S.mode==='dead'||S.mode==='won')&&(c==='Enter'||c==='NumpadEnter')&&$('#dead').classList.contains('on')){e.preventDefault();restart()}
 else if(S.mode==='pickup'&&S.pk&&S.pk.applied&&S.pk.t>2.8&&(c==='Enter'||c==='Space'||c==='KeyQ')){S.pk.t=5.6}
 else if(S.mode==='upgrade'){const m={Digit1:0,Digit2:1,Digit3:2,Numpad1:0,Numpad2:1,Numpad3:2}[c];if(m!==undefined&&S.offer[m])chooseUp(m)}
 else if((S.mode==='play'||S.paused)&&(c==='Escape'||c==='KeyP')){S.paused=!S.paused}
@@ -1698,7 +1698,7 @@ function start(){if(!document.fullscreenElement)goFull();audioInit();if(AC&&AC.s
 if(START_STAGE>1){for(let st=1;st<START_STAGE;st++){RELIC[st].ap();P.unl[RELIC[st].sk]=1}S.stage=START_STAGE;safeLoad();saveCk();S.mode='boot';S.bootT=0;cv.focus();return}
 playCine('intro',()=>playCine('tut',()=>{S.mode='boot';S.bootT=0}));cv.focus()}
 function inBossFight(){const a=L&&L.bossA;return !!(a&&a.started&&!a.dead&&S.bck&&S.bck.stage===S.stage)}
-function restart(){$('#dead').classList.remove('on');
+function restart(){if(S.mode!=='dead'&&S.mode!=='won')return;$('#dead').classList.remove('on');
 if(S.mode==='dead'&&inBossFight()){const a=L.bossA;P=JSON.parse(S.bck.P);Kr=JSON.parse(S.bck.K);P.dashT=0;P.dashHit=new Set();P.atk=null;P.harvT=0;P.harv=null;P.spinT=0;P.pull=null;P.carry=false;Kr.carried=false;Kr.inv=1;fx=[];pulses=[];S.hitstop=0;S.slow=0;P.en=Math.max(P.en,85);P.inv=1.2;Kr.hp=Kr.maxHp;Kr.pull=Kr.thrown=Kr.spin=null;E.length=0;proj.length=0;orbs.length=0;S.boss=null;setGate(a.gx0,false,a.g0);setGate(a.gx1,false,a.g1);a.started=false;S.mode='play';sayNow(pick(['Tekrar! Bu sefer onu deşeceğiz.','Kalk Liam. Kanı hâlâ orada, bizi bekliyor.','Bir daha. Zayıf noktasını gördüm.']));cv.focus();$('#againBtn').textContent='Bölümden devam et';return}
 $('#againBtn').textContent='Bölümden devam et';
 if(S.mode==='dead'&&S.ck){P=JSON.parse(S.ck.P);Kr=JSON.parse(S.ck.K);P.en=Math.max(P.en,70);Kr.hp=Kr.maxHp;S.stage=S.ck.stage;S.win=false;S.relic=null;S.pk=null;loadStage();S.mode='play';S.cardT=3.6;sayNow('Tekrar bağlandık. Bu sefer dikkatli ol.');cv.focus();return}
