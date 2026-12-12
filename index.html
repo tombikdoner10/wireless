@@ -969,6 +969,7 @@ S.hitstop=Math.max(S.hitstop,.06);S.shake=Math.max(S.shake,6);kick(dir,0,3);impa
 
 /* ---------- update ---------- */
 function onKey(c,e){
+if(e&&e.repeat&&(c==='Escape'||c==='KeyP'||c==='KeyM'))return;
 if(c==='KeyM'){muted=!muted}
 if(c==='Minus'||c==='NumpadSubtract')musVol(-.1);if(c==='Equal'||c==='NumpadAdd')musVol(.1);
 if(S.mode==='cine'){if(c==='Escape')endCine();else if(c==='Enter'||c==='NumpadEnter'||c==='Space'||c==='KeyQ'){e.preventDefault();advCine(false)}}
