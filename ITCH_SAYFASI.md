@@ -50,8 +50,10 @@ Sonunda tek bir soru kalacak: seni hayatta tutan bağı koparacak mısın, yoksa
 | Boşluk | Lora'yı kendine çek |
 | S | Yanındaki Lora'yı sırtına al / fırlat |
 | W · E · R · A | Bölüm sonlarında açılan yetenekler |
-| Enter | Ara sahnede ilerle |
-| Esc / P | Duraklat |
+| Enter / Boşluk / Q | Ara sahnede ilerle |
+| Enter | Ölüm ekranında yeniden başla |
+| 1 · 2 · 3 | Yükseltme kartını seç (son seçimde 1 · 2) |
+| Esc / P | Duraklat; ara sahnede Esc ara sahneyi atlar |
 | M | Ses |
 | - / + | Müzik seviyesi |
 | F | Tam ekran |
@@ -64,4 +66,4 @@ action, platformer, atmospheric, story-rich, zombies, robots, multiple-endings, 
 
 - **Ekip:** Egemen Ayvaz, Deniz Demir, Ahmet Ata Tuncer
 - **Müzik:** Ahmet Ata Tuncer
-- Oyunun fikri, mekaniklerin fikirleri, hikâye ve diyalog seçimleri, müzikler ve sesler ekibe aittir. Kod, ekibin tarifleri doğrultusunda **Claude (yapay zekâ)** ile yazıldı. Ayrıntılı beyan GitHub deposundaki `AI_KULLANIM_BEYANI.md` dosyasında.
+- Oyunun fikri, mekaniklerin fikirleri, hikâye ve diyalog seçimleri, müzikler ve sesler ekibe aittir. Kod, ekibin tarifleri doğrultusunda **Claude (yapay zekâ)** ile yazıldı. Ayrıntılı beyan jam teslim formundaki yapay zekâ kullanım bölümünde ve projenin `AI_KULLANIM_BEYANI.md` dosyasında verildi; bu dosya itch.io'ya yüklenen pakette (`index.html` ve `muzik/`) yer almaz.

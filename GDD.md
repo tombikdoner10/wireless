@@ -229,4 +229,4 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 
 ## 9. Kontroller
 
-← → yürü · ↑ zıpla · ↓ in · Q dövüş · Boşluk çek · S sırta al / fırlat · W E R A yetenekler · Enter ilerle · Esc / P duraklat · M ses · - / + müzik seviyesi · F tam ekran
+← → yürü · ↑ zıpla · ↓ in · Q dövüş · Boşluk çek · S sırta al / fırlat · W E R A yetenekler · Enter ilerle (ara sahnede Boşluk / Q de) · 1 / 2 / 3 yükseltme ve son seçimi · Esc / P duraklat (ara sahnede Esc atlar) · M ses · - / + müzik seviyesi · F tam ekran
