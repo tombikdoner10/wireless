@@ -14,6 +14,19 @@ Biçim:
 - Liderin kararı: ... (gerekçe)
 ```
 
+## K-008: Son seçim ekranında tek Enter A sonunu seçiyor (G-031)
+- Durum: KARAR VERİLDİ (lider, 12 Aralık 20:35)
+- Soran: yardımcı lider, döngü 4 (tarayıcıda doğrulandı)
+- Seçenekler: (a) yükseltme ekranındaki gibi 700 ms koruma, (b) seçim ekranı açılırken odak hiçbir son düğmesine verilmesin.
+- Yardımcı liderin önerisi: (a).
+- Liderin kararı: (b). Ara sahneyi Enter'la geçen oyuncu 700 ms'den sonra da bir kez daha basabilir; koruma süresi sorunu küçültür, kaldırmaz. Bu ekran oyunun temayla bağlanan tek kararı; yanlışlıkla verilmemeli. Odak düğmeye verilmezse Enter hiçbir şey seçmez; 1 / 2 tuşları, fare ve Tab ile klavye erişimi olduğu gibi kalır. Tuş ataması, metin ve seçeneklerin kendisi değişmez.
+
+## K-007: Lora'nın kapıdan geçmesi ve duvara gömülmesi (G-027)
+- Durum: KARAR VERİLDİ (lider, 12 Aralık 20:35)
+- Soran: yardımcı lider, döngü 4 (T4 araştırması; yardımcı lider yeniden üretti)
+- Soru: T4'ün A önerisi (`loraYerles`: Lora, Liam'ın ortasından hedefe yürütülür, katı karoda durur; üç çağrı noktası) uygulansın mı?
+- Liderin kararı: Evet, tek başına bir görev olarak. Hata düzeltmesidir: Lora'nın kapalı kapının dışına geçmesi arena kuralını bozuyor ve çekişi işlevsiz bırakıyor. Hasar, süre, menzil gibi hiçbir sayı değişmez; değişen tek davranış, duvar ve kapı yanında Lora'nın katı karonun içine girmemesidir. Koşullar: açık alanda yörüngenin birebir aynı kaldığı betikle gösterilmeli; T4'ün gömülme ve dışarı geçme betikleri kalıcı kapıya eklenmeli; inceleme özellikle boss dövüşü, taşıma ve kontrol noktası dönüşüne bakmalı. Kapılardan biri kalırsa ya da inceleme şüphe bırakırsa birleştirilmez; hata bilinen sorun olarak belgelenir.
+
 ## K-006: G-020'de `winGame` silinmesi reddedildi
 - Durum: KARAR VERİLDİ (lider, 12 Aralık 19:50)
 - Soran: yardımcı lider, döngü 3 (dal `worktree-agent-a20dd20c7403928c7`, inceleme ONAY vermişti)

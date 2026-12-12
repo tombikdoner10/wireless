@@ -17,11 +17,27 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 
 ## Sistem durumu
 
-- Son kararlı etiket: `kararli-6`. `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), yorum ve meta metni (G-005). Denge ve içerik aynı.
+- Son kararlı etiket: `kararli-8`. `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), ölen alfanın kükremesi (G-025), can çubuğu öfke işareti (G-030), yorum ve meta metni (G-005, G-020). Denge ve içerik aynı.
 - Kalp atışı: lider oturumunda yaklaşık 20 dakikada bir çalışan oturum içi zamanlayıcı. Uygulama kapanırsa ya da lider oturumu sonlanırsa kaybolur; o durumda kullanıcı lider oturumuna "devam" yazmalı.
-- Döngü sayısı: 3
+- Döngü sayısı: 4
 
 ## Kayıtlar
+
+### Döngü 4: 12 Aralık 2026 (yardımcı lider)
+
+Kota için küçük tutuldu. İnceleme görevlerinin bir kısmı daha ucuz modelle koşuldu (G-020, G-029, G-030 incelemeleri).
+
+**Döngü içinde `main`'e girenler (`kararli-7`):** G-025 (alfayı öldüren vuruşta artık kükreme yok; koşula `e.hp>0` eklendi, eşik ve süreler aynı), G-020 (yalnızca `GIANT` yorumu; `winGame` K-006 gereği yerinde), G-029 (testlerde `performance.now` adım saatine bağlı; aynı tohumla iki koşu aynı çıktıyı veriyor, yardımcı lider md5 ile doğruladı).
+
+**Birleştirmeye hazır (İNCELEMEDE):** G-030 kod dalı (`d81289a`, can çubuğunda %50 işareti yalnızca öfkelenen iki alfada) ve onun GDD cümlesi (`f57dc5f`). İkisi birlikte birleştirilmeli; birlikte `main`'e çakışmasız giriyor.
+
+**Tarayıcı turu (yardımcı lider):** Son seçim ekranı, iki son ve "Yeniden oyna"; yükseltme kartları. Konsol hatası yok. Paneller doğru açılıp kapanıyor; "Yeniden oyna" 1. bölüme dönüyor, açık panel kalmıyor, sayaçlar sıfırlanıyor (yalnızca "izlendi" işaretleri korunuyor). Yükseltme kartına çift tıklama tek seçim yapıyor. Bulgu: son seçim ekranında odak "Bağı kopar" düğmesinde; tek bir Enter A sonunu seçiyor (G-031). Not: oturum penceresi açık olmadığından tarayıcı bölmesi gizliydi; oyun döngüsü çalışmadı, oyun `step`/`draw` elle çağrılarak ilerletildi. Tuşlar ve tıklamalar gerçek tarayıcı olaylarıydı.
+
+**Test bulguları:**
+- T4 (G-027 tasarımı): topaç Lora'yı kapıya yaslıyken arenanın dışına geçiriyor (yardımcı lider yeniden üretti), kapıya doğru topaç fırlatmada kalıcı gömülme, seviye kenarında harita dışına gömülme. Önerilen 6 satırlık düzeltme kopyada denendi; ayrıntı G-027'de.
+- T5 (arayüz ve akış, koddan): doğrulanmış hata yok. Son seçim ekranındaki Enter şüphesi tarayıcıda doğrulandı (G-031). Şüphe: Firefox'ta Space'in odaktaki düğmeyi tetiklemesi; tam ekranda Esc'in duraklatmayı açmaması. İkisi de denenmedi.
+
+**Sınırlar:** G-030'un işareti ekranda gözle görülmedi (sahte canvas). T4'ün önerisi gerçek kare süresinde ölçülmedi. Bu oturumdaki `date` saati liderin kayıtlarındaki saatlerden geride görünüyor; bu yüzden kayda saat yazılmadı.
 
 ### Döngü 3: 12 Aralık 2026, yaklaşık 18:25-18:45 (yardımcı lider)
 
