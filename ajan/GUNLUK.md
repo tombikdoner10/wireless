@@ -17,7 +17,7 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 
 ## Sistem durumu
 
-- Son kararlı etiket: `kararli-0` (oyun `v38-baslangic` ile aynı; yalnızca test takımı ve ajan dosyaları eklendi)
+- Son kararlı etiket: `kararli-1` (G-005 yorum/meta düzeltmesi, G-002 GDD düzeltmesi; oynanış `v38-baslangic` ile aynı)
 - Kalp atışı: lider oturumunda yaklaşık 20 dakikada bir çalışan oturum içi zamanlayıcı. Uygulama kapanırsa ya da lider oturumu sonlanırsa kaybolur; o durumda kullanıcı lider oturumuna "devam" yazmalı.
 - Döngü sayısı: 1
 
