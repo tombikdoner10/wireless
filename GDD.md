@@ -131,7 +131,7 @@ Her bölümde yeni bir tür eklenir.
 | 3 | Tükürücü | Mesafeyi korur, oyuncunun gideceği yere asit tükürür. |
 | 4 | Kalkanlı | Önden gelen vuruşu bloklar. Arkasına geçmek ya da kalkanını kırmak gerekir. |
 | 5 | Şişkin | Ölünce patlar. |
-| 5 | Çığlıkçı (nadir; yalnızca 5. bölümde, bazı yerleşimlerde) | Saldırmaz. Çığlık atar; çevresindeki (130 piksele kadar) zombileri 7 saniye öfkelendirir ve uyanıksa uyandırır. Önce onu öldürmek gerekir. |
+| 5 | Çığlıkçı (nadir; yalnızca 5. bölümde, bazı yerleşimlerde) | Saldırmaz. Çığlık atar; çevresindeki (130 piksele kadar) zombileri 7 saniye öfkelendirir, uyuyanları uyandırır. Önce onu öldürmek gerekir. |
 
 Çığlıkçı "her bölümde yeni bir tür" kuralına uymaz: yeni tür olarak değil, 5. bölümde bazı yerleşimlerde tek başına çıkar.
 
