@@ -27,7 +27,7 @@ Biçim:
 - Karar (ekip): 1 + 2 + 4 yapılacak. Tasarım seçimleri ekibin: yalnızca işaretli kancalar; Boşluk ile Lora'ya çekilme; üst yol güvenli/kansız, alt yol kanlı; Lora yönetilirken Liam savunmasız.
 - Liderin eklediği güvenlik kuralları: sıra M1 → M2 → M3; M3'e ancak M1 ve M2 13 Aralık 09:00'a kadar `main`'deyse başlanır; `yedek-mekaniksiz` etiketi geri dönüş noktasıdır; donma (13:30) geçerlidir.
 - Ayrıntı: `TASARIM_YENI_MEKANIK.md`. Anayasa ve alt ajan tanımları güncellendi. Beyan, her mekanik birleştiğinde güncellenecek.
-- Açık kalan: üç ipucu cümlesi geçici yer tutucudur; ekip onaylamalı ya da değiştirmeli.
+- Üç ipucu cümlesi: lider yer tutucu olarak yazdı; ekip 12 Aralık'ta "bu haliyle kalsın" dedi. Kapandı. Beyana doğrusu yazılır: cümleleri yapay zekâ yazdı, ekip onayladı.
 
 ## K-008: Son seçim ekranında tek Enter A sonunu seçiyor (G-031)
 - Durum: KARAR VERİLDİ (lider, 12 Aralık 20:35)

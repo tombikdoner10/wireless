@@ -66,11 +66,11 @@ Bu belge bağlayıcıdır. Ajanlar burada yazanı uygular, fazlasını değil. B
 
 **Sayılar:** Lora'nın sürünme hızı, düşmanların gelme gecikmesi ve sayısı. M1'deki kural geçerli: uygulayıcı seçer, raporlanır, ekip ayarlayabilir.
 
-## Metinler (ekip onayı bekliyor)
+## Metinler (ekip onayladı, 12 Aralık)
 
-Oyundaki her yazı ekibin kararıdır. Yeni mekaniklerin çalışması için en az şu üç ipucu cümlesi gerekir. Aşağıdakiler **geçici, işlevsel yer tutuculardır**; ekip değiştirene kadar kullanılır ve kullanıcıya hatırlatılır:
+Oyundaki her yazı ekibin kararıdır. Yeni mekaniklerin çalışması için en az şu üç ipucu cümlesi gerekir. Cümleleri lider yer tutucu olarak yazdı; **ekip 12 Aralık'ta bu haliyle kalmasını onayladı.** Aynen kullanılır:
 
-| Yer | Geçici metin |
+| Yer | Metin |
 |---|---|
 | M1 vitrin odası | "Kancayı görüyor musun? Beni ona fırlat (S), sonra Boşluk ile kendini bana çek." |
 | M2 çatal girişi | "Yukarısı sessiz ama kan yok. Aşağısı kalabalık." |
