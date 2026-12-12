@@ -95,14 +95,14 @@ Kombolar eğitim sayfalarında (sarı "KOMBO" satırları) ve duraklatma ekranı
 
 ## 5a. Denge modeli
 
-Bütün can ve hasar değerleri tek bir kural setinden gelir (kodda `BAL` ve `ZT` tabloları); gizli çarpan yoktur.
+Bütün can ve hasar değerleri tek bir kural setinden gelir (kodda `BAL` ve `ZT` tabloları). Tek ek çarpan düşman öfkesidir: öfkeli düşman ×1,25 hasar verir ve ×1,4 hızlı yürür. Öfke, Çığlıkçı'nın çığlığından (7 saniye) ya da alfa kükremesinden (4 saniye) gelir.
 
 - **Liam:** 100 enerji hem can hem kaynaktır. Darbeler enerjiyi doğrudan düşürür. Zaman içinde hızla azalır (saniyede 3,95'ten 5. bölümde 6,15'e); Liam ancak öldürdükçe hayatta kalır. Bir zombi öldürmek ortalama 15-45 enerji getirir. Enerji %25'in altına düşünce azalma %62'ye iner (son şans payı); bölüm başı yazısı ekrandayken enerji azalmaz.
 - **Enerji kazanımı:** Verilen gerçek hasara bağlıdır (ölmüş düşmana fazladan vurmak enerji vermez). Yakın dövüş tam, uzak menzilli Ark Mermisi yarım kazandırır, çünkü kan Lora'ya ulaşmaz. Böylece risk alan oyuncu ödüllendirilir.
 - **Bölüm ölçeklemesi:** Her bölümde düşman canı %11, hasarı %10 artar (5. bölümde can ×1,44, hasar ×1,40). Elitler can ×1,6, hasar ×1,25. Elit çıkma şansı bölüm başına %4 + %2,5 (5. bölümde %16,5).
 - **İnfaz:** Yakın dövüşte (Q, E) canı %10'un altına inen normal zombi o vuruşta ölür; son bir iki can için kovalamak gerekmez.
 - **Kalkan:** Kalkanlının kalkanı önden gelen hasarın %75'ini keser (önceden %88).
-- **Sıralama kuralı:** Sıradan düşman < alfa boss < Kuluçka. En sert vuruş her zaman son boss'undur.
+- **Sıralama kuralı:** Can bakımından sıradan düşman < alfa boss < Kuluçka. Hasarda kural yalnızca en sert vuruş için geçerlidir: o her zaman son boss'undur (Kuluçka 38). Sıradan bir düşmanın vuruşu bazı alfa vuruşlarından güçlü olabilir (5. bölümde Şişkin patlaması 28, Alfa Koşucu atılışı 14).
 
 | Bölüm | Düşman | Can | Hasar | Kaç Q vuruşunda ölür | Liam'ı kaç darbede söndürür |
 |---|---|---|---|---|---|
@@ -111,6 +111,8 @@ Bütün can ve hasar değerleri tek bir kural setinden gelir (kodda `BAL` ve `ZT
 | 4 | Kalkanlı | 120 | 22 taban (pençe 18, hücum 24) | arkadan ~6 (önden kalkan %75 keser) | 5 (pençeyle 6) |
 | 5 | Yürüyen | 52 | 17 | 4 | 6 |
 | 5 | Şişkin (patlama) | 55 | 28 | 4 | 4 |
+
+"Kaç Q vuruşunda ölür" sütunu Q kombosunun hasarıyla hesaplanır (Q1-Q4 çarpanları 1 / 1 / 1,3 / 2,5, taban hasar 10) ve infazı içerir. 3. bölümdeki Tükürücü ve 5. bölümdeki satırlar Hasar Çekirdeği'ni (×1,35, 1. bölüm sonunda alınır) da içerir; yükseltme kartları dahil değildir. Kalkanlı satırı kombo değil, her vuruşun Q1 olduğu arkadan saldırıya göre hesaplanır (Hasar Çekirdeği dahil, arkadan kritik ×1,5).
 
 | Boss | Can | En sert vuruş |
 |---|---|---|
@@ -139,11 +141,11 @@ Her bölümde yeni bir tür eklenir.
 
 Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle biter. Bu, yeni türün oyuncuya ilk kez gösterildiği an olur.
 
-- Alfalar sersemletilemez; arka arkaya vurulurlarsa kükreyip oyuncuyu geri fırlatırlar.
+- Alfalar yalnızca belirli yollarla sersemler: Lora çekişi (0,6 saniye), Kan Hasadı (0,8 saniye) ve Lora'nın iniş patlaması (0,9 saniye). Alfa Kalkanlı ayrıca kalkanı Lora Topacı, çekiş ya da patlamayla kırılınca (1,6 saniye) ve hücumda duvara çarpınca (1,8 saniye) sersemler. Arka arkaya vurulurlarsa (7 vuruş) kükreyip yakındaki oyuncuyu geri fırlatırlar ve 4 saniye öfkelenirler.
 - **Alfa Koşucu (1. bölüm):** Yakındaki oyuncuya kızıl uyarıdan sonra (0,38 sn) pençe savurur; uzaktaysa (250 piksele kadar) atılır. Atılışın inişi zemini sarsar ve yakında yerde duranı vurur. Canı yarıya inince öfkelenir: kükrer, oyuncuyu iter; daha hızlı yürür, iki kez arka arkaya atılır, pençeyi ikili savurur.
 - **Alfa Tükürücü (2. bölüm):** Mesafe korur ve yelpaze halinde 3 asit atar (öfkede 5). Her üç saldırısından biri asit yağmurudur: oyuncunun çevresine yüksekten 6 (öfkede 8) damla düşer. Ona yapışan oyuncuya kabarıp asit patlaması yapar (0,5 sn uyarı, 3,8 sn bekleme), iki yanına asit gölü bırakır. Canı yarıya inince öfkelenir; daha sık saldırır.
 - Alfalar her zaman Kuluçka'dan kolaydır. Ölçüm (bossun dibinde kaçmadan Q ile vuran oyuncu, 20 sn): Alfa Koşucu 0 → 6–8 darbe, Alfa Tükürücü 5–6 → 9–14 darbe (asit gölleri dahil), Kuluçka 4–7 darbe ama çok daha ağır.
-- **Boss can çubuğu:** Kaybedilen can kısa süre beyaz iz olarak kalır. Faz eşikleri çubukta işaretlidir (alfalarda %50, Kuluçka'da %60 ve %30). Öfke evresinde çubuk kırmızı yanıp söner ve yanında "ÖFKE" yazar.
+- **Boss can çubuğu:** Kaybedilen can kısa süre beyaz iz olarak kalır. Faz eşikleri çubukta işaretlidir (dört alfada %50, Kuluçka'da %60 ve %30); ancak öfke evresi yalnızca Alfa Koşucu ve Alfa Tükürücü'de vardır, Alfa Kalkanlı ve Alfa Şişkin'de %50'de bir şey olmaz. Öfke evresinde çubuk kırmızı yanıp söner ve yanında "ÖFKE" yazar.
 - 5. bölümün sonunda Kuluçka'nın kendisiyle savaşılır. Üç fazlıdır:
   - **1. faz:** pençe, zemin sarsıntısı (iki yana dalga), asit yağmuru (5 damla), koşucu çağırma.
   - **2. faz (%60 can):** "ÖFKE". Daha hızlı yürür ve saldırır, asit yağmuru 7 damla, 3 koşucu. Yeni saldırı **hücum**: Kuluçka geriye yaslanıp yerde kırmızı bir iz çizer (0,45 sn uyarı), sonra arenayı boydan boya koşar. Duvara çarpınca 1 saniye sersemler: karşılık verme penceresi.
