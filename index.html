@@ -1205,7 +1205,7 @@ moveBody(e,h);
 if(e.hitWall&&e.onGround&&e.state==='walk'&&e.stun<=0&&!sol(tAt(Math.floor((e.x+e.w/2)/TS)+e.hitWall,Math.floor(e.y/TS)-2)))e.vy=-350;
 }
 function setGate(col,on,store){for(let y=0;y<17;y++){const i=y*L.cols+col;if(on){store.push(L.t[i]);L.t[i]=4}else L.t[i]=store.length?store.shift():0}}
-const GIANT={runner:{hp:440,dm:1.5,n:'ALFA KOŞUCU'},spitter:{hp:460,dm:1.05,n:'ALFA TÜKÜRÜCÜ'},brute:{hp:680,dm:1.25,n:'ALFA KALKANLI'},bloater:{hp:800,dm:1.2,n:'ALFA ŞİŞKİN'}}; // can: koşucu 420 · tükürücü 440 (2. bölüm bilerek yumuşak) · kalkanlı 680 · şişkin 800 · Kuluçka 1900
+const GIANT={runner:{hp:440,dm:1.5,n:'ALFA KOŞUCU'},spitter:{hp:460,dm:1.05,n:'ALFA TÜKÜRÜCÜ'},brute:{hp:680,dm:1.25,n:'ALFA KALKANLI'},bloater:{hp:800,dm:1.2,n:'ALFA ŞİŞKİN'}}; // can: koşucu 440 · tükürücü 460 (2. bölüm bilerek yumuşak) · kalkanlı 680 · şişkin 800 · Kuluçka 1900
 // alfa yarı canda öfkelenir: kükreme, kırmızı halka, ekran sarsıntısı
 function alphaRage(e){const c=cen(e);sfx.roar();S.shake=Math.max(S.shake,12);S.zk=Math.max(S.zk||0,.04);ring(c.x,c.y,90,'#ff3a4a',.4);ring(c.x,c.y,60,'#ffd27a',.3);txt(c.x,e.y-10,'ÖFKE!','#ff3a4a',true);e.stag=0;e.stun=0;e.tele=0;e.state='walk';e.cd=.3;if(Math.hypot(cen(P).x-c.x,cen(P).y-c.y)<90){const d=Math.sign(cen(P).x-c.x)||1;P.vx=d*300;P.vy=-220}if(S.stage===1)sayNow('Öfkelendi! Daha hızlı, iki kez atılıyor. Geri çekil, sonra vur!');else if(S.stage===2)sayNow('Asit her yerde! Yağmur gölgelerinden kaç!')}
 function spawnGiant(k,a){const G_=GIANT[k],e=mkEnemy(k,a.x1-150,a.y,false);e.sc=2;e.giant=true;e.w*=2;e.h*=2;e.x-=e.w/4;e.y=a.y-e.h-150;e.hp=e.max=G_.hp;e.dm*=G_.dm;e.awake=true;e.state='walk';e.alertT=1.1;e.face=-1;e.bossName=G_.n;e.elite=false;e.spdMul=(e.spdMul||1)*(k==='runner'?1.1:.9);E.push(e);S.boss=e;
