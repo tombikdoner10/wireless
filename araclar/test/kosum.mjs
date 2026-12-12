@@ -15,7 +15,7 @@ export const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '.
 // iç durumu dışarı açar. Teslim edilen index.html değişmez; kanca yalnızca test sırasında eklenir.
 export const KANCA = `
 ;globalThis.__W={get S(){return S},get P(){return P},get Kr(){return Kr},get L(){return L},get E(){return E},
-get proj(){return proj},get CI(){return CI},get parts(){return parts},get fx(){return fx},get orbs(){return orbs},
+get proj(){return proj},get rope(){return rope},get CI(){return CI},get parts(){return parts},get fx(){return fx},get orbs(){return orbs},
 keys,pressed,ups,cam,BAL,ZT,UPS,SK,RELIC,CINE,LINES,BIOMES,
 step,draw,newGame,loadStage,safeLoad,saveCk,nextStage,restart,start,gameOver,onKey,playCine,pickEnd,openUpgrades,chooseUp,
 mkEnemy,hurtEnemy,hurtPlayer,hurtLora,inBossFight,
