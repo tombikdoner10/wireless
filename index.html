@@ -1169,7 +1169,7 @@ for(const e of E)if(e.alive&&!t.hit.has(e)&&ov(k,e,4)){t.hit.add(e);hurtEnemy(e,
 if(!hookTry()&&(k.onGround||k.hitWall||t.t>2||inAcid(k)))loraLand();}
 else if(k.pull){
 const kp=k.pull;kp.sp=Math.min(470*P.pullSp,kp.sp+1500*h*P.pullSp);kp.hop-=h;kp.gT-=h;
-const tx=P.x+P.w/2+P.face*12-k.w/2,ty=P.y+P.h-k.h-4,dx=tx-k.x,dy=ty-k.y,d=Math.hypot(dx,dy)||1;
+let tx=P.x+P.w/2+P.face*12-k.w/2;const tv=tAt(Math.floor((tx+k.w/2)/TS),Math.floor((P.y+P.h+2)/TS));const mid=P.onGround&&!sol(tv)&&tv!==2;if(mid)tx=P.x+P.w/2-k.w/2;const ty=P.y+P.h-k.h-4,dx=tx-k.x,dy=ty-k.y,d=Math.hypot(dx,dy)||1;
 k.face=Math.sign(P.x-k.x)||k.face;
 k.vx=dx/d*kp.sp;k.vy=kp.hop>0?-330:dy/d*kp.sp-40;
 const x0=k.x;k.dropT=ty>k.y+8?1:0;moveBody(k,h);k.dropT=0;
@@ -1178,7 +1178,7 @@ if(Math.abs(k.x-x0)<kp.sp*h*.25)kp.stall+=h;else kp.stall=Math.max(0,kp.stall-h)
 if(kp.gT<=0){kp.gT=.03;kghosts.push({x:k.x,y:k.y,f:k.face,t:0})}
 if(k.onGround&&Math.random()<.8)part({x:k.x+k.w/2,y:k.y+k.h,vx:-k.vx*.3+R(-30,30),vy:R(-120,-30),life:R(.15,.3),c:'#ffcf8a',g:500,k:'spark'});
 for(const e of E)if(e.alive&&!kp.hit.has(e)&&ov(k,e,7)){kp.hit.add(e);pullHit(e)}
-if(d<14||Math.hypot(k.x+k.w/2-P.x-P.w/2,k.y-P.y)<18){k.vx=P.face*-40;k.vy=0;endPull(true)}
+if(d<14||!mid&&Math.hypot(k.x+k.w/2-P.x-P.w/2,k.y-P.y)<18){k.vx=P.face*-40;k.vy=0;endPull(true)}
 else if(kp.stall>.45)endPull(false);
 }else if(S.lc)lcLora(k,h);else{
 k.vy+=G*h;k.vy=Math.min(k.vy,620);k.yank-=h;k.inAcidT-=h;if(k.yank>0&&Math.random()<.6)part({x:k.x+k.w/2,y:k.y+k.h/2,vx:-k.vx*.15,vy:R(-20,20),life:.25,c:'#ffd27a',k:'spark'});
