@@ -2,7 +2,7 @@
 
 **Jam:** Kingdom Jam 2026
 **Tür:** 2D aksiyon platform, hikâye odaklı, iki sonlu
-**Platform:** Tarayıcı (HTML5 / WebGL tercihine uygun, kurulum gerektirmez)
+**Platform:** Tarayıcı (HTML5 Canvas 2D, kurulum gerektirmez)
 **Süre:** Yaklaşık 15–20 dakika
 **Tema:** The Bound
 **Ekip:** Egemen Ayvaz, Deniz Demir, Ahmet Ata Tuncer (müzik)
@@ -63,10 +63,10 @@ Oyuncu, güç hücresi sökülmüş savunma androidi **Liam**'ı yönetir. Liam'
 
 ### Bölüm sonu geliştirmeleri
 
-1. Hasar +%35
-2. Kablo +40 birim
-3. Bekleme süreleri −%30
-4. Kan Hasadı yeteneği
+1-4. bölümlerin sonunda iki aşama vardır. 5. bölümün sonunda Kuluçka'nın ardından final gelir, geliştirme yoktur.
+
+1. **Pilon modülü (sabit):** Boss ölünce Lora pilona götürülür ve çıkan modül toplanır. Modül hem yeteneği açar hem sabit bir etki verir: 1. bölümde Hasar +%35 (W), 2. bölümde Kablo +40 birim (E), 3. bölümde bekleme süreleri −%30 ve silah ısınması %25 daha yavaş (R), 4. bölümde Kan Hasadı (A; ek sayısal etkisi yok).
+2. **Yükseltme kartı (seçim):** Bölüm sonu sahnesi ve eğitim sayfasından sonra 20 yükseltmelik havuzdan rastgele 3 kart sunulur, oyuncu 1 tanesini seçer. Havuzun ve seçimin ayrıntısı §6'dadır.
 
 ### Ölüm ve kontrol noktası
 
@@ -120,7 +120,7 @@ Bütün can ve hasar değerleri tek bir kural setinden gelir (kodda `BAL` ve `ZT
 | Alfa Şişkin (4. bölüm sonu) | 800 | 31 |
 | Kuluçka (5. bölüm sonu) | 1900 | 36 (pençe), 38 (hücum) |
 
-## 5. Düşmanlar
+## 5b. Düşmanlar
 
 Her bölümde yeni bir tür eklenir.
 
