@@ -15,6 +15,8 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 - Teslim edilecek sürüm: son `kararli-N` etiketi. Paket: `python araclar/paketle.py` → `dagitim/wireless.zip`. Geliştirme 13 Aralık 17:30'da biter, teslim 18:30'da kapanır.
 - Sunum (en fazla 3 dakika) zorunlu.
 
+- **Yeni mekanikler (K-009) için sizden beklenenler:** (1) `ajan/TASARIM_YENI_MEKANIK.md`'deki üç geçici ipucu cümlesini onaylayın ya da kendi cümlelerinizi verin; oyundaki yazılar ekibin kararıdır. (2) Her mekanik `main`'e girdiğinde oynayın; otomatik testler hissi ölçmez. (3) Yeni mekaniklerin sayı değerleri (çekiş hızı, tutunma yarıçapı vb.) `ajan/ONERILER.md`'de listelenecek; beğenmediğinizi söyleyin. (4) Bir mekanik bozuk çıkarsa geri dönüş noktası `yedek-mekaniksiz` etiketidir.
+
 ## Sistem durumu
 
 - Son kararlı etiket: `kararli-8`. `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), ölen alfanın kükremesi (G-025), can çubuğu öfke işareti (G-030), yorum ve meta metni (G-005, G-020). Denge ve içerik aynı.

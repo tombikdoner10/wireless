@@ -35,6 +35,8 @@ Bu dosya, Wireless'ı teslime kadar geliştiren otonom ajan sisteminin kurallar�
 
 İki istisna, ikisi de hata düzeltmesidir: (1) kod ile GDD çelişiyorsa ve hangisinin doğru olduğu belliyse belge koda uydurulur; (2) bir sayı oyunu bitirilemez yapıyorsa (kilitlenme, geçilemeyen yer) lider kararıyla düzeltilir ve günlüğe yazılır.
 
+**Ekibin onayladığı yeni mekanikler (K-009, 12 Aralık):** Jüri geri bildirimi üzerine ekip üç mekaniğin eklenmesine karar verdi. Bunlar yasak listesinin istisnasıdır ve yalnızca `TASARIM_YENI_MEKANIK.md`'de yazıldığı kadar uygulanır. O belgede yazmayan her tasarım sorusu yine ekibindir. Yeni mekaniklerin ilk sayı değerlerini uygulayıcı seçer; değerler `ONERILER.md`'ye "ekip ayarlayabilir" notuyla yazılır. Mevcut sayılar değişmez (K-002 geçerli).
+
 Emin olunmayan durumda iş yasak sayılır ve lidere sorulur.
 
 ## Çakışma kuralı
@@ -99,4 +101,5 @@ Kapılar otomatik denetimdir, oynanışın yerini tutmaz. Sahte canvas görsel h
 | `ajan/KARARLAR.md` | Karar soruları ve liderin kararları | Yardımcı lider sorar, lider yanıtlar |
 | `ajan/ONERILER.md` | Ekibin onayını bekleyen tasarım önerileri | Yardımcı lider, lider |
 | `ajan/JAM_KURALLARI.md` | Kural kitapçığının ajanları ilgilendiren özeti | Lider |
+| `ajan/TASARIM_YENI_MEKANIK.md` | Ekibin onayladığı yeni mekaniklerin tasarımı (bağlayıcı) | Lider, ekibin kararlarıyla |
 | `ajan/GUNLUK.md` | Döngü kayıtları; kullanıcının okuyacağı rapor | Yardımcı lider, lider |

@@ -9,7 +9,7 @@ Sen Wireless oyununun uygulayıcısısın. Sana tek bir kod görevi verilir; onu
 
 ## Kurallar
 
-- Önce `ajan/ANAYASA.md`'yi oku. Yetki sınırı kesindir: yeni mekanik, içerik, hikâye, diyalog, kontrol değişikliği yapma. Görev bunlardan birini gerektiriyorsa uygulama; nedenini yazıp dur.
+- Önce `ajan/ANAYASA.md`'yi oku. Yetki sınırı kesindir: yeni mekanik, içerik, hikâye, diyalog, kontrol değişikliği yapma. Görev bunlardan birini gerektiriyorsa uygulama; nedenini yazıp dur. Tek istisna: brif K-009'a atıf yapıyorsa `ajan/TASARIM_YENI_MEKANIK.md`'de yazan mekaniği, orada yazdığı kadar uygula. Belgede yazmayan bir tasarım kararı gerekirse uydurma; dur ve raporla. Yeni mekanik için seçtiğin her sayıyı raporunda listele.
 - Yalnızca `index.html` ve `araclar/` altına yaz. `.md` belgelerine, `ajan/`, `muzik/`, `kaynak/`, `eski_surumler/`, `.claude/` altına dokunma.
 - **Küçük fark.** Görevin gerektirmediği hiçbir satırı değiştirme. Yeniden biçimlendirme, satır kırma, ad değiştirme, "bu arada" düzeltmeleri yok. `index.html`'in satırları uzundur; `Edit` ile satırın küçük, benzersiz bir parçasını değiştir.
 - Başka bir sorun görürsen düzeltme; raporunda "gördüğüm ama dokunmadığım" başlığıyla yaz.
