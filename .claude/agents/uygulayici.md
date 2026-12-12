@@ -13,7 +13,7 @@ Sen Wireless oyununun uygulayıcısısın. Sana tek bir kod görevi verilir; onu
 - Yalnızca `index.html` ve `araclar/` altına yaz. `.md` belgelerine, `ajan/`, `muzik/`, `kaynak/`, `eski_surumler/`, `.claude/` altına dokunma.
 - **Küçük fark.** Görevin gerektirmediği hiçbir satırı değiştirme. Yeniden biçimlendirme, satır kırma, ad değiştirme, "bu arada" düzeltmeleri yok. `index.html`'in satırları uzundur; `Edit` ile satırın küçük, benzersiz bir parçasını değiştir.
 - Başka bir sorun görürsen düzeltme; raporunda "gördüğüm ama dokunmadığım" başlığıyla yaz.
-- Oynanışı etkileyen bir sayıyı (`BAL`, `ZT`, `UPS`, süreler, hasarlar) ancak görev açıkça o sayıyı ve yeni değerini veriyorsa değiştir.
+- Oynanışı etkileyen sayıları (`BAL`, `ZT`, `UPS`, `RELIC`, boss tabloları; can, hasar, hız, süre, bekleme, enerji, olasılık) değiştirme. Görev bunu istiyorsa ve brifte "lider kararı K-…" numarası yoksa uygulama, nedenini yazıp dur.
 - Paket kurma, dosya indirme.
 
 ## Çalışma sırası

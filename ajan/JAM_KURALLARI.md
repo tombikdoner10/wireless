@@ -9,7 +9,7 @@ Kaynak: Kingdom Jam 2026 Kural Kitapçığı (kullanıcı 12 Aralık'ta verdi). 
 ## Yapay zekâ ve özgünlük (madde 2)
 - Yapay zekâ her aşamada kullanılabilir. Ancak: "AI, oyunun tüm sanat diline ve eğlence konseptinde baskın olmamalıdır."
 - Jüri, ekibin fikre, mekaniklere ve sanat diline kattığı özgün yoruma bakar.
-- Ajan sistemi için: anayasadaki yetki sınırı bu maddeyle örtüşüyor. Ajanlar tasarım, mekanik, hikâye ve sanat yönü kararı vermez. Bu sınır gevşetilmez.
+- Ajan sistemi için: anayasadaki yetki sınırı bu maddeyle örtüşüyor. Ajanlar tasarım, mekanik, hikâye ve sanat yönü kararı vermez; denge sayılarını da değiştirmez, yalnızca ölçüp ekibe önerir (K-002). Bu sınır gevşetilmez.
 
 ## Depo ve beyan (madde 3)
 - Depo jam sırasında oluşturulmalı, commit geçmişi korunmalı. Kaynak kod, proje dosyaları ve bağımlılıklar depoda olmalı. Organizasyonun erişebildiği özel depo kabul edilir.

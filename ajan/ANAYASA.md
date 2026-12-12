@@ -21,16 +21,19 @@ Bu dosya, Wireless'ı teslime kadar geliştiren otonom ajan sisteminin kurallar�
 
 ## Yetki sınırı
 
-**Serbest (ajanlar karar verir):** hata düzeltme, çökme ve kilitlenme giderme, performans, kod temizliği, mevcut sayıların denge ayarı, görsel/işitsel cila (mevcut efektlerin düzeltilmesi), belgelerin kodla eşitlenmesi, test araçları.
+**Serbest (ajanlar karar verir):** hata düzeltme, çökme ve kilitlenme giderme, performans, kod temizliği, görsel/işitsel cila (mevcut efektlerin düzeltilmesi), belgelerin kodla eşitlenmesi, test araçları.
 
 **Yasak (yalnızca `ONERILER.md`'ye yazılır, ekip karar verir):**
 - Yeni mekanik, yetenek, düşman türü, bölüm, yükseltme ya da kombo eklemek ya da var olanı kaldırmak.
 - Hikâyeyi, ara sahne metinlerini, diyalogları, karakter adlarını, sonları değiştirmek. (Yazım hatası düzeltmek serbest.)
 - Kontrol tuşlarını değiştirmek.
+- **Denge sayılarını değiştirmek:** `BAL`, `ZT`, `UPS`, `RELIC`, boss tabloları; can, hasar, hız, süre, bekleme, enerji, maliyet, olasılık gibi oynanışı etkileyen her sayı.
 - Müzik dosyaları, `muzik/`, `kaynak/`, `eski_surumler/` klasörleri.
 - Kodu modüllere bölmek, kayıt sistemi, oyun kolu ya da dokunmatik desteği gibi büyük işler.
 
-**Denge değişikliği** serbesttir ama her biri lider kararı gerektirir: önce ölçüm, sonra `KARARLAR.md`'ye öneri, lider onayından sonra uygulama. Aynı değişiklik GDD'ye de işlenir.
+**Denge:** ajanlar ölçer ve öneri yazar, değiştirmez (K-002, kullanıcı kararı, 12 Aralık). Ölçüm ve gerekçesiyle birlikte öneri `ONERILER.md`'ye girer; ekip onaylarsa lider iş listesine alır. Gerekçe: jam kuralı yapay zekânın eğlence konseptinde baskın olmamasını istiyor ve denge kararı o alana giriyor.
+
+İki istisna, ikisi de hata düzeltmesidir: (1) kod ile GDD çelişiyorsa ve hangisinin doğru olduğu belliyse belge koda uydurulur; (2) bir sayı oyunu bitirilemez yapıyorsa (kilitlenme, geçilemeyen yer) lider kararıyla düzeltilir ve günlüğe yazılır.
 
 Emin olunmayan durumda iş yasak sayılır ve lidere sorulur.
 

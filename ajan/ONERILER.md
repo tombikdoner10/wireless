@@ -7,3 +7,4 @@ Ajanların yetkisi dışında kalan fikirler buraya yazılır: yeni mekanik, iç
 | Ö-001 | Müzikleri OGG'ye çevirmek (27 MB → yaklaşık 3 MB) | itch.io'da ilk yükleme kısalır | Döngü ek yerinde boşluk olabilir; `file://` altındaki `<audio>` yolunda denenmeli | BEKLİYOR |
 | Ö-002 | İlerlemeyi `localStorage`'a kaydetmek | Sekme kapanınca ilerleme kayboluyor | Yeni özellik; kontrol noktası kodu hassas | BEKLİYOR |
 | Ö-003 | Oyun kolu desteği | Yalnızca klavye var | Yeni özellik | BEKLİYOR |
+| Ö-004 | Çığlıkçıyı (`ZT.screamer`) 2-5. bölümlerde düzenli olarak yerleştirmek | Kodda ve diyalogda var, ama ölçümde 1-4. bölümde hiç, 5. bölümde 10 yerleşimin 2'sinde çıkıyor (G-006, K-003) | Yerleşim/içerik değişikliği; zorluk artar, dengelenmesi gerekir | BEKLİYOR |
