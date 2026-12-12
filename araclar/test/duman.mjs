@@ -1,7 +1,9 @@
 // Kapı 2: duman testi. Oyun Node içinde yüklenir; her bölüm basit bir botla oynatılır, çizim kodu da çalıştırılır.
 // Hata fırlatılırsa, console.error yazılırsa ya da sayısal durum bozulursa kalır.
+// Ses açık koşar (sahte AudioContext): sahte ses hatası/uyarısı console.error gibi sayılır; ses yolu hiç çalışmadıysa da kalır.
+// Tek sıradaki tohumlarda müzik AudioBuffer yolundan (http), çift sıradakilerde <audio> öğesi yolundan (file://) çalar.
 // Çalıştırma: node araclar/test/duman.mjs [--saniye 40] [--tohum 1,2,3] [--dosya yol]
-import { oyunuYukle, adim, bolumBaslat, durumDenetle } from './kosum.mjs';
+import { oyunuYukle, adim, bolumBaslat, durumDenetle, sesOzeti } from './kosum.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
 const SANIYE = +arg('saniye', 40), TOHUMLAR = String(arg('tohum', '1,2')).split(',').map(Number), DOSYA = arg('dosya', undefined);
@@ -9,11 +11,14 @@ const TUS = { preventDefault() {}, repeat: false };
 const sorunlar = [];
 const kaydet = (nerede, e) => sorunlar.push(`[${nerede}] ${(e && e.stack) ? e.stack.split('\n').slice(0, 4).join(' | ') : e}`);
 
+const sesler = [], oyundaCagrilan = new Set();
 function dene(nerede, f) { try { return f(); } catch (e) { kaydet(nerede, e); return undefined; } }
 
-for (const tohum of TOHUMLAR) {
-  const y = dene(`yükleme tohum=${tohum}`, () => oyunuYukle({ dosya: DOSYA, tohum }));
+for (const [ti, tohum] of TOHUMLAR.entries()) {
+  const muzik = ti % 2 ? 'oge' : 'tampon';
+  const y = dene(`yükleme tohum=${tohum}`, () => oyunuYukle({ dosya: DOSYA, tohum, muzik }));
   if (!y) continue;
+  sesler.push(y.ses);
   const { W, hatalar } = y;
   const hataAl = nerede => { for (const h of hatalar.splice(0)) kaydet(nerede + ' console.error', h.split('\n').slice(0, 3).join(' | ')); };
 
@@ -47,6 +52,7 @@ for (const tohum of TOHUMLAR) {
     }
     W.keys.ArrowRight = false;
     hataAl(ad);
+    if (!W.MUS.src || !W.MUS.tr.length) kaydet(ad, `müzik çalmıyor (müzik yolu ${muzik}, MUS.key=${W.MUS.key}, parça ${W.MUS.tr.length})`);
     console.log(`  ${ad}: ilerleme ${Math.round(maxX - x0)} px, öldürme ${W.S.kills}, mod ${W.S.mode}, düşman ${W.E.length}`);
 
     // ölüm ve kontrol noktasından dönüş
@@ -73,7 +79,22 @@ for (const tohum of TOHUMLAR) {
     });
     hataAl('ara sahne ' + id);
   }
+  // oynanışta (tarama öncesi) çağrılan sfx fonksiyonları
+  for (const [k, v] of Object.entries(y.ses.sfxSay)) if (v) oyundaCagrilan.add(k);
+
+  // bot her sesi tetiklemez; her sfx fonksiyonunu argümansız ve birkaç argümanla bir kez doğrudan çalıştır
+  for (const k of Object.keys(W.sfx)) for (const x of [undefined, 0, 1, 3, 4]) dene(`sfx.${k}(${x}) tohum=${tohum}`, () => W.sfx[k](x));
+  hataAl('sfx taraması');
 }
+
+// ses yolu gerçekten çalıştı mı (sahte ses kurulmadıysa ya da sfx hiç çağrılmadıysa kapı anlamsız olur)
+const so = sesOzeti(sesler);
+console.log('  ' + so.metin);
+if (sesler.length !== TOHUMLAR.length) kaydet('ses', `${TOHUMLAR.length} yüklemeden ${sesler.length} tanesinde sahte ses kuruldu`);
+console.log(`  ses: oynanışta (doğrudan tarama öncesi) çağrılan sfx: ${oyundaCagrilan.size}/${so.cagrilan.length + so.cagrilmayan.length}`);
+if (oyundaCagrilan.size < 15 || so.baslat < 100) kaydet('ses', `ses yolu az çalıştı: oynanışta ${oyundaCagrilan.size} sfx fonksiyonu, ${so.baslat} start`);
+if (so.cagrilmayan.length) kaydet('ses', `doğrudan taramaya rağmen çağrılmayan sfx: ${so.cagrilmayan.join(' ')}`);
+if (TOHUMLAR.length > 1 && !so.oynat) kaydet('ses', '<audio> öğesi yolunda müzik hiç play edilmedi');
 
 if (sorunlar.length) { console.error(`KALDI duman: ${sorunlar.length} sorun`); for (const s of sorunlar.slice(0, 40)) console.error(' - ' + s); process.exit(1); }
 console.log(`GEÇTİ duman: tohum ${TOHUMLAR.join(',')}, bölüm başına ${SANIYE} sn`);

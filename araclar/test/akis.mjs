@@ -1,8 +1,9 @@
 // Kapı 4: akış testi. Boss, arena, pilon, bölüm zinciri (1→5), iki son ve boss dövüşünde ölüm akışları
 // Node içinde sınanır. Oyuncu ışınlanır ve düşmanlar tek vuruşta öldürülür; gerçek zorluk sınanmaz.
 // Bir iddia tutmazsa, hata fırlatılırsa, console.error yazılırsa ya da sayısal durum bozulursa kalır.
+// Ses açık koşar (sahte AudioContext; ses hataları console.error sayılır). 'sonlar' müziği <audio> öğesiyle, diğerleri AudioBuffer ile çalar.
 // Çalıştırma: node araclar/test/akis.mjs [--tohum 1,2,3] [--dosya yol]
-import { oyunuYukle, adim as adim1, bolumBaslat, durumDenetle } from './kosum.mjs';
+import { oyunuYukle as yukle1, adim as adim1, bolumBaslat, durumDenetle, sesOzeti } from './kosum.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
 const TOHUMLAR = String(arg('tohum', '1,2,3')).split(',').map(Number), DOSYA = arg('dosya', undefined);
@@ -10,6 +11,8 @@ const TUS = { preventDefault() {}, repeat: false };
 const sorunlar = [];
 let iddiaSayisi = 0, adimSayisi = 0;
 const adim = (W, n = 1) => { adimSayisi += n; adim1(W, n); };
+const sesler = [];
+const oyunuYukle = o => { const y = yukle1(o); sesler.push(y.ses); iddia(y.ses && y.W.AC, '[yükleme] sahte ses kurulmadı'); return y; };
 
 class Durdur extends Error {}
 // iddia tutmazsa kaydeder ve o senaryoyu durdurur (sonraki adımlar zaten anlamsız olur)
@@ -143,7 +146,7 @@ senaryo('zincir', () => {
 
 // İddia 5: iki son, ikisi de choice'a döner; sonra start() oyunu 1. bölümden başlatır
 senaryo('sonlar', () => {
-  const { W, hatalar } = oyunuYukle({ dosya: DOSYA, tohum: TOHUM + 6 });
+  const { W, hatalar } = oyunuYukle({ dosya: DOSYA, tohum: TOHUM + 6, muzik: 'oge' });
   bolumBaslat(W, 5);
   const yer = `sonlar tohum=${TOHUM + 6}`;
   bossTetikle(W, hatalar, yer); bossOldur(W, hatalar, yer);
@@ -203,6 +206,9 @@ senaryo('ölüm', () => {
 });
 }
 
+const so = sesOzeti(sesler);
+console.log('  ' + so.metin);
+if (so.cagrilan.length < 10 || so.baslat < 100) sorunlar.push(`ses yolu az çalıştı: ${so.cagrilan.length} sfx fonksiyonu, ${so.baslat} start`);
 const sure = (performance.now() / 1000).toFixed(1);
 if (sorunlar.length) { for (const s of sorunlar.slice(0, 40)) console.log(' - ' + s); console.log(`KALDI akış: ${sorunlar.length} sorun (${iddiaSayisi} iddia denetlendi, ${sure} sn)`); process.exit(1); }
 console.log(`GEÇTİ akış: tohum ${TOHUMLAR.join(',')}, ${iddiaSayisi} iddia (tohum başına: zincir 1→5, iki son, 5 bölümde 3'er boss ölümü), ${adimSayisi} adım, ${sure} sn`);
