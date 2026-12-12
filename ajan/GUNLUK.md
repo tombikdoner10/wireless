@@ -19,11 +19,27 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 
 ## Sistem durumu
 
-- Son kararlı etiket: `kararli-11` (M1: kanca, tutunma, çekilme; 2. bölümde vitrin odası). Ekip henüz oynamadı; hissi kimse elle denemedi. Mekaniksiz son sürüm: `kararli-10` (aynı commit: `yedek-mekaniksiz`, yeni mekaniklerden önceki son sürüm). Ek olarak son seçim odağı (G-031) ve Lora'nın katı karoya yerleştirilmemesi (G-027). `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), ölen alfanın kükremesi (G-025), can çubuğu öfke işareti (G-030), yorum ve meta metni (G-005, G-020). Denge ve içerik aynı.
+- Son kararlı etiket: `kararli-12` (M1 kanca + M2 çatallanan yol; ikisi de 2. bölümde). Ekip henüz oynamadı; hissi kimse elle denemedi. Mekaniksiz son sürüm: `kararli-10` (aynı commit: `yedek-mekaniksiz`, yeni mekaniklerden önceki son sürüm). Ek olarak son seçim odağı (G-031) ve Lora'nın katı karoya yerleştirilmemesi (G-027). `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), ölen alfanın kükremesi (G-025), can çubuğu öfke işareti (G-030), yorum ve meta metni (G-005, G-020). Denge ve içerik aynı.
 - Kalp atışı: lider oturumunda yaklaşık 20 dakikada bir çalışan oturum içi zamanlayıcı. Uygulama kapanırsa ya da lider oturumu sonlanırsa kaybolur; o durumda kullanıcı lider oturumuna "devam" yazmalı.
-- Döngü sayısı: 6
+- Döngü sayısı: 7
 
 ## Kayıtlar
+
+### Döngü 7: 12-13 Aralık 2026 (yardımcı lider)
+
+**Döngü içinde `main`'e giren:** G-035 (M1 belgeleri; dal `worktree-agent-ac4bb053be5beaf1c`, 1380c97 + c43baa2; lider de19f94 ile birleştirdi). İlk taslakta M2/M3'ün henüz girmediğini ima eden üç cümle ("yalnızca M1 oyunda", "üç mekanikten ilki", "kancalar") yardımcı liderin isteğiyle düzeltildi. Belge dalı ayrı inceleyiciye verilmedi; yardımcı lider okudu.
+
+**M1 testi `d69ef71` bağımsız okuması (haiku inceleyici):** ONAY. Not: vitrin senaryosunun adındaki "duvar sekmesi" denenmiyor, yalnız çıkıntı çevresinde duvar olmadığı denetleniyor.
+
+**Birleştirmeye hazır (İNCELEMEDE):** G-033 (M2, K-009, K-012, K-013), dal `worktree-agent-a64e56bd72a074b77`, taban de19f94, commitler `f85eca7` (oda), `785e714` (çatal kapısı, kanca vitrin komşusu düzeltmesi), `66920d9` (inceleme düzeltmeleri: alt yol düşmanları sağa, gecikmeli üst yol senaryosu; catal.mjs CRLF→LF). Fark: index.html +17/−1 (yeni `RM.fork` şablonu ve `genLevel`'de `list.push('hook','fork')`), yeni `araclar/test/catal.mjs` (11 senaryo), kanca.mjs küçük düzeltme, kapilar.mjs 1 satır. Yardımcı lider dalda kapıları koştu: "SONUÇ: bütün kapılar GEÇTİ", 72 sn. Çatal kapısı eski kodda 11/11 kalıyor.
+
+**Süreç:** Uygulayıcı ilk turda K-012 için DUR koşulunda durdu (üst yola Q zinciri ve maxAir 2 ile kancasız çıkış bu oda yüksekliğinde kapatılamıyor); lider K-012 (a) kararını verdi. İkinci turda uygulayıcının worktree'si ortam tarafından silinmişti (ajan değişikliksiz bitince boş worktree otomatik temizleniyor); aynı yolu elle yeniden açınca bir kanca yazmayı "başka oturumun worktree'si" diye engelledi. Engel aşılmadı: uygulayıcı dosyaları scratchpad'de hazırladı, temiz worktree'li ayrı bir ajan (haiku) bayt bayt kopyalayıp kapıları koşup commit etti. Elle açılmış iki worktree artık kaldı (`agent-a09f177b355390cb5` 086fb6c'de eski ara index.html ile kirli; `agent-a36754628db16d2bb` de19f94'te yarım kopyalarla kirli); silinmedi.
+
+**İnceleme:** ilk tur DÜZELTME GEREK: alt yolun ilk düşmanları H1'in fırlatma yerine 2,2-2,4 sn'de geliyordu (uyanma menzili 210 px); 2-6 sn bekleyip başlayan oyuncuda üst yol 24 denemenin 15'inde başarılı, 3 sn'de 0/6. Yardımcı lider aynı şeyi tarayıcıda gördü. Düzeltme: düşmanlar oda sütunu 25-38'e (sayı ve türler aynı); gecikmeli senaryo 3/5/8 sn'de önce 0/3, sonra 3/3. İkinci tur ONAY: 24/24 U1, vuruş yok; oda sütunu 0-10'da hiçbir düşman uyanmıyor, 11-12'de bazen. K-009 denetimi temiz (ipucu bayt bayt aynı, M1 kodu ve sayılar değişmedi, yeni metin/tuş yok). 1, 3, 4, 5. bölüm üretimi aynı.
+
+**Tarayıcı (yardımcı lider, ilk düzeltmeden önceki commit 785e714'te, 1280x720):** oyunun kendi döngüsü durduruldu, kareler JS'ten ilerletildi, basışlar (S, Yukarı, Boşluk) gerçek tuş olaylarıyla gönderildi, basılı tutulan yön tuşları JS'ten. Üst yol baştan sona geçildi: H1'e zıplayarak fırlatma, çekiliş, geç zıplama, U1; Lora'yı sırtlamak için birkaç adım geri yürümek gerekti (Lora ~40 px öteye iniyor); U1'den H2'ye durarak fırlatma, yalnız sağla U2. Lora H1'de asılıyken U1'de sağa yürüyen Liam yavaşlıyor (60-150. karelerde 44 px), ~3 sn sonra Lora kopuyor; kalıcı sıkışma yok. HUD'daki kablo göstergesinin bu sırada ne dediğini doğrulayamadım. Konsol hatası yok. Düşman kaydırmasından sonra tarayıcıda yeniden bakmadım (inceleyici betikle ölçtü).
+
+**Kararlar:** K-012 (a), K-013 (a), K-014 (G-036 yönü). Yeni sayılar Ö-008'de. G-036 ve G-037 lider tarafından eklendi.
 
 ### Döngü 6: 12-13 Aralık 2026 (yardımcı lider)
 
