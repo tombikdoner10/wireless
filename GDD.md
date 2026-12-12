@@ -52,8 +52,16 @@ Oyuncu, güç hücresi sökülmüş savunma androidi **Liam**'ı yönetir. Liam'
 | Sırta alma / fırlatma | S | Lora'nın yanındayken alınır; düşman yakında olsa da olur. Fırlattıktan sonra 2 saniye yeniden alınamaz (bekleme süresi S düğmesinde görünür). Sırttayken sadece W ve E kullanılır. Fırlatılan Lora düştüğü yeri sarsar. |
 | Kancaya tutunma | S (fırlatırken) | 2. bölümde işaretli bir kanca var (tavandan sarkan halka; Lora yakınken hafifçe parlar). Fırlatılan Lora, kancanın 24 piksel yakınına girerse kancaya tutunur ve halkanın altında asılı kalır. Sürüklenen ya da çekilen Lora tutunmaz. |
 | Kancaya çekilme | Boşluk (Lora tutunuyorken) | Liam kancaya, yani Lora'ya doğru çekilir ve hızını koruyarak serbest kalır; havada zıplama hakkı yenilenir. Kancaya varınca ya da 0,6 saniye dolunca biter. Bekleme süresi Lora'yı çekmeyle aynıdır. Çekiliş hasar vermez. |
+| Kanalda Lora'yı yönetme | S (kanal ağzında) | 2. bölümdeki kanal odasında Lora (sırttaysa Liam) kanal ağzının 56 piksel solundaki bölgedeyken S kontrolü Lora'ya verir. ← → ile sürünür; zıplamaz, saldırmaz. Boşluk vazgeçer. Ayrıntı aşağıda ("Kanal odası"). |
 
-**Kancadan bırakma.** Lora kancadan şu durumlarda ayrılır: S'ye basılırsa; kablo gerilir ya da takılma sıçraması çalışırsa (Liam kablo boyundan uzaklaşırsa); Lora hasar alırsa; bölüm yeniden yüklenirse. Bırakılan kancaya 0,5 saniye yeniden tutunulmaz. Liam çekiliş sırasında hasar alırsa çekiliş biter. Lora tutunuyorken R (topaç) çalışmaz. Kontrol noktasına dönüşte Lora yerde başlar.
+**Kancadan bırakma.** Lora kancadan şu durumlarda ayrılır: S'ye basılırsa; kablo gerilir ya da takılma sıçraması çalışırsa (Liam kablo boyundan uzaklaşırsa); Lora hasar alırsa; bölüm yeniden yüklenirse. Bırakılan kancaya 0,5 saniye yeniden tutunulmaz. Liam çekiliş sırasında hasar alırsa çekiliş biter. Lora tutunuyorken R (topaç) çalışmaz. Kontrol noktasına dönüşte Lora yerde başlar. Kanca çekilişinden önce basılmış (bayat) bir zıplama tuşu çekiliş başlarken silinir; çekiliş bitince kendiliğinden zıplatmaz.
+
+**Kanal odası.** 2. bölümde arena odasından sonra, boss odasından önce bir kanal odası gelir (40 karo genişliğinde). Yolu bir kapı keser; kanalın ağzı kapının solunda, vana sağındadır. Kanal yeni bir ızgara karosuyla kurulmuştur: Liam, düşmanlar ve normal durumdaki Lora için katıdır; yalnızca oyuncu yönetirken Lora içinden geçer. Kapı vana açılana kadar geçilmez. Oda ipucu olarak "Sen sığmazsın. Beni kanala bırak (S); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın." cümlesini gösterir.
+- **Lora:** ← → ile sürünür. Zıplamaz, saldırmaz. Kamera onu izler; kablo çizilmeye devam eder, Lora yönetilirken kablo sınırı askıdadır. Vanaya ulaşınca kapı kalıcı olarak açılır, açık durumu kontrol noktasına yazılır; kontrol Liam'a döner ve Lora kanal ağzına alınır.
+- **Liam savunmasızdır:** Hareket etmez, saldırmaz; enerjisi normal hızda tükenir. Kontrol Lora'ya geçtikten 1,2 saniye sonra ağzın yaklaşık 300 piksel solunda iki düşman (koşucu ve yürüyen) belirir ve Liam'a yürür. Vururlarsa Liam normal hasar alır; hasar modu bitirmez. Enerjisi biterse normal ölüm olur.
+- **Vazgeçme:** Boşluk kontrolü hemen Liam'a döndürür ve Lora kanal ağzına alınır. Kapı kapalı kalır, yeniden denenebilir. Önceki denemeden canlı kalan düşmanlar sayılır; yeni denemede toplam ikiye tamamlanır.
+- **Düşük enerji:** Odaya az enerjiyle gelen oyuncunun enerjisi vanaya varmadan bitebilir. Ölçüm (botla): 30 enerjiyle girip yavaş sürünen ya da 2 saniye duraksayan oyuncu kanalda ölüyor; 30 enerjiyle girip vazgeçerek düşmanları öldüren ve yeniden deneyen oyuncu 8 tohumun 8'inde vanaya ulaşıyor (vanada 3-7 enerjiyle). Kanalda ölen oyuncu 2. bölümü baştan oynar, çünkü odadan önce kontrol noktası yoktur.
+- Sürünme hızı, düşman gecikmesi, sayısı ve uzaklığı gibi ilk sayı değerlerini ekip oynayarak ayarlayabilir (`ajan/ONERILER.md`, Ö-009).
 
 ### Yetenekler
 
@@ -171,6 +179,7 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
   - **Üst yol:** iki kanca ve tek yönlü iki platformdan oluşur; düşman yoktur. Kanca fırlatmasıyla geçilir; kan kazanılmaz, enerji tükenmeye devam eder.
   - **Alt yol:** zeminde 9 düşman (6 yürüyen, 3 koşucu) bulunur; arena kapısı yoktur. Kan kazanılır.
   - Üst yola çift zıplama, duvar sekmesi ve normal zıplamayla çıkılamaz. Havada Q zinciriyle ve "Sıçrama İticileri" yükseltmesiyle çıkılabilir. Alt yol kancasız geçilir. Üstten düşen oyuncu alt yola iner ve devam eder.
+- 2. bölümde çatal odasından sonra arena odası, ardından kanal odası gelir (yukarıda "Kanal odası"); bölüm boss odasıyla (Alfa Tükürücü) ve bölüm sonuyla biter.
 - Parkur havuzunda 10 oda var (tepe, çukurlar, tünelli yayla, salon, köprü, havza, iki katlı yıkık bina, adacıklar, üst geçit, kanyon). Bir bölüm yaklaşık 140 karo genişliğindedir.
 - Her odanın arkasında ortama özel büyük yapılar durur. Şehirde yıkık otoyol köprüsü, neon reklam panosu, yanık kule, vinç ve su kulesi; kanalizasyonda asit akıtan kanal ağzı, vana, asılı kafes ve kemerler; laboratuvarda içinde örnek yüzen tank, sunucu dolapları, robot kol ve reaktör halkası. Bu yapılar sisle soluklaşır ve hafif paralaksla kayar.
 - Zorluk; düşman sayısı, tür çeşitliliği, enerji tüketimi ve boss gücüyle artar.
@@ -240,4 +249,4 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 
 ## 9. Kontroller
 
-← → yürü · ↑ zıpla · ↓ in · Q dövüş · Boşluk çek (Lora kancadayken Liam ona çekilir) · S sırta al / fırlat (kancadaki Lora'yı bırakır) · W E R A yetenekler · Enter ilerle (ara sahnede Boşluk / Q de) · 1 / 2 / 3 yükseltme ve son seçimi · Esc / P duraklat (ara sahnede Esc atlar) · M ses · - / + müzik seviyesi · F tam ekran
+← → yürü · ↑ zıpla · ↓ in · Q dövüş · Boşluk çek (Lora kancadayken Liam ona çekilir) · S sırta al / fırlat (kancadaki Lora'yı bırakır; 2. bölümde kanal ağzında kontrolü Lora'ya verir, kanalda ← → sürün, Boşluk vazgeç) · W E R A yetenekler · Enter ilerle (ara sahnede Boşluk / Q de) · 1 / 2 / 3 yükseltme ve son seçimi · Esc / P duraklat (ara sahnede Esc atlar) · M ses · - / + müzik seviyesi · F tam ekran

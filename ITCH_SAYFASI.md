@@ -33,7 +33,7 @@ Sonunda tek bir soru kalacak: seni hayatta tutan bağı koparacak mısın, yoksa
 ## Oynanış
 
 - **Kablo ve enerji:** Can barın yok, sadece enerjin var. Zombilere vurdukça enerji kazanırsın, darbe yedikçe kaybedersin.
-- **Lora'yı taşı:** Lora yürüyemez. Onu kablonla sürükle, Boşluk ile kendine çekip yolundaki zombileri biç, S ile sırtına al ya da düşmanların üstüne fırlat. 2. bölümde Lora'yı işaretli bir kancaya fırlatırsan tutunur; Boşluk'a basınca bu kez sen ona çekilirsin.
+- **Lora'yı taşı:** Lora yürüyemez. Onu kablonla sürükle, Boşluk ile kendine çekip yolundaki zombileri biç, S ile sırtına al ya da düşmanların üstüne fırlat. 2. bölümde Lora'yı işaretli bir kancaya fırlatırsan tutunur; Boşluk'a basınca bu kez sen ona çekilirsin. Aynı bölümde dar bir kanalın ağzında S'ye basarsan kontrol Lora'ya geçer: ← → ile sürünür, Boşluk vazgeçer. Bu sırada Liam savunmasızdır.
 - **Akıcı dövüş:** Dört vuruşluk kombonun son vuruşu yere saplanan bir şimşek yarığı. Her bölüm sonunda yeni bir yetenek açılır: Ark Mermisi, Faz Atılımı, Lora Topacı, Kan Hasadı.
 - **Her bölümde yeni bir zombi türü** çıkar; bölüm sonunda onun dev "alfa" haliyle boss olarak savaşırsın. Alfalar canları yarıya inince öfkelenir.
 - **5 bölüm, sinematik ara sahneler ve iki son.** Liam ile Lora'nın arasındaki bağ her bölümde güçlenir. Ama ara sahnelerde dikkatli bak: Lora'nın gizli kayıtları bir şeyler saklıyor.
@@ -48,7 +48,7 @@ Sonunda tek bir soru kalacak: seni hayatta tutan bağı koparacak mısın, yoksa
 | ↓ | İnce platformdan in |
 | Q | Dövüş kombosu |
 | Boşluk | Lora'yı kendine çek (Lora kancadaysa kancaya çekil) |
-| S | Yanındaki Lora'yı sırtına al / fırlat (kancadaki Lora'yı bırakır) |
+| S | Yanındaki Lora'yı sırtına al / fırlat (kancadaki Lora'yı bırakır; 2. bölümde kanal ağzında kontrolü Lora'ya verir) |
 | W · E · R · A | Bölüm sonlarında açılan yetenekler |
 | Enter / Boşluk / Q | Ara sahnede ilerle |
 | Enter | Ölüm ekranında yeniden başla |

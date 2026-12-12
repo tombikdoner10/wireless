@@ -7,6 +7,8 @@ Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrınt�
 ## v38 sonrası: 12-13 Aralık (otonom ajan sistemi)
 - **Kanca (M1):** 2. bölümde işaretli kancalar ve yeni bir vitrin odası. Fırlatılan Lora kancaya tutunur; Lora tutunuyorken Boşluk ile Liam ona çekilir. Yeni tuş yok. Jüri geri bildirimi üzerine ekibin onayladığı bir mekanik; ayrıntı `GDD.md`'de, tasarım kaydı `ajan/TASARIM_YENI_MEKANIK.md`'de.
 - **Çatallanan yol (M2):** 2. bölümde kanca vitrin odasından sonra yeni bir çatal odası. Üst yol iki kanca ve tek yönlü platformlardan oluşur, düşman yoktur; alt yol zeminde 9 düşmanla kalabalıktır, arena kapısı yoktur. İki yol oda sonunda birleşir. Yeni tuş yok. Ekibin onayladığı bir mekanik; ayrıntı `GDD.md`'de, tasarım kaydı `ajan/TASARIM_YENI_MEKANIK.md`'de.
+- **Kanal odası (M3):** 2. bölümde arena odasından sonra, boss odasından önce yeni bir oda. Kanal ağzında S ile kontrol Lora'ya geçer; Lora ← → ile sürünerek kanalın sonundaki vanaya gider ve kapıyı kalıcı açar, Boşluk vazgeçirir. Lora yönetilirken Liam savunmasızdır: hareket etmez, saldırmaz, enerjisi tükenir ve kısa süre sonra düşman gelir. Kanal yeni bir ızgara karosuyla kurulmuştur. Yeni tuş yok. Ekibin onayladığı bir mekanik; ayrıntı `GDD.md`'de, tasarım kaydı `ajan/TASARIM_YENI_MEKANIK.md`'de.
+- **Bayat tuş düzeltmesi:** Kanca çekilişinden önce basılmış zıplama tuşu artık çekiliş bitince kendiliğinden zıplatmıyor (çekiliş başlarken silinir). Hata düzeltmesi.
 
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.
