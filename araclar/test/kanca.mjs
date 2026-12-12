@@ -1,7 +1,7 @@
 // Kanca kapısı: M1 (K-009, ajan/TASARIM_YENI_MEKANIK.md). Fırlatılan Lora işaretli kancaya tutunur, Boşluk ile Liam ona çekilir.
 // Sınananlar: normal ve topaç fırlatmayla tutunma; taşınan, çekilen, savrulan, topaçtaki Lora'nın tutunmaması; çekiliş (varış, hız,
 // havada zıplama hakkı, bekleme, hasar vermeme); dört bırakma yolu; bırakınca yeniden tutunma beklemesi; kontrol noktası ve restart'ın
-// iki yolunda Kr.anchor'ın temiz olması; 2. bölümdeki vitrin odasının çıkıntısına kancayla çıkılması, kancasız çıkılamaması; duman botu.
+// iki yolunda Kr.anchor'ın temiz olması; 2. bölümdeki vitrin odasının çıkıntısına kancayla çıkılması, Q'suz zıplama ve çift zıplamayla (maxAir 1) çıkılamaması (Q ve maxAir 2 yalnız bilgi satırı); duman botu.
 // Çalıştırma: node araclar/test/kanca.mjs [--tohum 1] [--dosya yol]
 import { oyunuYukle, adim, bolumBaslat, durumDenetle } from './kosum.mjs';
 
@@ -181,7 +181,7 @@ function birak(ad, f) {
     if (W.Kr.anchor) o.push('Lora kancayı bırakmadı');
     if (r !== 'yükleme') {
       const k = W.Kr.y; doldur(W); W.Kr.inv = 99; adim(W, 20);
-      if (!(W.Kr.y > k || W.Kr.yank > 0 || W.Kr.carried)) o.push('bıraktıktan sonra Lora düşmedi ve çekilmedi');
+      if (r === 'sıçrama' ? !(W.Kr.y < k - 20) : !(W.Kr.y > k || W.Kr.yank > 0 || W.Kr.carried)) o.push(r === 'sıçrama' ? 'bıraktıktan sonra Lora sıçramadı' : 'bıraktıktan sonra Lora düşmedi ve çekilmedi');
       if (gom(W, W.Kr)) o.push('bıraktıktan sonra Lora gömülü');
     }
     W.draw();
@@ -196,10 +196,37 @@ birak('kablo gerilince (Liam zıplayıp uzaklaşır)', (W, y, o) => {
   if (n < 0) o.push('Liam uzaklaşırken 2,5 sn içinde bırakmadı');
   else if (!yank) o.push('kablo bırakması mevcut çekişle (yank) olmadı');
 });
+// yol b'nin yerde hâli: Liam zıplamadan yürüyerek uzaklaşır; mevcut takılma sıçraması (updCable, ex>70 iken 1,2 sn) Lora'yı kancadan koparır
+birak('kablo gerilince, yerde yürüyerek (takılma sıçraması)', (W, y, o) => {
+  let havada = -1, sure = -1;
+  for (let i = 0; i < 8 * 60; i++) { W.keys.ArrowLeft = true; doldur(W); adim(W); if (!W.P.onGround && havada < 0) havada = i; if (!W.Kr.anchor) { sure = i + 1; break; } }
+  const yank = W.Kr.yank > 0; tusBirak(W);
+  if (havada >= 0) o.push(`kurulum: Liam ${havada}. karede havalandı, yerde yürüme sınanamadı`);
+  if (sure < 0) o.push('Liam yerde 8 sn uzaklaşmaya çalıştı, Lora kancayı bırakmadı');
+  else { bilgi.push(`yerde yürüyerek kopma: ${sure} kare (${(sure / 60).toFixed(2)} sn)`); if (yank) o.push('yerde kopma yank ile oldu, takılma sıçramasıyla değil'); }
+  return 'sıçrama';
+});
 birak('Lora hasar alınca', (W, y, o) => { W.Kr.inv = 0; const hp = W.Kr.hp; W.hurtLora(5, W.Kr.x); if (!(W.Kr.hp < hp)) o.push('asılı Lora hasar almadı'); });
 birak('bölüm yeniden yüklenince', (W, y, o) => { W.loadStage(); if (W.L.hooks[0] === y.hk) o.push('kanca nesnesi yenilenmedi'); if (W.P.hpull) o.push('P.hpull kaldı'); return 'yükleme'; });
 birak('çekiliş sırasında S (çekiliş de biter)', (W, y, o) => { W.pressed.Space = true; adim(W); if (!W.P.hpull) o.push('kurulum: çekiliş başlamadı'); adim(W, 3); W.pressed.KeyS = true; adim(W); if (W.P.hpull) o.push('Lora bırakıldı ama çekiliş sürüyor'); });
 
+// çekiliş sırasında kablo kuralı askıda: Liam kablo boyunun ötesinden çekilince havalanır; kural çalışsa gerilme çekişi Lora'yı koparırdı
+senaryo('çekiliş sırasında kablo kuralı askıda: kablo boyunun ötesinden çekiliş Lora\'ya varır', () => {
+  const y = tutunmus(yeni()), W = y.W, P = W.P, o = [];
+  P.x = y.hk.x - 115; P.vx = P.vy = 0; doldur(W); adim(W);
+  const uz = Math.hypot(cen(P).x - cen(W.Kr).x, cen(P).y - cen(W.Kr).y);
+  if (!W.Kr.anchor || !P.onGround) return { hatalar: y.hatalar, sorun: 'kurulum: Lora asılı değil ya da Liam yerde değil' };
+  if (!(uz > P.cableLen + 10)) return { hatalar: y.hatalar, sorun: `kurulum: Liam kablo boyunun ötesinde değil (${uz.toFixed(1)} px)` };
+  W.pressed.Space = true; doldur(W); adim(W);
+  if (!P.hpull) return { hatalar: y.hatalar, sorun: W.Kr.anchor ? 'çekiliş başlamadı' : `çekilişin ilk karesinde Lora kancadan koptu, çekiliş bitti (Kr.yank ${W.Kr.yank.toFixed(2)})` };
+  let kopma = -1, kare = 0;
+  for (; P.hpull && kare < 60; kare++) { doldur(W); adim(W); if (!W.Kr.anchor && kopma < 0) kopma = kare; }
+  const d = Math.hypot(cen(P).x - cen(W.Kr).x, cen(P).y - cen(W.Kr).y);
+  if (kopma >= 0) o.push(`çekiliş sırasında Lora kancadan koptu (kare ${kopma}, Kr.yank ${W.Kr.yank.toFixed(2)})`);
+  if (!(d < 14 + 470 * P.pullSp / 60 + 1)) o.push(`çekiliş Lora'ya varmadan bitti (uzaklık ${d.toFixed(1)} px, ${kare} kare)`);
+  bilgi.push(`kablo boyunun ötesinden (${uz.toFixed(0)} px) çekiliş: ${kare + 1} kare`);
+  return { hatalar: y.hatalar, sorun: o };
+});
 senaryo('bırakınca aynı kancaya hemen yeniden tutunmaz, bir süre sonra tutunur', () => {
   const y = tutunmus(yeni()), W = y.W, o = [];
   const kx = W.Kr.x, ky = W.Kr.y;
@@ -262,9 +289,11 @@ senaryo('vitrin: kancayla çıkıntıya çıkılır', () => {
   tusBirak(W);
   return { hatalar: y.hatalar, sorun: n < 0 ? `4 sn içinde çıkıntıya çıkılamadı (Liam x ${P.x.toFixed(0)} ayak ${(P.y + P.h).toFixed(0)}, çıkıntı y ${y.ck.y} x ${y.ck.x0}..${y.ck.x1})` : null };
 });
-// kancasız: yürüme, zıplama, çift zıplama (her zamanlama), sağa/sola/yerinde; duvar sekmesi için çevrede duvar olmadığı denetlenir
-senaryo('vitrin: kancasız çıkıntıya çıkılamaz (yürüme, zıplama, çift zıplama, duvar sekmesi)', () => {
+// Kapsam: Q'suz yürüme, zıplama, çift zıplama (her zamanlama), sağa/sola/yerinde, maxAir 1; duvar sekmesi için çevrede duvar olmadığı denetlenir.
+// Kapsam dışı (aşağıda yalnız bilgi satırı): havada Q (saldırıda yerçekimi azalır) ve maxAir 2 (Sıçrama İticileri yükseltmesi); ikisiyle de çıkılabiliyor.
+senaryo('vitrin: Q\'suz zıplama, çift zıplama ve duvar sekmesiyle çıkılamaz (maxAir 1)', () => {
   const y = yeni(), W = y.W, P = W.P, o = [], ck = y.ck;
+  if (P.maxAir !== 1) throw new Error(`kurulum: maxAir ${P.maxAir}, 1 bekleniyordu`);
   let enYuksek = 1e9, cikti = null, deneme = 0;
   const bas = [[ck.x0 - 40, 1], [(ck.x0 + ck.x1) / 2, 1], [(ck.x0 + ck.x1) / 2, -1], [ck.x1 + 30, -1]];
   for (const [px, yon] of bas) for (const ok of [0, 1]) for (let d = 0; d <= 46; d += (d < 30 ? 1 : 4)) {
@@ -286,12 +315,32 @@ senaryo('vitrin: kancasız çıkıntıya çıkılamaz (yürüme, zıplama, çift
     for (let i = 0; i < 120; i++) { W.keys.ArrowUp = true; W.keys.ArrowLeft = true; if (i === 0 || i === d) W.pressed.ArrowUp = true; doldur(W); adim(W); if (ustte(W, ck) && !cikti) cikti = `arena platformundan x ${ax} çift zıplama karesi ${d}`; }
     tusBirak(W);
   }
-  if (cikti) o.push(`kancasız çıkıntıya çıkıldı: ${cikti}`);
-  if (!(enYuksek > ck.y)) o.push(`kancasız ayak çıkıntı hizasına ulaştı (en yüksek ayak y ${enYuksek.toFixed(1)}, çıkıntı y ${ck.y})`);
+  if (cikti) o.push(`Q'suz zıplama/çift zıplamayla (maxAir 1) çıkıntıya çıkıldı: ${cikti}`);
+  if (!(enYuksek > ck.y)) o.push(`Q'suz zıplama/çift zıplamayla (maxAir 1) ayak çıkıntı hizasına ulaştı (en yüksek ayak y ${enYuksek.toFixed(1)}, çıkıntı y ${ck.y})`);
   // duvar sekmesi: çıkıntının yatayda 14 karo çevresinde, çıkıntı satırının 3 üstünden zemine kadar katı karo (duvar) yok
   for (let c = ck.s0 - 14; c <= ck.s1 + 14; c++) for (let r = ck.satir - 3; r < 17; r++) if (sol(T(W, c, r))) { o.push(`çıkıntı yakınında duvar sekmesine yarayan katı karo var (sütun ${c}, satır ${r})`); c = 1e9; break; }
-  bilgi.push(`kancasız ${deneme} deneme: en yüksek ayak y ${enYuksek.toFixed(1)}, çıkıntı y ${ck.y} (pay ${(enYuksek - ck.y).toFixed(1)} px)`);
+  bilgi.push(`kancasız, Q'suz, maxAir 1: ${deneme} deneme, en yüksek ayak y ${enYuksek.toFixed(1)}, çıkıntı y ${ck.y} (pay ${(enYuksek - ck.y).toFixed(1)} px)`);
   return { hatalar: y.hatalar, sorun: o };
+});
+// Kapsam dışı ölçüm (geçme/kalma koşulu değil): havada Q zinciriyle çift zıplama ve maxAir 2 ile üçlü zıplama çıkıntıya çıkarıyor mu?
+senaryo('vitrin bilgi: Q zinciri ve maxAir 2 ile kancasız deneme (ölçüm)', () => {
+  const y = yeni(), W = y.W, P = W.P, ck = y.ck, orta = (ck.x0 + ck.x1) / 2;
+  const kos = (px, maxAir, plan) => { yerlestir(W, px, 1, -30); P.maxAir = maxAir; let en = 1e9, ust = false;
+    for (let i = 0; i < 130; i++) { W.keys.ArrowUp = true; plan(i); doldur(W); adim(W); en = Math.min(en, P.y + P.h); if (ustte(W, ck)) ust = true; }
+    tusBirak(W); P.maxAir = 1; return { en, ust }; };
+  let q = { en: 1e9, ust: false, ad: '' };
+  for (const [px, sag] of [[ck.x0 - 30, 1], [orta, 0]]) for (const q0 of [2, 3]) for (let d = 20; d <= 42; d += 2) {
+    const r = kos(px, 1, i => { if (i === 0 || i === d) W.pressed.ArrowUp = true; if (i >= q0 && (i - q0) % 9 === 0 && (i - q0) / 9 < 6) W.pressed.KeyQ = true; if (sag && i > 6) W.keys.ArrowRight = true; });
+    if (r.ust && !q.ust || (r.ust === q.ust && r.en < q.en)) q = { ...r, ad: `x ${px.toFixed(0)}, Q ${q0}. kareden 9 karede bir, çift zıplama ${d}. kare${sag ? ', 6. kareden sonra sağ' : ''}` };
+  }
+  let m = { en: 1e9, ust: false, ad: '' };
+  for (let d1 = 18; d1 <= 26; d1 += 2) for (let d2 = d1 + 14; d2 <= d1 + 26; d2 += 2) {
+    const r = kos(orta, 2, i => { if (i === 0 || i === d1 || i === d2) W.pressed.ArrowUp = true; });
+    if (r.ust && !m.ust || (r.ust === m.ust && r.en < m.en)) m = { ...r, ad: `zıplama kareleri 0/${d1}/${d2}` };
+  }
+  bilgi.push(`kapsam dışı, havada Q + çift zıplama (maxAir 1): en yüksek ayak y ${q.en.toFixed(1)}, çıkıntıya ${q.ust ? 'ÇIKILDI' : 'çıkılmadı'} (${q.ad})`);
+  bilgi.push(`kapsam dışı, maxAir 2 (Sıçrama İticileri), Q'suz: en yüksek ayak y ${m.en.toFixed(1)}, çıkıntıya ${m.ust ? 'ÇIKILDI' : 'çıkılmadı'} (${m.ad})`);
+  return { hatalar: y.hatalar, sorun: null };
 });
 // duman botu vitrin odasının başından bırakılır: takılmadan geçer, hata yok
 senaryo('vitrin: duman botu odadan geçer', () => {
@@ -327,4 +376,4 @@ if (sorunlar.length) {
   process.exit(1);
 }
 for (const b of bilgi) console.log('  bilgi: ' + b);
-console.log(`KANCA: GEÇTİ (${senaryoSayisi} senaryo: tutunma, tutunmayanlar, çekiliş, dört bırakma yolu, yeniden tutunma beklemesi, kontrol noktası ve restart, vitrin odası, duman botu)`);
+console.log(`KANCA: GEÇTİ (${senaryoSayisi} senaryo: tutunma, tutunmayanlar, çekiliş ve kablo askısı, dört bırakma yolu (b: havada ve yerde), yeniden tutunma beklemesi, kontrol noktası ve restart, vitrin odası, duman botu)`);
