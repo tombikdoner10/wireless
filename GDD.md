@@ -50,7 +50,7 @@ Oyuncu, güç hücresi sökülmüş savunma androidi **Liam**'ı yönetir. Liam'
 | Sürükleme | (otomatik) | Lora kablo uzunluğu kadar arkandan sürüklenir. Zıplarken Lora sana doğru savrulur. |
 | Kendine çekme | Boşluk | Liam kabloya asılır, Lora ona doğru savrulur ve yolundaki zombileri biçer. Bekleme süresi 2 saniye. |
 | Sırta alma / fırlatma | S | Lora'nın yanındayken alınır; düşman yakında olsa da olur. Fırlattıktan sonra 2 saniye yeniden alınamaz (bekleme süresi S düğmesinde görünür). Sırttayken sadece W ve E kullanılır. Fırlatılan Lora düştüğü yeri sarsar. |
-| Kancaya tutunma | S (fırlatırken) | 2. bölümde işaretli kancalar var (tavandan sarkan halka; Lora yakınken hafifçe parlar). Fırlatılan Lora, halkanın 24 piksel yakınına girerse kancaya tutunur ve halkanın altında asılı kalır. Sürüklenen ya da çekilen Lora tutunmaz. |
+| Kancaya tutunma | S (fırlatırken) | 2. bölümde işaretli bir kanca var (tavandan sarkan halka; Lora yakınken hafifçe parlar). Fırlatılan Lora, kancanın 24 piksel yakınına girerse kancaya tutunur ve halkanın altında asılı kalır. Sürüklenen ya da çekilen Lora tutunmaz. |
 | Kancaya çekilme | Boşluk (Lora tutunuyorken) | Liam kancaya, yani Lora'ya doğru çekilir ve hızını koruyarak serbest kalır; havada zıplama hakkı yenilenir. Kancaya varınca ya da 0,6 saniye dolunca biter. Bekleme süresi Lora'yı çekmeyle aynıdır. Çekiliş hasar vermez. |
 
 **Kancadan bırakma.** Lora kancadan şu durumlarda ayrılır: S'ye basılırsa; kablo gerilir ya da takılma sıçraması çalışırsa (Liam kablo boyundan uzaklaşırsa); Lora hasar alırsa; bölüm yeniden yüklenirse. Bırakılan kancaya 0,5 saniye yeniden tutunulmaz. Liam çekiliş sırasında hasar alırsa çekiliş biter. Lora tutunuyorken R (topaç) çalışmaz. Kontrol noktasına dönüşte Lora yerde başlar.

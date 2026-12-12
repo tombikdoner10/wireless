@@ -50,9 +50,9 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 
 ## Jüri geri bildirimi ve yeni mekanikler (12 Aralık)
 
-12 Aralık'ta jüri, oyunun lineer olduğu ve Lora'nın edilgen kaldığı yönünde geri bildirim verdi. Ekip, lider yapay zekâdan fikir istedi; yapay zekâ beş seçenek sundu. Ekip bunlardan üçünü seçti ve dört tasarım sorusunu kendisi yanıtladı (kayıt: `ajan/KARARLAR.md`, K-009; tasarım: `ajan/TASARIM_YENI_MEKANIK.md`). Seçilen mekaniklerden şu an oyunda olan yalnızca M1'dir: Lora'yı işaretli bir kancaya fırlatma ve Boşluk ile Liam'ın ona çekilmesi.
+12 Aralık'ta jüri, oyunun lineer olduğu ve Lora'nın edilgen kaldığı yönünde geri bildirim verdi. Ekip, lider yapay zekâdan fikir istedi; yapay zekâ beş seçenek sundu. Ekip bunlardan üçünü seçti ve dört tasarım sorusunu kendisi yanıtladı (kayıt: `ajan/KARARLAR.md`, K-009; tasarım: `ajan/TASARIM_YENI_MEKANIK.md`). M1 oyunda: Lora'yı işaretli bir kancaya fırlatma ve Boşluk ile Liam'ın ona çekilmesi.
 
-- **Ekibe ait:** Üç mekaniğin seçimi ve dört tasarım kararı (Lora yalnızca işaretli kancalara tutunur, Liam Boşluk ile Lora'ya çekilir, çatallanan yolun biçimi, Lora yönetilirken Liam'ın savunmasız olması). Üç ipucu cümlesini yapay zekâ yazdı, ekip onayladı; şu an oyunda olan yalnızca M1'inkidir.
+- **Ekibe ait:** Üç mekaniğin seçimi ve dört tasarım kararı (Lora yalnızca işaretli kancalara tutunur, Liam Boşluk ile Lora'ya çekilir, çatallanan yolun biçimi, Lora yönetilirken Liam'ın savunmasız olması). Oyundaki M1 ipucu cümlesini yapay zekâ yazdı, ekip onayladı.
 - **Yapay zekâya ait:** M1'in uygulaması (kod), ilk sayı değerleri (tutunma yarıçapı, çekiş süre sınırı, bırakma sonrası bekleme gibi; `ajan/ONERILER.md`, Ö-007, ekip ayarlayabilir) ve K-011'de listelenen on bir uygulama ayrıntısı. Ekip K-011'i henüz gözden geçirmedi.
 
 ## Otonom ajan sistemi (12-13 Aralık)
