@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const d = path.dirname(fileURLToPath(import.meta.url));
 let kaldi = 0;
-for (const [ad, args] of [['sozdizimi.mjs', []], ['duman.mjs', []], ['denge.mjs', []], ['akis.mjs', []], ['lora.mjs', []]]) {
+for (const [ad, args] of [['sozdizimi.mjs', []], ['duman.mjs', []], ['denge.mjs', []], ['akis.mjs', []], ['lora.mjs', []], ['kanca.mjs', []]]) {
   const r = spawnSync(process.execPath, [path.join(d, ad), ...args], { stdio: 'inherit' });
   if (r.status !== 0) kaldi++;
 }
