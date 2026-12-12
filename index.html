@@ -569,6 +569,22 @@ hook:{w:36,show:1,hint:'Kancayı görüyor musun? Beni ona fırlat (S), sonra Bo
 '....................................',
 '........L...........................',
 F,F,F,F,F]},
+fork:{w:44,show:1,hint:'Yukarısı sessiz ama kan yok. Aşağısı kalabalık.',l:[
+'..........................H.................',
+'............................................',
+'............................................',
+'............................................',
+'............==========.........=====........',
+'..........H.................................',
+'............................................',
+'............................................',
+'............................................',
+'............................................',
+'............................................',
+'............................................',
+'............................................',
+'...L.....................w.rw.w.rw.w.wr.L...',
+F,F,F,F,F]},
 den:{w:36,boss:true,l:[
 '....====......................====..',
 '....................................',
@@ -597,7 +613,7 @@ const DECO={city:['car','barrel','crates','bags','sign','cone','skel','car','gor
 function genLevel(stage){
 const bi=BIOMES[[0,1,1,2,2][Math.min(4,stage-1)]],boss=stage===5,rr=mulberry((Math.random()*1e9|0)^stage*7919);
 const list=['start'],SHOW=[null,null,'gallery','gauntlet','horde','swarm'][stage],n=stage===1?2:1,bag=POOL.slice().sort(()=>rr()-.5);
-if(SHOW)list.push(SHOW);if(stage===2)list.push('hook');if(stage===1||boss)list.push(bag.pop());if(!boss)list.push('arena');
+if(SHOW)list.push(SHOW);if(stage===2)list.push('hook','fork');if(stage===1||boss)list.push(bag.pop());if(!boss)list.push('arena');
 list.push(boss?'boss':'den');list.push('end');
 const rows=22;let cols=0;for(const k of list)cols+=RM[k].w;
 const t=new Uint8Array(cols*rows),spawns=[],its=[],lamps=[],arenas=[],hints=[],hooks=[];let station=null,bossA=null,x0=0;
