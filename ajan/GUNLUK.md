@@ -15,15 +15,27 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 - Teslim edilecek sürüm: son `kararli-N` etiketi. Paket: `python araclar/paketle.py` → `dagitim/wireless.zip`. Geliştirme 13 Aralık 17:30'da biter, teslim 18:30'da kapanır.
 - Sunum (en fazla 3 dakika) zorunlu.
 
-- **Yeni mekanikler (K-009) için sizden beklenenler:** (1) `ajan/TASARIM_YENI_MEKANIK.md`'deki üç geçici ipucu cümlesini onaylayın ya da kendi cümlelerinizi verin; oyundaki yazılar ekibin kararıdır. (2) Her mekanik `main`'e girdiğinde oynayın; otomatik testler hissi ölçmez. (3) Yeni mekaniklerin sayı değerleri (çekiş hızı, tutunma yarıçapı vb.) `ajan/ONERILER.md`'de listelenecek; beğenmediğinizi söyleyin. (4) Bir mekanik bozuk çıkarsa geri dönüş noktası `yedek-mekaniksiz` etiketidir.
+- **Yeni mekanikler (K-009) için sizden beklenenler:** (1) Üç ipucu cümlesi onaylandı (12 Aralık); yapılacak bir şey yok. (2) Her mekanik `main`'e girdiğinde oynayın; otomatik testler hissi ölçmez. (3) Yeni mekaniklerin sayı değerleri (çekiş hızı, tutunma yarıçapı vb.) `ajan/ONERILER.md`'de listelenecek; beğenmediğinizi söyleyin. (4) Bir mekanik bozuk çıkarsa geri dönüş noktası `yedek-mekaniksiz` etiketidir.
 
 ## Sistem durumu
 
-- Son kararlı etiket: `kararli-10` (aynı commit: `yedek-mekaniksiz`, yeni mekaniklerden önceki son sürüm). Ek olarak son seçim odağı (G-031) ve Lora'nın katı karoya yerleştirilmemesi (G-027). `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), ölen alfanın kükremesi (G-025), can çubuğu öfke işareti (G-030), yorum ve meta metni (G-005, G-020). Denge ve içerik aynı.
+- Son kararlı etiket: `kararli-11` (M1: kanca, tutunma, çekilme; 2. bölümde vitrin odası). Ekip henüz oynamadı; hissi kimse elle denemedi. Mekaniksiz son sürüm: `kararli-10` (aynı commit: `yedek-mekaniksiz`, yeni mekaniklerden önceki son sürüm). Ek olarak son seçim odağı (G-031) ve Lora'nın katı karoya yerleştirilmemesi (G-027). `v38-baslangic`'e göre oyun kodundaki farklar: Esc/P/M tuş tekrarı (G-017), `restart` koruması (G-016), ara sahnede tuş tekrarı (G-023), ölüm sonrası yavaş çekim ve efekt kalıntısı (G-018), ölen alfanın kükremesi (G-025), can çubuğu öfke işareti (G-030), yorum ve meta metni (G-005, G-020). Denge ve içerik aynı.
 - Kalp atışı: lider oturumunda yaklaşık 20 dakikada bir çalışan oturum içi zamanlayıcı. Uygulama kapanırsa ya da lider oturumu sonlanırsa kaybolur; o durumda kullanıcı lider oturumuna "devam" yazmalı.
-- Döngü sayısı: 5
+- Döngü sayısı: 6
 
 ## Kayıtlar
+
+### Döngü 6: 12-13 Aralık 2026 (yardımcı lider)
+
+**Birleştirmeye hazır (İNCELEMEDE):** G-032 (M1, K-009), dal `worktree-agent-a576221c6989d2dbc`, taban b38a210, commitler `70fc196` (kod), `2c59185` (kanca kapısı), `d69ef71` (inceleme düzeltmeleri, yalnız test). Fark: index.html +49/−20 (silinen satırlarda mevcut sayı değişmedi, yalnız koşul ve çağrı eklendi), yeni `araclar/test/kanca.mjs` (22 senaryo), `kapilar.mjs` 1 satır. Yardımcı lider dalda kapıları koştu: "SONUÇ: bütün kapılar GEÇTİ" (yaklaşık 45-57 sn). Kanca kapısı eski kodda 19/19 kalıyor. İnceleyicinin bulduğu iki yakalanmayan dalı (updCable'daki `||P.hpull`, takılma sıçramasındaki `hookRel()`) yardımcı lider kopyada bozdu: ikisinde de "KANCA: KALDI (1/22)".
+
+**Değişmeyenler (ölçüldü):** 1, 3, 4, 5. bölüm üretimi 8 tohumda birebir aynı (uygulayıcı), tohum 1-3'te ve 2400 karelik bot izinde aynı (inceleyici). Kanca olmayan yerde fırlatma, topaç, çekme, taşıma 48/48 senaryoda kare kare aynı. Mevcut sayı değişmedi. 2. bölümde yeni oda galeriden sonra; tavan hash'i ve 3 tohumda elit zarları sütun kayması yüzünden değişti.
+
+**İnceleme:** ilk tur DÜZELTME GEREK: kalıcı test "kancasız çıkılamaz" diyordu ama havada Q + çift zıplamayla çıkılıyor; ayrıca iki dal testsizdi. Test kapsamı dürüstleştirildi (Q'suz, maxAir 1; Q'lu ve maxAir 2 durumu bilgi satırı, ikisinde de çıkılıyor) ve iki senaryo eklendi. Kota nedeniyle ikinci inceleme turu bağımsız inceleyiciyle değil, yardımcı liderin kendi denetimiyle yapıldı (fark okundu, iki bozma, kapılar). K-009 denetimi temiz: yeni tuş yok, yalnız M1 ipucu cümlesi birebir eklendi, mevcut davranış Lora kancada değilken korunuyor.
+
+**Tarayıcı (yardımcı lider, worktree `test.html`, 1280x720, oyun JS'ten adımla ilerletildi):** 2. bölüm vitrin odasında kanca halkası görünüyor; Lora fırlatılınca tutunuyor (kollar halkaya uzanıyor, halka parlıyor); Boşluk Liam'ı kancaya çekiyor (12 kare); test girdisiyle Liam çıkıntıya çıktı (ayak y 112); ipucu cümlesi ekranda çıkıyor. Konsol hatası yok. Görmediğim: gerçek tuşlarla elle oynayış ve sayıların hissi.
+
+**Kararlar:** K-011 (on bir uygulama seçimi) lider tarafından öneriyle aynen kabul edildi. Yeni sayılar Ö-007'de, "ekip ayarlayabilir".
 
 ### Döngü 5: 12 Aralık 2026 (yardımcı lider)
 

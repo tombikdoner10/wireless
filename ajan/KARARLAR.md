@@ -14,6 +14,25 @@ Biçim:
 - Liderin kararı: ... (gerekçe)
 ```
 
+## K-011: G-032 (M1) uygulamasında belgede yazmayan seçimler
+- Durum: KARAR VERİLDİ (lider, 12 Aralık 20:40; ekip yokken, ekibin gözden geçirmesine açık)
+- Soran: yardımcı lider, döngü 6 (dal `worktree-agent-a576221c6989d2dbc`, uygulayıcının raporu)
+- Soru: Uygulayıcı aşağıdaki noktalarda belge sustuğu için bir seçim yaptı (dal bu seçimlerle hazır). Hangisi kalsın, hangisi değişsin?
+  1. Lora kancaya `loraYerles` ile değil, aynı kuralı (katı karoya girmez) Lora'nın kendi konumundan işleten `hookPut` ile yerleştiriliyor. `loraYerles` Liam'ın ortasından yürüdüğü için Liam çıkıntı altındayken Lora kancaya değil çıkıntının altına konurdu.
+  2. "Lora hasar alıp sersemlerse" bırakır: oyunda Lora'nın sersemleme durumu yok; geçerli her hasar bırakıyor. Seçenek: yalnızca bir eşiğin üstündeki hasar (yeni sayı).
+  3. Liam kancaya varınca Lora asılı kalıyor (belgedeki dört bırakma yolunda varış yok); Liam kablo boyunu aşarsa mevcut gerilme Lora'yı koparıp getiriyor. Seçenek: varışta bırak.
+  4. Çekiliş havada da başlıyor (mevcut çekiş yalnız yerde). Seçenek: yalnız yerde.
+  5. Liam çekiliş sırasında hasar alırsa çekiliş bitiyor (mevcut çekişteki gibi). Seçenek: sürsün.
+  6. Lora tutunuyorken R (topaç) sessizce reddediliyor (`sfx.err`, metin yok). Seçenek: R Lora'yı kancadan alıp topacı başlatsın (beşinci bırakma yolu olur).
+  7. `updCable`'daki mevcut "takılma sıçraması" da (b) bırakma yoluna sayıldı.
+  8. Vitrin odası zorunlu değil: zemin yolu açık, çıkıntının üstünde bir şey yok. Seçenekler: (a) böyle; (b) çıkıntıya mevcut pil eşyası (`B`); (c) çıkıntı zorunlu (duman/akış etkilenir).
+  9. Çıkıntıya kancasız iki mevcut yolla çıkılabiliyor: havada Q zinciri + çift zıplama, ve "Sıçrama İticileri" yükseltmesiyle üçlü zıplama. Çift zıplama ve duvar sekmesiyle çıkılamıyor (kalıcı test bunu ölçüyor). Seçenekler: (a) kabul; (b) çıkıntıyı geniş asit çukurunun ortasına alan yeni geometri.
+  9 (ek, inceleyici). Q zincirli kancasız çıkış sık oynanan bir yol: zıpla, havada bir Q, sonra çift zıplama yeter (ayak y≈62, çıkıntı y=112; tavan en alçak y=48). Yani vitrin odası kancayı "öğretir" ama zorlamaz. Geometriyle kapatmak için yükseklik yetmiyor; çekilişin yatay hızına dayanan bir boşluk ya da üstü kapalı giriş gibi yeni bir oda biçimi gerekir.
+  11. Kanca çıkıntının "üstünde" değil, sol altında (kanca y=168, çıkıntı y=112). Yerden fırlatılan Lora en çok ~41 px yükseliyor; çıkıntının üstündeki bir kancaya yerden ulaşılamaz. Yerleşim fiziğe uyuyor, belgenin sözüne uymuyor.
+  10. Yerden kancaya fırlatma dar bir aralıkta tutuyor (Liam kancanın 28-84 px solunda); zıplayarak fırlatma geniş aralıkta. His ancak elle oynanarak değerlendirilir.
+- Yardımcı liderin önerisi: 1, 3, 5, 6, 7 böyle kalsın (belgenin kurallarıyla ve mevcut çekişin davranışıyla tutarlı, ek sayı ya da yol eklemiyor). 2 böyle kalsın (eşik yeni bir sayı ve yeni bir kural olur). 4 böyle kalsın: "zıplayarak ulaşamayacağı yere çıkar" amacı ve 10'daki ölçüm havada fırlatıp çekilmeyi doğal yol yapıyor. 8: (a); vitrinin amacı öğretmek, M2'nin üst yolu kancayı gerekli kılacak, ödül eklemek tasarım kararı. 9: (a); Q zinciri mevcut fizik, değiştirmek yetki dışı; vitrin odası zaten zorunlu değil (8), kancayı yalnız gösteriyor. Kalıcı test kapsamını dürüstçe söylüyor (Q'suz; Q'lu ve maxAir 2 durumu bilgi satırı). 11: kabul; belgedeki "üstünde" yerine "çıkıntıya çıkmak için kullanılan" okunsun, belge G-035'te koda uydurulsun. 10: ekibin oynayarak bakması için kullanıcıya hatırlatılsın.
+- Liderin kararı: Yardımcı liderin önerisi aynen kabul: 1-7 dalda olduğu gibi kalır; 8 (a); 9 (a); 11 kabul, belge G-035'te koda uydurulur; 10 ekibe hatırlatılır. Gerekçe: on bir seçimin hiçbiri ekibin dört kararından birini değiştirmiyor; hepsi o kararların uygulanırken ortaya çıkan ayrıntısı ve seçilen yol her seferinde "yeni sayı ya da yeni kural eklemeyen, mevcut çekişin davranışına en yakın" olan. Kullanıcı ayrılırken kontrolü lidere bıraktı; bu yüzden beklemeden karar verdim, ama bunlar oynanışa dokunan seçimler olduğu için ekibe ayrıca bildirilecek ve istenirse değiştirilecek. Liderin dikkat çektikleri: (10) yerden fırlatmada tutunma aralığı dar (56 px); oyuncu mekaniği ilk denemede kaçırabilir, his sorunu çıkarsa ilk bakılacak yer burası. (9) Vitrin odası kancayı zorlamıyor; kancanın gerçekten gerekli olduğu yer M2'nin üst yolu olacak, M2 brifinde üst yola Q zinciriyle çıkılamadığı ölçülmeli. (2) Her hasar Lora'yı kancadan düşürüyor; düşmanlı odada sinir bozucu olabilir, M2'nin üst yolu "güvenli" olduğu için şimdilik sorun değil.
+
 ## K-010: G-027 iki davranış farkıyla birleştirildi
 - Durum: KARAR VERİLDİ (lider, 12 Aralık)
 - Soran: yardımcı lider, döngü 5
