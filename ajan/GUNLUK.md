@@ -4,11 +4,16 @@ Kullanıcının okuyacağı rapor. En yeni kayıt en üstte (Sistem durumu böl�
 
 ## Kullanıcıya hatırlatmalar
 
-- **Teslimden önce GitHub deposunu aç.** Depo gizli; itch.io metni okuyucuyu depodaki beyana yönlendiriyor. Depo açılınca `kaynak/muzik_proje/oyunses.flp` ve ham müzikler de herkese görünür olur; Ahmet Ata Tuncer'in haberi olmalı.
+Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar yapamaz:
+
+- **Organizasyona depo erişimi ver.** Özel depo kabul ediliyor, yeter ki organizasyon erişebilsin: ya depoyu aç ya da organizasyonun GitHub hesabını ortak olarak ekle. Depo açılırsa `kaynak/muzik_proje/oyunses.flp` ve ham müzikler herkese görünür; Ahmet Ata Tuncer'in haberi olmalı.
+- **Google Forms:** GDD, GitHub bağlantısı, yapay zekâ kullanım formu ve harici kaynak beyanı zorunlu. Forma isteğe bağlı Google Drive yedeği de ekle (`dagitim/wireless.zip`); oyun açılmazsa o denenir.
+- **Yapay zekâ formunu `AI_KULLANIM_BEYANI.md`'nin son haliyle aynı doldur.** Yanlış ya da eksik beyan diskalifiye sebebi. Beyan, bu ajan sistemini de anlatacak şekilde güncelleniyor (G-004); formu ondan sonra doldur.
+- **Depo geçmişi.** Kural "depoyu jam sırasında oluşturun, commit geçmişini koruyun" diyor. Depo 12 Aralık'ta açıldı ve oyunun v38'e kadarki hali tek commit olarak girdi; önceki sürümler `eski_surumler/` klasöründe dosya olarak duruyor. Geçmişi sonradan üretmek yanlış beyan olur, yapılmadı. Organizasyon sorarsa durumu olduğu gibi anlatın. Oyunun geliştirilmesine 11 Aralık 17:30'dan önce başlandıysa bu ayrı bir kural sorunudur; ekip değerlendirmeli.
+- **"AI baskın olmamalı" maddesi.** Kod ve çizim kodunun tamamı yapay zekâyla yazıldı; fikir, mekanik, hikâye, görsel yön ve müzik ekibin. Jüri bunu beyandan okuyacak; sunumda ekibin katkısını açık anlatmak ekibin işi.
 - **Teslim edeceğin sürümü kendin oyna.** Otomatik kapılar görsel hatayı ve oynanış hissini ölçmez.
-- Teslim edilecek sürüm: son `kararli-N` etiketi. Paket: `python araclar/paketle.py` → `dagitim/wireless.zip`.
-- Otonom karar veren yapay zekânın jam kurallarına uygunluğunu ekip kontrol etmeli.
-- Teslim saati kesin değilse lidere söyle; donma saati ona göre kayar (şu an 13 Aralık 13:30).
+- Teslim edilecek sürüm: son `kararli-N` etiketi. Paket: `python araclar/paketle.py` → `dagitim/wireless.zip`. Geliştirme 13 Aralık 17:30'da biter, teslim 18:30'da kapanır.
+- Sunum (en fazla 3 dakika) zorunlu.
 
 ## Sistem durumu
 

@@ -5,7 +5,7 @@ Bu dosya, Wireless'ı teslime kadar geliştiren otonom ajan sisteminin kurallar�
 ## Zaman
 
 - Başlangıç: 12 Aralık 2026, 17:40 (yerel saat).
-- Teslim: kullanıcı kesin saat vermedi; **13 Aralık 2026, 17:30** varsayılıyor.
+- Geliştirme **13 Aralık 2026, 17:30**'da biter; teslimler 18:30'da kapanır (kural kitapçığı, bkz. `JAM_KURALLARI.md`). Son `kararli-N` etiketi en geç 17:00.
 - **Donma: 13 Aralık 13:30.** Bu saatten sonra `index.html`'e yalnızca kritik hata düzeltmesi girer (oyunu kilitleyen, çökerten ya da bitirilemez yapan hata). Belge işleri sürer.
 
 ## Roller
@@ -76,6 +76,7 @@ Kapılar otomatik denetimdir, oynanışın yerini tutmaz. Sahte canvas görsel h
 - GitHub deposu gizlidir. Görünürlüğünü ajanlar değiştirmez; açmak kullanıcının işidir. Yalnızca `main` ve etiketler gönderilir.
 - itch.io'ya yükleme kullanıcının işidir.
 - Dışarıdan dosya indirilmez, paket kurulmaz. Node ve Python'un standart kitaplıkları yeter.
+- Commit geçmişi yeniden yazılmaz, tarih değiştirilmez, zorla gönderme yapılmaz (jam kuralı: geçmiş korunmalı).
 - Hiçbir ajan izin ayarlarını, kancaları ya da bu anayasayı kendi başına gevşetmez.
 - Kota: lider her döngüde kullanımı okur; 5 saatlik pencere %85'i geçerse sıfırlanana kadar yeni döngü başlatmaz.
 
@@ -93,4 +94,5 @@ Kapılar otomatik denetimdir, oynanışın yerini tutmaz. Sahte canvas görsel h
 | `ajan/GOREVLER.md` | İş listesi ve durumları | Yardımcı lider, lider |
 | `ajan/KARARLAR.md` | Karar soruları ve liderin kararları | Yardımcı lider sorar, lider yanıtlar |
 | `ajan/ONERILER.md` | Ekibin onayını bekleyen tasarım önerileri | Yardımcı lider, lider |
+| `ajan/JAM_KURALLARI.md` | Kural kitapçığının ajanları ilgilendiren özeti | Lider |
 | `ajan/GUNLUK.md` | Döngü kayıtları; kullanıcının okuyacağı rapor | Yardımcı lider, lider |
