@@ -34,6 +34,7 @@ Oyunun bütün fikri, mekaniklerin fikirleri, diyalog seçimleri, müzikler ve s
 - **Oyun testi ve denge:**
   - Oyunu her sürümde oynayıp hata ve denge geri bildirimi verildi.
   - Örnekler: geçilemeyen parkur, tavanda kalan zombi, çok kolay ya da çok zor bosslar, çok hızlı ya da çok yavaş tükenen enerji, zor ölen düşmanlar, fazla parıltı, takılmalar.
+- **Giriş ekranı:** Başlığın ortalanması ve alt başlık ekip isteğiydi. Alt başlık, ekibin itch.io açıklamasındaki ilk cümle (`Bir kablo seni hayatta tutuyor.`). Bu açıklamanın metni yapay zekâyla hazırlandı; ekip onayladı (bkz. "Belgeler").
 - **Kapsam kararları:** Neyin ekleneceği, çıkarılacağı ya da değişeceğine dair bütün kararlar.
 
 ## Yapay zekânın yaptıkları
@@ -42,6 +43,7 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 
 - **Kod:** Oyunun JavaScript, HTML ve CSS kodu ekibin tarifleri doğrultusunda yapay zekâ tarafından yazıldı: oyun döngüsü, fizik, düşman yapay zekâsı, bölüm üretimi, ara sahne motoru.
 - **Görsellerin kodu:** Karakterler, zombiler, bosslar, arka planlar ve efektler kodla çiziliyor; bu çizim kodunu ekibin görsel yönüne göre yapay zekâ yazdı. Harici ya da yapay zekâyla üretilmiş görsel dosyası yok.
+- **Giriş ekranı ve oda ipuçları:** Başlığın ortalanması ve alt başlığın eklenmesi (CSS ve bir HTML satırı) ile G-039 düzeltmesi, yani oda ipuçlarının Lora'nın replikleriyle kesilmemesi, yapay zekâ tarafından yazıldı. Düzeltme `araclar/test/ipucu.mjs` ile sınandı.
 - **Seslerin kodu:** Ses efektleri ve ambiyans, dosya yerine Web Audio API ile çalışma anında üretiliyor. Ekibin tarif ettiği sesleri üreten bu kodu yapay zekâ yazdı.
 - **Müziğin oyuna yerleştirilmesi:** Yapay zekâ müzik üretmedi. Ahmet Ata Tuncer'in parçalarını ekibin belirlediği döngü noktalarından kesen, ek yerlerini yumuşatan ve seviyelerini eşitleyen betikleri ve oyundaki müzik geçişleriyle ses karışımının kodunu yapay zekâ yazdı.
 - **Metinlerin yazımı:** Ara sahne diyaloglarının, Lora'nın "gizli iç kayıtlarının", eğitim metinlerinin ve oyun içi repliklerin ilk taslaklarını ekibin hikâyesine ve yönlendirmesine göre yapay zekâ yazdı; hangilerinin kalacağını ekip seçti.
