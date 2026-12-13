@@ -25,7 +25,7 @@ import { oyunuYukle, adim, bolumBaslat, KOK } from './kosum.mjs';
 import { g074Uygula } from './g074.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
-const DOSYA = arg('dosya', path.join(KOK, 'index.html')), TABAN = arg('taban', 'aa0ee12');
+const DOSYA = arg('dosya', path.join(KOK, 'index.html')), TABAN = arg('taban', 'aeda48a');
 const MUTASYON = !process.argv.includes('--mutasyonsuz'), OLC = process.argv.includes('--olc');
 const t0 = Date.now();
 
