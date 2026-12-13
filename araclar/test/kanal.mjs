@@ -8,6 +8,7 @@
 // modsuz vana açılmaz. Her senaryoda her kare: mod kapalıyken Lora katı karoda (ızgara dahil) değil (K-016).
 // Yalnız bilgi satırı: denge ölçümü (durmadan, %50 yavaş, kanalda 2 sn duraksama), vazgeçip yeniden denemede düşman sayısı.
 // Çalıştırma: node araclar/test/kanal.mjs [--dosya yol]
+import vm from 'node:vm';
 import { oyunuYukle, adim, bolumBaslat, durumDenetle } from './kosum.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
@@ -226,6 +227,26 @@ senaryo('vana: kapı kalıcı açılır, kontrol noktasına yazılır, mod kapan
   if (P.x < m.vx + 40) o.push(`Liam 10 sn içinde açık kapıdan geçemedi (x ${(P.x - m.mx).toFixed(0)} px, ağıza göre)`);
   else bilgi.push(`vana: ${(n / 60).toFixed(2)} sn sürünme; açık kapıdan geçiş ${(k / 60).toFixed(1)} sn`);
   W.draw();
+  return { hatalar: y.hatalar, sorun: [...o, ...gomSonuc()] };
+});
+// G-091: kanal bitince Lora eski konumundan Liam'ın yanına çizimde kayar; yalnız çizim ofseti, 0,4 sn sonra 0; draw Math.random tüketmez
+senaryo('G-091: kanal bitişinde çizim ofseti var, 0,4 sn sonra 0; kayış sırasında draw RNG tüketmez', () => {
+  const y = yeni(), W = moda(y), o = [], lcOff = W.M3.lcOff;
+  if (typeof lcOff !== 'function') return { hatalar: y.hatalar, sorun: ['lcOff yok'] };
+  if (surun(W) < 0) return { hatalar: y.hatalar, sorun: ['15 sn içinde vanaya varılmadı'] };
+  const o0 = lcOff();
+  if (!o0 || !(Math.hypot(o0.x, o0.y) > 20)) o.push(`kanal bitişinde ofset yok (${o0 ? Math.hypot(o0.x, o0.y).toFixed(1) : 'null'} px)`);
+  // oyunun öbür çizim kodu zaten Math.random tüketiyor; denetlenen: kayış efekti çağrı sayısını değiştirmez (aynı karede efektli ve efektsiz draw, sabit RNG ile)
+  vm.runInContext('globalThis.__rn=0;globalThis.__rr=Math.random;Math.random=()=>{globalThis.__rn++;return .5}', y.sb);
+  const say = () => { const n0 = vm.runInContext('__rn', y.sb); W.draw(); return vm.runInContext('__rn', y.sb) - n0; };
+  W.draw(); W.draw(); // ilk çizimler önbellek dokuları üretir
+  let fark = 0, kare = 0;
+  for (let k = 0; k < 24; k++) { vm.runInContext('Math.random=globalThis.__rr', y.sb); ad1(W); vm.runInContext('Math.random=()=>{globalThis.__rn++;return .5}', y.sb); if (!lcOff()) continue; kare++; const fx = W.Kr._lcFx; const a = say(); W.Kr._lcFx = null; const b = say(); W.Kr._lcFx = fx; fark += a - b; }
+  vm.runInContext('Math.random=globalThis.__rr', y.sb);
+  if (!kare) o.push('kayış karesi yok');
+  if (fark) o.push(`kayış efekti draw'da ${fark} ek Math.random çağrısı yaptı`);
+  const o1 = lcOff();
+  if (o1) o.push(`0,4 sn sonra ofset sürüyor (${Math.hypot(o1.x, o1.y).toFixed(1)} px)`);
   return { hatalar: y.hatalar, sorun: [...o, ...gomSonuc()] };
 });
 // G-041: modda ← Lora'yı ağızdaki başlangıç konumunun soluna geçirmez (önceden arena ve çatal odalarına kadar sürünüyordu)
