@@ -21,6 +21,8 @@
 //     G-065: yarı canla (K-018 kurulumu) giren Lora hiçbir botla buhardan ölmez; dikkatli botlar 0 vuruş alır.
 //  8. Çizim (G-067): uyarı evresinde her püskürtücünün ızgarasından yükselen turuncu sütun, karanlık katmandan ve vinyetten
 //     (X.drawImage(vig)) SONRA çizilir, ızgaranın üstünde en az 2 karo yükselir; sessiz evrede ve mod dışında çizilmez.
+//  9. Vana izi (G-067): vana açılınca vanadan kapıya parlak hat vinyetten sonra çizilir, 2 sn sürer (1,9 sn'de var, 2,05 sn'de yok);
+//     kontrol noktasından açık yüklenen kapıda (sessiz açılış) çizilmez.
 // Çalıştırma: node araclar/test/buhar.mjs [--dosya yol]
 import { oyunuYukle, adim, bolumBaslat, durumDenetle } from './kosum.mjs';
 
@@ -502,6 +504,27 @@ senaryo('çizim: uyarı sütunu karanlık ve vinyetten sonra; ızgaradan en az 2
     bekle(W, () => y.ph(i) > B.o + .05 && y.ph(i) < B.T - B.w - .05, 400); r = kare(y, log);
     if (sutun(y, log, r.v, i).length) o.push(`püskürtücü ${i}: sessiz evrede sütun çizildi`);
   }
+  return { hatalar: y.hatalar, sorun: o };
+});
+
+senaryo('çizim: vana izi vinyetten sonra, açılıştan sonra 2 sn; sessiz açılışta yok', () => {
+  const o = [], log = [], y = yeni(1, true, false, (p, a) => log.push([p, a])), W = y.W, m = y.m, gx = m.gc * TS + 8;
+  const hat = r => log.slice(r.v + 1).filter(([p, a]) => p === 'moveTo' && (a[0] === m.vx || a[0] === gx) && a[1] === 15 * TS - 8).length;
+  moda(y); W.Kr.x = m.vx - W.Kr.w / 2 - 2;
+  const n = bekle(W, () => m.open, 120, () => { W.keys.ArrowRight = true; }); tusBirak(W);
+  if (n < 0) return { hatalar: y.hatalar, sorun: ['kurulum: vana açılmadı'] };
+  const t0 = W.S.time, olc = [];
+  for (const [e, var_] of [[.05, true], [1, true], [1.9, true], [2.05, false], [3, false]]) {
+    bekle(W, () => W.S.time - t0 >= e, 400); const r = kare(y, log), k = hat(r);
+    olc.push(`${e} sn: ${k}`);
+    if (var_ && k < 2) o.push(`açılıştan ${(W.S.time - t0).toFixed(2)} sn sonra vinyetten sonra ${k} iz çizgisi (en az 2: vana → kapı, kapı sütunu)`);
+    if (!var_ && k) o.push(`açılıştan ${(W.S.time - t0).toFixed(2)} sn sonra iz hâlâ çiziliyor (${k})`);
+  }
+  // sessiz açılış: ölüp dönünce kapı kayıttan açık yüklenir (m3Open(1)); iz çizilmez
+  W.gameOver('t', 't'); adim(W, 10); W.restart(); adim(W, 2);
+  if (!W.L.m3 || !W.L.m3.open) o.push('kurulum: dönüşte kapı açık yüklenmedi');
+  else { const m2 = W.L.m3, r = kare(y, log), k = log.slice(r.v + 1).filter(([p, a]) => p === 'moveTo' && (a[0] === m2.vx || a[0] === m2.gc * TS + 8) && a[1] === 15 * TS - 8).length; if (k) o.push(`dönüşte (sessiz açılış) iz çizildi (${k})`); }
+  bilgi.push(`vana izi: vinyetten sonraki iz çizgisi sayısı ${olc.join(', ')}`);
   return { hatalar: y.hatalar, sorun: o };
 });
 
