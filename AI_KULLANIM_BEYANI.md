@@ -57,9 +57,9 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 - **Ekibe ait:** Üç mekaniğin seçimi ve dört tasarım kararı (Lora yalnızca işaretli kancalara tutunur, Liam Boşluk ile Lora'ya çekilir, çatallanan yolun biçimi, Lora yönetilirken Liam'ın savunmasız olması). Oyundaki M1 ipucu cümlesini yapay zekâ yazdı, ekip onayladı. M2 için ekibe ait: yolların farkı kararı (üst yol güvenli ve kansız, alt yol kanlı; K-009) ve onayladıkları ipucu cümlesi (yapay zekâ yazdı, ekip onayladı). M3 için ekibe ait: "Lora yönetilirken Liam savunmasız" kararı (K-009) ve onayladıkları ipucu cümlesi (yapay zekâ yazdı, ekip onayladı).
 - **Yapay zekâya ait:** M1'in uygulaması (kod), ilk sayı değerleri (tutunma yarıçapı, çekiş süre sınırı, bırakma sonrası bekleme gibi; `ajan/ONERILER.md`, Ö-007, ekip ayarlayabilir) ve K-011'de listelenen on bir uygulama ayrıntısı. Ekip K-011'i henüz gözden geçirmedi. M2 için yapay zekâya ait: M2'nin uygulaması, oda yerleşimi ve düşman yerleri (ilk sayılar `ajan/ONERILER.md`, Ö-008, ekip ayarlayabilir). K-012 ve K-013, lider yapay zekânın ekip yokken verdiği kararlardır; ekip bunları henüz gözden geçirmedi. M3 için yapay zekâya ait: M3'ün uygulaması, oda yerleşimi, yeni ızgara karosu ve sayılar (`ajan/ONERILER.md`, Ö-009, ekip ayarlayabilir). K-014 – K-018, lider yapay zekânın ekip yokken verdiği kararlardır (K-014 ve K-015 bayat tuş düzeltmesi, K-016 – K-018 M3'ün uygulaması); ekip bunları henüz gözden geçirmedi.
 
-## Jüri geri bildirimi sonrası istekler ve kararlar (13 Aralık, K-020 – K-027)
+## Jüri geri bildirimi sonrası istekler ve kararlar (13 Aralık, K-020 – K-029)
 
-M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay zekâ, ekibin verdiği karar yetkisiyle (K-023) işleri sürdürdü. Kayıtlar: `ajan/KARARLAR.md` (K-020 – K-027); sürüm notları: `SURUM_GECMISI.md` (kararli-19 – kararli-27).
+M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay zekâ, ekibin verdiği karar yetkisiyle (K-023) işleri sürdürdü. Kayıtlar: `ajan/KARARLAR.md` (K-020 – K-029); sürüm notları: `SURUM_GECMISI.md` (kararli-19 – kararli-30).
 
 - **Ekibe ait:**
   - Lora mekaniklerinin yetersiz bulunması ve "güzelleştir ve işe yarar yap" isteği (K-020).
@@ -78,6 +78,7 @@ M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay z
   - Kancaya bağlı kapı kararı (K-027). Uygulaması henüz birleştirilmedi.
   - K-026 (en çok iki uygulayıcının aynı anda çalışması): lider önerisi; kayıtta ekibin onayı yazılı.
   - Küçük düzeltmelerin uygulaması (G-040 çekiş, G-028 asit çukuru çekişi, G-026 Kuluçka giriş).
+  - K-028 (kablo yayıyla hızlanan Lora'nın duvardan geçmesini önleyen hız sınırı, G-060) ve K-029 (kanal modunda enerji tükenme çarpanı ve ikinci düşmanın gecikmesi, G-053): yapay zekâ ajanları ekip uyurken verdi; ekip henüz görmedi.
 - **Gözden geçirme:** Yukarıdaki yapay zekâ kararları ve tasarım ayrıntıları ekip tarafından henüz gözden geçirilmedi.
 
 ## Otonom ajan sistemi (12-13 Aralık)
