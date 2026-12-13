@@ -952,7 +952,13 @@ const QP={
 2:[{lean:.45,l:[[.95,.65],[-.5,.3]],a:[[-.5,.5],[.15,1.4]]},{lean:-.2,l:[[.7,.3],[-.85,.2]],a:[[-1,.4],[2.7,.05]]},{lean:0,l:[[.6,.3],[-.6,.2]],a:[[-.6,.4],[2.2,.4]]}],
 3:[{lean:-.1,l:[[1.4,2.1],[-.1,.3]],a:[[-1.2,.9],[.6,1.7]]},{lean:-.6,l:[[1.8,.05],[-.25,.15]],a:[[-1.7,.5],[-.5,1.3]]},{lean:-.2,l:[[1.1,1.3],[-.2,.2]],a:[[-1,.6],[.4,1.5]]}],
 4:[{lean:-.55,l:[[.75,1.1],[-.35,.9]],a:[[3.35,.2],[3.45,.1]],dy:-6},{lean:.95,l:[[1.25,1.75],[-1.05,.25]],a:[[1.05,.05],[.9,0]],dy:3},{lean:.6,l:[[1.1,1.5],[-.9,.3]],a:[[.75,.3],[.7,.2]],dy:2}]};
-function atkPose(a){const K=QP[a.c];if(a.wait)return lerpPose(K[0],K[1],.2);if(a.t<a.hit){const k=clamp((a.t-a.hit*.5)/(a.hit*.5),0,1);return lerpPose(K[0],K[1],k*k)}const k=clamp((a.t-a.hit)/(a.dur-a.hit),0,1);return lerpPose(K[1],K[2],1-Math.pow(1-k,2))}
+/* K-025 K4 (G-059): hafif kombonun görsel çeşitleri; yalnız poz ve kesik çizimi. m: çeşit başına 1-4. vuruşun biçimi (1-4 QP/SLA, 5-6 aşağıdaki p/a). 0 eski zincir (aşağı, yukarı), 1 ters sıra (yukarı, aşağı), 2 düz dürtme + baştan arkaya dikey kesik. Seçim kendi xorshift'iyle (r, tohum Date.now), oyunun Math.random'una dokunmaz; f test kancası. */
+const QV={m:[[1,2,3,4],[2,1,3,4],[5,6,3,4]],r:(Date.now()>>>0)||1,v:0,f:null,
+p:{5:[{lean:-.2,l:[[.65,.45],[-.55,.3]],a:[[.9,.6],[.2,1.3]]},{lean:.5,l:[[1.05,.5],[-.85,.2]],a:[[-1.1,.5],[1.6,0]]},{lean:.3,l:[[.85,.4],[-.65,.2]],a:[[-.7,.6],[1.45,.15]]}],
+6:[{lean:-.35,l:[[.6,.45],[-.5,.3]],a:[[2.6,.3],[3.1,.05]]},{lean:.55,l:[[1,.6],[-.7,.25]],a:[[-.4,.5],[1.15,.05]]},{lean:.7,l:[[1.05,.7],[-.8,.3]],a:[[-.3,.5],[-.2,-.2]]}]},
+a:{5:[-.45,.45,10,34],6:[-1.6,2.5,10,27]}};
+function qvSel(){if(QV.f!=null)return QV.f;let x=QV.r;x^=x<<13;x^=x>>>17;x^=x<<5;QV.r=x>>>0;return QV.r%QV.m.length}
+function atkPose(a,b){const K=b?QP[a.c]:QP[a.s]||QV.p[a.s]||QP[a.c];if(a.wait)return lerpPose(K[0],K[1],.2);if(a.t<a.hit){const k=clamp((a.t-a.hit*.5)/(a.hit*.5),0,1);return lerpPose(K[0],K[1],k*k)}const k=clamp((a.t-a.hit)/(a.dur-a.hit),0,1);return lerpPose(K[1],K[2],1-Math.pow(1-k,2))}
 function trySkill(i){
 if(S.mode!=='play'||P.beamT>0||P.pull||P.hpull||P.harvT>0||P.spinT>0)return;
 if(!P.unl[i]){if(i!==6){sfx.err();P.noEn[i]=.3;if(lim('lock',500))txt(P.x+P.w/2,P.y-12,'KİLİTLİ · '+(i+1)+'. BÖLÜMDE AÇILIR','#9aa2b4')}return}
@@ -968,9 +974,9 @@ P.en-=c;P.atk=null;[null,doW,doE,doR,null,null,doA][i]();P.cd[i]=P.cdMax[i]=SK[i
 function canAttack(){if(P.carry||P.harvT>0||P.spinT>0)return false;if(P.dashT>0||P.beamT>0||P.hurtT>0||P.cd[0]>0||P.pull||P.hpull)return false;if(!P.atk)return true;if(P.atk.c===4)return false;return!P.atk.wait&&P.atk.t>=P.atk.hit+.05}
 function startQ(){
 let c=(P.atk||P.comboT>0)?P.combo%4+1:1,phase=false,c0=c;if(P.phaseT>0&&!P.onGround&&P.unl[2]){c=4;phase=true;P.phaseT=0}P.combo=c;
-const perf=!phase&&c>1&&P.qRel!=null&&P.qRel>=.02&&P.qRel<=.16&&(P.qLast-P.qPrev)>.11;P.qRel=null;if(c===1)P.perfN=0;if(c0===1)P.qHitN=0;if(perf)P.perfN=(P.perfN||0)+1;const chain=perf&&c===4&&P.perfN>=3,hq=phase||P.qHitN>0;
+const perf=!phase&&c>1&&P.qRel!=null&&P.qRel>=.02&&P.qRel<=.16&&(P.qLast-P.qPrev)>.11;P.qRel=null;if(c===1)P.perfN=0;if(c0===1){P.qHitN=0;QV.v=qvSel()}if(perf)P.perfN=(P.perfN||0)+1;const chain=perf&&c===4&&P.perfN>=3,hq=phase||P.qHitN>0;
 const ix=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);if(KS&&MS.on)faceMouse();else if(ix)P.face=ix; // yeni şemada sol tık saldırısı farenin tarafına (K-025 K2)
-P.atk={c,t:0,...QM[c],done:false,wait:false,perf,chain,phase};P.trail=[];P.ftrail=[];
+P.atk={c,t:0,...QM[c],done:false,wait:false,perf,chain,phase,s:QV.m[QV.v][c-1]};P.trail=[];P.ftrail=[];
 if(phase)comboFx('FAZ DÜŞÜŞÜ','#5ff6ff');else if(chain&&hq)comboFx('KUSURSUZ ZİNCİR','#ffffff');else if(perf&&hq){txt(P.x+P.w/2,P.y-14,'KUSURSUZ','#e8ffff');ring(P.x+P.w/2,P.y+P.h-16,16,'#ffffff',.14);0}
 if(c===3)sfx.kick();else sfx.swing(c);fx.push({k:'swoosh',x:P.x+P.w/2,y:P.y+P.h-14,f:P.face,t:0,dur:.16});
 if(c===4){P.vx=0;if(hq){const hx=P.x+P.w/2;for(let i=0;i<18;i++){const an=Math.random()*6.28,r=R(22,40);part({x:hx+Math.cos(an)*r,y:P.y+8+Math.sin(an)*r,vx:-Math.cos(an)*r*4.5,vy:-Math.sin(an)*r*4.5,life:.2,c:i%3?'#5ff6ff':'#ffffff',k:'spark'})}sfx.charge();ring(hx,P.y+12,26,'#5ff6ff',.22);S.slow=Math.max(S.slow||0,.12)}}
@@ -987,8 +993,8 @@ let box;
 if(M.slam)box=a.phase?{x:cx-72,y:P.y+P.h-46,w:144,h:48}:{x:f>0?cx-16:cx-80,y:P.y+P.h-38,w:96,h:40};
 else if(M.kick)box={x:f>0?cx:cx-28,y:P.y+P.h-26,w:28,h:20};
 else box={x:f>0?cx-4:cx-30,y:P.y-6,w:34,h:P.h+10};
-const sf={k:'slash',x:cx+f*2,y:P.y+P.h-(M.kick?16:18),f,t:0,dur:M.slam?.3:.2,c:a.c,hit:0};fx.push(sf);ghosts.push({x:P.x,y:P.y,f,t:0,pose:playerPose(P),c:QGC[a.c]});
-for(let k=0;k<9;k++){const an=(M.slam?-2.4:a.c===2?1:-2)+k*(M.slam?.41:.33)*(a.c===2?-1:1),rr_=M.slam?28:M.kick?15:22;part({x:cx+f*(2+Math.cos(an)*rr_),y:P.y+P.h-(M.kick?16:18)+Math.sin(an)*rr_,vx:f*R(30,110),vy:R(-40,30),life:R(.15,.32),c:M.kick?'#ffe9b8':k%3?'#bffaff':'#ffffff',k:'spark',drag:3})}
+const sf={k:'slash',x:cx+f*2,y:P.y+P.h-(M.kick?16:18),f,t:0,dur:M.slam?.3:.2,c:a.c,s:a.s,hit:0};fx.push(sf);ghosts.push({x:P.x,y:P.y,f,t:0,pose:playerPose(P),c:QGC[a.c]});
+for(let k=0;k<9;k++){const sa=QV.a[a.s],an=sa?sa[0]+(sa[1]-sa[0])*k/8:(M.slam?-2.4:(a.s||a.c)===2?1:-2)+k*(M.slam?.41:.33)*((a.s||a.c)===2?-1:1),rr_=M.slam?28:M.kick?15:22;part({x:cx+f*(2+Math.cos(an)*rr_),y:P.y+P.h-(M.kick?16:18)+Math.sin(an)*rr_,vx:f*R(30,110),vy:R(-40,30),life:R(.15,.32),c:M.kick?'#ffe9b8':k%3?'#bffaff':'#ffffff',k:'spark',drag:3})}
 if(!M.slam){if(P.onGround)P.vx=f*M.lunge;else P.vy=Math.min(P.vy,30)}
 const qm=(a.perf?1.3:1)*(a.chain?1.5:1)*(a.phase?1.4:1);let hit=0;for(const e of E)if(e.alive&&ov(box,e)){hurtEnemy(e,P.qDmg*M.m*qm,{x:cx,dir:a.phase?(Math.sign(cen(e).x-cx)||f):f,kb:M.kb*(a.phase?1.2:1),type:'q',big:M.slam?1:0,c:a.c});hit++}sf.hit=hit;if(hit)P.qHitN=(P.qHitN||0)+1;
 if(a.c===3)P.whipT=.6;if(a.phase){ring(cx,P.y+P.h-6,70,'#5ff6ff',.35);ring(cx,P.y+P.h-6,40,'#ffffff',.22);for(const d of[-1,1])fx.push({k:'rift',x:cx,y:P.y+P.h,f:d,t:0,dur:.5})}
@@ -2083,13 +2089,13 @@ const PC={plate:'#e6edf6',pl2:'#4f86de',pl3:'#28478a',hi:'#ffffff',jd:'#141a28',
 const HEAD=['..kkkk...','.khhaahk.','khhhhhakk','khkkkkkkk','kkkvvvvVV','kkkkkkkkk','.kcpppkk.','.kkpgpg..','..kkkk...','...jjj...'];
 const HPAL={k:'#1c2740',h:'#3f6fd0',a:'#a8c8ff',v:'#08404c',V:'#7ff8ff',p:'#e2e9f3',g:'#121826',c:'#ff962a',j:'#1a2030'};
 function heatCol(){const h=P?P.heat:0;if(P&&P.overheat>0)return Math.floor(S.time*12)%2?'#ffffff':'#ff3a2a';return h<.5?mixC('#5ff6ff','#ffb34a',h*2):mixC('#ffb34a','#ff3a2a',(h-.5)*2)}
-function playerPose(p){
+function playerPose(p,b){
 const T=S.time;let po;
 if(p.pull){const pu=p.pull;if(pu.ph==='brace'){const k=Math.min(1,pu.t/.26);po={lean:lerp(.1,-.45,k),l:[[.75,.7],[-.85,.35]],a:[[1.35,.3],[1.5,.15]]}}
 else{const q=pu.t*16,s0=sin(q),s1=sin(q+PI);po={lean:-.5+sin(q*2)*.05,l:[[.8,.6],[-.9,.3]],a:[[1.15+s0*.45,.25+Math.max(0,s0)*.9],[1.15+s1*.45,.25+Math.max(0,s1)*.9]],dy:Math.abs(s0)*.6}}}
 else if(p.dashT>0)po={lean:.8,l:[[1.4,1.9],[-1.1,.4]],a:[[-1.9,.3],[-1.5,.5]]};
 else if(p.beamT>0)po={lean:-.15,l:[[.55,.35],[-.55,.25]],a:[[1.4,.05],[1.57,0]]};
-else if(p.atk)po=atkPose(p.atk);
+else if(p.atk)po=atkPose(p.atk,b);
 else if(p.shootT>0)po={lean:-.05,l:[[.3,.3],[-.3,.2]],a:[[.3,.6],[1.57,0]]};
 else if(p.hurtT>0)po={lean:-.55,l:[[.3,.5],[-.5,.3]],a:[[-1.8,.4],[-.9,.6]]};
 else if(p.wallDir)po={lean:-.2,l:[[1,1.5],[.3,1.1]],a:[[2.4,.4],[1.6,.5]]};
@@ -2128,6 +2134,8 @@ let BLADE_RED=false;
 // K-025 K2 (yalnız yeni şema, yalnız çizim): boşta, yürürken ve atış pozunda silah kolunun ön kolu fareye döner (dirsek bükümü korunur). Fare arkada kalırsa etki 40 px içinde söner.
 function aimArm(p,po){if(!MS.on||S.mode!=='play'||S.lc||p.atk||p.pull||p.hpull||p.dashT>0||p.beamT>0||p.throwT>0||p.pickT>0||p.spinT>0||p.harvT>0||!(p.shootT>0)&&(p.hurtT>0||!p.onGround||p.wallDir))return;
 const w=aimPt(),dx=(w.x-p.x-p.w/2)*p.face,dy=w.y-(p.y+p.h-24),t=Math.atan2(Math.abs(dx),dy),k=dx>=0?1:Math.max(0,1+dx/40),A=po.a[1];A[0]+=(t-A[0]-A[1])*k}
+/* K4: çeşit pozunda namlu (P.muz, Ark Mermisi çıkışı) temel pozdan hesaplanır; hum() ile aynı kol zinciri (playerSkel ölçüleri) */
+function hdOf(po){const leg=l=>{const k=lp(0,0,l[0],8);return[k,lp(k[0],k[1],l[0]-l[1],8)]},g0=leg(po.l[0]),g1=leg(po.l[1]),hy=po.hy!==undefined?po.hy:-Math.max(g0[1][1],g1[1][1])+(po.dy||0),hx=po.hx||0,S_=[hx+sin(po.lean)*10,hy-cos(po.lean)*10],e=lp(S_[0],S_[1]+1,po.a[1][0],7);return lp(e[0],e[1],po.a[1][0]+po.a[1][1],6)}
 function drawPlayer(){
 if(S.mode==='dead')return;
 const p=P,po=playerPose(p),a=p.atk,M=a?QM[a.c]:null;if(KS)aimArm(p,po);p.lastPose=po;
@@ -2136,7 +2144,7 @@ const blink=p.inv>0&&p.dashT<=0&&Math.floor(p.inv*16)%2;
 let ret=null;
 sprite(()=>{ret=hum(playerSkel(blade),po)},p.x+p.w/2,p.y+p.h,{rim:'#8ff6ff',face:p.face,alpha:blink?.35:undefined,flash:p.hurtT>.15?'#ffffff':null,tc:'#5a0812',ta:Math.min(.34,(p.gore||0)*.34)});
 const bx=Math.round(p.x+p.w/2),by=Math.round(p.y+p.h),f=p.face;
-if(ret){const hd=ret.A1[1],ang=po.a[1][0]+po.a[1][1],mz=lp(hd[0],hd[1],ang,3),mx=bx+mz[0]*f,my=by+mz[1];p.muz={x:mx,y:my};
+if(ret){const bp=a&&a.s!==a.c?playerPose(p,1):null,hd=bp?hdOf(bp):ret.A1[1],ang=bp?bp.a[1][0]+bp.a[1][1]:po.a[1][0]+po.a[1][1],mz=lp(hd[0],hd[1],ang,3),mx=bx+mz[0]*f,my=by+mz[1];p.muz={x:mx,y:my};
 if(p.heat>.05||p.overheat>0){light(mx,my,24+p.heat*40,heatCol()==='#ffffff'?'#ff3a2a':heatCol(),.5+p.heat*.5,.9);if(p.heat>.55&&Math.random()<p.heat*.5)part({x:mx,y:my,vx:R(-8,8),vy:R(-40,-20),life:R(.4,.8),s:RI(1,2),c:'rgba(200,200,210,',k:'smoke',drag:1})}}
 if(ret&&blade){const hd=ret.A1[1],ang=po.a[1][0]+po.a[1][1],tip=lp(hd[0],hd[1],ang,blade);p.trail.push({hx:bx+hd[0]*f,hy:by+hd[1],tx:bx+tip[0]*f,ty:by+tip[1],t:T2})}
 if(ret&&a&&M.kick&&a.t>a.hit*.5&&a.t<a.hit+.1)p.ftrail.push({x:bx+ret.F0[0]*f,y:by+ret.F0[1],t:T2});
@@ -2341,7 +2349,7 @@ if(f.k==='zap'){const e=f.e;X.globalAlpha=1-p;X.beginPath();for(let k=0;k<3;k++)
 if(f.k==='burst'){const r=Math.round(2+p*11);X.globalAlpha=1-p;for(let k=0;k<8;k++){const a=k*PI/4+.2;fr(f.x+Math.cos(a)*r,f.y+Math.sin(a)*r,1,1,'#bffaff');fr(f.x+Math.cos(a)*r*.55,f.y+Math.sin(a)*r*.55,1,1,'#ffffff')}if(p<.35){fr(f.x-3,f.y-3,7,7,'rgba(191,250,255,.5)');fr(f.x-1,f.y-1,3,3,'#ffffff')}X.globalAlpha=1;light(f.x,f.y,50,'#5ff6ff',1-p,.8);continue}
 if(f.k==='muzzle'){X.globalAlpha=1-p;const ra=f.a!=null,bx=ra?0:f.x,by=ra?0:f.y,df=ra?1:f.f,L_=Math.round(10*(1-p))+3;if(ra){X.save();X.translate(f.x,f.y);X.rotate(f.a)}for(let k=0;k<L_;k++){const w=k<2?5:k<5?3:1;fr(bx+df*k,by-Math.floor(w/2),1,w,k<3?'#ffffff':'#9ff7ff')}fr(bx-1,by-4,1,9,'#e8ffff');fr(bx+df*2,by-3,1,1,'#ffffff');fr(bx+df*2,by+3,1,1,'#ffffff');if(ra)X.restore();X.globalAlpha=1;light(f.x,f.y,60,'#5ff6ff',1-p,.9);continue}
 if(f.k==='swoosh'){X.globalAlpha=(1-p)*.7;for(let k=0;k<3;k++){const len=Math.round(10*(1-p))+2;fr(f.x-f.f*(10+k*4+p*14)-(f.f>0?len:0),f.y-9+k*7,len,1,k===1?'#ffffff':'#9ff7ff')}X.globalAlpha=1;continue}
-if(f.k==='slash'){const prog=Math.min(1.3,p*2.2),A=SLA[f.c],ox=f.c===3?f.f*6:0,oy=f.c===4?-4:0,x=f.x+ox,y=f.y+oy,col=f.c===2?'170,140,255':f.c===3?'255,210,122':'95,246,255';
+if(f.k==='slash'){const prog=Math.min(1.3,p*2.2),A=SLA[f.s]||QV.a[f.s]||SLA[f.c],ox=f.c===3?f.f*6:0,oy=f.c===4?-4:0,x=f.x+ox,y=f.y+oy,col=f.c===2?'170,140,255':f.c===3?'255,210,122':'95,246,255';
 X.globalCompositeOperation='lighter';crescent(x,y,f.f,A[2]-5,A[3]+5,A[0],A[1],prog,`rgba(${col},${.05*(1-p*.6)})`,null);crescent(x,y,f.f,A[2]-1,A[3]+1,A[0],A[1],prog,`rgba(${col},${.1*(1-p*.6)})`,null);X.globalCompositeOperation='source-over';
 crescent(x,y,f.f,A[2]+2,A[3]-1,A[0],A[1],prog,`rgba(${col},.62)`,'rgba(255,255,255,.75)');
 if(f.hit)crescent(x,y,f.f,A[2],A[2]+3.5,A[0],A[1],prog-.08,'rgba(130,6,20,.9)','#e0263f');

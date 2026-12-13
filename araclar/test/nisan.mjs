@@ -88,7 +88,11 @@ function klasikKos(dosya, bolum, kare) {
   let h = 2166136261 >>> 0, n = 0;
   const kat = s => { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } };
   const cizim = (ad, a) => { n++; kat(ad); for (const v of a) kat(typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean' ? String(v) : 'o'); };
-  const y = yukle(dosya, 0, 7 + bolum, cizim), W = y.W, rnd = mulberry(1000 + bolum);
+  // kombo çeşidi (G-059, K4) K2 ile ilgisiz; Klasik izde çeşit 0'a sabitlenir (cesit.mjs ayrıca sınıyor). Kodda QV yoksa (taban) dosya olduğu gibi kalır.
+  const kod = fs.readFileSync(dosya, 'utf8'), qv = kod.includes('const QV={') ? path.join(os.tmpdir(), `nisan_qv_${process.pid}.html`) : null;
+  if (qv) fs.writeFileSync(qv, kod.replace('const QV={', () => 'const QV=globalThis.__QV={'));
+  const y = yukle(qv || dosya, 0, 7 + bolum, cizim), W = y.W, rnd = mulberry(1000 + bolum);
+  if (qv) { fs.unlinkSync(qv); y.sb.__QV.f = 0; }
   hazir(W, bolum, false); for (let i = 1; i < 7; i++) W.P.unl[i] = 1;
   const kayit = [];
   for (let f = 0; f < kare; f++) {

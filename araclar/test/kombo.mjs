@@ -112,7 +112,7 @@ for (const kip of ['kusursuz', 'ezme']) {
 // ---------- 2. isabetli zincir: eski yol ile kare kare ----------
 const ESKI = [
   ['let c=(P.atk||P.comboT>0)?P.combo%4+1:1,phase=false;', 'let c=(P.atk||P.comboT>0)?P.combo%4+1:1,phase=false,c0=c;'],
-  ['if(c===1)P.perfN=0;if(perf)', 'if(c===1)P.perfN=0;if(c0===1)P.qHitN=0;if(perf)'],
+  ['if(c===1)P.perfN=0;if(c===1)QV.v=qvSel();if(perf)', 'if(c===1)P.perfN=0;if(c0===1){P.qHitN=0;QV.v=qvSel()}if(perf)'],
   ['const chain=perf&&c===4&&P.perfN>=3;', 'const chain=perf&&c===4&&P.perfN>=3,hq=phase||P.qHitN>0;'],
   ["else if(chain)comboFx('KUSURSUZ ZİNCİR','#ffffff');else if(perf){", "else if(chain&&hq)comboFx('KUSURSUZ ZİNCİR','#ffffff');else if(perf&&hq){"],
   ['if(c===4){P.vx=0;const hx=', 'if(c===4){P.vx=0;if(hq){const hx='],
