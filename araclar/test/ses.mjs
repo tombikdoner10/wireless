@@ -5,6 +5,7 @@
 //  1. shot: süre <= 0,12 sn (son kazanç rampasının sonu); osilatör frekansı <= 400 Hz, filtre kesimi <= 1500 Hz; testere/kare dalga yok;
 //     toplam tepe kazancı hit ve crit seslerinin altında; 0,22 sn aralıklı atışta sesler üst üste binmez (süre < 0,22).
 //  2. adım: bölüm 1'de sağa koşarken 60 sn'de çalar (>= 60 kez); tepe kazancı hit sesinin altında; dururken çalmaz.
+//  3b. kanalizasyonda (şimşeksiz) ortam gök gürültüsü aralığı her seferinde >= 35 sn.
 //  3. gök gürültüsü: bölüm 1'de (şehir, şimşekli gökyüzü) 120 sn, her karede musTick + step + draw; birkaç tohumda
 //     ardışık gök gürültüleri arasındaki ortalama aralık >= 25 sn.
 //  4. oynanış RNG eşitliği: aynı tohum ve girdiyle (koşma, zıplama, ateş) taban kod ile kare kare aynı durum ve aynı Math.random
@@ -12,6 +13,7 @@
 //     (şimşek draw içinde Math.random tüketir; bekleme sırasındaki şimşek görünmez çizilir, tüketim aynı kalmalı).
 //  5. Mutasyonlar: eski ateş sesi, uzun shot, adım çağrısı yok, yüksek adım, eski AMB aralığı, şimşek beklemesi yok, bekleyen şimşeğin
 //     RNG tüketmemesi, shot'a fazladan rv: kapı kalmalı.
+// Taban (--taban, varsayılan de3b0b1: G-073 öncesi main). Oynanış RNG'sini değiştiren sonraki bir iş bu tabanı güncellemeli.
 // Çalıştırma: node araclar/test/ses.mjs [--dosya yol] [--taban commit] [--mutasyonsuz] [--olc]
 //   --olc: 60 sn sıklık ve 600 sn gök gürültüsü ölçümünü de yazar (rapor için).
 import fs from 'node:fs';
@@ -22,7 +24,7 @@ import vm from 'node:vm';
 import { oyunuYukle, adim, bolumBaslat, KOK } from './kosum.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
-const DOSYA = arg('dosya', path.join(KOK, 'index.html')), TABAN = arg('taban', 'c7c94ca');
+const DOSYA = arg('dosya', path.join(KOK, 'index.html')), TABAN = arg('taban', 'de3b0b1');
 const MUTASYON = !process.argv.includes('--mutasyonsuz'), OLC = process.argv.includes('--olc');
 const t0 = Date.now();
 
@@ -92,10 +94,10 @@ function gokSayac(W) {
   return zaman;
 }
 
-function sesTesti(dosya, sessiz) {
+function sesTesti(dosya, sessiz, parca = 'tek adim gok kanal') {
   const k0 = kaldiSay, out = {};
   // 1. tek ses ölçümleri
-  {
+  if (parca.includes('tek')) {
     const { W } = oyunuYukle({ dosya, tohum: 3 });
     bolumBaslat(W, 1); adim(W, 5);
     const pr = prob(W);
@@ -110,8 +112,8 @@ function sesTesti(dosya, sessiz) {
     dogrula('shot düzeyi', shot.tepe < hit.tepe && shot.tepe < crit.tepe, `tepe toplamı shot ${shot.tepe.toFixed(3)} < hit ${hit.tepe.toFixed(3)}, crit ${crit.tepe.toFixed(3)}`, sessiz);
     dogrula('adım düzeyi', !!step && step.tepe > 0 && step.tepe < hit.tepe, step ? `adım ${step.tepe.toFixed(3)} < hit ${hit.tepe.toFixed(3)}, süre ${step.sure.toFixed(3)} sn` : 'sfx.step yok', sessiz);
   }
-  // 2. adım sıklığı: 60 sn sağa koş (duvara dayanırsa zıpla), sonra 5 sn dur
-  {
+  // 2. adım sıklığı: 60 sn sağa koş, sonra 5 sn dur
+  if (parca.includes('adim')) {
     const { W, ses } = oyunuYukle({ dosya, tohum: 5 });
     bolumBaslat(W, 1); adim(W, 5);
     // bölüm başındaki düz zeminde 2 sn koş, başa ışınlan (bot bölümü geçemez)
@@ -129,7 +131,7 @@ function sesTesti(dosya, sessiz) {
     dogrula('dururken adım yok', durus === 0, `5 sn duruşta ${durus}`, sessiz);
   }
   // 3. gök gürültüsü: 120 sn, 4 tohum
-  {
+  if (parca.includes('gok')) {
     const ar = [], say = [];
     for (const tohum of [11, 12, 13, 14]) {
       const { W } = oyunuYukle({ dosya, tohum });
@@ -141,6 +143,20 @@ function sesTesti(dosya, sessiz) {
     const ort = ar.length ? ar.reduce((a, b) => a + b, 0) / ar.length : Infinity;
     out.gok = { say, ort, min: ar.length ? Math.min(...ar) : Infinity };
     dogrula('gök gürültüsü aralığı', ort >= 25, `120 sn'de ${say.join('/')} kez (4 tohum), ardışık aralık ortalaması ${ort.toFixed(1)} sn (sınır 25), en kısa ${out.gok.min.toFixed(1)} sn`, sessiz);
+  }
+  // 3b. kanalizasyonda (bölüm 2) şimşek yok; yalnız ortam zamanlayıcısı (AMB.t) çalar: 120 sn, 4 tohum, her aralık >= 35 sn
+  if (parca.includes('kanal')) {
+    const ar = [], say = [];
+    for (const tohum of [15, 16, 17, 18]) {
+      const { W } = oyunuYukle({ dosya, tohum });
+      bolumBaslat(W, 2);
+      const z = gokSayac(W);
+      for (let i = 0; i < 7200; i++) { koru(W); adim(W); }
+      say.push(z.length); for (let i = 1; i < z.length; i++) ar.push(z[i] - z[i - 1]);
+    }
+    const min = ar.length ? Math.min(...ar) : Infinity;
+    out.kanal = { say, min };
+    dogrula('ortam gök gürültüsü (kanal)', min >= 35, `120 sn'de ${say.join('/')} kez, en kısa aralık ${min.toFixed(1)} sn (sınır 35; eski rv(14,32))`, sessiz);
   }
   return { gecti: kaldiSay === k0, out };
 }
@@ -207,23 +223,23 @@ if (OLC) {
 if (MUTASYON) {
   const src = fs.readFileSync(DOSYA, 'utf8');
   const mutlar = [
-    ['eski ateş sesi', s => s.replace(/shot:\(\)=>\{const p=rv\(\.94,1\.06\);[^\n]*?\}, \/\*[^\n]*?\*\//, "shot:()=>{const p=rv(.94,1.06);nz({d:.025,v:.12,f:3000*p,q:.6,hp:1500});os({f:1800*p,f1:300,d:.15,v:.14,type:'sawtooth',a:.002,lp:3500,wet:.1});os({f:900*p,f1:150,d:.12,v:.06,type:'square',a:.002,lp:2500,wet:.1})},"), 'ses'],
-    ['shot uzun (0,2 sn)', s => s.replace('os({f:220*p,f1:70,d:.1,', 'os({f:220*p,f1:70,d:.2,'), 'ses'],
-    ['adım çağrısı yok', s => s.replace('AMB.st=0;sfx.step()', 'AMB.st=0'), 'ses'],
-    ['adım yüksek', s => s.replace("os({f:110*p,f1:60,d:.06,v:.07,", "os({f:110*p,f1:60,d:.06,v:.7,"), 'ses'],
-    ['eski AMB aralığı', s => s.replace('AMB.t=rv(40,70)', 'AMB.t=rv(14,32)'), 'ses'],
-    ['şimşek beklemesi yok', s => s.replace('&&!(S.boltW>0)', ''), 'ses'],
+    ['eski ateş sesi', s => s.replace(/shot:\(\)=>\{const p=rv\(\.94,1\.06\);[^\n]*?\}, \/\*[^\n]*?\*\//, "shot:()=>{const p=rv(.94,1.06);nz({d:.025,v:.12,f:3000*p,q:.6,hp:1500});os({f:1800*p,f1:300,d:.15,v:.14,type:'sawtooth',a:.002,lp:3500,wet:.1});os({f:900*p,f1:150,d:.12,v:.06,type:'square',a:.002,lp:2500,wet:.1})},"), 'ses', 'tek'],
+    ['shot uzun (0,2 sn)', s => s.replace('os({f:220*p,f1:70,d:.1,', 'os({f:220*p,f1:70,d:.2,'), 'ses', 'tek'],
+    ['adım çağrısı yok', s => s.replace('AMB.st=0;sfx.step()', 'AMB.st=0'), 'ses', 'adim'],
+    ['adım yüksek', s => s.replace("os({f:110*p,f1:60,d:.06,v:.07,", "os({f:110*p,f1:60,d:.06,v:.7,"), 'ses', 'tek'],
+    ['eski AMB aralığı', s => s.replace('AMB.t=rv(40,70)', 'AMB.t=rv(14,32)'), 'ses', 'kanal'],
+    ['şimşek beklemesi yok', s => s.replace('S.boltV=!(S.boltW>0)', 'S.boltV=true'), 'ses', 'gok'],
     ['bekleyen şimşek RNG tüketmiyor', s => s.replace('S.boltV?sfx.thunder&&sfx.thunder():thunder(rv(.02,.2),1)', 'S.boltV&&sfx.thunder&&sfx.thunder()'), 'rng'],
     ['shot fazladan rv', s => s.replace('shot:()=>{const p=rv(.94,1.06);', 'shot:()=>{const p=rv(.94,1.06)+rv(0,0);'), 'rng'],
   ];
   const tmp = path.join(os.tmpdir(), `ses_mut_${process.pid}.html`);
   let mk = 0;
-  for (const [ad, f, tur] of mutlar) {
+  for (const [ad, f, tur, parca] of mutlar) {
     const m = f(src);
     if (m === src) { console.log(`  MUTASYON UYGULANAMADI: ${ad}`); mk++; continue; }
     fs.writeFileSync(tmp, m);
     const k0 = kaldiSay;
-    if (tur === 'ses') sesTesti(tmp, true); else rngTesti(tmp, TABAN_DOSYA, true);
+    if (tur === 'ses') sesTesti(tmp, true, parca); else rngTesti(tmp, TABAN_DOSYA, true);
     const yakaladi = kaldiSay > k0; kaldiSay = k0;
     console.log(`  mutasyon "${ad}": ${yakaladi ? 'kapı kaldı (doğru)' : 'KAPI GEÇTİ (yanlış)'}`);
     if (!yakaladi) mk++;
