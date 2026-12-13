@@ -54,7 +54,8 @@ function yukle(t, ses = false) {
   const y = oyunuYukle({ dosya: DOSYA, tohum: t, ses }), log = [];
   const ctx = y.sb.document.querySelector('#c').getContext('2d');
   ctx.fillText = s => { log.push(String(s)); };
-  y.etiket = () => { log.length = 0; y.W.draw(); const r = ETIKET.filter(e => log.includes(e)); for (const e of r) CIZILEN.add(e); return r; };
+  // etiket parçalı yazılabilir (ok tuşları ayrı puntoyla): ardışık yinelenmeyen iki dizginin birleşimi de sayılır
+  y.etiket = () => { log.length = 0; y.W.draw(); const t = log.filter((v, i) => v !== log[i - 1]), hep = new Set(t); for (let i = 1; i < t.length; i++) hep.add(t[i - 1] + t[i]); const r = ETIKET.filter(e => hep.has(e)); for (const e of r) CIZILEN.add(e); return r; };
   return y;
 }
 function yerlestir(W, px, face = 1, kdx = -2) {

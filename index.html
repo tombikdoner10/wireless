@@ -2356,10 +2356,10 @@ X0.strokeStyle='rgba(127,248,255,.6)';X0.lineWidth=.6;X0.stroke();X0.strokeStyle
 X0.strokeStyle='#bffaff';X0.lineWidth=1;X0.beginPath();X0.moveTo(ox,y+8);X0.lineTo(ox,y);X0.lineTo(ox+(side<0?10:-10),y);X0.stroke();
 X0.fillStyle='rgba(127,248,255,.5)';for(let i=0;i<6;i++)X0.fillRect(ox+(side<0?14+i*4:-16-i*4),y+h+2,2,1);
 fn();X0.restore()}
-// M5 L1 tuş etiketleri (K-020): mekanik o an çalışacaksa nesnenin yanında; dünya etiketleri üst panellerin altında ve replik kutusunun üstünde tutulur
+// M5 L1 tuş etiketleri (K-020): mekanik o an çalışacaksa nesnenin yanında; dünya etiketleri üst panellerin altında ve replik kutusunun üstünde tutulur; ok tuşları büyük ve beyaz yazılır
 const KEYN={s:'S',sp:'Boşluk',lr:'← →'}; // etiketlerdeki tuş adları (tek yer)
-function keyTag(s,x,y,al,fix){X0.font=htF='600 7px "Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif';const w=Math.ceil(X0.measureText(s).width)+8,bx=Math.round(clamp(al==='right'?x-w:al==='center'?x-w/2:x,4,LW-4-w)),by=Math.round(fix?y:clamp(y,74,LH-76));box(bx,by-8,w,11,'rgba(8,10,12,.6)','rgba(226,201,146,.35)');ht(s,bx+w/2,by,7,'#ffd27a','center')}
-function drawKeyTags(cx,cy,sy){if(S.mode!=='play'||S.paused)return;if(S.lc){keyTag(KEYN.lr+' sürün · '+KEYN.sp+' vazgeç',LW/2,sy-11,'center',1);return}
+function keyTag(s,x,y,al,fix){const big=s.startsWith(KEYN.lr)?KEYN.lr:'',r=s.slice(big.length),F=z=>`600 ${z}px "Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif`;X0.font=htF=F(10);const wb=big?Math.ceil(X0.measureText(big).width):0;X0.font=htF=F(7);const w=wb+Math.ceil(X0.measureText(r).width)+8,bx=Math.round(clamp(al==='right'?x-w:al==='center'?x-w/2:x,4,LW-4-w)),by=Math.round(fix?y:clamp(y,74,LH-76));box(bx,by-(big?9:8),w,big?12:11,'rgba(8,10,12,.6)','rgba(226,201,146,.35)');if(big)ht(big,bx+4,by,10,'#ffffff','left');ht(r,bx+4+wb,by,7,'#ffd27a','left')}
+function drawKeyTags(cx,cy,sy){if(S.mode!=='play'||S.paused)return;if(S.lc){keyTag(KEYN.lr+' sürün · '+KEYN.sp+' vazgeç',LW/2,sy-9,'center',1);return}
 const hk=hookAim();if(hk)keyTag(KEYN.s+' fırlat',hk.x+8-cx,hk.y+3-cy,'left');
 else if(Kr.anchor&&!P.hpull&&!P.pull&&hpOk()){const r=cen(Kr).x<cen(P).x;keyTag(KEYN.sp+' çekil',(r?P.x+P.w+6:P.x-6)-cx,P.y+12-cy,r?'left':'right')}
 else if(lcOk())keyTag(KEYN.s+" Lora'yı gönder",L.m3.mx+4-cx,17*TS-22-cy,'left')}
