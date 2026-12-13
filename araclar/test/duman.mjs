@@ -7,6 +7,9 @@ import { oyunuYukle, adim, bolumBaslat, durumDenetle, sesOzeti } from './kosum.m
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
 const SANIYE = +arg('saniye', 40), TOHUMLAR = String(arg('tohum', '1,2')).split(',').map(Number), DOSYA = arg('dosya', undefined);
+// Bölüm 1-5 tabanları (indeks = bölüm-1). Ölçü: tohum 1,2, bölüm başına 40 sn, en düşük değerin yarısı.
+// Öldürme en düşükleri 3,5,7,11,15; verilen hasar en düşükleri 148,248,448,758,1286 (main 291b161).
+const TABAN_OLDURME = [1, 2, 3, 5, 7], TABAN_HASAR = [74, 124, 224, 379, 643];
 const TUS = { preventDefault() {}, repeat: false };
 const sorunlar = [];
 const kaydet = (nerede, e) => sorunlar.push(`[${nerede}] ${(e && e.stack) ? e.stack.split('\n').slice(0, 4).join(' | ') : e}`);
@@ -30,6 +33,9 @@ for (const [ti, tohum] of TOHUMLAR.entries()) {
     const ad = `bölüm ${bolum} tohum=${tohum}`;
     if (dene(ad + ' başlatma', () => { bolumBaslat(W, bolum); return 1; }) === undefined) continue;
     if (!W.L || !W.L.station) { kaydet(ad, 'bölüm üretilemedi (L ya da pilon yok)'); continue; }
+    // verilen hasar: düşman canındaki her adımdaki düşüş (öldürülüp silinen düşman da sayılır)
+    let hasar = 0, onceki = new Map(W.E.map(e => [e, e.hp]));
+    const hasarTara = () => { for (const [e, h] of onceki) if (typeof e.hp === 'number' && h > e.hp) hasar += h - e.hp; onceki = new Map(W.E.map(e => [e, e.hp])); };
     // L2 tırmanış kapısı (K-027) Lora'nın kancaya tutunmasını ister; bot bunu yapamaz. Kapıyı yalnız bu botta test kısayoluyla aç
     // (oyunun kendi cgOpen'ı, __W üzerinden); kapının mantığı tirmanis.mjs'de sınanır.
     let kisayol = '';
@@ -49,6 +55,7 @@ for (const [ti, tohum] of TOHUMLAR.entries()) {
       try { adim(W); if (k % 6 === 0) W.draw(); } catch (e) { kaydet(`${ad} adım ${k} mod=${W.S.mode}`, e); durdu = true; }
       if (k % 30 === 0) { const s = dene(ad + ' durum', () => durumDenetle(W)); if (s && s.length) { kaydet(`${ad} adım ${k}`, s.join('; ')); durdu = true; } }
       if (W.P && W.P.x > maxX) maxX = W.P.x;
+      hasarTara();
       // ara sahne ya da yükseltme ekranı açıldıysa ilerlet
       if (W.S.mode === 'cine' && k % 20 === 0) W.onKey('Enter', TUS);
       if (W.S.mode === 'pickup' && k % 20 === 0) W.onKey('Enter', TUS);
@@ -58,6 +65,9 @@ for (const [ti, tohum] of TOHUMLAR.entries()) {
     hataAl(ad);
     if (!W.MUS.src || !W.MUS.tr.length) kaydet(ad, `müzik çalmıyor (müzik yolu ${muzik}, MUS.key=${W.MUS.key}, parça ${W.MUS.tr.length})`);
     console.log(`  ${ad}: ilerleme ${Math.round(maxX - x0)} px, öldürme ${W.S.kills}, mod ${W.S.mode}, düşman ${W.E.length}${kisayol}`);
+    console.log(`    taban: öldürme ${W.S.kills} >= ${TABAN_OLDURME[bolum - 1]}, verilen hasar ${Math.round(hasar)} >= ${TABAN_HASAR[bolum - 1]}`);
+    if (W.S.kills < TABAN_OLDURME[bolum - 1]) kaydet(ad, `öldürme ${W.S.kills} taban ${TABAN_OLDURME[bolum - 1]} altında`);
+    if (hasar < TABAN_HASAR[bolum - 1]) kaydet(ad, `verilen hasar ${Math.round(hasar)} taban ${TABAN_HASAR[bolum - 1]} altında`);
 
     // ölüm ve kontrol noktasından dönüş
     dene(ad + ' ölüm', () => {
