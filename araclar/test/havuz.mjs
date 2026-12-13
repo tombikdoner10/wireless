@@ -4,9 +4,10 @@
 //  1. yapı: havuz kaydı, genişlik, kanca havuzdan önce, çıkıntı havuzun üstünde ve öbür yakaya uzanır;
 //  2. kancasız geçiş 0: yürüme, zıplama, çift zıplama, atılım, topaç, duvar sekmesi bileşimleri (maxAir 1, havada Q yok);
 //     havada Q ve maxAir 2 (Sıçrama İticileri) yalnız bilgi satırı (kanca.mjs vitrin kuralıyla aynı);
-//  3. yerden (20 konum) ve zıplarken (20 deneme) fırlatışla tutunma 20/20 (etiket görününce S);
-//  4. çekiliş: ek tuşsuz çekiliş güvenli zeminde biter (asitte değil) 20/20; çekiliş + çift zıplama çıkıntıya çıkar 20/20,
-//     çıkıntıdan yürüyerek öbür yakaya inilir; Lora da öbür yakaya gelir;
+//  3. G-087 insan gibi tutunma: kıyıdan 1-6 karo geriden (11 konum), Klasik şemada kancaya dönük, yeni şemada fare kancanın ±80 px çevresinde (25 nokta): hepsi tutunur;
+//     zıplarken fırlatış bilgi satırı;
+//  4. G-087 çekiliş: yalnız çekme tuşu (±15 kare gecikme) çıkıntının üstünde biter; çekilişin her karesinde zıplama basan da çıkıntıda;
+//     çıkıntıdan zıplamadan yürüyerek öbür yakaya inilir; Lora da öbür yakaya gelir;
 //  5. gömülme 0 (Liam ve Lora, bütün senaryolar);
 //  6. kilit yok: havuzun her yerine düşen Liam bir yakaya çıkar, ölmez;
 //  7. ölüm → kontrol noktası: havuzda ölen Liam restart ile oynanabilir yere döner;
@@ -33,7 +34,7 @@ function rastgele(t) { let a = t | 0; return () => { a = a + 0x6D2B79F5 | 0; let
 
 let ODA = { st: 2, i: 0, ad: '' };
 function senaryo(ad, f) {
-  ad = ODA.ad + ad;
+  ad = ODA.ad + ad; if (process.env.SADECE && !ad.includes(process.env.SADECE)) return; // ara koşu: yalnız adı eşleşen senaryo
   senaryoSayisi++;
   try {
     const { hatalar, sorun } = f();
@@ -52,18 +53,21 @@ function yeni(tohum = TOHUM) {
   const L = W.L;
   if (!L.pools || !L.pools[ODA.i]) throw new Error(`${ODA.st}. bölümde ${ODA.i + 1}. havuz yok (L.pools)`);
   const q = L.pools[ODA.i];
-  const hk = L.hooks.filter(h => h.x < q.x0).sort((a, b) => b.x - a.x)[0];
-  if (!hk) throw new Error('havuzdan önce kanca yok');
+  const hk = L.vh ? L.vh.hk : null; /* G-087: vitrin kancası çıkıntının üstünde */
+  if (!hk) throw new Error('vitrin kancası yok (L.vh)');
   if (MUTASYON) L.hooks.length = 0;
   const c0 = Math.floor(q.x0 / TS), c1 = Math.floor(q.x1 / TS);
   const ck = { satir: -1, s0: 1e9, s1: -1 };
   for (let r = 3; r < 17 && ck.satir < 0; r++) for (let c = c0; c < c1; c++) if (T(W, c, r) === 2) { ck.satir = r; break; }
   if (ck.satir >= 0) { let c = c0; while (T(W, c - 1, ck.satir) === 2) c--; ck.s0 = c; c = c0; while (T(W, c + 1, ck.satir) === 2) c++; ck.s1 = c; ck.y = ck.satir * TS; ck.x0 = ck.s0 * TS; ck.x1 = (ck.s1 + 1) * TS; }
+  y.cv = y.sb.document.querySelector('#c');
+  y.fare = (wx, wy) => { for (const f of y.dinleyiciler.mousemove || []) f({ target: y.cv, clientX: (wx - W.cam.x - W.cam.kx) * 2, clientY: (wy - W.cam.y - W.cam.ky) * 2 }); }; // dünya koordinatı -> sahte canvas 960x540
+  y.sema = v => W.K1.ctlSet(v);
   return { ...y, q, hk, ck };
 }
 function yerlestir(W, px, face = 1, kdx = -4) {
   const { P, Kr } = W;
-  P.x = px; P.y = ZEMIN - P.h - .01; P.vx = P.vy = 0; P.face = face; P.cd = [0, 0, 0, 0, 0, 0, 0]; P.airJumps = 0; P.hpull = null; P.inv = 0; P.hurtT = 0; P.poolD = 0; P.lgx = px + P.w / 2; P.maxAir = 1;
+  P.x = px; P.y = ZEMIN - P.h - .01; P.vx = P.vy = 0; P.face = face; P.cd = [0, 0, 0, 0, 0, 0, 0]; P.airJumps = 0; P.hpull = null; P.pull = null; P.inv = 0; P.hurtT = 0; P.poolD = 0; P.lgx = px + P.w / 2; P.maxAir = 1;
   Kr.x = px + kdx; Kr.y = ZEMIN - Kr.h - .01; Kr.vx = Kr.vy = 0; Kr.pull = Kr.thrown = Kr.spin = null; Kr.carried = false; Kr.yank = 0; Kr.anchor = null; Kr.inAcidT = 0;
   P.carry = false; P.spinT = 0; tusBirak(W); adim(W, 3);
 }
@@ -74,7 +78,7 @@ const ustte = (W, ck) => W.P.onGround && Math.abs(W.P.y + W.P.h - ck.y) < 1 && W
 const gomKontrol = (W, say) => { if (gom(W, W.P)) say.gom++; if (!W.Kr.carried && gom(W, W.Kr)) say.gom++; };
 
 // Lora'yı sırta al, fırlat; tutunursa kareyi döndürür
-function sirtla(W) { W.pressed.KeyS = true; adim(W); if (!W.P.carry) throw new Error('kurulum: Lora sırta alınamadı'); adim(W, 8); }
+function sirtla(W) { W.pressed.KeyS = true; adim(W); if (!W.P.carry) throw new Error(`kurulum: Lora sırta alınamadı (mod ${W.S.mode} hpull ${!!W.P.hpull} anchor ${!!W.Kr.anchor} uzak ${Math.hypot(W.Kr.x-W.P.x,W.Kr.y-W.P.y).toFixed(0)} pull ${!!W.P.pull} atk ${!!W.P.atk} spin ${W.P.spinT})`); adim(W, 8); }
 function tutun(W, hk, sinir = 120) { return bekle(W, () => W.Kr.anchor === hk, sinir); }
 
 // havuzlu odalar: her bölüm yüklenir, L.pools sayılır (odalar bölüm listesinde sabit)
@@ -83,13 +87,14 @@ for (let st = 1; st <= 5; st++) { const y = oyunuYukle({ dosya: DOSYA, tohum: TO
 if (!ODALAR.length) { console.log('HAVUZ: KALDI (hiçbir bölümde havuz yok)'); process.exit(1); }
 for (ODA of ODALAR) {
 // ---------- 1. yapı ----------
-senaryo('yapı: havuz kaydı, genişlik, kanca havuzdan önce, çıkıntı havuzun üstünde', () => {
+senaryo('yapı: havuz kaydı, genişlik, kanca çıkıntının üstünde, çıkıntı havuzun üstünde', () => {
   const y = yeni(), W = y.W, o = [];
   const gen = (y.q.x1 - y.q.x0) / TS;
   for (let x = y.q.x0; x < y.q.x1; x += TS) if (T(W, x / TS, y.q.y / TS) !== 3) { o.push(`havuz yüzey satırında asit olmayan karo (sütun ${x / TS})`); break; }
   if (gen < 19) o.push(`havuz ${gen} karo, en az 19 bekleniyordu (maxAir 1 düz zeminde 17 karo geçiliyor)`);
   if (y.ck.satir < 0) o.push('havuzun üstünde çıkıntı yok');
   else if (y.ck.x1 < y.q.x1 - 3 * TS) o.push(`çıkıntı öbür yakaya yeterince uzanmıyor (çıkıntı sonu ${y.ck.x1}, havuz sonu ${y.q.x1})`);
+  if (y.ck.satir >= 0 && !(y.hk.y < y.ck.y && y.hk.x > y.ck.x0 && y.hk.x < y.ck.x1)) o.push(`kanca çıkıntının üstünde değil (kanca x ${y.hk.x} y ${y.hk.y})`);
   bilgi.push(`${ODA.ad}havuz: bölümde ${W.L.pools.length}; havuz x ${y.q.x0}..${y.q.x1} (${gen} karo), yüzey y ${y.q.y}; kanca x ${y.hk.x} y ${y.hk.y}; çıkıntı satır ${y.ck.satir} sütun ${y.ck.s0}..${y.ck.s1}`);
   return { hatalar: y.hatalar, sorun: o };
 });
@@ -162,78 +167,80 @@ senaryo('bilgi: havada Q ve maxAir 2 ile kancasız geçiş (kapsam dışı)', ()
   return { hatalar: y.hatalar, sorun: null };
 });
 
-// ---------- 3. tutunma ----------
-// yerden: etiketin göründüğü duruş bölgesinden eşit aralıklı 20 konum
-function durusBolgesi(y) {
-  const W = y.W, P = W.P, xs = [];
-  for (let dx = -180; dx <= 0; dx += 2) {
-    const px = y.hk.x + dx - P.w / 2; if (px + P.w >= y.q.x0) continue;
-    yerlestir(W, px, 1); sirtla(W);
-    if (y.etiket(/^\S+ fırlat$/)) xs.push(dx);
-  }
-  return xs;
+// ---------- 3. tutunma (G-087, insan gibi) ----------
+// konumlar: Liam'ın sağ kenarı kıyıdan k karo geride, k = 1, 1.5, ..., 6 (11 konum)
+const KONUM = Array.from({ length: 11 }, (_, i) => 1 + i / 2);
+const kpx = (y, k) => y.q.x0 - k * TS - y.W.P.w;
+// fırlat: Klasik (sema 0) yüz kancaya dönük; yeni şema (1) fare kancaya göre (fx, fy) kaymış; tutunursa tutunduğu kare, yoksa -1
+function firlat(y, k, sema, fx = 0, fy = 0, kac = 120) {
+  const W = y.W; y.sema(sema); yerlestir(W, kpx(y, k), sema ? -1 : 1); /* yeni şemada yüz ters başlar: fareye dönmesi sınanır */
+  const fare = () => { if (sema) y.fare(y.hk.x + fx, y.hk.y + fy); };
+  for (let i = 0; i < 6; i++) { fare(); adim(W); }
+  fare(); W.pressed.KeyS = true; adim(W); if (!W.P.carry) throw new Error('kurulum: Lora sırta alınamadı');
+  for (let i = 0; i < 8; i++) { fare(); adim(W); }
+  fare(); W.pressed.KeyS = true;
+  return bekle(W, () => W.Kr.anchor === y.hk, kac, fare);
 }
-senaryo('yerden tutunma 20/20 (etiket görünen konumlar) ve zıplayarak tutunma 20/20', () => {
-  const y = yeni(), W = y.W, P = W.P, o = [], say = { gom: 0 };
-  const xs = durusBolgesi(y);
-  if (xs.length < 4) return { hatalar: y.hatalar, sorun: `yerde fırlat etiketi yalnız ${xs.length} konumda` };
-  const min = Math.min(...xs), max = Math.max(...xs); let yer = 0;
-  for (let i = 0; i < 20; i++) {
-    const dx = Math.round(min + (max - min) * i / 19);
-    yerlestir(W, y.hk.x + dx - P.w / 2, 1); sirtla(W); W.pressed.KeyS = true;
-    if (bekle(W, () => W.Kr.anchor === y.hk, 120, () => gomKontrol(W, say)) >= 0) yer++; else o.push(`yerden dx ${dx}: tutunmadı`);
-  }
-  // zıplayarak: duruş bölgesinin 20 konumundan zıpla, etiket görününce S
-  let zip = 0, etk = 0;
-  for (let i = 0; i < 20; i++) {
-    const dx = Math.round(min - 20 + (max - min + 20) * i / 19);
-    yerlestir(W, y.hk.x + dx - P.w / 2, 1); sirtla(W);
-    W.pressed.ArrowUp = true; W.keys.ArrowUp = true; let at = false;
-    for (let k = 0; k < 40 && !at; k++) { adim(W); if (!P.onGround && y.etiket(/^\S+ fırlat$/)) { W.pressed.KeyS = true; at = true; } }
-    W.keys.ArrowUp = false;
-    if (!at) continue; etk++;
-    if (bekle(W, () => W.Kr.anchor === y.hk, 120, () => gomKontrol(W, say)) >= 0) zip++; else o.push(`zıplayarak dx ${dx}: etiket göründü, tutunmadı`);
-  }
-  if (yer < 20) o.push(`yerden tutunma ${yer}/20`);
-  if (etk < 20) o.push(`zıplarken etiket ${etk}/20 denemede göründü`);
-  if (zip < etk) o.push(`zıplayarak tutunma ${zip}/${etk}`);
-  if (say.gom) o.push(`gömülme ${say.gom}`);
-  bilgi.push(ODA.ad + `duruş bölgesi dx ${min}..${max} (${max - min} px); yerden ${yer}/20, zıplayarak ${zip}/${etk} (etiket ${etk}/20)`);
+senaryo('insan gibi tutunma: kıyıdan 1-6 karo, Klasik yüz dönük ve yeni şema fare ±80 px: hepsi tutunur', () => {
+  const y = yeni(), W = y.W, o = []; let kl = 0, yn = 0, ynN = 0;
+  for (const k of KONUM) { if (firlat(y, k, 0) >= 0) kl++; else o.push(`Klasik k ${k}: tutunmadı`); }
+  for (const k of KONUM) for (const fx of [-80, -40, 0, 40, 80]) for (const fy of [-80, -40, 0, 40, 80]) { ynN++; if (firlat(y, k, 1, fx, fy) >= 0) yn++; else if (o.length < 12) o.push(`yeni şema k ${k} fare (${fx},${fy}): tutunmadı`); }
+  // bilgi: zıplarken fırlatış (zıplamadan 8 kare sonra S), Klasik
+  let zp = 0;
+  for (const k of KONUM) { y.sema(0); yerlestir(W, kpx(y, k), 1); sirtla(W); W.pressed.ArrowUp = true; W.keys.ArrowUp = true; adim(W, 8); W.keys.ArrowUp = false; W.pressed.KeyS = true; if (tutun(W, y.hk) >= 0) zp++; }
+  y.sema(1);
+  if (kl < KONUM.length) o.push(`Klasik tutunma ${kl}/${KONUM.length}`);
+  if (yn < ynN) o.push(`yeni şema tutunma ${yn}/${ynN}`);
+  bilgi.push(ODA.ad + `insan gibi tutunma: Klasik ${kl}/${KONUM.length}, yeni şema (fare ±80 px) ${yn}/${ynN}; zıplarken fırlatış (bilgi) ${zp}/${KONUM.length}`);
   return { hatalar: y.hatalar, sorun: o };
 });
 
-// ---------- 4. çekiliş ----------
-function tutunmusKur(y, dx) { const W = y.W; yerlestir(W, y.hk.x + dx - W.P.w / 2, 1); sirtla(W); W.pressed.KeyS = true; if (tutun(W, y.hk) < 0) throw new Error(`kurulum: dx ${dx} tutunmadı`); bekle(W, () => W.P.onGround, 60); }
-senaryo('çekiliş: ek tuşsuz güvenli zeminde biter 20/20; çift zıplamayla çıkıntıya 20/20; çıkıntıdan öbür yakaya, Lora da gelir', () => {
-  const y = yeni(), W = y.W, P = W.P, K = W.Kr, o = [], say = { gom: 0 };
-  const xs = durusBolgesi(y), min = Math.min(...xs), max = Math.max(...xs);
-  let tussuz = 0, ust = 0, ote = 0, lora = 0; const nerede = {}, uzak = [];
-  for (let i = 0; i < 20; i++) {
-    const dx = Math.round(min + (max - min) * i / 19);
-    // ek tuşsuz
-    tutunmusKur(y, dx); W.pressed.Space = true; adim(W); let asit = false;
-    bekle(W, () => !P.hpull && P.onGround, 180, () => { gomKontrol(W, say); if (P.y + P.h > ZEMIN + 2) asit = true; });
-    const yer = ustte(W, y.ck) ? 'çıkıntı' : P.onGround && P.y + P.h <= ZEMIN + 1 && P.x < y.q.x0 ? 'yakın yaka' : P.onGround && otede(y, P) ? 'öbür yaka' : 'diğer';
-    nerede[yer] = (nerede[yer] || 0) + 1;
-    if (!asit && yer !== 'diğer') tussuz++; else o.push(`tuşsuz dx ${dx}: ${asit ? 'asite düştü' : 'güvenli zeminde bitmedi'} (${yer})`);
-    // çekiliş + çift zıplama (vitrin akışı), sonra sağa yürü
-    tutunmusKur(y, dx); W.keys.ArrowUp = true; W.pressed.Space = true; adim(W);
-    if (bekle(W, () => ustte(W, y.ck), 240, () => { gomKontrol(W, say); W.keys.ArrowRight = true; W.keys.ArrowUp = true; if (!P.hpull && P.vy > -60 && P.airJumps === 0 && !P.onGround) W.pressed.ArrowUp = true; }) >= 0) ust++;
-    else { uzak.push(dx); tusBirak(W); continue; }
-    tusBirak(W);
-    if (bekle(W, () => otede(y, P) && P.onGround, 600, () => { gomKontrol(W, say); W.keys.ArrowRight = true; }) >= 0) ote++; else o.push(`dx ${dx}: çıkıntıdan öbür yakaya inilemedi (x ${P.x.toFixed(0)})`);
-    tusBirak(W);
-    if (bekle(W, () => K.x >= y.q.x1 && !K.anchor && K.onGround, 420, () => gomKontrol(W, say)) >= 0) lora++; else o.push(`dx ${dx}: Lora 7 sn içinde öbür yakaya gelmedi (x ${K.x.toFixed(0)}, anchor ${!!K.anchor})`);
-    if (W.S.mode !== 'play') { o.push(`dx ${dx}: mod ${W.S.mode}`); break; }
+// ---------- 4. çekiliş (G-087) ----------
+// d: Lora'nın tutunduğu kareye göre çekme tuşu gecikmesi (eksi: tutunmadan önce basılır); zip: çekiliş boyunca her karede zıplama
+function cek(y, k, d, zip, say) {
+  const W = y.W, P = W.P; y.dbg = ''; y.sema(0); yerlestir(W, kpx(y, k), 1); sirtla(W); W.pressed.KeyS = true;
+  let i = 0, an = -1, asit = false, bas = false, cekti = false;
+  for (; i < 400; i++) {
+    if (an < 0 && W.Kr.anchor === y.hk) an = i;
+    if (an >= 0 && !W.Kr.anchor && !cekti && !y.dbg) y.dbg = `kayıp kare ${i} Pg ${P.onGround} Pvy ${P.vy.toFixed(0)} Py ${P.y.toFixed(0)} Px ${P.x.toFixed(0)} acid ${W.Kr.inAcidT} bas ${bas} hurt ${P.hurtT}`;
+    if (!bas && i >= Math.max(0, kTut + d) && (d < 0 || an >= 0)) { W.pressed.Space = true; bas = true; } /* fırlatıştan kTut + d kare sonra (kTut: ölçülen tutunma süresi) */
+    if (zip && (P.hpull || (bas && !P.onGround))) { W.pressed.ArrowUp = true; W.keys.ArrowUp = true; } else W.keys.ArrowUp = false;
+    doldur(W); adim(W); gomKontrol(W, say);
+    if (P.y + P.h > ZEMIN + 2) asit = true;
+    if (P.hpull) cekti = true;
+    if (cekti && !P.hpull && P.onGround) break;
   }
-  // çıkıntıya çıkış duruş bölgesinin uzak ucunda (kancaya 70 px'ten uzak) olmuyor: çekiliş alçak ve yatay kalır, çift zıplama yetmez (ölçüm, G-076 raporu).
-  // Liam o konumlarda yakın yakaya güvenle iner, yaklaşıp yeniden dener. Taban: kancaya 70 px'ten yakın her konumda çıkılır (sayı bilgi satırında; 2. bölümde 16/20, Uzun Kablo'lu 3-4. bölümde duruş bölgesi uzar, oran düşer).
-  for (const dx of uzak) if (dx > -70) o.push(`dx ${dx}: kancaya yakın konumdan çekiliş + çift zıplamayla çıkıntıya çıkılamadı`);
-  if (ote < ust) o.push(`çıkıntıya çıkan ${ust} denemenin ${ote} kadarı öbür yakaya indi`);
-  if (lora < ote) o.push(`öbür yakaya inen ${ote} denemenin ${lora} kadarında Lora öbür yakaya geldi`);
+  tusBirak(W);
+  return { ust: !asit && ustte(W, y.ck), asit, yer: ustte(W, y.ck) ? 'çıkıntı' : asit ? 'asit' : !cekti ? `çekiliş olmadı (tutunma ${an}, anchor ${!!W.Kr.anchor}, ${y.dbg})` : P.onGround && P.x < y.q.x0 ? 'yakın yaka' : 'diğer' };
+}
+let kTut = 30; // tutunma süresi (kare), ilk ölçümde güncellenir
+senaryo('çekiliş: yalnız çekme tuşu (±15 kare) çıkıntıda; her karede zıplayan da çıkıntıda; zıplamadan öbür yakaya, Lora da gelir', () => {
+  const y = yeni(), W = y.W, P = W.P, K = W.Kr, o = [], say = { gom: 0 };
+  { const t = firlat(y, 3.5, 0); if (t > 0) kTut = t; }
+  let tus = 0, tusN = 0, zp = 0, zpN = 0, ote = 0, lora = 0, oteN = 0; const nerede = {};
+  for (const k of KONUM) for (let d = -15; d <= 15; d += 3) {
+    tusN++; const r = cek(y, k, d, false, say); nerede[r.yer] = (nerede[r.yer] || 0) + 1;
+    if (r.ust) tus++; else if (o.length < 12) o.push(`yalnız çekme k ${k} gecikme ${d}: ${r.yer}`);
+  }
+  for (const k of KONUM) for (const d of [-15, 0, 15]) {
+    zpN++; const r = cek(y, k, d, true, say);
+    if (r.ust) zp++; else if (o.length < 12) o.push(`her karede zıplama k ${k} gecikme ${d}: ${r.yer}`);
+  }
+  // çıkıntıdan zıplamadan sağa yürü: öbür yakaya iner, Lora da gelir
+  for (const k of [1, 3.5, 6]) {
+    oteN++; const r = cek(y, k, 0, false, say); if (!r.ust) continue;
+    if (bekle(W, () => otede(y, P) && P.onGround, 600, () => { gomKontrol(W, say); W.keys.ArrowRight = true; }) >= 0) ote++; else o.push(`k ${k}: çıkıntıdan öbür yakaya inilemedi (x ${P.x.toFixed(0)})`);
+    tusBirak(W);
+    if (bekle(W, () => K.x >= y.q.x1 && !K.anchor && K.onGround, 420, () => gomKontrol(W, say)) >= 0) lora++; else o.push(`k ${k}: Lora 7 sn içinde öbür yakaya gelmedi (x ${K.x.toFixed(0)}, anchor ${!!K.anchor})`);
+    if (W.S.mode !== 'play') { o.push(`k ${k}: mod ${W.S.mode}`); break; }
+  }
+  y.sema(1);
+  if (tus < tusN) o.push(`yalnız çekme tuşuyla çıkıntı ${tus}/${tusN}`);
+  if (zp < zpN) o.push(`her karede zıplamayla çıkıntı ${zp}/${zpN}`);
+  if (ote < oteN) o.push(`zıplamadan öbür yaka ${ote}/${oteN}`);
+  if (lora < ote) o.push(`Lora öbür yakada ${lora}/${ote}`);
   if (say.gom) o.push(`gömülme ${say.gom}`);
-  bilgi.push(ODA.ad + `çıkıntıya çıkılamayan konumlar dx ${uzak.join(',') || 'yok'}`);
-  bilgi.push(ODA.ad + `ek tuşsuz çekiliş güvenli zeminde ${tussuz}/20 (${Object.entries(nerede).map(([a, b]) => `${a} ${b}`).join(', ')}); çekiliş + çift zıplama çıkıntıya ${ust}/20; öbür yakaya iniş ${ote}/20; Lora öbür yakada ${lora}/20`);
+  bilgi.push(ODA.ad + `çekiliş: yalnız çekme tuşu (gecikme -15..15, 11 konum) çıkıntıda ${tus}/${tusN} (${Object.entries(nerede).map(([a, b]) => `${a} ${b}`).join(', ')}); her karede zıplama ${zp}/${zpN}; zıplamadan öbür yaka ${ote}/${oteN}, Lora ${lora}/${ote}; tutunma süresi ${kTut} kare`);
   return { hatalar: y.hatalar, sorun: o };
 });
 
