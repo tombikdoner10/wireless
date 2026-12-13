@@ -78,7 +78,7 @@ Etiketlerdeki tuş adları seçili kontrol şemasına göre yazılır (§9). Yuk
 
 | Tuş | Yetenek | Açıldığı yer | Etkisi |
 |---|---|---|---|
-| Sol tık | Dövüş kombosu | Başlangıç | 4 vuruş: kesik, ters kesik, tekme, yere saplanan şimşek yarığı. Arkadan vuruş kritik. |
+| Sol tık | Dövüş kombosu | Başlangıç | 4 vuruş: kesik, ters kesik, tekme, yere saplanan şimşek yarığı; ilk iki vuruşun görünüşü üç çeşitten biridir (aşağıya bakın). Arkadan vuruş kritik. |
 | Sağ tık | Ark Mermisi | 1. bölüm sonu | 5'li seri atış; ısınma sistemi var. Yeni şemada fareye doğru çıkar (§9). |
 | Shift | Faz Atılımı | 2. bölüm sonu | Düşmanların içinden geçip hasar verir. |
 | C | Lora Topacı | 3. bölüm sonu | Lora'yı 1 saniye etrafında döndürür; yakındakileri içe çekip vurur. |
@@ -113,6 +113,7 @@ Kombolar eğitim sayfalarında (sarı "KOMBO" satırları) ve duraklatma ekranı
 
 **Dövüş kombosunun kuralları:**
 - Kusursuz pencere açıldığında Liam'ın elinde küçük beyaz bir parıltı çakar; o anda sol tıka basmak kusursuz vuruştur.
+- Hafif kombonun ilk iki vuruşu her zincirde üç görsel çeşitten biriyle çizilir: 0 eski zincir; 1 ters sıra (ilk iki vuruş yer değiştirir); 2 dürtme ve dikey kesik. Seçim oyunun rastgele üretecini kullanmaz, kendi sayacıyla yapılır; her açılışta farklı başlar. Hasar, süre ve kusursuz zamanlama üç çeşitte de aynıdır. Dürüst not: çeşit 0 ile 1 arasındaki fark ince (Ö-019).
 - Dördüncü vuruş (ezici darbe) yarıda kesilemez; ardından sol tık yalnızca 0,12 saniye bekler. Vuruşlar arasında 0,4 saniye içinde sol tıka basılırsa kombo devam eder. Önceden bu darbe yeni bir komboyla iptal edilip bekleme süresi atlanabiliyordu.
 - Darbe yiyince kombo ve kusursuz sayacı sıfırlanır.
 - Hiçbir vuruşu isabet etmeyen zincirde (boşa sol tık) kombo efektleri oynamaz: "KOMBO" ve "KUSURSUZ" yazıları, halka, flaş, yavaşlama, sesler, kombo sayacı (artmaz) ve Lora'nın kombo repliği; dördüncü vuruşun yere çarpma efektleri (şok, moloz, sarsıntı, flaş, slam sesi) de oynamaz. Zincirde önceki bir vuruş isabet ettiyse bunların hepsi oynar. Hasar ve zamanlama değişmez.
