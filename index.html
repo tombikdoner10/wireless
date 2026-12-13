@@ -572,6 +572,25 @@ hook:{w:36,show:1,hint:'Kancayı görüyor musun? Beni ona fırlat (S), sonra Bo
 '....................................',
 '........L...........................',
 F,F,F,F,F]},
+climb:{w:36,show:1,cg:{gc:21},l:[
+'.....................#..............',
+'.....................#..............',
+'.....................#..............',
+'.....................|..............',
+'.....................|..............',
+'.....................|..............',
+'.....................|..............',
+'............H........|..............',
+'.....................|..............',
+'.....................|..............',
+'............==############..........',
+'..............############..........',
+'..............############..........',
+'..............############...====...',
+'..............############..........',
+'..............############..........',
+'....L.........############..........',
+F,F,F,F,F]},
 fork:{w:44,show:1,hint:'Yukarısı sessiz ama kan yok. Aşağısı kalabalık.',l:[
 '..........................H.................',
 '............................................',
@@ -635,10 +654,10 @@ const DECO={city:['car','barrel','crates','bags','sign','cone','skel','car','gor
 function genLevel(stage){
 const bi=BIOMES[[0,1,1,2,2][Math.min(4,stage-1)]],boss=stage===5,rr=mulberry((Math.random()*1e9|0)^stage*7919);
 const list=['start'],SHOW=[null,null,'gallery','gauntlet','horde','swarm'][stage],n=stage===1?2:1,bag=POOL.slice().sort(()=>rr()-.5);
-if(SHOW)list.push(SHOW);if(stage===2)list.push('hook','fork');if(stage===1||boss)list.push(bag.pop());if(!boss)list.push('arena');if(stage===2)list.push('duct');
+if(SHOW)list.push(SHOW);if(stage===2)list.push('hook','climb','fork');else if(stage===3||stage===4)list.push('climb');if(stage===1||boss)list.push(bag.pop());if(!boss)list.push('arena');if(stage===2)list.push('duct');
 list.push(boss?'boss':'den');list.push('end');
 const rows=22;let cols=0;for(const k of list)cols+=RM[k].w;
-const t=new Uint8Array(cols*rows),spawns=[],its=[],lamps=[],arenas=[],hints=[],hooks=[];let station=null,bossA=null,x0=0,m3=null;
+const t=new Uint8Array(cols*rows),spawns=[],its=[],lamps=[],arenas=[],hints=[],hooks=[];let station=null,bossA=null,x0=0,m3=null,cg=null;
 const map={'#':1,'=':2,'~':3,'%':5,'|':4,'+':6};
 for(const k of list){const cnt={},rm=RM[k],w=rm.w,mir=!rm.end&&!rm.boss&&!rm.show&&k!=='start'&&rr()<.5,top=rows-rm.l.length;
 for(let r=0;r<rows;r++){const line=r>=top?rm.l[r-top]:'';for(let i=0;i<w;i++){const si=mir?w-1-i:i;let ch=line[si];if(ch===undefined)ch=r>=17?'#':'.';const v=map[ch]||0;t[r*cols+x0+i]=v;
@@ -652,6 +671,7 @@ if(rm.arena)arenas.push({x0:x0*TS,x1:(x0+w)*TS,gx0:x0,gx1:x0+w-1,y:17*TS,started
 if(rm.boss)bossA={x0:x0*TS,x1:(x0+w)*TS,gx0:x0,gx1:x0+w-1,y:17*TS,started:false,dead:false,g0:[],g1:[]};
 if(rm.end)station={x:(x0+15)*TS,y:17*TS};
 if(rm.m3)m3={gc:x0+rm.m3.gc,mx:(x0+rm.m3.mc)*TS,vx:(x0+rm.m3.vc)*TS+8,open:false};
+if(rm.cg)cg={x0:x0*TS,gc:x0+rm.cg.gc,hk:hooks[hooks.length-1],open:false};
 x0+=w}
 if(bi.ceil)for(let i=0;i<cols;i++){const h=hash(i>>2,stage)<.3?3:2;for(let r=0;r<h;r++)if(!t[r*cols+i])t[r*cols+i]=1}
 // decorations
@@ -659,7 +679,7 @@ const deco=[],hang=[];let lastX=-99;
 for(let i=2;i<cols-2;i++)for(let r=3;r<rows;r++){const v=t[r*cols+i];if(v===1&&t[(r-1)*cols+i]===0&&t[r*cols+i-1]===1&&t[r*cols+i+1]===1&&t[(r-1)*cols+i-1]===0&&t[(r-1)*cols+i+1]===0){const h=hash(i*13,r*7+stage*31);if(h<.11&&i-lastX>3){deco.push({x:i*TS+8,y:r*TS,k:DECO[bi.kind][Math.floor(hash(i,r*3)*DECO[bi.kind].length)],s:h*1000|0,f:hash(i,r)<.5?-1:1});lastX=i}}}
 if(bi.ceil)for(let i=0;i<cols;i++){let r=0;while(r<rows&&t[r*cols+i]===1)r++;if(r>0&&r<6&&hash(i*5,stage)<.12)hang.push({x:i*TS+R(2,14),y:r*TS,len:RI(10,40),k:bi.kind==='lab'?'cable':'chain',s:Math.random()*6})}
 const fg=[];for(let x=0;x<cols*TS*1.3+LW;x+=RI(60,140))fg.push({x,w:RI(30,70),h:RI(10,26),s:Math.random()*1000|0});
-return{t,cols,rows,bi,spawns,its,lamps,hooks,arenas,station,bossA,m3,boss,hints,deco,hang,fg,props:genProps(list,rr,bi.kind),bg:genBG(cols,rr),sky:makeSky(bi)};
+return{t,cols,rows,bi,spawns,its,lamps,hooks,arenas,station,bossA,m3,cg,boss,hints,deco,hang,fg,props:genProps(list,rr,bi.kind),bg:genBG(cols,rr),sky:makeSky(bi)};
 }
 function genBG(cols,rr){const span=cols*TS,lay=[];[[.1,50,110],[.25,40,95],[.5,24,70]].forEach(([f,a,b],li)=>{const it=[];let x=-40;const end=span*f+LW+100;while(x<end){const w=Math.round(18+rr()*44);it.push({x:Math.round(x),w,h:Math.round(a+rr()*(b-a)),s:rr()*1e6|0,br:rr()<.5,d:rr()});x+=w+2+rr()*(li===0?6:22)}lay.push({f,it})});return lay}
 /* ---------- set pieces (arka plan yapıları) ---------- */
@@ -770,6 +790,7 @@ for(const s of L.spawns)E.push(mkEnemy(s.k,s.x,s.y,s.k!=='screamer'&&Math.random
 cam.x=P.x-LW*.4;cam.y=P.y-LH*.6;clampCam();initRope();initScarf();
 amb=[];for(let i=0;i<90;i++)amb.push({x:Math.random()*LW,y:Math.random()*LH,z:R(.3,1),s:Math.random()*6});
 S.cardT=3.6;S.stDone=false;S.sayQ=[];S.say=null;S.lc=null;if(L.m3&&S.ck&&S.ck.m3&&S.ck.stage===S.stage)m3Open(1);
+if(L.cg&&S.ck&&S.ck.cg&&S.ck.stage===S.stage)cgOpen(1);
 if(S.stage>1){const l=LINES.stage[S.stage]||[];if(l.length)queueSay(l);const RL=RELIC[S.stage-1];if(RL)queueSay(['Yeni yeteneğin açıldı: '+RL.skN+'!',RL.skD])}
 }
 
@@ -1019,7 +1040,9 @@ const r=22+P.pullR;for(const e of E)if(e.alive&&Math.hypot(cen(e).x-c.x,cen(e).y
 const HK={r:24,hy:17,cd:.5,max:.6};
 // Lora'yı kendi yerinden asılacağı yere doğru yürütür, katı karoya değerse son boş noktada durur (G-027 kuralı)
 function hookPut(x,y){const x0=Kr.x,y0=Kr.y;for(let i=1;i<=10;i++){const t=i/10,nx=x0+(x-x0)*t,ny=y0+(y-y0)*t;if(solBox(nx,ny,Kr.w,Kr.h))break;Kr.x=nx;Kr.y=ny}}
-function hookTry(){const c=cen(Kr);for(const hk of L.hooks){if(hk.cd>0||Math.hypot(c.x-hk.x,c.y-(hk.y+HK.hy+Kr.h/2))>=HK.r)continue;Kr.thrown=null;hookPut(hk.x-Kr.w/2,hk.y+HK.hy);Kr.vx=Kr.vy=0;Kr.yank=0;Kr.anchor=hk;sfx.grab();sparks(hk.x,hk.y,8,'#ffd27a',90);return true}return false}
+function hookTry(){const c=cen(Kr);for(const hk of L.hooks){if(hk.cd>0||Math.hypot(c.x-hk.x,c.y-(hk.y+HK.hy+Kr.h/2))>=HK.r)continue;Kr.thrown=null;hookPut(hk.x-Kr.w/2,hk.y+HK.hy);Kr.vx=Kr.vy=0;Kr.yank=0;Kr.anchor=hk;if(L.cg&&L.cg.hk===hk&&!L.cg.open)cgOpen(0);sfx.grab();sparks(hk.x,hk.y,8,'#ffd27a',90);return true}return false}
+// L2 tırmanış kapısı (K-027): Lora odanın kancasına (L.cg.hk) tutununca L.cg.gc sütunundaki kapı kalıcı açılır; durum M3 kapısı gibi kontrol noktasına yazılır (S.ck.cg); açılınca kancadan kapıya ışık izi (M3 vana izi kalıbı). q: sessiz (bölüm yüklenirken)
+function cgOpen(q){const g=L.cg;let b=-1;g.open=true;for(let y=0;y<17;y++){const i=y*L.cols+g.gc;if(L.t[i]===4){L.t[i]=0;b=y}}if(S.ck&&S.ck.stage===S.stage)S.ck.cg=1;if(!q){sfx.gate();S.shake=Math.max(S.shake,5);if(b>=0){const gx=g.gc*TS+TS/2,hk=g.hk;for(let i=0;i<16;i++){const o={x:hk.x+R(-3,3),y:hk.y+R(-3,3),vx:R(-60,60),vy:R(-90,-20),k:'suck',tx:gx,ty:R(3,b+1)*TS};part({...o,life:2,s:3,c:'#5ff6ff',vt:1});part({...o,life:2,s:2,c:'#ffffff'})}}}}
 function hookRel(){const hk=Kr.anchor;if(!hk)return;Kr.anchor=null;hk.cd=HK.cd;Kr.vx=Kr.vy=0;if(P.hpull)hookEnd()}
 // Lora kancadayken Boşluk şimdi çeker mi (tuş etiketi de bunu sorar)
 function hpOk(){const p=P;return p.cd[4]<=0&&!p.atk&&p.dashT<=0&&p.beamT<=0&&p.harvT<=0&&!(p.spinT>0)&&p.hurtT<=0}
@@ -1948,6 +1971,8 @@ if(y-6>top){fr(x-2,top,4,y-6-top,'#14181a');fr(x-1,top,1,y-6-top,'#3a4448');fr(x
 light(x,y,near?44:22,'#ffd27a',near?.4+.12*Math.sin(T*5):.22,.6)}}
 // M3 vanası: kanalın sonunda borunun üstünde; kapalıyken kırmızı, açılınca camgöbeği
 function drawValve(){const m=L.m3;if(!m)return;const x=m.vx,y=15*TS-8,c=m.open?'#5ff6ff':'#ff3a4a',a=m.open?.8:S.time*.6;fr(x-1,y,2,8,'#22282a');X.strokeStyle='#3a4448';X.lineWidth=2;X.beginPath();X.arc(x,y,5,0,6.2832);X.stroke();for(let i=0;i<3;i++){const an=a+i*2.094;pl(x,y,x+Math.cos(an)*5,y+Math.sin(an)*5,'#3a4448',1.2)}pc(x,y,1.6,c);light(x,y,30,c,.5+.15*Math.sin(S.time*4),.6);if(m.open){let n=0;for(const p of parts)if(p.vt&&n++<10)light(p.x,p.y,14,'#5ff6ff',.6,.6)}}
+// L2: kancadan tırmanış kapısına giden hat (K-027); kapalıyken kırmızı, Lora tutunup kapı açılınca camgöbeği ve kapıya akan ışık
+function drawCgLink(){const g=L.cg;if(!g||!g.hk)return;const hk=g.hk,gx=g.gc*TS+8;let fy=3;while(fy<17&&tAt(g.gc,fy)!==1)fy++;const x0=hk.x+5,y0=hk.y,x1=gx-5,y1=fy*TS-2,c=g.open?'#5ff6ff':'#ff3a4a';pl(x0,y0,x1,y1,'#14181a',2);pl(x0,y0,x1,y1,c,1);const n=5;for(let i=0;i<n;i++){const t=g.open?(S.time*.8+i/n)%1:i/n,on=g.open||Math.floor(S.time*2)%n===i;if(on)pc(x0+(x1-x0)*t,y0+(y1-y0)*t,1.2,c)}light(x1,y1,26,c,g.open?.5:.3+.1*Math.sin(S.time*4),.6)}
 function drawDeco(cx){
 const T=S.time;
 for(const d of L.deco){if(d.x<cx-40||d.x>cx+LW+40)continue;const x=d.x,y=d.y,f=d.f,s=d.s;
@@ -2460,7 +2485,7 @@ lights.length=0;VIEW.x0=cx-24;VIEW.x1=cx+LW+24;VIEW.y0=cy-40;VIEW.y1=cy+LH+40;
 {const oX=X;BGX.setTransform(1,0,0,1,0,0);BGX.imageSmoothingEnabled=true;X=BGX;try{drawBG(cx,cy);drawFog(cx,cy)}finally{X=oX}LO.drawImage(bgc,0,0,LW,LH)}
 if(S.lgt>0){const l=S.lgt,fl=(l>.82?1:l>.7?.15:l>.55?.85:l>.45?.1:l*.9)*(S.lgtA||1);if(fl>.02){X.globalCompositeOperation='lighter';const g=X.createLinearGradient(0,0,0,LH);g.addColorStop(0,`rgba(170,190,255,${.34*fl})`);g.addColorStop(.6,`rgba(120,140,200,${.12*fl})`);g.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=g;X.fillRect(0,0,LW,LH);if(l>.55){let x=S.lgtX*LW,y=0;X.globalAlpha=Math.min(1,fl);for(let k=0;k<9;k++){const nx=x+R(-10,10),ny=y+R(6,11);pl(x,y,nx,ny,'#eef3ff',1.2);if(k%3===1)pl(nx,ny,nx+R(-16,16),ny+R(6,14),'#aab8ff',.8);x=nx;y=ny}X.globalAlpha=1}X.globalCompositeOperation='source-over'}}
 LO.save();LO.translate(-cx,-cy);
-drawProps(cx,cy);drawLamps(cx);drawDepth(cx,cy);drawTiles(cx,cy);drawDeco(cx);drawHooks(cx);drawValve();drawStation();drawRelic();drawItems();
+drawProps(cx,cy);drawLamps(cx);drawDepth(cx,cy);drawTiles(cx,cy);drawDeco(cx);drawHooks(cx);drawValve();drawCgLink();drawStation();drawRelic();drawItems();
 drawShadows(cx);drawLora();drawCable();
 for(const e of E)if(e.x>cx-80&&e.x<cx+LW+80)drawZombie(e);drawMarks();
 drawGhosts();drawPlayer();drawProj();drawFx();drawOrbs();drawParts();drawAcid(cx,cy);
