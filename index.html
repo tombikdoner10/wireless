@@ -1302,8 +1302,8 @@ sfx.roar();S.shake=14;sayNow(LINES.boss);
 function bossDead(){const a=L.bossA;a.dead=true;P.inv=Math.max(P.inv,2.5);P.en=Math.max(P.en,45);E.forEach(o=>{if(o.alive&&o.x>a.x0-40&&o.x<a.x1+40&&!o.giant&&o.type!=='boss')killEnemy(o,{type:'pull',dir:1})});setGate(a.gx0,false,a.g0);setGate(a.gx1,false,a.g1);S.boss=null;S.shake=16;S.flash=.5;S.slow=.8;queueSay(S.stage<5?LINES.alphadown:LINES.bossdown);items.push({x:a.x1-120,y:a.y-20,k:'bat',t:0,got:false})}
 function updBoss(e,h){
 const ec=cen(e),pc_=cen(P),dx=pc_.x-ec.x,adx=Math.abs(dx),ph2=e.hp<e.max*.6,ph3=e.hp<e.max*.3;
-if(ph2&&!e.ph2s){e.ph2s=1;e.state='walk';e.cd=.4;S.shake=14;sfx.roar();ring(ec.x,ec.y,90,'#ff3a4a',.45);txt(ec.x,e.y-10,'ÖFKE','#ff3a4a',true)}
-if(ph3&&!e.ph3s){e.ph3s=1;e.state='walk';e.cd=.3;S.shake=18;S.flash=Math.max(S.flash,.25);sfx.roar();ring(ec.x,ec.y,120,'#ff2a40',.55);ring(ec.x,ec.y,70,'#ffd27a',.4);txt(ec.x,e.y-10,'ÇILGINLIK','#ff2a40',true);sayNow('Kuluçka çıldırdı! Saldırılarını oku, hücum ettiğinde kaç.')}
+if(ph2&&!e.ph2s&&e.state!=='intro'){e.ph2s=1;e.state='walk';e.cd=.4;S.shake=14;sfx.roar();ring(ec.x,ec.y,90,'#ff3a4a',.45);txt(ec.x,e.y-10,'ÖFKE','#ff3a4a',true)}
+if(ph3&&!e.ph3s&&e.state!=='intro'){e.ph3s=1;e.state='walk';e.cd=.3;S.shake=18;S.flash=Math.max(S.flash,.25);sfx.roar();ring(ec.x,ec.y,120,'#ff2a40',.55);ring(ec.x,ec.y,70,'#ffd27a',.4);txt(ec.x,e.y-10,'ÇILGINLIK','#ff2a40',true);sayNow('Kuluçka çıldırdı! Saldırılarını oku, hücum ettiğinde kaç.')}
 let vxD=0;
 if(e.state==='intro'){e.y-=e.h*h/1.6;if(Math.random()<.7)smoke(ec.x+R(-20,20),L.bossA.y,2);S.shake=Math.max(S.shake,4);if(e.t>=1.6){e.y=L.bossA.y-e.h;e.state='walk';e.cd=1}return}
 if(e.state==='walk')e.face=Math.sign(dx)||e.face;
