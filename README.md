@@ -35,6 +35,8 @@ Varsayılan şema **Fare + WASD**'dir. Başlık ekranındaki **Kontroller** dü�
 
 Klasik şemada: ← → yürü, ↑ zıpla, ↓ in, Q dövüş, W Ark Mermisi, E Faz Atılımı, R Lora Topacı, A Kan Hasadı, Boşluk Lora'yı kendine çek, S Lora'yı sırtına al / fırlat. Diğer tuşlar aynıdır.
 
+Fare + WASD şemasında nişan fareyle alınır. Sol tık vuruşu ve sağ tık Ark Mermisi başlarken Liam farenin tarafına döner, Ark Mermisi fareye doğru çıkar, silah kolu fareyi izler. Kamera fareye doğru en çok 60 piksel yatay, 35 piksel dikey kayar; kanal odasında, oynanış dışında ve duraklatmada kayma kapalıdır. Oynanışta fare yerinde küçük bir artı imleci gösterilir. Klasik şemada nişan, imleç ve kamera kayması yoktur.
+
 ### Yükseltmeler
 
 1-4. bölümlerin sonunda üç karttan birini seçersin (fare ya da 1 / 2 / 3). Yalnızca açtığın yeteneklerin yükseltmeleri çıkar; seçimin kontrol noktasına kaydedilir.

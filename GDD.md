@@ -78,7 +78,7 @@ Etiketlerdeki tuş adları seçili kontrol şemasına göre yazılır (§9). Yuk
 | Tuş | Yetenek | Açıldığı yer | Etkisi |
 |---|---|---|---|
 | Sol tık | Dövüş kombosu | Başlangıç | 4 vuruş: kesik, ters kesik, tekme, yere saplanan şimşek yarığı. Arkadan vuruş kritik. |
-| Sağ tık | Ark Mermisi | 1. bölüm sonu | 5'li seri atış; ısınma sistemi var. |
+| Sağ tık | Ark Mermisi | 1. bölüm sonu | 5'li seri atış; ısınma sistemi var. Yeni şemada fareye doğru çıkar (§9). |
 | Shift | Faz Atılımı | 2. bölüm sonu | Düşmanların içinden geçip hasar verir. |
 | C | Lora Topacı | 3. bölüm sonu | Lora'yı 1 saniye etrafında döndürür; yakındakileri içe çekip vurur. |
 | V | Kan Hasadı | 4. bölüm sonu | Yakındaki zombileri dondurur, kanlarını doğrudan çeker. |
@@ -272,6 +272,8 @@ Varsayılan şema **Fare + WASD**'dir. Başlık ekranındaki **Kontroller** dü�
 - Shift: Faz Atılımı · C: Lora Topacı · V: Kan Hasadı
 - Q: Lora'yı kendine çek (kancadaki Lora varsa Liam kancaya çekilir)
 - E: Lora'yı sırtına al / fırlat (kancadaki Lora'yı bırakır; 2. bölümde kanal ağzında kontrolü Lora'ya verir, kanalda A / D ile sürün, Q vazgeç)
+
+**Nişan ve kamera (yalnız Fare + WASD):** Sol tık vuruşu ve sağ tık Ark Mermisi başlarken Liam farenin tarafına döner; atılım sırasında yönünü korur. Silah kolunun ön kolu boştayken, yürürken ve atış sırasında fareye döner; saldırı, çekiş, atılım ve topaç sırasında kol kendi pozunu korur. Ark Mermisi namludan fareye doğru çıkar; hasar ve hız değişmez. Kamera, fare ekran merkezinden uzaklaştıkça o yöne yumuşakça kayar: en çok 60 piksel yatay, 35 piksel dikey. Kamera kayması kanal odasında, oynanış dışında (ara sahne, ölüm, duraklatma) ve fare oyun alanı dışındayken kapalıdır. Oynanışta fare yerinde küçük bir artı imleci gösterilir.
 
 **Klasik**
 
