@@ -6,7 +6,7 @@ Bu dosya, Wireless'ı teslime kadar geliştiren otonom ajan sisteminin kurallar�
 
 - Başlangıç: 12 Aralık 2026, 17:40 (yerel saat).
 - Geliştirme **13 Aralık 2026, 17:30**'da biter; teslimler 18:30'da kapanır (kural kitapçığı, bkz. `JAM_KURALLARI.md`). Son `kararli-N` etiketi en geç 17:00.
-- **Donma: 13 Aralık 13:30.** Bu saatten sonra `index.html`'e yalnızca kritik hata düzeltmesi girer (oyunu kilitleyen, çökerten ya da bitirilemez yapan hata). Belge işleri sürer.
+- **Donma: 13 Aralık 15:00** (ekip kararıyla 13:30'dan alındı; 15:00-17:00 arası oynarken bulunan hatalar da düzeltilir). Bu saatten sonra `index.html`'e yalnızca kritik hata düzeltmesi girer (oyunu kilitleyen, çökerten ya da bitirilemez yapan hata). Belge işleri sürer.
 
 ## Roller
 
