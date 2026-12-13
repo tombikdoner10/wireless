@@ -1138,8 +1138,8 @@ P.carry=false;Kr.carried=false;Kr.x=m.mx-Kr.w-.5;Kr.y=fl-Kr.h;Kr.vx=Kr.vy=0;Kr.y
 // mod biter: Lora kanal ağzına (boş konum) alınır, sonrası mevcut kurallar (K-016); ok: vana açıldı
 function lcEnd(ok){if(!S.lc)return;S.lc=null;const m=L.m3;sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,10,'#ffd27a',120);Kr.x=m.mx-Kr.w-.5;Kr.y=17*TS-Kr.h;Kr.vx=Kr.vy=0;Kr.yank=0;Kr.stuck=0;sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,10,'#ffd27a',120);sfx.grab();if(ok)m3Open(0)}
 function m3Open(q){const m=L.m3;m.open=true;for(let y=0;y<17;y++){const i=y*L.cols+m.gc;if(L.t[i]===4)L.t[i]=0}if(S.ck&&S.ck.stage===S.stage)S.ck.m3=1;if(!q){m.ot=S.time;sfx.gate();S.shake=Math.max(S.shake,5);const gx=m.gc*TS+TS/2;for(let i=0;i<16;i++){const o={x:m.vx+R(-3,3),y:15*TS-8+R(-3,3),vx:R(-60,60),vy:R(-90,-20),k:'suck',tx:gx,ty:R(10,16.5)*TS};part({...o,life:2,s:3,c:'#5ff6ff',vt:1});part({...o,life:2,s:2,c:'#ffffff'})}}}
-// modda Liam'ın tuşları işlemez (updPlayer tuşsuz koşar); Boşluk vazgeçer ve o kare Liam'a normal gider
-function lcPl(h){if(pressed.Space){lcEnd(0);if(Math.hypot(Kr.x-P.x,Kr.y-P.y)<=30)delete pressed.Space;updPlayer(h);return}const kk=Object.assign({},keys);for(const k in keys)keys[k]=false;for(const k in pressed)delete pressed[k];try{updPlayer(h)}finally{Object.assign(keys,kk)}}
+// modda Liam yerinde durur, yalnız saldırır (G-084): Q (yakın) ve W (ateş) updPlayer'a geçer, öbür tuşlar işlemez; yön yeni şemada fare (startQ/doW), fare yoksa ya da Klasik'te en yakın düşman. Boşluk vazgeçer ve o kare Liam'a normal gider
+function lcPl(h){if(pressed.Space){lcEnd(0);if(Math.hypot(Kr.x-P.x,Kr.y-P.y)<=30)delete pressed.Space;updPlayer(h);return}const kk=Object.assign({},keys),pq=pressed.KeyQ,pw=pressed.KeyW;for(const k in keys)keys[k]=false;for(const k in pressed)delete pressed[k];if(pq)pressed.KeyQ=true;if(pw)pressed.KeyW=true;if((pq||pw)&&!(KS&&MS.on)){let b=null,bd=1e9;for(const e of E){const d=e.x+e.w/2-P.x-P.w/2;if(e.alive&&Math.abs(d)<Math.abs(bd)){b=e;bd=d}}if(b&&Math.abs(bd)>=1)P.face=Math.sign(bd)}try{updPlayer(h)}finally{Object.assign(keys,kk);delete pressed.KeyQ;delete pressed.KeyW}}
 function lcLora(k,h){const c=S.lc,ix=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);c.t+=h;k.vx=ix*LC.sp;if(ix)k.face=ix;lcSteam(k);if(!S.lc)return;k.vy=Math.min(k.vy+G*h,620);KRG=1;try{moveBody(k,h)}finally{KRG=0}
 const x0=L.m3.mx-k.w-.5;if(k.x<x0){k.x=x0;k.vx=0}
 if(!c.sp&&c.t>=LC.dl){c.sp=.5;lcSpawn(1)}if(c.sp===.5&&c.t>=LC.dl+LC.d2){c.sp=1;lcSpawn(LC.n,1)}if(k.x+k.w/2>=L.m3.vx)lcEnd(1)}
@@ -2576,23 +2576,23 @@ function keyTag(s,x,y,al,fix){const big=s.startsWith(KEYN.lr)?KEYN.lr:'',r=s.sli
 function guideHk(){const g=L.cg,v=L.vh;if(g&&!g.open&&P.x>=g.x0&&P.x<g.x0+RM.climb.w*TS)return g.hk;if(v&&!v.hk.used&&P.x>=v.x0&&P.x<v.x0+RM.hook.w*TS)return v.hk;return null}
 function pickOk(){if(P.carry||Kr.anchor||Kr.spin||P.spinT>0||P.cd[5]>0||Kr.pull||Kr.thrown||P.pull||(P.atk&&P.atk.c===4))return false;return Math.hypot(cen(Kr).x-cen(P).x,cen(Kr).y-cen(P).y)<=34} /* carryKey'in sırta alma koşulları */
 function hkCall(x,y){const k=(S.time%1),c='#ffd27a';X0.save();X0.lineWidth=1.5;X0.strokeStyle='rgba(8,10,12,.6)';X0.beginPath();X0.arc(x,y,7,0,6.283);X0.stroke();X0.strokeStyle=c;X0.globalAlpha=.6+.4*Math.sin(S.time*6.283);X0.beginPath();X0.arc(x,y,6,0,6.283);X0.stroke();X0.globalAlpha=1-k;X0.beginPath();X0.arc(x,y,6+k*16,0,6.283);X0.stroke();X0.restore()} /* nabız 1 sn; halka 6 px'ten 22 px'e */
-function drawKeyTags(cx,cy,sy){if(S.mode!=='play'||S.paused)return;if(S.lc){keyTag(KEYN.lr+' sürün · '+KEYN.sp+' vazgeç',LW/2,sy-9,'center',1);return}
+function drawKeyTags(cx,cy,sy){if(S.mode!=='play'||S.paused)return;if(S.lc){keyTag(KEYN.lr+' sürün · '+KEYN.sp+' vazgeç',LW/2,sy-9,'center',1);keyTag(kt('{KeyQ}: savun'),P.x+P.w/2-cx,P.y-8-cy,'center');return}
 const hk=hookAim();if(hk)keyTag(KEYN.s+' fırlat',hk.x+8-cx,hk.y+3-cy,'left');
 else if(Kr.anchor&&!P.hpull&&!P.pull&&hpOk()){const r=cen(Kr).x<cen(P).x;keyTag(KEYN.sp+' çekil',(r?P.x+P.w+6:P.x-6)-cx,P.y+12-cy,r?'left':'right')}
 else if(lcOk())keyTag(KEYN.s+" Lora'yı gönder",L.m3.mx+4-cx,17*TS-22-cy,'left');else{const gh=guideHk();if(gh&&!P.carry&&pickOk())keyTag(KEYN.s+" Lora'yı al",cen(Kr).x-cx,Kr.y-4-cy,'center');else if(gh&&P.carry)hkCall(gh.x-cx,gh.y+HK.hy-cy)}}
-function drawHUD(cx,cy){
-const T=S.time;if(S.hitN>=3&&T-S.hitT<1.4){const k=T-S.hitT,a=clamp((1.4-k)*3,0,1),pop=k<.08?1+(.08-k)*4:1;X0.globalAlpha=a;ht(S.hitN+' VURUŞ',LW/2,36,Math.round((9+Math.min(S.hitN,25)*.12)*pop),S.hitN>=15?'#ffd27a':S.hitN>=8?'#e8ffff':'#9fdfe8','center');X0.globalAlpha=1}
+function drawHUD(cx,cy){const HUDS=.85; /* G-085: üst köşe panellerinin ölçeği (köşeye sabit); boss can çubuğuyla kesişmesin */
+const T=S.time;if(S.hitN>=3&&T-S.hitT<1.4){const k=T-S.hitT,a=clamp((1.4-k)*3,0,1),pop=k<.08?1+(.08-k)*4:1;X0.globalAlpha=a;ht(S.hitN+' VURUŞ',LW/2,S.boss&&S.boss.alive?54:36,Math.round((9+Math.min(S.hitN,25)*.12)*pop),S.hitN>=15?'#ffd27a':S.hitN>=8?'#e8ffff':'#9fdfe8','center');X0.globalAlpha=1}
 for(const t of texts){const a=1-t.t/.8,yy=t.y-cy-t.t*26-(t.t<.1?(.1-t.t)*40:0);X0.globalAlpha=Math.min(1,a*2.5);ht(t.s,Math.round(t.x-cx),Math.round(yy),t.big?9:7,t.c,'center')}X0.globalAlpha=1;
 X0.drawImage(visorOv(),0,0,LW,LH);
 const lowE=P.en<P.maxEn*.3,eb=lowE&&Math.sin(T*10)>0;
-holo(8,8,140,56,-1,()=>{const ec=lowE?'#ff6a7a':'#bffaff';
+X0.save();X0.translate(8,8);X0.scale(HUDS,HUDS);X0.translate(-8,-8);holo(8,8,140,56,-1,()=>{const ec=lowE?'#ff6a7a':'#bffaff';
 X0.strokeStyle='rgba(127,248,255,.5)';X0.lineWidth=.7;X0.beginPath();X0.arc(24,24,9,0,6.283);X0.stroke();X0.strokeStyle=ec;X0.lineWidth=1.6;X0.beginPath();X0.arc(24,24,9,-1.5708,-1.5708+6.283*P.en/P.maxEn);X0.stroke();
 X0.strokeStyle='rgba(127,248,255,.35)';X0.lineWidth=.5;X0.beginPath();X0.arc(24,24,12,T2*1.4,T2*1.4+1.2);X0.stroke();X0.beginPath();X0.arc(24,24,12,T2*1.4+3.14,T2*1.4+4.34);X0.stroke();
 hh(String(Math.round(P.en)),24,27,8,ec,'center',700);hh('LIAM // ENERJİ',38,18,7,'#7ff8ff');hh(lowE?'KRİTİK':'BAĞ AKTİF',142,18,6,lowE?'#ff6a7a':'#5ad0dc','right');
 segBar(38,22,102,6,P.en/P.maxEn,lowE?(eb?'#ff3a50':'#a01020'):'#7ff8ff',20);if(P.coreF>0){X0.globalAlpha*=clamp(P.coreF*3,0,1);X0.fillStyle='#ffffff';X0.fillRect(38,22,102*P.en/P.maxEn,6);X0.globalAlpha=.95}
 if(lowE)hh('ENERJİ AZ · KAN TOPLA',38,37,6,'#ff6a7a');else hh('ÇEKİRDEK '+Math.round(P.en/P.maxEn*100)+'%  ·  KABLO '+(Kr.ten>25?'GERGİN':'STABİL'),38,37,6,'#5ad0dc');
 hh('LORA',14,52,7,'#ff9ad8');segBar(38,47,62,5,Kr.hp/Kr.maxHp,S.lorah>0&&Math.sin(T*20)>0?'#ffffff':'#ff7ac8',12);
-hh('KAN',106,52,7,'#ff6a7a');segBar(122,47,18,5,Kr.blood/Kr.maxBlood,'#ff3a50',4)});
+hh('KAN',106,52,7,'#ff6a7a');segBar(122,47,18,5,Kr.blood/Kr.maxBlood,'#ff3a50',4)});X0.restore();
 const vis=[0,1,2,3];if(P.unl[6])vis.push(6);vis.push(4,5);
 const sw=24,gap=4,sx0=Math.round(LW/2-(sw*vis.length+gap*(vis.length-1))/2),sy=LH-36;
 for(let j=0;j<vis.length;j++){const i=vis[j],x=sx0+j*(sw+gap);
@@ -2611,11 +2611,11 @@ ht(i===5&&P.carry?'Fırlat':s.n,x+12,sy+sw+8,6,'#a59390','center')}
 drawKeyTags(cx,cy,sy);
 if(P.carry){X0.globalAlpha=.75+.25*Math.sin(T*6);ht(kt('LORA SIRTINDA · sadece {KeyW} ve {KeyE} · {KeyS}: fırlat'),LW/2,sy-12,7,'#e2c992','center');X0.globalAlpha=1}
 if(P.combo>0&&(P.atk||P.comboT>0)){for(let k=0;k<4;k++)fr(sx0+2+k*5,sy-5,4,2,k<P.combo?'#a6e2e6':'#2a3a40')}
-holo(LW-132,8,124,38,1,()=>{const m=Math.floor(S.time/60),sc=Math.floor(S.time%60),rx=LW-118,ry=27;
+X0.save();X0.translate(LW-8,8);X0.scale(HUDS,HUDS);X0.translate(8-LW,-8);holo(LW-132,8,124,38,1,()=>{const m=Math.floor(S.time/60),sc=Math.floor(S.time%60),rx=LW-118,ry=27;
 X0.strokeStyle='rgba(127,248,255,.4)';X0.lineWidth=.5;X0.beginPath();X0.arc(rx,ry,8,0,6.283);X0.stroke();X0.beginPath();X0.arc(rx,ry,4,0,6.283);X0.stroke();X0.strokeStyle='#7ff8ff';X0.lineWidth=1;X0.beginPath();X0.moveTo(rx,ry);X0.lineTo(rx+Math.cos(T2*2.4)*8,ry+Math.sin(T2*2.4)*8);X0.stroke();
 let ne=0;for(const e of E)if(e.alive&&e.awake&&Math.abs(e.x-P.x)<400)ne++;for(let i=0;i<Math.min(ne,8);i++){const a=hash(i,7)*6.283;X0.fillStyle='#ff5a7a';X0.fillRect(rx+Math.cos(a)*6-.5,ry+Math.sin(a)*6-.5,1.2,1.2)}
 hh('BÖLÜM '+S.stage+'/5',LW-14,20,9,'#ffffff','right',700);hh(L.bi.name.toLocaleUpperCase('tr'),LW-14,30,6,'#7ff8ff','right');
-hh(S.kills+' ZOMBİ · '+Math.round(S.blood)+' KAN · '+m+':'+String(sc).padStart(2,'0'),LW-14,40,6,'#5ad0dc','right')});
+hh(S.kills+' ZOMBİ · '+Math.round(S.blood)+' KAN · '+m+':'+String(sc).padStart(2,'0'),LW-14,40,6,'#5ad0dc','right')});X0.restore();
 const px0=LW/2-70,pw=140,tot=L.station.x;fr(px0,10,pw,3,'#000');fr(px0+1,11,Math.round((pw-2)*clamp(P.x/tot,0,1)),1,'#a6e2e6');
 for(const a of L.arenas)if(!a.done)fr(px0+pw*a.x0/tot,8,2,7,'#d9b07a');
 if(L.bossA&&!L.bossA.dead)fr(px0+pw*L.bossA.x0/tot,7,3,9,'#d0566e');
@@ -2645,7 +2645,7 @@ if(k>.9){X0.globalAlpha=a*(.5+.5*Math.sin(T2*5));ht('Enter: devam',LW-12,yc+40,6
 let T2=0,FDT=0;
 
 // nişan imleci (K-025 K1 kararı, K2): yeni şemada oynanışta tarayıcı imleci gizli; farenin yeri ekran uzayında çizilir
-function drawAim(){if(!MS.on||S.mode!=='play'||S.paused||S.lc)return;const x=Math.round(MS.x*2)/2,y=Math.round(MS.y*2)/2;for(const[c,o]of[['rgba(0,0,0,.7)',.5],['#bffaff',0]]){fr(x-5+o,y-.5+o,3,1,c);fr(x+3+o,y-.5+o,3,1,c);fr(x-.5+o,y-5+o,1,3,c);fr(x-.5+o,y+3+o,1,3,c)}fr(x-.5,y-.5,1,1,'#ffffff')}
+function drawAim(){if(!MS.on||S.mode!=='play'||S.paused)return; /* G-084: kanal modunda da (Liam fareye saldırır) */const x=Math.round(MS.x*2)/2,y=Math.round(MS.y*2)/2;for(const[c,o]of[['rgba(0,0,0,.7)',.5],['#bffaff',0]]){fr(x-5+o,y-.5+o,3,1,c);fr(x+3+o,y-.5+o,3,1,c);fr(x-.5+o,y-5+o,1,3,c);fr(x-.5+o,y+3+o,1,3,c)}fr(x-.5,y-.5,1,1,'#ffffff')}
 /* ---------- main draw ---------- */
 let SHC=null;function shadSpr(){if(SHC)return SHC;const c=mkC(64,16),g=c.getContext('2d');g.translate(32,8);g.scale(32,8);const gr=g.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,1,0,6.2832);g.fill();return SHC=c}
 function shad(x,y,w,a){if(!y)return;const tx=Math.floor(x/TS);let gy=null;for(let yy=Math.floor(y/TS);yy<Math.floor(y/TS)+4;yy++){const t=tAt(tx,yy);if(sol(t)||t===2){gy=yy*TS;break}}if(gy===null)return;const d=gy-y,k=Math.max(0,1-d/56);if(k<=0)return;const ww=w*(.7+.5*k);X.globalAlpha=Math.min(1,a*k*1.25);X.drawImage(shadSpr(),x-ww*.75,gy-2.6,ww*1.5,5.2);X.globalAlpha=1}

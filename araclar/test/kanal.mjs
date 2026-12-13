@@ -3,7 +3,7 @@
 // Sınananlar: oda ve ipucu; ızgaranın yalnız bu odada olması; moda giriş (sırtta ve yerde), bölge dışında girmemesi; sürünme
 // (hız, zıplamama, kamera); vana → kapı kalıcı açılır, kontrol noktasına yazılır, Liam geçer; vazgeçme ve yeniden deneme
 // (düşmanlar birikmez); Liam'ın ölümü ve dönüş (kapı kapalı / açık); Lora'nın ölümü; duraklatma ve odak kaybı;
-// restart iki yol (kontrol noktası, boss S.bck); modda Liam'ın tuşlarının etkisizliği; kapının modsuz geçilemezliği
+// restart iki yol (kontrol noktası, boss S.bck); modda Liam'ın saldırısı ve öbür tuşlarının etkisizliği (G-084); kapının modsuz geçilemezliği
 // (Q zinciri + maxAir 2, duvar sekmesi, topaç, topaç fırlatma, S fırlatma, kablo savurması, düşman); düşman ve mermi ızgarada;
 // modsuz vana açılmaz. Her senaryoda her kare: mod kapalıyken Lora katı karoda (ızgara dahil) değil (K-016).
 // Yalnız bilgi satırı: denge ölçümü (durmadan, %50 yavaş, kanalda 2 sn duraksama), vazgeçip yeniden denemede düşman sayısı.
@@ -286,11 +286,13 @@ senaryo('vazgeçme: Boşluk modu bitirir, Lora ağızda, kapı kapalı; yeniden 
 });
 
 // ---------- modda Liam'ın tuşları ----------
-senaryo('modda Liam\'ın tuşları (Q, W, E, R, A, S, ↑, ↓) hiçbir şey yapmaz; ← → Liam\'ı oynatmaz', () => {
+// G-084: modda Liam yerinde durur ama saldırır (Q yakın, W ateş); atılım, zıplama ve Lora eylemleri kapalı. İki şema.
+for (const sema of [0, 1]) senaryo(`modda Liam\'ın öbür tuşları (E, R, A, S, ↑, ↓) hiçbir şey yapmaz; ← → Liam\'ı oynatmaz (${sema ? 'yeni şema' : 'Klasik'})`, () => {
   const y = yeni(), W = moda(y), P = W.P, K = W.Kr, o = [];
+  if (W.K1) W.K1.ctlSet(sema);
   W.S.lc.sp = 1; P.unl = [1, 1, 1, 1, 1, 1, 1];
   W.E.push(W.mkEnemy('walker', P.x + 60, ZEMIN, false)); W.E[0].awake = false; W.E[0].crouch = true; // A için hedef (Liam'ı görmesin diye uyuyor; uyanırsa da 60 px ötede)
-  for (const tus of ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyA', 'KeyS', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft']) {
+  for (const tus of ['KeyE', 'KeyR', 'KeyA', 'KeyS', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft']) {
     const x0 = P.x, y0 = P.y, pr0 = W.proj.length, en0 = P.en, cd0 = P.cd.join(',');
     W.pressed[tus] = true; W.keys[tus] = true; adimK(W, 10); W.keys[tus] = false; adimK(W, 5);
     const yap = [];
@@ -304,6 +306,37 @@ senaryo('modda Liam\'ın tuşları (Q, W, E, R, A, S, ↑, ↓) hiçbir şey yap
     if (yap.length) o.push(`${tus}: ${yap.join(', ')}`);
     if (!W.S.lc) break;
   }
+  return { hatalar: y.hatalar, sorun: [...o, ...gomSonuc()] };
+});
+
+// düşman Liam'ın arkasında (ağzın solu, Liam ağza bakar); Klasik ve faresiz yeni şemada yön en yakın düşman, faresi olan yeni şemada fare
+for (const [sema, fare] of [[0, false], [1, false], [1, true]]) senaryo(`modda saldırı: Q vurur, W ateş eder, Liam arkasındaki düşmana döner (${sema ? (fare ? 'yeni şema, fare' : 'yeni şema, fare yok') : 'Klasik'})`, () => {
+  const y = yeni(), W = moda(y), P = W.P, K = W.Kr, o = [];
+  if (W.K1) W.K1.ctlSet(sema);
+  W.S.lc.sp = 1; for (let i = W.E.length - 1; i >= 0; i--) W.E.splice(i, 1);
+  const dus = dx => { const e = W.mkEnemy('walker', P.x + dx, ZEMIN, false); e.awake = false; e.crouch = true; W.E.push(e); return e; };
+  const uzak = dus(160); void uzak; // sağda, daha uzak: yön en yakına (sola) gitmeli
+  const nisan = e => { if (!fare) return; const cv = y.sb.document.querySelector('#c'); const sx = cen(e).x - W.cam.x - (W.cam.kx || 0), sy = cen(e).y - W.cam.y - (W.cam.ky || 0); for (const f of y.dinleyiciler.mousemove || []) f({ target: cv, clientX: sx * 2, clientY: sy * 2 }); };
+  const y0 = P.y;
+  // Q
+  let e = dus(-22); P.face = 1; P.cd = [0, 0, 0, 0, 0, 0, 0]; P.en = 100; let hp0 = e.hp;
+  nisan(e); W.pressed.KeyQ = true; W.keys.KeyQ = true; adimK(W); W.keys.KeyQ = false;
+  if (P.face !== -1) o.push(`Q: Liam düşmana dönmedi (yön ${P.face})`);
+  adimK(W, 20);
+  if (!(e.hp < hp0)) o.push(`Q: düşmana hasar yok (can ${hp0} → ${e.hp})`);
+  // W
+  W.E.splice(W.E.indexOf(e), 1); adimK(W, 30);
+  e = dus(-60); P.face = 1; P.cd = [0, 0, 0, 0, 0, 0, 0]; P.en = 100; P.heat = 0; P.overheat = 0; hp0 = e.hp;
+  const pr0 = W.proj.length;
+  nisan(e); W.pressed.KeyW = true; W.keys.KeyW = true; adimK(W); W.keys.KeyW = false;
+  if (!(W.proj.length > pr0)) o.push('W: mermi çıkmadı');
+  if (!(P.en < 100 - 2)) o.push(`W: enerji tüketilmedi (${P.en.toFixed(1)})`);
+  if (P.face !== -1) o.push(`W: Liam düşmana dönmedi (yön ${P.face})`);
+  adimK(W, 30);
+  if (!(e.hp < hp0)) o.push(`W: mermi düşmana değmedi (can ${hp0} → ${e.hp})`);
+  if (Math.abs(P.y - y0) > .01 || !P.onGround) o.push('Liam zıpladı');
+  if (P.dashT > 0 || P.carry || K.carried || K.thrown || K.spin) o.push('atılım ya da Lora eylemi başladı');
+  if (!W.S.lc) o.push('mod kapandı');
   return { hatalar: y.hatalar, sorun: [...o, ...gomSonuc()] };
 });
 
@@ -557,5 +590,5 @@ senaryo('duman botu kanal odasında: hata ve bozuk sayı yok; kapı kapalıyken 
 
 for (const b of bilgi) console.log('  bilgi: ' + b);
 if (sorunlar.length) { console.error(`KANAL: KALDI (${sorunlar.length} sorun / ${senaryoSayisi} senaryo)`); for (const s of sorunlar) console.error(' - ' + s); process.exit(1); }
-console.log(`KANAL: GEÇTİ (${senaryoSayisi} senaryo: oda ve ipucu, ızgaranın yeri, giriş (sırtta, yerde, bölge dışı), sürünme ve kamera, vana ve kalıcılık, modsuz vana, vazgeçme ve yeniden deneme, modda Liam tuşları, S ile aynı karede tuşlar, duraklatma ve odak, ölüm ve dönüş (kapalı/açık), Lora ölümü, restart boss yolu / loadStage / bölüm geçişi, kapının modsuz geçilemezliği (5 yol), düşman ve mermi, denge ölçümü, duman botu)`);
+console.log(`KANAL: GEÇTİ (${senaryoSayisi} senaryo: oda ve ipucu, ızgaranın yeri, giriş (sırtta, yerde, bölge dışı), sürünme ve kamera, vana ve kalıcılık, modsuz vana, vazgeçme ve yeniden deneme, modda Liam tuşları (iki şema), modda saldırı (Klasik, yeni şema fareli/faresiz), S ile aynı karede tuşlar, duraklatma ve odak, ölüm ve dönüş (kapalı/açık), Lora ölümü, restart boss yolu / loadStage / bölüm geçişi, kapının modsuz geçilemezliği (5 yol), düşman ve mermi, denge ölçümü, duman botu)`);
 process.exit(0);
