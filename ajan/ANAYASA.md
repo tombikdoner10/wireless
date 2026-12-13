@@ -41,7 +41,7 @@ Emin olunmayan durumda iş yasak sayılır ve lidere sorulur.
 
 ## Çakışma kuralı
 
-- **Tek yazar:** `index.html`'e aynı anda yalnızca bir `uygulayici` yazar. Yenisi, öncekinin dalı birleştirildikten ya da reddedildikten sonra başlar.
+- **Yazar sayısı (K-026, 13 Aralık):** `index.html`'e aynı anda en çok iki `uygulayici` yazar ve yalnızca kodun farklı bölümlerine dokunuyorlarsa; aynı bölüme dokunan işler art arda yapılır. İkinci teslim eden, teslimden önce `main`'i kendi dalına alıp kapıları yeniden koşar. (Başlangıçta kural tek yazardı.)
 - `belge-yazari` yalnızca kök dizindeki `.md` dosyalarına yazar; `uygulayici` ile aynı anda çalışabilir.
 - Yazmayan ajanlar serbestçe paralel çalışır.
 - `ajan/` altındaki dosyalara yalnızca lider ve yardımcı lider yazar. Alt ajanlar sonuçlarını yanıt olarak döndürür.
