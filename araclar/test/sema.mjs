@@ -2,7 +2,7 @@
 // Sınananlar:
 //  1. Döküm: ekranda tuş adı geçen bütün metinler (eğitim kartları, duraklatma, HUD, beceri çubuğu, uçan yazılar, L1 etiketleri,
 //     Lora replikleri, oda ipuçları ve afişleri, yetenek açılış ekranı, yükseltme kartları) iki şemada üretilir.
-//     Klasik döküm, K1 öncesi kodun (--taban, varsayılan 3aac1f5) dökümüyle bayt bayt aynı.
+//     Klasik döküm, K1 öncesi kodun (--taban, varsayılan 3aac1f5) dökümüyle bayt bayt aynı; yalnız EK_DIZGI listesindeki (ekip isteğiyle sonradan eklenen) bölümler çıkarılır.
 //     Yeni şema dökümü satır satır Klasik'le eşlenir: tuş adları çıkarılınca kalan metin aynı, tuş adlarının iç kod dizisi aynı
 //     (eski tuş adı yanlış anlamda kalmamış; yer tutucu kalmamış).
 //  2. Yeni şemada her fiziksel girdi (klavye e.code, fare düğmesi) doğru iç kodu tetikler; R ve B hiçbir şey yapmaz;
@@ -114,6 +114,9 @@ function dokum(dosya, sema) {
       ekle('etiket (kanal ağzı)', et(y.kare()));
       W.pressed.KeyS = true; adim(W); adim(W, 5); ekle('etiket (kanal modu)', W.S.lc ? et(y.kare()) : ['(mod açılmadı)']);
     } else ekle('etiket (kanal)', ['(kanal yok)']);
+    // G-063 (ekip isteği): tırmanış odasında Lora yerde ve alınabilir uzaklıkta: alma etiketi
+    const g = W.L.cg;
+    if (g) { W.S.lc = null; W.E.length = 0; yerlestir(W, g.x0 + 40); ekle("etiket (Lora'yı al)", y.kare().filter(s => /Lora'yı al/.test(s))); } // taban kodda tırmanış odası yok: bölüm yalnız burada
   }
   // yükseltme kartları: her yükseltmenin kart etiketi (k) ve adı
   {
@@ -318,10 +321,17 @@ function kos(dosya, { dokumYaz = false } = {}) {
   const mK = dokumMetni(DK), mY = dokumMetni(DY);
   DT = TABAN_DOKUM || (TABAN_DOKUM = dokum(tabanDosyasi()));
   const mT = dokumMetni(DT);
-  if (!Buffer.from(mK).equals(Buffer.from(mT))) {
-    const a = mK.split('\n'), b = mT.split('\n'), fark = [];
+  // beklenen ekler (EK_DIZGI) Klasik dökümde tam bu hâliyle bulunmalı; çıkarılınca kalan döküm tabanla bayt bayt aynı olmalı
+  const kA = mK.split('\n');
+  for (const blok of EK_DIZGI) {
+    const i = kA.findIndex((_, j) => blok.every((l, k) => kA[j + k] === l) && (j + blok.length === kA.length || kA[j + blok.length].startsWith('## ')));
+    if (i < 0) o.push(`beklenen ek dizgi Klasik dökümde yok ya da farklı: ${blok.join(' | ')}`); else kA.splice(i, blok.length);
+  }
+  const mKt = kA.join('\n');
+  if (!Buffer.from(mKt).equals(Buffer.from(mT))) {
+    const a = mKt.split('\n'), b = mT.split('\n'), fark = [];
     for (let j = 0; j < Math.max(a.length, b.length) && fark.length < 5; j++) if (a[j] !== b[j]) fark.push(`satır ${j + 1}: "${a[j] ?? '(yok)'}" / taban "${b[j] ?? '(yok)'}"`);
-    o.push(`Klasik döküm taban (${TABAN}) dökümünden farklı (Klasik ${a.length} satır, taban ${b.length}); ilk farklar: ${fark.join('; ')}. Metin bilerek değiştiyse --taban <commit> ile güncelle (varsayılanı sema.mjs'te TABAN).`);
+    o.push(`Klasik döküm (beklenen ekler çıkarılınca) taban (${TABAN}) dökümünden farklı (Klasik ${a.length} satır, taban ${b.length}); ilk farklar: ${fark.join('; ')}. Metin bilerek değiştiyse --taban <commit> ile güncelle (varsayılanı sema.mjs'te TABAN).`);
   }
   const e = eslestir(DK, DY);
   if (Array.isArray(e)) o.push(...e); else { o.push(...e.o.slice(0, 15)); if (e.o.length > 15) o.push(`... toplam ${e.o.length}`); bilgi.push(`döküm: ${DK.length} bölüm, yeni şemada ${e.n} dizgi, ${e.tus} tuş adı; Klasik = taban ${mK.length} karakter`); }
@@ -331,6 +341,12 @@ function kos(dosya, { dokumYaz = false } = {}) {
   return { o, bilgi };
 }
 let TABAN_DOKUM = null;
+// Taban (K1 öncesi) koddan sonra ekip isteğiyle eklenen dizgiler: Klasik döküm satırları, bölüm başlığıyla birlikte, bölümün tamamı.
+// Yalnız bunlar tabanla karşılaştırmadan önce çıkarılır; liste dışındaki her fark yine kapıda kalır. Yeni şemadaki hâlleri eslestir ile sınanır.
+const EK_DIZGI = [
+  ['## ipucu showclimb', '  Kapı kilitli. Beni şu kancaya fırlat (S); kapıyı ben açarım.'], // G-063
+  ["## etiket (Lora'yı al)", "  S Lora'yı al"], // G-063
+];
 
 const ana = kos(DOSYA, { dokumYaz: DOKUM });
 const sorunlar = [...ana.o];
@@ -350,6 +366,11 @@ if (MUTASYON && !sorunlar.length) {
     ['Klasik eşlemede harf e.code ile', "const mapKey=e=>KS?(e.code in MAPN?MAPN[e.code]:e.code):mapOld(e);", "const mapKey=e=>KS?(e.code in MAPN?MAPN[e.code]:e.code):e.code==='Space'?'Space':e.code;"],
     ['R yeni şemada Topaç (boş değil)', "KeyR:'',KeyB:''", "KeyR:'KeyR',KeyB:''"],
     ['oynanışta çift tık tam ekran', "if(e.target===cv&&!(KS&&S.mode==='play'&&!S.paused))goFull()", 'if(e.target===cv)goFull()'],
+    ['G-063 ipucunda sabit tuş adı', "fırlat ({KeyS}); kapıyı ben", 'fırlat (S); kapıyı ben'],
+    ['G-063 alma etiketinde sabit tuş adı', `keyTag(KEYN.s+" Lora'yı al"`, `keyTag("S Lora'yı al"`],
+    ['G-063 ipucu metni listedekinden farklı', "kapıyı ben açarım.'", "kapıyı ben açarım!'"],
+    ['G-063 alma etiketi çizilmez', `keyTag(KEYN.s+" Lora'yı al"`, `0&&keyTag(KEYN.s+" Lora'yı al"`],
+    ['liste dışı metin farkı (vitrin kanca ipucu)', 'Kancayı görüyor musun?', 'Kancayı görüyor musun!'],
   ];
   const sonuc = [];
   for (const [ad, a, b] of MUT) {
