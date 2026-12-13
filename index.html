@@ -1946,7 +1946,7 @@ const pc_=cen(P);blood(pc_.x,pc_.y,24);sparks(pc_.x,pc_.y,30,'#ffd0a0',240);
 setTimeout(()=>{if(S.mode!=='dead')return;$('#deadT').textContent=t;$('#deadS').textContent=s;const m=Math.floor(S.time/60),sec=Math.floor(S.time%60);$('#deadStats').innerHTML=[[S.stage,'Bölüm'],[S.kills,'Zombi'],[Math.round(S.blood),'Kan'],[m+':'+String(sec).padStart(2,'0'),'Süre']].map(a=>`<div>${a[0]}<span>${a[1]}</span></div>`).join('');$('#dead').classList.add('on');$('#againBtn').focus()},900)}
 function openUpgrades(){
 S.mode='upgrade';S.upT=performance.now();
-const need={W:1,E:2,R:3},av=UPS.filter(u=>(ups[u.id]||0)<u.max&&(!need[u.k]||P.unl[need[u.k]])),off=[];
+const need={W:1,E:2,R:3},av=UPS.filter(u=>u.id!=='w_pierce'&&(ups[u.id]||0)<u.max&&(!need[u.k]||P.unl[need[u.k]])),off=[];
 while(off.length<3&&av.length)off.push(av.splice(Math.floor(Math.random()*av.length),1)[0]);
 S.offer=off;
 $('#upgT').textContent='Bölüm '+S.stage+' tamamlandı';
