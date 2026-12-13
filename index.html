@@ -1293,7 +1293,7 @@ else{e.face=Math.sign(dx)||e.face;vxD=adx>12?e.face*sp:0;if(adx<22&&ady<28&&e.cd
 break;
 case'runner':
 if(e.giant){// ALFA KOŞUCU: yakında pençe savurur, uzaktan atılır, inişte zemini sarsar; yarı canda öfkelenip çift atılır
-const enr=e.hp<e.max*.5,rx=Math.abs(dx),ry=Math.abs(dy),gsp=sp*(enr?1.3:1.1);if(enr&&!e.enr){e.enr=1;alphaRage(e)}if(!SIG.off)e.sigT=(e.sigT===undefined?SIG.runner.cd:e.sigT)-h;
+const enr=e.hp<e.max*.5,rx=Math.abs(dx),ry=Math.abs(dy),gsp=sp*(enr?1.3:1.1);if(enr&&!e.enr){e.enr=1;alphaRage(e)}sigTick(e,h);
 if(e.state==='sigw'||e.state==='sigj'||e.state==='sigr')vxD=sigRunUpd(e,h,dm);/* M4 uzun sıçrama */
 else if(e.state==='gsw'){e.tele-=h;vxD=e.face*25;if(e.tele<=0){fx.push({k:'claw',x:ec.x+e.face*22,y:ec.y-2,f:e.face,t:0,dur:.2,big:1});sfx.swing(4);if(rx<72&&ry<50){hitT(tg,dm*.7,ec.x);if(tg===P){P.vx=e.face*260;P.vy=-170}}e.state='grec';e.t=0;e.sw=(e.sw||0)+1}}
 else if(e.state==='grec'){if(e.t>(enr?.32:.5)){if(enr&&e.sw%2===1&&rx<80){e.state='gsw';tel(.22)}else{e.state='walk';e.cd=R(.6,1)}}}
@@ -1312,16 +1312,17 @@ else{e.face=Math.sign(dx)||e.face;vxD=adx>8?e.face*sp:0;if(adx<95&&adx>22&&e.onG
 break;
 case'spitter':
 if(e.giant){// ALFA TÜKÜRÜCÜ: yelpaze tükürük, her üç saldırıdan biri asit yağmuru; yakına gelene asit patlaması
-const enr=e.hp<e.max*.5,rx=Math.abs(dx),ry=Math.abs(dy);e.face=Math.sign(dx)||e.face;e.cd2=(e.cd2||0)-h;if(enr&&!e.enr){e.enr=1;alphaRage(e)}
+const enr=e.hp<e.max*.5,rx=Math.abs(dx),ry=Math.abs(dy);e.face=Math.sign(dx)||e.face;e.cd2=(e.cd2||0)-h;if(enr&&!e.enr){e.enr=1;alphaRage(e)}sigTick(e,h);
 const mx=ec.x+e.face*10,my=e.y+14,gg=560;
-if(e.state==='spit'){e.tele-=h;if(e.tele<=0){const T=clamp(rx/220,.45,1.1),tx=tc.x+(tg.vx||0)*T*.7,spr=enr?[-.24,-.12,0,.12,.24]:[-.14,0,.14];for(const sp_ of spr)proj.push({k:'glob',en:true,x:mx,y:my,vx:(tx-mx)/T*(1+sp_),vy:(tc.y-my-.5*gg*T*T)/T,g:gg,life:3,dmg:dm,big:true});sfx.spit();e.nAtk=(e.nAtk||0)+1;e.state='rec';e.t=0}}
+if(e.state==='sigw'||e.state==='sigr')vxD=sigSpitUpd(e,h,dm);/* M4 asit yaylımı */
+else if(e.state==='spit'){e.tele-=h;if(e.tele<=0){const T=clamp(rx/220,.45,1.1),tx=tc.x+(tg.vx||0)*T*.7,spr=enr?[-.24,-.12,0,.12,.24]:[-.14,0,.14];for(const sp_ of spr)proj.push({k:'glob',en:true,x:mx,y:my,vx:(tx-mx)/T*(1+sp_),vy:(tc.y-my-.5*gg*T*T)/T,g:gg,life:3,dmg:dm,big:true});sfx.spit();e.nAtk=(e.nAtk||0)+1;e.state='rec';e.t=0}}
 else if(e.state==='rain'){e.tele-=h;if(Math.random()<.5)part({x:mx+R(-4,4),y:my,vx:R(-20,20),vy:R(-80,-30),life:.4,c:L.bi.acid,g:300,k:'dot'});if(e.tele<=0){for(let i=0;i<(enr?8:6);i++){const T=R(1.05,1.5),tx=tc.x+R(-110,110);proj.push({k:'glob',en:true,x:mx,y:my,vx:(tx-mx)/T,vy:(tc.y-my-.5*gg*T*T)/T,g:gg,life:3.5,dmg:dm*.65,big:true})}sfx.spit();sfx.swell();e.nAtk=(e.nAtk||0)+1;e.state='rec';e.t=0}}
 else if(e.state==='burst'){e.tele-=h;if(Math.random()<.7)part({x:ec.x+R(-16,16),y:e.y+R(8,e.h),vx:R(-30,30),vy:R(-60,-10),life:.4,c:L.bi.acid,g:200,k:'dot'});if(e.tele<=0){sfx.boom();S.shake=Math.max(S.shake,8);ring(ec.x,ec.y,76,L.bi.acid,.3);for(const d of[-1,1])splat({x:ec.x+d*44,y:e.y+e.h-2});for(let i=0;i<24;i++){const a=R(0,PI*2),v=R(80,240);part({x:ec.x,y:ec.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:R(.4,.8),c:L.bi.acid,g:500,k:'dot'})}
 for(const t of[P,Kr]){if(t===Kr&&(Kr.carried||Kr.thrown))continue;const c=cen(t);if(Math.abs(c.x-ec.x)<76&&Math.abs(c.y-ec.y)<56){hitT(t,dm*.75,ec.x);if(t===P){P.vx=(Math.sign(c.x-ec.x)||1)*280;P.vy=-200}}}e.state='rec';e.t=0;e.cd2=enr?2.8:3.8}}
 else if(e.state==='rec'){if(e.t>(enr?.45:.7)){e.state='walk';e.cd=R(1.2,1.8)*(enr?.75:1)}}
 else{const want=rx<90?-1:rx>200?1:0;if(want)vxD=e.face*sp*1.15*want;
 if(rx<72&&ry<60&&e.cd2<=0){e.state='burst';tel(.5)}
-else if(e.cd<=0&&rx<420&&ry<170){if((e.nAtk||0)%3===2){e.state='rain';tel(.6)}else{e.state='spit';tel(.5)}}}
+else if(e.cd<=0&&rx<420&&ry<170){if(!SIG.off&&sigSpitGo(e)){}else if((e.nAtk||0)%3===2){e.state='rain';tel(.6)}else{e.state='spit';tel(.5)}}}
 break}
 e.face=Math.sign(dx)||e.face;
 if(e.state==='spit'){e.tele-=h;if(e.tele<=0){const mx=ec.x+e.face*5,my=e.y+7,T=clamp(adx/200,.45,1.1),gg=560,lead=(tg.vx||0)*T*.7,tx=tc.x+lead;const my2=e.giant?e.y+14:my;for(const sp_ of(e.giant?[-.12,.12]:[0]))proj.push({k:'glob',en:true,x:mx,y:my2,vx:(tx-mx)/T*(1+sp_),vy:(tc.y-my2-.5*gg*T*T)/T,g:gg,life:3,dmg:dm,big:e.giant});sfx.spit();e.state='rec';e.t=0}}
@@ -1359,22 +1360,31 @@ if(e.hitWall&&e.onGround&&e.state==='walk'&&e.stun<=0&&!sol(tAt(Math.floor((e.x+
 }
 function setGate(col,on,store){for(let y=0;y<17;y++){const i=y*L.cols+col;if(on){store.push(L.t[i]);L.t[i]=4}else L.t[i]=store.length?store.shift():0}}
 const GIANT={runner:{hp:440,dm:1.5,n:'ALFA KOŞUCU'},spitter:{hp:460,dm:1.05,n:'ALFA TÜKÜRÜCÜ'},brute:{hp:680,dm:1.25,n:'ALFA KALKANLI'},bloater:{hp:800,dm:1.2,n:'ALFA ŞİŞKİN'}}; // can: koşucu 440 · tükürücü 460 (2. bölüm bilerek yumuşak) · kalkanlı 680 · şişkin 800 · Kuluçka 1900
-/* M4 imza saldırılar (K-019): yeni sayılar yalnız burada. off=1 bütün imza saldırıları kapatır (test için). runner: cd başlangıçtan başlangıca bekleme (sn), tel hazırlık (sn), up en az yükselme (px), vmax yatay hız sınırı (px/sn), dmg alfa vuruş hasarına çarpan, pad iniş vuruş payı (px), rec inişte açık kalma (sn), rmin/rmax Liam'a yatay uzaklık aralığı (px) */
-const SIG={off:0,runner:{cd:6,tel:.7,up:56,vmax:600,dmg:.7,pad:6,rec:1.4,rmin:90,rmax:320}};
-function sigRunGo(e){const sg=SIG.runner,pc=cen(P),ec=cen(e),rx=Math.abs(pc.x-ec.x);if(!(e.sigT<=0)||e.stun>0||e.stag>0||e.roarCd>2.4||rx<sg.rmin||rx>sg.rmax||Math.abs(pc.y-ec.y)>120)return false;e.state='sigw';e.t=0;e.tele=sg.tel;e.sigT=sg.cd;e.face=Math.sign(pc.x-ec.x)||e.face;/* hedef burada, hazırlığın başında sabitlenir (belge M4): Liam'ın o anki yerinin altındaki zemin */const a=L.bossA,lo=a?(a.gx0+1)*TS+e.w/2+1:-1e9,hi=a?a.gx1*TS-e.w/2-1:1e9,cx_=Math.floor(pc.x/TS);let yt=e.y+e.h;for(let ty=Math.floor((P.y+P.h-1)/TS),n=0;n<12;ty++,n++){const v=tAt(cx_,ty);if(sol(v)||v===2){yt=ty*TS;break}}e.sigX=clamp(pc.x,lo,hi);e.sigY=yt;sfx.tele();return true}
+/* M4 imza saldırılar (K-019): yeni sayılar yalnız burada. off=1 bütün imza saldırıları kapatır (test için). runner: cd başlangıçtan başlangıca bekleme (sn), tel hazırlık (sn), up en az yükselme (px), vmax yatay hız sınırı (px/sn), dmg alfa vuruş hasarına çarpan, pad iniş vuruş payı (px), rec inişte açık kalma (sn), rmin/rmax Liam'a yatay uzaklık aralığı (px). spitter: cd, tel, dmg damla hasarına çarpan, n damla sayısı, sp işaretler arası (px), up damlanın ağızdan yükselişi (px; tavan alçaksa azalır), upMin bundan az yer varsa yaylım yok, g damla yerçekimi (mevcut tükürükle aynı), pd birikinti süresi (sn; Liam'ın vuruş sonrası dokunulmazlığından, 0,9, kısa olduğu için bir yaylımda en çok iki isabet), rec atıştan sonra durma (sn), rmax Liam'a yatay uzaklık (px) */
+const SIG={off:0,runner:{cd:6,tel:.7,up:56,vmax:600,dmg:.7,pad:6,rec:1.4,rmin:90,rmax:320},spitter:{cd:6,tel:.7,dmg:.5,n:5,sp:80,up:150,upMin:40,g:560,pd:.85,rec:.9,rmax:420}};
+/* ortak: bekleme sayacı, başlayabilir mi (sersemleme ve kükremede değil), bir sütunda aşağıdaki ilk zemin, bir aralığın üstündeki en alçak tavan, boss ölünce imza mermi ve birikintilerinin silinmesi */
+const sigTick=(e,h)=>{if(!SIG.off)e.sigT=(e.sigT===undefined?SIG[e.type].cd:e.sigT)-h},sigOk=e=>!SIG.off&&e.sigT<=0&&!(e.stun>0)&&!(e.stag>0)&&!(e.roarCd>2.4),sigFloor=(x,y,d,f)=>{for(let ty=Math.floor(y/TS),n=0;n<12;ty++,n++)if(f(tAt(Math.floor(x/TS),ty)))return ty*TS;return d},sigCeil=(x0,x1,y)=>{let c=-1e9;const r0=Math.floor(y/TS);for(let x=Math.floor(x0/TS);x<=Math.floor((x1-.01)/TS);x++)for(let r=r0-1;r>=Math.max(0,r0-20);r--)if(sol(tAt(x,r))){c=Math.max(c,(r+1)*TS);break}return c};
+function sigClear(){for(const p of proj)if(p.sig)p.dead=true;proj=proj.filter(p=>!p.sig);for(const f of fx)if(f.sig)f.tick=99;fx=fx.filter(f=>!f.sig)}
+function sigRunGo(e){const sg=SIG.runner,pc=cen(P),ec=cen(e),rx=Math.abs(pc.x-ec.x);if(!sigOk(e)||rx<sg.rmin||rx>sg.rmax||Math.abs(pc.y-ec.y)>120)return false;e.state='sigw';e.t=0;e.tele=sg.tel;e.sigT=sg.cd;e.face=Math.sign(pc.x-ec.x)||e.face;/* hedef burada, hazırlığın başında sabitlenir (belge M4): Liam'ın o anki yerinin altındaki zemin */const a=L.bossA,lo=a?(a.gx0+1)*TS+e.w/2+1:-1e9,hi=a?a.gx1*TS-e.w/2-1:1e9,yt=sigFloor(pc.x,P.y+P.h-1,e.y+e.h,v=>sol(v)||v===2);e.sigX=clamp(pc.x,lo,hi);e.sigY=yt;sfx.tele();return true}
 function sigRunUpd(e,h,dm){const sg=SIG.runner,ec=cen(e),pc=cen(P);
 if(e.state==='sigw'){e.tele-=h;e.face=Math.sign(pc.x-ec.x)||e.face;if(e.tele<=0){const tx=e.sigX,yt=e.sigY,fy=e.y+e.h;
-let ceil=-1e9;const c0=Math.floor(Math.min(e.x,tx-e.w/2)/TS),c1=Math.floor((Math.max(e.x+e.w,tx+e.w/2)-.01)/TS),r0=Math.floor(e.y/TS);for(let c=c0;c<=c1;c++)for(let r=r0-1;r>=Math.max(0,r0-20);r--)if(sol(tAt(c,r))){ceil=Math.max(ceil,(r+1)*TS);break}
+const ceil=sigCeil(Math.min(e.x,tx-e.w/2),Math.max(e.x+e.w,tx+e.w/2),e.y);
 const need=fy-yt,up=Math.max(4,Math.min(Math.max(sg.up,need+24),e.y-ceil-6,300)),fall=Math.max(0,up-need),T=Math.sqrt(2*up/G)+Math.sqrt(2*fall/G);
 e.sigX=tx;e.sigY=yt;e.sigv=clamp((tx-ec.x)/T,-sg.vmax,sg.vmax);e.vy=-Math.sqrt(2*G*up);e.face=Math.sign(e.sigv)||e.face;e.state='sigj';e.t=0;e.sigHP=e.sigHK=false;sfx.groan()}return 0}
 if(e.state==='sigj'){const ok=t=>!(t===Kr&&(Kr.carried||Kr.thrown));/* yalnız iniş yeri vurur: havadaki alfanın altından geçilebilir (köşedeki Liam yürüyüp çıkar) */
 if((e.onGround&&e.t>.1)||e.t>2.5){S.shake=Math.max(S.shake,6);dust(ec.x,e.y+e.h,10);ring(ec.x,e.y+e.h-2,40,'#ff5a6e',.25);sfx.slam();for(const t of[P,Kr])if(ok(t)&&!(t===P?e.sigHP:e.sigHK)&&Math.abs(cen(t).x-ec.x)<(e.w+t.w)/2+sg.pad&&Math.abs(t.y+t.h-(e.y+e.h))<14)hitT(t,dm*sg.dmg,ec.x);e.state='sigr';e.t=0;return 0}return e.sigv}
 if(e.state==='sigr'&&e.t>sg.rec){e.state='walk';e.cd=.3}return 0}
-/* imza saldırı işaretleri karanlık katmanından ve vinyetten sonra çizilir (ekran koordinatı): hazırlıkta alfanın ayağında daralan halka, başının üstünde yukarı oklar, sabitlenen hedefte köşeler; sıçrayışta iniş yeri */
-function drawSig(cx,cy){const e=S.boss;if(!e||!e.alive||!e.giant||e.type!=='runner'||(e.state!=='sigw'&&e.state!=='sigj'))return;const bl=Math.floor(S.time*14)%2,c1='#ff3040',c2=bl?'#ffd27a':'#ff3040',ell=(x,y,r,c)=>{for(let i=0;i<48;i++){const a=i/48*PI*2;fr(Math.round(x+Math.cos(a)*r)-1,Math.round(y+Math.sin(a)*r*.3)-1,2,2,c)}},tgt=(x,y,c)=>{fr(x-14,y-1,7,2,c);fr(x-14,y-8,2,8,c);fr(x+7,y-1,7,2,c);fr(x+12,y-8,2,8,c);fr(x-14,y+1,28,1,c1)};
-if(e.state==='sigw'){const k=1-clamp(e.tele/SIG.runner.tel,0,1),gx=e.x+e.w/2-cx,gy=e.y+e.h-cy;ell(gx,gy,34-k*18,c1);for(let j=0;j<2;j++){const y=Math.round(e.y-cy-24-j*7-k*4);for(let i=0;i<5;i++){fr(gx-6+i,y+5-i,2,2,c2);fr(gx+4-i,y+5-i,2,2,c2)}}
-tgt(Math.round(e.sigX-cx),Math.round(e.sigY-cy),c2)}
-else{const x=Math.round(e.sigX-cx),y=Math.round(e.sigY-cy);ell(x,y,e.w/2+SIG.runner.pad,c2);tgt(x,y,c2)}}
+/* Alfa Tükürücü asit yaylımı: düşüş yerleri hazırlığın başında sabitlenir (Liam'ın altı ve iki yanı, arena içinde). Damlalar mevcut tükürük (glob) kurallarıyla vurur ve düştüğü yerde mevcut birikintiyi bırakır; hepsi aynı anda düşer */
+function sigSpitRoom(e,m,mx,my){const sg=SIG.spitter,a=L.bossA;/* arena kapısı sütunu tavan sayılmaz */return Math.min(sg.up,my-sigCeil(Math.max((a.gx0+1)*TS,Math.min(mx,m[0].x)-24),Math.min(a.gx1*TS,Math.max(mx,m[m.length-1].x)+24),my)-10)}
+function sigSpitGo(e){const sg=SIG.spitter,pc=cen(P),ec=cen(e);if(!sigOk(e)||Math.abs(pc.x-ec.x)>sg.rmax||Math.abs(P.y+P.h-e.y-e.h)>20)return false;const a=L.bossA,lo=(a.gx0+1)*TS+14,hi=a.gx1*TS-14,c=clamp(pc.x,lo,hi),m=[];for(let i=0;i<sg.n;i++){const x=c+(i-(sg.n-1)/2)*sg.sp;if(x>=lo&&x<=hi)m.push({x,y:sigFloor(x,P.y+P.h-1,e.y+e.h,v=>sol(v)||v===3)})}
+if(sigSpitRoom(e,m,ec.x+e.face*10,e.y+14)<sg.upMin)return false;e.state='sigw';e.t=0;e.tele=sg.tel;e.sigT=sg.cd;e.sigM=m;sfx.tele();return true}
+function sigSpitUpd(e,h,dm){const sg=SIG.spitter;if(e.state==='sigw'){e.tele-=h;if(e.tele<=0){const ec=cen(e),mx=ec.x+e.face*10,my=e.y+14,m=e.sigM,up=sigSpitRoom(e,m,mx,my);if(up>=sg.upMin){for(const q of m){const T=Math.sqrt(2*up/sg.g)+Math.sqrt(2*(up+q.y-my)/sg.g);/* -g/120: kare adımında (1/60) hız konumdan önce güncellendiği için yol düzeltmesi; damla işarete düşer */proj.push({k:'glob',en:true,x:mx,y:my,vx:(q.x-mx)/T,vy:-Math.sqrt(2*sg.g*up)-sg.g/120,g:sg.g,life:T+1,dmg:dm*sg.dmg,big:true,sig:1,pd:sg.pd,m:q})}sfx.spit()}e.state='sigr';e.t=0}return 0}
+if(e.t>sg.rec){e.state='walk';e.cd=.6}return 0}
+/* imza saldırı işaretleri karanlık katmanından ve vinyetten sonra çizilir (ekran koordinatı): hazırlıkta alfanın ayağında daralan halka, başının üstünde yukarı oklar, sabitlenen hedefte köşeler; sıçrayışta iniş yeri. Tükürücüde hedef yerine her düşüş yerinde halka ve aşağı ok; damla düşene kadar kalır */
+function drawSig(cx,cy){const e=S.boss;if(!e||!e.alive||!e.giant||!SIG[e.type])return;const sp=e.type==='spitter',ms=sp?(e.state==='sigw'?e.sigM:proj.filter(p=>p.sig).map(p=>p.m)):0;if(e.state!=='sigw'&&!(sp?ms.length:e.state==='sigj'))return;const bl=Math.floor(S.time*14)%2,c1='#ff3040',c2=bl?'#ffd27a':'#ff3040',ell=(x,y,r,c)=>{for(let i=0;i<48;i++){const a=i/48*PI*2;fr(Math.round(x+Math.cos(a)*r)-1,Math.round(y+Math.sin(a)*r*.3)-1,2,2,c)}},tgt=(x,y,c)=>{fr(x-14,y-1,7,2,c);fr(x-14,y-8,2,8,c);fr(x+7,y-1,7,2,c);fr(x+12,y-8,2,8,c);fr(x-14,y+1,28,1,c1)},mk=q=>{const x=Math.round(q.x-cx),y=Math.round(q.y-cy);ell(x,y,17,c2);for(let i=0;i<5;i++){fr(x-6+i,y-16+i,2,2,c2);fr(x+4-i,y-16+i,2,2,c2)}fr(x-14,y+1,28,1,c1)};
+if(e.state==='sigw'){const k=1-clamp(e.tele/SIG[e.type].tel,0,1),gx=e.x+e.w/2-cx,gy=e.y+e.h-cy;ell(gx,gy,34-k*18,c1);for(let j=0;j<2;j++){const y=Math.round(e.y-cy-24-j*7-k*4);for(let i=0;i<5;i++){fr(gx-6+i,y+5-i,2,2,c2);fr(gx+4-i,y+5-i,2,2,c2)}}
+if(sp)ms.forEach(mk);else tgt(Math.round(e.sigX-cx),Math.round(e.sigY-cy),c2)}
+else if(sp)ms.forEach(mk);else{const x=Math.round(e.sigX-cx),y=Math.round(e.sigY-cy);ell(x,y,e.w/2+SIG.runner.pad,c2);tgt(x,y,c2)}}
 // alfa yarı canda öfkelenir: kükreme, kırmızı halka, ekran sarsıntısı
 function alphaRage(e){const c=cen(e);sfx.roar();S.shake=Math.max(S.shake,12);S.zk=Math.max(S.zk||0,.04);ring(c.x,c.y,90,'#ff3a4a',.4);ring(c.x,c.y,60,'#ffd27a',.3);txt(c.x,e.y-10,'ÖFKE!','#ff3a4a',true);e.stag=0;e.stun=0;e.tele=0;e.state='walk';e.cd=.3;if(Math.hypot(cen(P).x-c.x,cen(P).y-c.y)<90){const d=Math.sign(cen(P).x-c.x)||1;P.vx=d*300;P.vy=-220}if(S.stage===1)sayNow('Öfkelendi! Daha hızlı, iki kez atılıyor. Geri çekil, sonra vur!');else if(S.stage===2)sayNow('Asit her yerde! Yağmur gölgelerinden kaç!')}
 function spawnGiant(k,a){const G_=GIANT[k],e=mkEnemy(k,a.x1-150,a.y,false);e.sc=2;e.giant=true;e.w*=2;e.h*=2;e.x-=e.w/4;e.y=a.y-e.h-150;e.hp=e.max=G_.hp;e.dm*=G_.dm;e.awake=true;e.state='walk';e.alertT=1.1;e.face=-1;e.bossName=G_.n;e.elite=false;e.spdMul=(e.spdMul||1)*(k==='runner'?1.1:.9);E.push(e);S.boss=e;
@@ -1385,7 +1395,7 @@ if(S.stage<5){spawnGiant(ZORD[S.stage],a);return}
 const b=mkEnemy('boss',a.x1-150,a.y,false);b.awake=true;b.state='intro';b.t=0;b.y+=b.h;b.face=-1;b.hp=b.max=ZT.boss.hp;E.push(b);S.boss=b;
 sfx.roar();S.shake=14;sayNow(LINES.boss);
 }
-function bossDead(){const a=L.bossA;a.dead=true;P.inv=Math.max(P.inv,2.5);P.en=Math.max(P.en,45);E.forEach(o=>{if(o.alive&&o.x>a.x0-40&&o.x<a.x1+40&&!o.giant&&o.type!=='boss')killEnemy(o,{type:'pull',dir:1})});setGate(a.gx0,false,a.g0);setGate(a.gx1,false,a.g1);S.boss=null;S.shake=16;S.flash=.5;S.slow=.8;queueSay(S.stage<5?LINES.alphadown:LINES.bossdown);items.push({x:a.x1-120,y:a.y-20,k:'bat',t:0,got:false})}
+function bossDead(){const a=L.bossA;a.dead=true;sigClear();P.inv=Math.max(P.inv,2.5);P.en=Math.max(P.en,45);E.forEach(o=>{if(o.alive&&o.x>a.x0-40&&o.x<a.x1+40&&!o.giant&&o.type!=='boss')killEnemy(o,{type:'pull',dir:1})});setGate(a.gx0,false,a.g0);setGate(a.gx1,false,a.g1);S.boss=null;S.shake=16;S.flash=.5;S.slow=.8;queueSay(S.stage<5?LINES.alphadown:LINES.bossdown);items.push({x:a.x1-120,y:a.y-20,k:'bat',t:0,got:false})}
 function updBoss(e,h){
 const ec=cen(e),pc_=cen(P),dx=pc_.x-ec.x,adx=Math.abs(dx),ph2=e.hp<e.max*.6,ph3=e.hp<e.max*.3;
 if(ph2&&!e.ph2s&&e.state!=='intro'){e.ph2s=1;e.state='walk';e.cd=.4;S.shake=14;sfx.roar();ring(ec.x,ec.y,90,'#ff3a4a',.45);txt(ec.x,e.y-10,'ÖFKE','#ff3a4a',true)}
@@ -1407,7 +1417,7 @@ if(ov(e,P,-6)&&P.inv<=0)hurtPlayer(ZT.boss.dmg*BAL.boss.touch,ec.x);
 e.vx=vxD;e.vy+=G*h;moveBody(e,h);
 }
 function updProj(h){
-for(const p of proj){
+for(const p of proj){if(p.sig&&p.dead)continue;
 p.life-=h;if(p.life<=0)p.dead=true;
 if(p.g)p.vy+=p.g*h;
 p.x+=p.vx*h;p.y+=p.vy*h;
@@ -1422,7 +1432,7 @@ if(p.k==='bolt'&&Math.random()<.5)part({x:p.x,y:p.y,vx:R(-10,10),vy:R(-10,10),li
 }
 proj=proj.filter(p=>!p.dead);
 }
-function splat(p){for(let i=0;i<10;i++){const a=R(3.4,6),s=R(40,120);part({x:p.x,y:p.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:R(.3,.6),c:L.bi.acid,g:560,k:'dot'})}fx.push({k:'puddle',x:p.x,y:Math.floor(p.y/TS+.5)*TS,t:0,dur:2.2,tick:0})}
+function splat(p){for(let i=0;i<10;i++){const a=R(3.4,6),s=R(40,120);part({x:p.x,y:p.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:R(.3,.6),c:L.bi.acid,g:560,k:'dot'})}fx.push({k:'puddle',x:p.x,y:Math.floor(p.y/TS+.5)*TS,t:0,dur:p.pd||2.2,tick:0,sig:p.sig})}
 function updOrbs(h){
 const tgt=kIntake();
 for(const o of orbs){o.t+=h;
