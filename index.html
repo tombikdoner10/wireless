@@ -1168,7 +1168,7 @@ for(const e of E)if(e.alive&&!p.dashHit.has(e)&&ov(p,e,3)){p.dashHit.add(e);hurt
 if(p.dashT<=0){p.vx=p.face*150;if(p.eShock)fx.push({k:'static',x0:Math.min(p.dashX0,p.x+p.w/2),x1:Math.max(p.dashX0,p.x+p.w/2),y:p.y+p.h-3,t:0,dur:1.3,tick:0})}
 }else{
 const lock=p.atk||p.hurtT>0||p.pull||p.harvT>0;
-if(p.wallLock<=0&&!p.pull){if(ix&&!lock&&!(KS&&MS.on&&p.shootT>0))p.face=ix;const tgt=lock?0:ix*p.speed*(p.carry?.82:1)*(p.spinT>0?.45:1),acc=p.onGround?(lock?900:1500):950;p.vx=p.vx<tgt?Math.min(tgt,p.vx+acc*h):Math.max(tgt,p.vx-acc*h)}
+if(p.wallLock<=0&&!p.pull){if(ix&&!lock&&!(KS&&MS.on&&p.shootT>0))p.face=ix;else if(KS&&MS.on&&!ix&&!lock&&p.onGround&&!p.hpull&&!(p.throwT>0)&&!(p.pickT>0)&&!(p.spinT>0)&&!(p.beamT>0)){const d=aimPt().x-(p.x+p.w/2);if(Math.abs(d)>8)p.face=Math.sign(d)} /* G-064: yeni şemada boştayken fareye dön (±8 px ölü bölge) */const tgt=lock?0:ix*p.speed*(p.carry?.82:1)*(p.spinT>0?.45:1),acc=p.onGround?(lock?900:1500):950;p.vx=p.vx<tgt?Math.min(tgt,p.vx+acc*h):Math.max(tgt,p.vx-acc*h)}
 if(pressed.ArrowUp)p.jumpBuf=.13;
 p.jumpBuf-=h;p.coyote=p.onGround?.1:p.coyote-h;
 const wl=!p.onGround&&touchWall(p,-1),wr=!p.onGround&&touchWall(p,1);

@@ -8,6 +8,8 @@
 //  d. Kamera kayması en çok CAMAX/CAMAY; bölüm sınırı korunur; kanal modunda, fare yokken, açılışta (boot) ve boss girişinde sıfıra iner;
 //     yeni bölüm yüklenince sıfırdan başlar.
 //  e. Dünya-uzayı yazılar (L1 etiketi, uçan yazı) kamera kaymasıyla birlikte kayar, ekran-uzayı yazılar (HUD, replik) kaymaz.
+//  g. G-064 (ekip isteği): yeni şemada boştaki (yerde, hareket girdisi yok) Liam fareye döner, hareketteyken ve havada dönmez, ±8 px ölü bölge, Klasik'te etkisiz.
+//     (d) bu yüzden fareli ikizin bakış payını kendi yüzüyle hesaplar.
 //  f. Taban kodda (b) ve (d) kalır; mutasyonlarla (KS koruması, açı, sınır, kanal, sönme, çizim kayması) kapı kalır.
 // Çalıştırma: node araclar/test/nisan.mjs [--dosya yol] [--taban commit] [--mutasyonsuz]
 import fs from 'node:fs';
@@ -260,7 +262,9 @@ function testD(dosya, o, bilgi) {
     // beklenen: faresiz hedef + kayma, bölüm sınırına kısılmış (yerdeyken kamera alt sınırda: aşağı kayma kısılır)
     const P = Z.P, K = Z.Kr, mx = Z.L.cols * TS - LW, my = Z.L.rows * TS - LH, cl = (v, a, b) => Math.min(b, Math.max(a, v));
     const tx = P.x + P.w / 2 + P.face * 40 - LW / 2 + (K.x - P.x) * .1, ty = P.y - LH * .55;
-    const bx = cl(tx + ex, 0, mx) - cl(tx, 0, mx), by = cl(ty + ey, 0, my) - cl(ty, 0, my);
+    // G-064: yeni şemada boştaki Liam fareye döner; fareli ikizin bakış payı (face*40) kendi yüzüyle hesaplanır
+    const txW = tx + (W.P.face - P.face) * 40;
+    const bx = cl(txW + ex, 0, mx) - cl(tx, 0, mx), by = cl(ty + ey, 0, my) - cl(ty, 0, my);
     const dx = W.cam.x - Z.cam.x, dy = W.cam.y - Z.cam.y;
     olcu.push(`(${sx},${sy})→${dx.toFixed(1)}/${dy.toFixed(1)}`);
     if (Math.abs((W.cam.ax ?? NaN) - ex) > .5 || Math.abs((W.cam.ay ?? NaN) - ey) > .5) o.push(`d: fare (${sx},${sy}) kayma ${W.cam.ax}/${W.cam.ay}, beklenen ${ex}/${ey}`);
@@ -353,10 +357,43 @@ function testE(dosya, o, bilgi) {
   bilgi.push(`e: ${E_SONUC.join('; ')}`);
 }
 
+// ---------- g. G-064 (ekip isteği): yeni şemada boştaki Liam fareye döner ----------
+// Fare Liam'ın merkezine göre sabit dünya konumunda tutulur (kamera kaydıkça ekran konumu güncellenir).
+function testG(dosya, o, bilgi) {
+  const y = yukle(dosya, 1, 7), W = y.W; hazir(W, 1); koy(W, W.L.cols * TS / 2); const P = W.P; // hazir P'yi yeniden kurar
+  const tut = (dx, n, her) => { let deg = 0; for (let i = 0; i < n; i++) { const f0 = P.face; y.fare(P.x + P.w / 2 + dx - W.cam.x - (W.cam.kx || 0), P.y - 30 - W.cam.y - (W.cam.ky || 0)); if (her) her(i); doldur(W); adim(W, 1); if (P.face !== f0) deg++; } return deg; };
+  const birak = () => { for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowUp']) W.keys[k] = false; };
+  // 1. boşta: fare arkaya geçince döner (iki yöne)
+  tut(60, 10); if (P.face !== 1) o.push(`g: fare sağdayken yüz ${P.face}`);
+  tut(-60, 10); if (P.face !== -1) o.push(`g: boştayken fare arkada (sol), yüz ${P.face}, beklenen -1`);
+  tut(60, 10); if (P.face !== 1) o.push(`g: boştayken fare arkada (sağ), yüz ${P.face}, beklenen 1`);
+  // 2. hareket ederken yüz hareket yönünde kalır
+  for (const [tus, yon] of [['ArrowRight', 1], ['ArrowLeft', -1]]) {
+    let ters = 0; tut(-yon * 60, 30, () => { W.keys[tus] = true; if (P.face !== yon && P.vx * yon > 0) ters++; }); birak();
+    if (ters || P.face !== yon) o.push(`g: ${tus} basılıyken fare arkada: ${ters} karede yüz fareye döndü (son yüz ${P.face})`);
+    adim(W, 30);
+  }
+  koy(W, W.L.cols * TS / 2);
+  // 3. ölü bölge ±8 px: içinde dönmez, titremez; dışında döner
+  tut(60, 10); let d = tut(-6, 40) + tut(0, 40) + tut(6, 40); if (P.face !== 1 || d) o.push(`g: ölü bölgede (−6/0/+6 px) yüz değişti (${d} kez, son ${P.face})`);
+  tut(-12, 5); if (P.face !== -1) o.push(`g: 12 px arkada dönmedi (yüz ${P.face})`);
+  d = tut(6, 40) + tut(0, 40) + tut(-6, 40); if (P.face !== -1 || d) o.push(`g: ölü bölgede (+6/0/−6 px) yüz değişti (${d} kez, son ${P.face})`);
+  tut(12, 5); if (P.face !== 1) o.push(`g: 12 px sağda dönmedi (yüz ${P.face})`);
+  // 4. havada dönmez
+  let hava = 0, havaKare = 0; tut(60, 5); tut(60, 2, () => { W.pressed.ArrowUp = true; W.keys.ArrowUp = true; }); tut(-60, 40, () => { if (!P.onGround) { havaKare++; if (P.face !== 1) hava++; } }); birak();
+  if (!havaKare) o.push('g: kurulum: zıplama olmadı'); else if (hava) o.push(`g: havada ${hava}/${havaKare} karede fareye döndü`);
+  // 5. Klasik şemada etkisiz
+  const z = yukle(dosya, 0, 7), Z = z.W; hazir(Z, 1); koy(Z, Z.L.cols * TS / 2); Z.P.face = 1;
+  for (let i = 0; i < 30; i++) { z.fare(Z.P.x + Z.P.w / 2 - 60 - Z.cam.x, Z.P.y - 30 - Z.cam.y); doldur(Z); adim(Z, 1); }
+  if (Z.P.face !== 1) o.push(`g: Klasik şemada fare arkadayken döndü (yüz ${Z.P.face})`);
+  for (const q of [y, z]) if (q.hatalar.length) o.push(`g: console.error: ${q.hatalar[0].split('\n')[0]}`);
+  bilgi.push(`g: boşta fareye dönüş iki yöne; hareketteyken dönmez; ölü bölge ±8 px (6 px'te dönmez, 12 px'te döner, titreme yok); havada ${havaKare} kare dönmez; Klasik'te etkisiz`);
+}
+
 // ---------- koşu ----------
 function kos(dosya, yalniz = null) {
   const o = [], bilgi = []; E_SONUC = [];
-  const parca = [['a', testA], ['b', testB], ['c', testC], ['d', testD], ['e', testE]].filter(([ad]) => !yalniz || ad === yalniz);
+  const parca = [['a', testA], ['b', testB], ['c', testC], ['d', testD], ['e', testE], ['g', testG]].filter(([ad]) => !yalniz || ad === yalniz);
   for (const [ad, f] of parca) { try { f(dosya, o, bilgi); } catch (e) { o.push(`${ad}: hata: ${e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : e}`); } }
   return { o, bilgi };
 }
@@ -381,6 +418,10 @@ if (MUTASYON && !sorunlar.length) {
     ['kanalda kayma sönmez', "S.mode==='play'&&!S.paused&&!S.lc&&", "S.mode==='play'&&!S.paused&&", 'd'],
     ['fare çıkınca kayma kalır', "addEventListener('mouseout',e=>{if(e.target===cv)MS.on=false});", "addEventListener('mouseout',e=>{});", 'd'],
     ['kayma yalnız çizimde (HUD kaymaz)', 'drawHUD(cx,cy);if(KS)drawAim()', 'drawHUD(cx-cam.ax,cy-cam.ay);if(KS)drawAim()', 'e'],
+    ['G-064 boşta fareye dönmez', 'else if(KS&&MS.on&&!ix&&!lock&&p.onGround', 'else if(0&&KS&&MS.on&&!ix&&!lock&&p.onGround', 'g'],
+    ['G-064 ölü bölge yok', 'if(Math.abs(d)>8)p.face=Math.sign(d)}', 'if(Math.abs(d)>=1)p.face=Math.sign(d)}', 'g'],
+    ['G-064 hareketteyken de fareye döner', 'p.face=ix;else if(KS&&MS.on&&!ix&&!lock', 'p.face=ix;if(KS&&MS.on&&!lock', 'g'],
+    ['G-064 havada da fareye döner', '!ix&&!lock&&p.onGround&&!p.hpull', '!ix&&!lock&&!p.hpull', 'g'],
   ];
   for (const m of MUT) {
     const ad = m[0], parca = m[m.length - 1], ciftler = Array.isArray(m[1]) ? m[1] : [[m[1], m[2]]];
