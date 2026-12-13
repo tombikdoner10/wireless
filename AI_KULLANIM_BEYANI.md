@@ -46,7 +46,7 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 - **Giriş ekranı ve oda ipuçları:** Başlığın ortalanması ve alt başlığın eklenmesi (CSS ve bir HTML satırı) ile G-039 düzeltmesi, yani oda ipuçlarının Lora'nın replikleriyle kesilmemesi, yapay zekâ tarafından yazıldı. Düzeltme `araclar/test/ipucu.mjs` ile sınandı.
 - **Seslerin kodu:** Ses efektleri ve ambiyans, dosya yerine Web Audio API ile çalışma anında üretiliyor. Ekibin tarif ettiği sesleri üreten bu kodu yapay zekâ yazdı.
 - **Müziğin oyuna yerleştirilmesi:** Yapay zekâ müzik üretmedi. Ahmet Ata Tuncer'in parçalarını ekibin belirlediği döngü noktalarından kesen, ek yerlerini yumuşatan ve seviyelerini eşitleyen betikleri ve oyundaki müzik geçişleriyle ses karışımının kodunu yapay zekâ yazdı.
-- **Metinlerin yazımı:** Ara sahne diyaloglarının, Lora'nın "gizli iç kayıtlarının", eğitim metinlerinin ve oyun içi repliklerin ilk taslaklarını ekibin hikâyesine ve yönlendirmesine göre yapay zekâ yazdı; hangilerinin kalacağını ekip seçti.
+- **Metinlerin yazımı:** Ara sahne diyaloglarının, Lora'nın "gizli iç kayıtlarının", eğitim metinlerinin ve oyun içi repliklerin ilk taslaklarını ekibin hikâyesine ve yönlendirmesine göre yapay zekâ yazdı; hangilerinin kalacağını ekip seçti. Tırmanış odası ipucu ve "Lora'yı al" etiketi (G-063) için iki yeni oyun içi dizgi var: "Kapı kilitli. Beni şu kancaya fırlat (E); kapıyı ben açarım." (klasik şemada S) ve "E Lora'yı al" (klasikte "S Lora'yı al"). İstek ekibin, cümleler yapay zekânın; ekibin onayı bu dosyada yazılı değil.
 - **Hata ayıklama ve test:** Yapay zekâ, oyunu tarayıcıda otomatik senaryolarla test edip hataları düzeltti, performans ölçümleri yaptı. Bu dönemde denge sayılarına dair karar vermedi; 12-13 Aralık'taki çalışması için aşağıdaki "Otonom ajan sistemi" bölümüne bakın.
 - **Belgeler:** README, GDD, bu beyan ve itch.io metni yapay zekâyla hazırlandı; ekip tarafından kontrol edildi.
 
@@ -59,7 +59,7 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 
 ## Jüri geri bildirimi sonrası istekler ve kararlar (13 Aralık, K-020 – K-029)
 
-M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay zekâ, ekibin verdiği karar yetkisiyle (K-023) işleri sürdürdü. Kayıtlar: `ajan/KARARLAR.md` (K-020 – K-029); sürüm notları: `SURUM_GECMISI.md` (kararli-19 – kararli-34).
+M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay zekâ, ekibin verdiği karar yetkisiyle (K-023) işleri sürdürdü. Kayıtlar: `ajan/KARARLAR.md` (K-020 – K-029); sürüm notları: `SURUM_GECMISI.md` (kararli-19 – kararli-35).
 
 - **Ekibe ait:**
   - Lora mekaniklerinin yetersiz bulunması ve "güzelleştir ve işe yarar yap" isteği (K-020).
