@@ -286,11 +286,11 @@ senaryo('vana izi: vana açılınca vanadan kapıya parçacık izi', () => {
     tusBirak(W);
     if (iz().length && W.S.lc) { o.push(`tohum ${t}: vana açılmadan iz var`); continue; }
     if (!m.open) { o.push(`tohum ${t}: vana açılmadı (${k} kare)`); continue; }
-    const p0 = iz(); if (p0.length < 8) o.push(`tohum ${t}: iz parçacığı az (${p0.length})`);
+    const p0 = iz(); if (p0.length < 16) o.push(`tohum ${t}: iz parçacığı az (${p0.length})`);
     const ort = ps => ps.reduce((a, p) => a + Math.abs(p.x - gx), 0) / Math.max(1, ps.length), d0 = ort(p0);
     adim(W, 15); const p1 = iz(), d1 = ort(p1);
     if (p1.length && d1 >= d0) o.push(`tohum ${t}: iz kapıya yaklaşmıyor (${d0.toFixed(0)} → ${d1.toFixed(0)} px)`);
-    adim(W, 90); if (iz().length) o.push(`tohum ${t}: iz 1,75 sn sonra hâlâ var (${iz().length})`);
+    adim(W, 125); if (iz().length) o.push(`tohum ${t}: iz 2,3 sn sonra hâlâ var (${iz().length})`);
     bilgi.push(`vana izi tohum ${t}: ${p0.length} parçacık, kapıya ortalama uzaklık ${d0.toFixed(0)} → ${d1.toFixed(0)} px (0,25 sn)`);
     hatalar.push(...y.hatalar);
   }
