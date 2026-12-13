@@ -6,7 +6,8 @@
 //  2. İlk vuruşu isabetli zincir (önde dayanıklı bir düşman), iki zamanlama, 4 tohum: eski yol (K-021 öncesi; yüklenen
 //     index.html'deki değişiklikler geri çevrilerek ya da --ref ile) ile yeni yol kare kare aynı (konum, hız, efekt durumları,
 //     parçacık/efekt sayısı, düşman canı, sfx sayaçları, ekrana yazılan metinler).
-//  3. İlk üç vuruşu isabetli, 4. vuruşu boşa zincir (K-021 eki): slam efektleri eski yolla kare kare aynı.
+//  3. Önce isabetli, sonra boşa giden zincir: ikinci zincirde efekt yok (P.qHitN zincir başında sıfırlanır).
+//  4. İlk üç vuruşu isabetli, 4. vuruşu boşa zincir (K-021 eki): slam efektleri eski yolla kare kare aynı.
 // Çalıştırma: node araclar/test/kombo.mjs [--dosya yol] [--ref eski_index.html]
 import fs from 'node:fs';
 import os from 'node:os';
@@ -76,6 +77,36 @@ for (const kip of ['kusursuz', 'ezme']) {
     } catch (e) { sorunlar.push(`[boşa zincir, ${kip}, tohum ${t}] hata: ${e.stack.split('\n').slice(0, 3).join(' | ')}`); }
   }
   bilgi.push(`boşa zincir (${kip}): ${n}/${TOHUMLAR.length} tohumda efekt yok`);
+}
+
+// ---------- 1b. önce isabetli, sonra boşa giden zincir (P.qHitN zincir başında sıfırlanmalı) ----------
+for (const kip of ['kusursuz', 'ezme']) {
+  let n = 0;
+  for (const t of TOHUMLAR) {
+    try {
+      const y = kur(DOSYA, t, true), W = y.W, P = W.P;
+      const r1 = zincir(y, kip);
+      W.E.length = 0;
+      for (let k = 0; k < 240 && (P.atk || P.comboT > 0 || P.cd[0] > 0); k++) adim(W);
+      adim(W, 10);
+      W.S.shake = 0; W.S.flash = 0; W.S.slow = 0; const c0 = W.S.combos || 0;
+      for (const k in y.ses.sfxSay) y.ses.sfxSay[k] = 0;
+      for (const k in W.S.said) if (k.startsWith('cmb_')) delete W.S.said[k];
+      const yazilar = [];
+      const r = zincir(y, kip, (W, ys) => { for (const s of ys) if (/KOMBO|KUSURSUZ/.test(s)) yazilar.push(s); });
+      const sf = y.ses.sfxSay, o = [];
+      if (r1.vurus < 4 || r.vurus < 4) o.push(`zincir ${r1.vurus}/${r.vurus} vuruşta kaldı (kurulum)`);
+      if (r.enCok.shake > 0) o.push(`S.shake ${r.enCok.shake.toFixed(2)}`);
+      if (r.enCok.flash > 0) o.push(`S.flash ${r.enCok.flash.toFixed(2)}`);
+      if (r.enCok.slow > 0) o.push(`S.slow ${r.enCok.slow.toFixed(2)}`);
+      if ((W.S.combos || 0) !== c0) o.push(`S.combos ${c0} → ${W.S.combos}`);
+      for (const k of ['combo', 'slam', 'charge']) if (sf[k]) o.push(`sfx.${k} ${sf[k]}`);
+      if (Object.keys(W.S.said).some(k => k.startsWith('cmb_'))) o.push('Lora kombo repliği');
+      if (yazilar.length) o.push(`yazı: ${[...new Set(yazilar)].join(', ')}`);
+      if (o.length) sorunlar.push(`[isabetliden sonra boşa zincir, ${kip}, tohum ${t}] ${o.join('; ')}`); else n++;
+    } catch (e) { sorunlar.push(`[isabetliden sonra boşa zincir, ${kip}, tohum ${t}] hata: ${e.stack.split('\n').slice(0, 3).join(' | ')}`); }
+  }
+  bilgi.push(`isabetliden sonra boşa zincir (${kip}): ${n}/${TOHUMLAR.length} tohumda ikinci zincirde efekt yok`);
 }
 
 // ---------- 2. isabetli zincir: eski yol ile kare kare ----------
