@@ -629,24 +629,24 @@ fork:{w:44,show:1,hint:'Yukarısı sessiz ama kan yok. Aşağısı kalabalık.',
 '............................................',
 '...L.....................w.rw.w.rw.w.wr.L...',
 F,F,F,F,F]},
-duct:{w:40,show:1,m3:{gc:22,mc:16,vc:28},hint:'Sen sığmazsın. Beni kanala bırak ({KeyS}); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın.',l:[
-'......................#.................',
-'......................#.................',
-'......................#.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'................++++++++++++++#.........',
-'....L...........++++++++++++++#.....L...',
+duct:{w:46,show:1,m3:{gc:22,mc:16,vc:34,st:[21,28]},hint:'Sen sığmazsın. Beni kanala bırak ({KeyS}); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın.',l:[
+'......................#.......................',
+'......................#.......................',
+'......................#.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'................++++++++++++++++++++#.........',
+'....L...........++++++++++++++++++++#.....L...',
 F,F,F,F,F]},
 den:{w:36,boss:true,l:[
 '....====......................====..',
@@ -692,7 +692,7 @@ if(rm.hint)hints.push({x:x0*TS,id:'show'+k,msg:kt(rm.hint),ban:kt(rm.ban)});if(r
 if(rm.arena)arenas.push({x0:x0*TS,x1:(x0+w)*TS,gx0:x0,gx1:x0+w-1,y:17*TS,started:false,done:false,wave:0,waves:null,wt:0,g0:[],g1:[]});
 if(rm.boss)bossA={x0:x0*TS,x1:(x0+w)*TS,gx0:x0,gx1:x0+w-1,y:17*TS,started:false,dead:false,g0:[],g1:[]};
 if(rm.end)station={x:(x0+15)*TS,y:17*TS};
-if(rm.m3)m3={gc:x0+rm.m3.gc,mx:(x0+rm.m3.mc)*TS,vx:(x0+rm.m3.vc)*TS+8,open:false};
+if(rm.m3)m3={gc:x0+rm.m3.gc,mx:(x0+rm.m3.mc)*TS,vx:(x0+rm.m3.vc)*TS+8,st:(rm.m3.st||[]).map(c=>(x0+c)*TS+8),open:false};
 if(rm.cg)cg={x0:x0*TS,gc:x0+rm.cg.gc,hk:hooks[hooks.length-1],open:false};
 x0+=w}
 if(bi.ceil)for(let i=0;i<cols;i++){const h=hash(i>>2,stage)<.3?3:2;for(let r=0;r<h;r++)if(!t[r*cols+i])t[r*cols+i]=1}
@@ -1086,8 +1086,8 @@ else{const wm=Kr.pull&&Kr.pull.whip?1.5:1,d=(e.type==='boss'||e.giant?70*P.pullD
 S.hitstop=Math.max(S.hitstop,.06);S.shake=Math.max(S.shake,6);kick(dir,0,3);impact(c.x,c.y,'#ffd27a');
 }
 // M3 kanal (K-009, K-016): kanal ağzında S ile kontrol Lora'ya geçer (S.lc); Lora ← → ile sürünür, vanaya varınca kapı (L.m3.gc sütunu) kalıcı açılır, Boşluk vazgeçer.
-// sp sürünme hızı (px/sn; 55'in altı sürünme pozu), dl düşman gecikmesi (sn), n düşman sayısı, k türleri, dx düşmanların ağızdan uzaklığı (px), z ağız bölgesi (px)
-const LC={sp:48,dl:1.2,n:2,k:['runner','walker'],dx:300,z:56};
+// sp sürünme hızı (px/sn; 55'in altı sürünme pozu), dl düşman gecikmesi (sn), n düşman sayısı, k türleri, dx düşmanların ağızdan uzaklığı (px), z ağız bölgesi (px), dr yalnız modda Liam'ın enerji tükenme çarpanı (K-029), d2 ikinci düşmanın ilkinden sonraki doğuş gecikmesi (sn; K-029): ikinci düşman 6 sn sonra doğar, durmadan giden oyuncu onu görmez. S.lc.sp: 0 doğmadı, .5 ilki doğdu, 1 hepsi doğdu
+const LC={sp:48,dl:1.2,n:2,k:['runner','walker'],dx:300,z:56,dr:.64,d2:6};
 function lcOk(){const m=L.m3;if(!m||m.open||S.lc||!P.onGround||P.atk||P.dashT>0||P.pull||P.hpull||P.harvT>0||P.spinT>0||Kr.thrown||Kr.pull||Kr.spin||Kr.anchor)return false;
 const fl=17*TS,o=P.carry?cen(P).x:cen(Kr).x,ok=Math.abs(P.y+P.h-fl)<1&&(P.carry||Kr.onGround&&Math.abs(Kr.y+Kr.h-fl)<1);return ok&&o>=m.mx-LC.z&&o<=m.mx}
 // S şimdi moda geçirir mi lcOk'ta (tuş etiketi de onu sorar)
@@ -1098,11 +1098,17 @@ function lcEnd(ok){if(!S.lc)return;S.lc=null;const m=L.m3;sparks(Kr.x+Kr.w/2,Kr.
 function m3Open(q){const m=L.m3;m.open=true;for(let y=0;y<17;y++){const i=y*L.cols+m.gc;if(L.t[i]===4)L.t[i]=0}if(S.ck&&S.ck.stage===S.stage)S.ck.m3=1;if(!q){sfx.gate();S.shake=Math.max(S.shake,5);const gx=m.gc*TS+TS/2;for(let i=0;i<16;i++){const o={x:m.vx+R(-3,3),y:15*TS-8+R(-3,3),vx:R(-60,60),vy:R(-90,-20),k:'suck',tx:gx,ty:R(10,16.5)*TS};part({...o,life:2,s:3,c:'#5ff6ff',vt:1});part({...o,life:2,s:2,c:'#ffffff'})}}}
 // modda Liam'ın tuşları işlemez (updPlayer tuşsuz koşar); Boşluk vazgeçer ve o kare Liam'a normal gider
 function lcPl(h){if(pressed.Space){lcEnd(0);if(Math.hypot(Kr.x-P.x,Kr.y-P.y)<=30)delete pressed.Space;updPlayer(h);return}const kk=Object.assign({},keys);for(const k in keys)keys[k]=false;for(const k in pressed)delete pressed[k];try{updPlayer(h)}finally{Object.assign(keys,kk)}}
-function lcLora(k,h){const c=S.lc,ix=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);c.t+=h;k.vx=ix*LC.sp;if(ix)k.face=ix;k.vy=Math.min(k.vy+G*h,620);KRG=1;try{moveBody(k,h)}finally{KRG=0}
+function lcLora(k,h){const c=S.lc,ix=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);c.t+=h;k.vx=ix*LC.sp;if(ix)k.face=ix;lcSteam(k);k.vy=Math.min(k.vy+G*h,620);KRG=1;try{moveBody(k,h)}finally{KRG=0}
 const x0=L.m3.mx-k.w-.5;if(k.x<x0){k.x=x0;k.vx=0}
-if(!c.sp&&c.t>=LC.dl){c.sp=1;lcSpawn()}if(k.x+k.w/2>=L.m3.vx)lcEnd(1)}
+if(!c.sp&&c.t>=LC.dl){c.sp=.5;lcSpawn(1)}if(c.sp===.5&&c.t>=LC.dl+LC.d2){c.sp=1;lcSpawn(LC.n,1)}if(k.x+k.w/2>=L.m3.vx)lcEnd(1)}
+// G-053 (K-020 L3): kanalda iki zamanlamalı buhar püskürtücü (L.m3.st); açık buhara giren Lora hasar almaz, püskürtücünün gerisine (ağız yönüne) itilir. Liam'ı etkilemez (yalnız modda).
+// T döngü (sn), o açık kalma (sn), w açılmadan önceki uyarı (sn), f püskürtücü başına faz (sn), z buhar genişliği (px), pv itme hızı (px/sn), g itme bitince Lora ile buhar arasındaki boşluk (px)
+const LCB={T:3,o:.8,w:.7,f:[1.5,0],z:16,pv:200,g:24};
+function lcPh(i){return S.lc?(S.lc.t+LCB.f[i])%LCB.T:-1} // <o açık, >=T-w uyarı; mod dışında -1 (kapalı)
+function lcSteam(k){const c=S.lc,st=L.m3.st||[];c.so=c.so||[];for(let i=0;i<st.length;i++){const op=lcPh(i)<LCB.o,z0=st[i]-LCB.z/2;if(op&&!c.so[i]){sfx.steam();smoke(st[i],15*TS+6,5,'rgba(225,230,240,')}c.so[i]=op;if(op&&c.kb==null&&k.x+k.w>z0&&k.x<z0+LCB.z)c.kb=Math.max(z0-k.w-LCB.g,L.m3.mx-k.w-.5)}
+if(c.kb!=null){if(k.x>c.kb+.01)k.vx=-LCB.pv;else c.kb=null}}
 // düşmanlar ağzın solundan Liam'a doğru gelir; önceki denemeden canlı kalanlar sayılır (birikmez)
-function lcSpawn(){const m=L.m3,al=E.filter(e=>e.alive&&e.m3).length;for(let i=al;i<LC.n;i++){const k=LC.k[i%LC.k.length],x=m.mx-LC.dx-i*28,e=mkEnemy(zAllowed(k)?k:'walker',x,17*TS,false);e.awake=true;e.state='walk';e.face=1;e.m3=1;E.push(e);dust(x,17*TS,6)}}
+function lcSpawn(q=LC.n,b=0){const m=L.m3,al=E.filter(e=>e.alive&&e.m3).length;for(let i=Math.max(al,b);i<Math.min(q,LC.n);i++){const k=LC.k[i%LC.k.length],x=m.mx-LC.dx-i*28,e=mkEnemy(zAllowed(k)?k:'walker',x,17*TS,false);e.awake=true;e.state='walk';e.face=1;e.m3=1;E.push(e);dust(x,17*TS,6)}}
 
 /* ---------- update ---------- */
 function onKey(c,e){
@@ -1530,7 +1536,7 @@ E=E.filter(e=>e.alive);
 updProj(h);updOrbs(h);updPulses(h);updParts(h);updFx(h);updItems(h);updArenas(h);updStation(h);
 for(const hn of L.hints)if(S.cardT<.5&&P.x>hn.x-60&&P.x<hn.x+200&&!S.said[hn.id]){if(hn.ban)S.banner={s:hn.ban,t:0,c:'#ffd27a'};if(hn.ban)sayNow(hn.msg,1);else S.sayQ.push({text:hn.msg,h:1});S.said[hn.id]=1}
 const a=L.bossA;if(a&&!a.started&&P.x>a.x0+110&&Kr.x>a.x0+24)spawnBoss();
-if(S.cardT<=0)P.en-=BAL.drain(S.stage)*(P.en<P.maxEn*.25?.62:1)*h;
+if(S.cardT<=0)P.en-=BAL.drain(S.stage)*(P.en<P.maxEn*.25?.62:1)*(S.lc?LC.dr:1)*h;
 if(S.time-(S.lastKill||0)>7&&S.time-(S.huntT||0)>9&&!S.say&&E.some(e=>e.alive&&Math.abs(e.x-P.x)<520)){S.huntT=S.time;sayNow(pick(LINES.hunt))}
 if(P.en<=0&&S.mode==='play'){P.en=0;gameOver('Enerji tükendi','Kablodan akım gelmedi. Lora\'yı yeterince kanla besleyemedin.')}
 else if(P.en<P.maxEn*.25&&S.time-S.lowT>12){S.lowT=S.time;sayNow(pick(LINES.low))}
@@ -2000,6 +2006,11 @@ function drawHooks(cx){const T=S.time,kc=cen(Kr);for(const hk of L.hooks){if(hk.
 if(y-6>top){fr(x-2,top,4,y-6-top,'#14181a');fr(x-1,top,1,y-6-top,'#3a4448');fr(x-3,top,6,2,'#22282a')}fr(x-2,y-7,4,2,'#22282a');X.strokeStyle='#0a0709';X.lineWidth=3;X.beginPath();X.arc(x,y,4,0,6.2832);X.stroke();X.strokeStyle=near?'#ffd27a':'#9a8a62';X.lineWidth=1.5;X.beginPath();X.arc(x,y,4,0,6.2832);X.stroke();fr(x-1,y-5,1,1,'#fff4d0');
 light(x,y,near?44:22,'#ffd27a',near?.4+.12*Math.sin(T*5):.22,.6)}}
 // M3 vanası: kanalın sonunda borunun üstünde; kapalıyken kırmızı, açılınca camgöbeği
+// G-053: püskürtücü ağzı borunun tavanında. Dünya geçişinde (cx yok) ağız ve ışık; karanlık katmanından sonra (cx ile) uyarıda turuncu yanan ızgara ve damla, açıkken dalgalı kenarlı buhar sütunu (metin yok)
+function drawSteam(cx,cy){const m=L.m3;if(!m||!m.st)return;const post=cx!==undefined,y0=15*TS,y1=17*TS;if(post){X.save();X.translate(-cx,-cy)}for(let i=0;i<m.st.length;i++){const x=m.st[i],ph=lcPh(i),op=ph>=0&&ph<LCB.o,wn=ph>=LCB.T-LCB.w,j=wn?(Math.sin(S.time*70+i*3)>0?1:-1):0,a=wn?(ph-LCB.T+LCB.w)/LCB.w:op?1-ph/LCB.o:0,fl=.6+.4*Math.sin(S.time*30+i);
+if(!post){fr(x-7+j,y0,14,4,'#2a3236');for(let q=0;q<3;q++)fr(x-5+j+q*4,y0+1,2,2,'#0e1316');if(wn)light(x,y0+10,56+40*a,'#ff962a',.7+.3*a,.9);if(op)light(x,y0+16,72,'#e8f0ff',.6+.4*a,.7);continue}
+if(wn){fr(x-7+j,y0,14,4,`rgba(255,150,42,${(.55+.45*a*fl).toFixed(3)})`);for(let q=0;q<3;q++)fr(x-5+j+q*4,y0+1,2,2,'#5a2a08');fr(x-9,y0+4,18,1,`rgba(255,180,74,${(.35+.4*a).toFixed(3)})`);pc(x+j,y0+5+(S.time*36+i*9)%(y1-y0-8),1.3,'rgba(235,242,250,.95)')}
+if(op){for(let yy=y0+4;yy<y1;yy+=2){const w=LCB.z/2+1.5*Math.sin(S.time*14+yy*.45+i*2)+(yy-y0)*.06;X.fillStyle=`rgba(232,238,246,${(.45+.3*a).toFixed(3)})`;X.fillRect(x-w,yy,w*2,2);X.fillStyle=`rgba(255,255,255,${(.25+.3*a).toFixed(3)})`;X.fillRect(x-w*.45,yy,w*.9,2)}fr(x-7,y0,14,4,'#f4f8ff');for(let q=0;q<4;q++)pc(x+Math.sin(S.time*9+q*1.7+i)*5,y0+8+q*6,2.5+a*2,'rgba(255,255,255,.45)')}}if(post)X.restore()}
 function drawValve(){const m=L.m3;if(!m)return;const x=m.vx,y=15*TS-8,c=m.open?'#5ff6ff':'#ff3a4a',a=m.open?.8:S.time*.6;fr(x-1,y,2,8,'#22282a');X.strokeStyle='#3a4448';X.lineWidth=2;X.beginPath();X.arc(x,y,5,0,6.2832);X.stroke();for(let i=0;i<3;i++){const an=a+i*2.094;pl(x,y,x+Math.cos(an)*5,y+Math.sin(an)*5,'#3a4448',1.2)}pc(x,y,1.6,c);light(x,y,30,c,.5+.15*Math.sin(S.time*4),.6);if(m.open){let n=0;for(const p of parts)if(p.vt&&n++<10)light(p.x,p.y,14,'#5ff6ff',.6,.6)}}
 // L2: kancadan tırmanış kapısına giden hat (K-027); kapalıyken kırmızı, Lora tutunup kapı açılınca camgöbeği ve kapıya akan ışık; kanca ve kapı ışıması
 function drawCgLink(){const g=L.cg;if(!g||!g.hk)return;const hk=g.hk,gx=g.gc*TS+8,T=S.time,pu=.5+.5*Math.sin(T*4);let fy=3;while(fy<17&&tAt(g.gc,fy)!==1)fy++;const x0=hk.x+5,y0=hk.y,x1=gx-5,y1=fy*TS-3,c=g.open?'#5ff6ff':'#ff3a4a';pl(x0,y0,x1,y1,'#14181a',4);pl(x0,y0,x1,y1,c,2);const n=6;for(let i=0;i<n;i++){const t=g.open?(T*.8+i/n)%1:i/n,on=g.open||Math.floor(T*3)%n===i;if(on){const px=x0+(x1-x0)*t,py=y0+(y1-y0)*t;pc(px,py,1.8,'#ffffff');light(px,py,18,c,.45,.6)}}light((x0+x1)/2,(y0+y1)/2,70,c,.2,.5);light(hk.x,hk.y,56,c,.35+.15*pu,.6);for(let y=3;y<fy;y+=3)light(gx,y*TS+8,40,c,g.open?.25:.3+.15*pu,.5)}
@@ -2521,12 +2532,12 @@ lights.length=0;VIEW.x0=cx-24;VIEW.x1=cx+LW+24;VIEW.y0=cy-40;VIEW.y1=cy+LH+40;
 {const oX=X;BGX.setTransform(1,0,0,1,0,0);BGX.imageSmoothingEnabled=true;X=BGX;try{drawBG(cx,cy);drawFog(cx,cy)}finally{X=oX}LO.drawImage(bgc,0,0,LW,LH)}
 if(S.lgt>0){const l=S.lgt,fl=(l>.82?1:l>.7?.15:l>.55?.85:l>.45?.1:l*.9)*(S.lgtA||1);if(fl>.02){X.globalCompositeOperation='lighter';const g=X.createLinearGradient(0,0,0,LH);g.addColorStop(0,`rgba(170,190,255,${.34*fl})`);g.addColorStop(.6,`rgba(120,140,200,${.12*fl})`);g.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=g;X.fillRect(0,0,LW,LH);if(l>.55){let x=S.lgtX*LW,y=0;X.globalAlpha=Math.min(1,fl);for(let k=0;k<9;k++){const nx=x+R(-10,10),ny=y+R(6,11);pl(x,y,nx,ny,'#eef3ff',1.2);if(k%3===1)pl(nx,ny,nx+R(-16,16),ny+R(6,14),'#aab8ff',.8);x=nx;y=ny}X.globalAlpha=1}X.globalCompositeOperation='source-over'}}
 LO.save();LO.translate(-cx,-cy);
-drawProps(cx,cy);drawLamps(cx);drawDepth(cx,cy);drawTiles(cx,cy);drawDeco(cx);drawHooks(cx);drawValve();drawCgLink();drawStation();drawRelic();drawItems();
+drawProps(cx,cy);drawLamps(cx);drawDepth(cx,cy);drawTiles(cx,cy);drawDeco(cx);drawHooks(cx);drawValve();drawSteam();drawCgLink();drawStation();drawRelic();drawItems();
 drawShadows(cx);drawLora();drawCable();
 for(const e of E)if(e.x>cx-80&&e.x<cx+LW+80)drawZombie(e);drawMarks();
 drawGhosts();drawPlayer();drawProj();drawFx();drawOrbs();drawParts();drawAcid(cx,cy);
 LO.restore();
-drawLighting(cx,cy);if(S.lgt>.45){const l=S.lgt,fl=(l>.82?1:l>.7?.15:l>.55?.85:.1)*(S.lgtA||1);X.globalCompositeOperation='lighter';X.fillStyle=`rgba(140,160,220,${.07*fl})`;X.fillRect(0,0,LW,LH);X.globalCompositeOperation='source-over'}drawMist(cx,cy);drawAmb();{const oX=X;FGX.setTransform(1,0,0,1,0,0);FGX.clearRect(0,0,fgc.width,fgc.height);FGX.setTransform(.5,0,0,.5,0,0);X=FGX;try{drawFG(cx,cy)}finally{X=oX}LO.drawImage(fgc,0,0,LW,LH)}drawGrade();
+drawLighting(cx,cy);drawSteam(cx,cy);if(S.lgt>.45){const l=S.lgt,fl=(l>.82?1:l>.7?.15:l>.55?.85:.1)*(S.lgtA||1);X.globalCompositeOperation='lighter';X.fillStyle=`rgba(140,160,220,${.07*fl})`;X.fillRect(0,0,LW,LH);X.globalCompositeOperation='source-over'}drawMist(cx,cy);drawAmb();{const oX=X;FGX.setTransform(1,0,0,1,0,0);FGX.clearRect(0,0,fgc.width,fgc.height);FGX.setTransform(.5,0,0,.5,0,0);X=FGX;try{drawFG(cx,cy)}finally{X=oX}LO.drawImage(fgc,0,0,LW,LH)}drawGrade();
 X.drawImage(vig,0,0);
 {const low=clamp((.35-P.en/P.maxEn)/.35,0,1),a=Math.max(S.hurt>0?S.hurt*1.3:0,low*(.55+.3*Math.sin(T2*(4+low*4))));if(a>0&&S.mode!=='dead'){X.globalAlpha=Math.min(1,a);X.drawImage(rvig,0,0);X.globalAlpha=1}if(S.hurt>0)fr(0,0,LW,LH,`rgba(200,10,30,${S.hurt*.12})`)}
 if(P.en<P.maxEn*.15&&S.mode==='play'){const a=(.5+.5*Math.sin(T2*6))*.22;X.fillStyle=`rgba(255,60,40,${a})`;X.fillRect(0,0,LW,3);X.fillRect(0,LH-3,LW,3);X.fillRect(0,0,3,LH);X.fillRect(LW-3,0,3,LH)}

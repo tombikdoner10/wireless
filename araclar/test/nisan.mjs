@@ -1,6 +1,6 @@
 // Nişan kapısı (G-057, M6 K2, K-025): fare konumu, kamera kayması, kol nişanı, sol tıkta dönme, nişanlı Ark Mermisi.
 // Sınananlar:
-//  a. Klasik şema taban kodla (--taban, varsayılan 0b8d98c: K2 öncesi son main, L2 dahil; Klasik oynanışı ya da çizimi değiştiren sonraki bir iş bu tabanı güncellemeli) kare kare aynı: aynı tohum, aynı rastgele girdi (klavye, fare hareketi,
+//  a. Klasik şema taban kodla (--taban, varsayılan 2269c3f: K2 öncesi, G-053 kanal/buhar ve K-029 son hali dahil anlık görüntü (önceden e603e0e, 231fa85, 0b8d98c); Klasik oynanışı ya da çizimi değiştiren sonraki bir iş bu tabanı güncellemeli) kare kare aynı: aynı tohum, aynı rastgele girdi (klavye, fare hareketi,
 //     fare düğmeleri, canvas dışına çıkış); her karede S/P/Kr/E/proj/cam özeti ve iki karede bir bütün çizim çağrılarının özeti.
 //  b. Yeni şemada mermi namludan farenin dünya noktasına doğru, hız büyüklüğü Klasik'tekiyle aynı (470); Liam farenin tarafına
 //     döner, atılımda dönmez; fare yokken yatay; üçlü atışta üç mermi de aynı hızda, ortadaki fareye. Sol tık saldırısı fareye döner.
@@ -17,7 +17,7 @@ import { execFileSync } from 'node:child_process';
 import { oyunuYukle, adim, bolumBaslat, KOK } from './kosum.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
-const DOSYA = arg('dosya', path.join(KOK, 'index.html')), TABAN = arg('taban', '0b8d98c');
+const DOSYA = arg('dosya', path.join(KOK, 'index.html')), TABAN = arg('taban', '2269c3f');
 const MUTASYON = !process.argv.includes('--mutasyonsuz');
 const TS = 16, LW = 480, LH = 270, HIZ = 470;
 const t0 = Date.now();
