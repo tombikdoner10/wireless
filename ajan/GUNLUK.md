@@ -22,6 +22,7 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 - Son kararlı etiket: `kararli-28` (13 Aralık 06:02). Ekip uyuyor; karar yetkisi liderde (K-023). Gece özeti aşağıda ("Sabah raporu").
 - Kalp atışı: lider oturumunda yaklaşık 20 dakikada bir çalışan oturum içi zamanlayıcı. Uygulama kapanırsa ya da lider oturumu sonlanırsa kaybolur; o durumda kullanıcı lider oturumuna "devam" yazmalı.
 - Döngü sayısı: 11
+- Takvim (K-030): kod donması 15:00 (önceden 13:30). Yeni istekler 15:00'e kadar; büyük iş 14:00'ten sonra başlamaz; 15:00-17:00 yalnız oynarken bulunan hatalar ve belge; son kararlı etiket 17:00; teslim 17:30. İş başına modeli lider yazar.
 - 13 Aralık sabah, ekip isteği ("zayıf noktamız olmasın"), üç paket, üç yazar (lider istisnası), güncel main 94ba893'ten; teslim 11:30, main'e giriş sınırı 12:30; ek inceleme yok, ekran görüntüsü hükmü yardımcı liderde. G-066: imza saldırıları sertleşir (ölçütler GOREVLER'de). G-067: buhar uyarısı, 1. püskürtücü kapıdan uzak (tutmazsa bırakılır), vana izi. G-068: fırlatış bölgesi ≥120 px, blok 6-7 karo (şartlı), boşta dönüş kamerayı kaydırmaz, yeni şemada kombo ×N. Yapılmayacaklar (lider ekibe yazar): ikinci kanal düşmanının erken gelmesi, vazgeçmenin kurtarıcı olması, nişanın tükürücüleri kolaylaştırması, Shift/Yapışkan Tuşlar (yalnız README/itch notu).
 
 ## Kayıtlar

@@ -23,6 +23,11 @@ Biçim:
 - Yardımcı liderin önerisi: (a). Zıplayarak fırlatma penceresi geniş ve yerden atan oyuncu Lora'nın kancanın altında kaldığını görüp ikinci denemede zıplar; (b) M1'in dar zamanlamasını (lider notu) tekrar getirir. Tarayıcıda bakılacak.
 - Liderin kararı: (a). Zıplayarak fırlatma penceresi geniş (0-120 px, 24 kare); (b) M1'in dar rotasını geri getirir. Ancak "çekiliş bittikten 2-16 kare sonra zıpla" koşulu G-036 ile birleşince sorun olur: bugün çekiliş sırasında basılan zıplama yutuluyor, yani tuşa erken basan oyuncu düşer ve nedenini anlamaz. Bu yüzden G-036'nın yönünü de burada karara bağlıyorum (K-014).
 
+## K-030: Kod donması 15:00'e alındı; iş başına model seçimi liderde
+- Durum: KARAR VERİLDİ (ekip, 13 Aralık; Egemen: "Evet, 15:00 olsun")
+- Soran: lider
+- Karar: Kod donması 13:30 değil 15:00. Yeni ekip istekleri 15:00'e kadar girebilir; büyük iş 14:00'ten sonra başlamaz. 15:00-17:00 arası yalnız oynarken bulunan hatalar ve belge işleri; son kararlı etiket 17:00. Ekip model seçimini lidere bıraktı: lider her işin modelini yönergede yazar (küçük ayar, stil ve metin işleri sonnet uygulayıcı; yeni davranış ya da ortak yollara dokunan işler opus; belge işleri haiku).
+
 ## K-029: Uzun kanalda yavaş oyuncu ölüyor; kanal modunda drenaj çarpanı (G-053)
 - Durum: KARAR VERİLDİ (lider, 13 Aralık sabah; K-023 yetkisiyle)
 - Soran: yardımcı lider, döngü 11 (L3 uygulayıcısının ölçümü)
