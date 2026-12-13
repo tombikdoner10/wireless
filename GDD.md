@@ -148,6 +148,20 @@ Bütün can ve hasar değerleri tek bir kural setinden gelir (kodda `BAL` ve `ZT
 | Alfa Şişkin (4. bölüm sonu) | 800 | 31 |
 | Kuluçka (5. bölüm sonu) | 1900 | 36 (pençe), 38 (hücum) |
 
+Alfa Koşucu uzun sıçrama (G-047, M4) sayıları. Kod: `SIG.runner`.
+
+| Değer | Sayı | Kod |
+|---|---|---|
+| Hazırlık | 0,7 sn | `tel` |
+| Bekleme (iki hazırlık arası) | 6 sn | `cd` |
+| Hasar | alfa vuruşunun 0,7 katı (1. bölümde 9) | `dmg` |
+| İnişte açık kalma | 1,4 sn | `rec` |
+| Liam'a yatay uzaklık | 90–320 piksel | `rmin`, `rmax` |
+| Liam'a dikey uzaklık (en çok) | 120 piksel | kodda sabit (`sigRunGo`) |
+| Yatay hız sınırı | 600 piksel/sn | `vmax` |
+| Zıplama yüksekliği | 56 pikselden başlar; hedef yukarıdaysa artar (en çok 300), tavan varsa azalır | `up` |
+| İniş vuruş payı (yatay) | 6 piksel | `pad` |
+
 ## 5b. Düşmanlar
 
 Her bölümde yeni bir tür eklenir.
@@ -169,6 +183,7 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 
 - Alfalar yalnızca belirli yollarla sersemler: Lora çekişi (0,6 saniye), Kan Hasadı (0,8 saniye) ve Lora'nın iniş patlaması (0,9 saniye). Alfa Kalkanlı ayrıca kalkanı Lora Topacı, çekiş ya da patlamayla kırılınca (1,6 saniye) ve hücumda duvara çarpınca (1,8 saniye) sersemler. Arka arkaya vurulurlarsa (7 vuruş) kükreyip yakındaki oyuncuyu geri fırlatırlar ve 4 saniye öfkelenirler.
 - **Alfa Koşucu (1. bölüm):** Yakındaki oyuncuya kızıl uyarıdan sonra (0,38 sn) pençe savurur; uzaktaysa (250 piksele kadar) atılır. Atılışın inişi zemini sarsar ve yakında yerde duranı vurur. Canı yarıya inince öfkelenir: kükrer, oyuncuyu iter; daha hızlı yürür, iki kez arka arkaya atılır, pençeyi ikili savurur.
+- **Alfa Koşucu uzun sıçrama (G-047, M4):** Liam yatayda 90–320 piksel, dikeyde en çok 120 piksel uzaktayken alfa eğilip 0,7 sn hazırlanır ve Liam'a döner; yerinde durur. Hazırlığın başında Liam'ın durduğu yerin altındaki zemin hedef olur (arena varsa sınırları içinde) ve yerde hedef işareti görünür. Alfa oraya sıçrar. Yalnız iniş noktasındaki oyuncuyu vurur; havadayken altından geçilebilir. Vuruş hasarı alfa vuruşunun 0,7 katıdır (1. bölümde 9; öfkedeyken ×1,25 çarpan dahil). İnişten sonra 1,4 sn yerinde kalır. Bir hazırlık ile sonrakinin başlaması arasında en az 6 sn geçer. Sayılar yukarıdaki denge tablosunda. Dürüst not: Kaçınılabilir ve hafif; hareket eden oyuncu çoğu zaman vurulmaz (Ö-018). Ekip oynayıp sertleştirebilir.
 - **Alfa Tükürücü (2. bölüm):** Mesafe korur ve yelpaze halinde 3 asit atar (öfkede 5). Her üç saldırısından biri asit yağmurudur: oyuncunun çevresine yüksekten 6 (öfkede 8) damla düşer. Ona yapışan oyuncuya kabarıp asit patlaması yapar (0,5 sn uyarı, 3,8 sn bekleme), iki yanına asit gölü bırakır. Canı yarıya inince öfkelenir; daha sık saldırır.
 - Alfalar her zaman Kuluçka'dan kolaydır. Ölçüm (bossun dibinde kaçmadan sol tık ile vuran oyuncu, 20 sn): Alfa Koşucu 0 → 6–8 darbe, Alfa Tükürücü 5–6 → 9–14 darbe (asit gölleri dahil), Kuluçka 4–7 darbe ama çok daha ağır.
 - **Boss can çubuğu:** Kaybedilen can kısa süre beyaz iz olarak kalır. Faz eşikleri çubukta işaretlidir: Alfa Koşucu ve Alfa Tükürücü'de %50'de (öfke evresi), Kuluçka'da %60 ve %30'da. Alfa Kalkanlı ve Alfa Şişkin'de öfke evresi olmadığı için çubukta işaret yoktur. Öfke evresinde çubuk kırmızı yanıp söner ve yanında "ÖFKE" yazar.
