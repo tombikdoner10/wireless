@@ -12,12 +12,21 @@ Lider oturumunun belleği özetlendiğinde önce bu dosyayı oku. Son güncellem
 
 ## Açık işler
 
-12:10 itibarıyla ekibin 13 Aralık isteklerinin hepsi `main`'de; son etiket `kararli-43`, 30 kapı geçiyor, belgeler eşit. Sıradaki etiket `kararli-44`. Çalışan ajan yok.
+`main` = `kararli-43` (30 kapı), sıradaki etiket `kararli-44`. 12:10'da ekibin büyük listesi için beş ajan başladı (ayrıntılı yönerge yardımcı liderde, GOREVLER G-074..G-083). Ajan teslimi 14:15, `main`'e giriş sınırı 14:50, donma 15:00; düzeltme turu yok.
 
-- `kararli-40` G-072 kalkan 4. önden vuruşta kırılır (`SHB`); `-41` G-050 Şişkin gaz halkası; `-42` G-049 Kalkanlı hücum (isabet eşiği %55'e alındı, gerekçe testte); `-43` G-073 sesler (ateş yeniden, adım sesi eklendi, gök gürültüsü ~29 sn, "demir sesi" TAHMİN: creak + müziksiz drone).
-- Paket: `python araclar/paketle.py` → `dagitim/wireless.zip` (11:41'de `kararli-43`'ten üretildi; kod değişirse yeniden üret). Ekip arkadaşlarına oynatacak; `test.html` müziksizdir, gönderilmez.
-- Yeni iş başlatma; ekibin ve arkadaşlarının oynayış notlarını bekle. Donma 15:00.
-- Ekipten yanıt bekleyenler: sesler oldu mu (özellikle demir sesi, adım sesi sıklığı); buhar hasarı %10; kalkan sayısı 4; yapay zekânın yazdığı yeni metinlerin onayı (tırmanış cümlesi, Esc menüsü, "Kontrol noktasından devam et", giriş ekranı satırları).
+| Paket | İş | Model |
+|---|---|---|
+| P1 | G-074 bölümler ~%35 uzar (mevcut odalardan 2-3 ek oda), G-075 zombi ~%30 artar | opus |
+| P2 | G-076 zehir havuzu odası (Lora'yı kancaya fırlat, çekil); zaman kalırsa iki kademeli tırmanış | opus |
+| P3 | G-077 bütün boss saldırı uyarıları görünür; G-078 Kuluçka zehirleri ve "boş dururken hasar" | opus |
+| P4 | G-079 düşman, Lora sırtta değil ve daha yakınsa Lora'yı hedefler | opus |
+| P5+P6 | G-083 müzik döngü boşluğu (dosyalara dokunmadan), G-081 delen mermi havuzdan çıkar, G-080 tükürücü işareti, G-082 Esc menüsünde güçlendirme listesi | sonnet |
+
+- RNG tabanı: `nisan`/`sema`/`ses` karşılaştırma tabanları bu turda yenilenecek. Yazarlar kendi commit'lerine çeker (tek satırlık sabit); HER BİRLEŞTİRMEDEN SONRA tabanı ben yeni `main` commit'ine çekerim, sonra kapıları koşarım. Tur bitince tabanlar son birleştirme commit'ine sabitlenir.
+- Çakışma beklenir (beş yazar); iki tarafı koruyarak çöz. Birleştirme betiği çakışmada DURMALI (`merge` çıkış kodunu denetle).
+- Ekibe söylenenler: yüksek duvar fizik gereği olmuyor (iki kademeli tırmanış denenecek); Lora hedeflemesi az etkili olabilir (Lora çoğunlukla sırtta); önerilerim: kalkan 4→6, sırttaki Lora'nın hasardan pay alması (ekip yanıtlamadı, başlatma).
+- Sonra: tek belge turu (haiku); paket `python araclar/paketle.py`; ekip oynar.
+- Ekipten yanıt bekleyenler: sesler oldu mu; buhar %10; kalkan sayısı; yapay zekânın yazdığı metinlerin onayı.
 - Ekran görüntüleri: `ajan/goruntu/`.
 
 ## Birleştirme kalıbı
