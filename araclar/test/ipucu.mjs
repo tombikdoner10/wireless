@@ -197,7 +197,7 @@ function eskiYol() {
 function bolum1(dosya, t) {
   const y = oyunuYukle({ dosya, tohum: t, ses: false }), W = y.W;
   bolumBaslat(W, 1); W.S.mode = 'boot'; W.S.bootT = 0;
-  const z = iz(W), ipuclari = W.L.hints.map(h => h.msg), kuyruk = [];
+  const z = iz(W), ipuclari = W.L.hints.map(h => h.msg), kuyruk = [], dizi = [];
   for (let k = 0; k < 40 * 60 && (W.S.mode === 'play' || W.S.mode === 'boot'); k++) {
     W.keys.ArrowRight = true;
     if (k % 14 === 0) W.pressed.KeyQ = true; if (k % 47 === 0) W.pressed.ArrowUp = true; if (k % 131 === 0) W.pressed.Space = true;
@@ -205,11 +205,12 @@ function bolum1(dosya, t) {
     if (W.P.en < W.P.maxEn * .3) W.P.en = W.P.maxEn * .3;
     z.adim();
     kuyruk.push((W.S.sayQ || []).map(s => typeof s === 'string' ? s : s.text));
+    dizi.push(W.S.sayQ);
   }
   // eski yolda bir ipucunun kesildiği ya da kuyruktan silindiği ilk kare
   let bozuk = Infinity;
   for (const k of z.kayit) if (ipuclari.includes(k.text) && !k.tam && k.son >= 0) bozuk = Math.min(bozuk, k.son);
-  for (let f = 1; f < kuyruk.length; f++) for (const m of ipuclari) if (kuyruk[f - 1].includes(m) && !kuyruk[f].includes(m) && !(z.kayit.some(k => k.text === m && k.bas === f + 1))) bozuk = Math.min(bozuk, f + 1);
+  for (let f = 1; f < kuyruk.length; f++) for (const m of ipuclari) if (kuyruk[f - 1].includes(m) && (!kuyruk[f].includes(m)||dizi[f]!==dizi[f-1]) && !(z.kayit.some(k => k.text === m && k.bas === f + 1))) bozuk = Math.min(bozuk, f + 1);
   return { z, ipuclari, bozuk, hatalar: y.hatalar };
 }
 senaryo('1. bölüm: ipuçları ve replik akışı eski yolla aynı (8 tohum, açılış replikleri, bot 40 sn)', () => {
