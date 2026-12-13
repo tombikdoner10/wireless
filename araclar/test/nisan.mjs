@@ -20,7 +20,7 @@ import { execFileSync } from 'node:child_process';
 import { oyunuYukle, adim, bolumBaslat, KOK } from './kosum.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
-const DOSYA = arg('dosya', path.join(KOK, 'index.html')), TABAN = arg('taban', '2269c3f');
+const DOSYA = arg('dosya', path.join(KOK, 'index.html')), TABAN = arg('taban', '49a206b');
 const MUTASYON = !process.argv.includes('--mutasyonsuz');
 const TS = 16, LW = 480, LH = 270, HIZ = 470;
 const t0 = Date.now();
