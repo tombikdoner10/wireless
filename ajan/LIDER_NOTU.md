@@ -12,16 +12,13 @@ Lider oturumunun belleği özetlendiğinde önce bu dosyayı oku. Son güncellem
 
 ## Açık işler
 
-14:20 itibarıyla `main` = `kararli-47` (34 kapı), sıradaki etiket `kararli-48`. Ekibin 12:05 listesinden dört paket girdi (`-44` boss uyarıları+Kuluçka, `-45` tükürücü işareti/Delici Ark/Güçlendirmeler/müzik, `-46` Lora hedeflemesi, `-47` vitrin kanca odasında zorunlu asit havuzu). İki paket yolda:
+14:55 itibarıyla `main` = `kararli-49` (36 kapı) + belge turu (f075538 cherry-pick). Ekibin 12:05 listesi (G-074..G-085) TAMAMI `main`'de; çalışan ajan yok. Paket `dagitim/wireless.zip` 14:50'de `kararli-49`'dan üretildi ve kullanıcıya gönderildi.
 
-1. **P7** dal `worktree-agent-ac75ed7566702d49c`: G-084 tünelde Liam saldırabilir (iyi) + G-085 boss çubuğu/HUD (ilk teslimde sağ üst panel ekran dışına kaymıştı; düzeltme 14:30'da bekleniyor). Sınır 14:50. Düzeltme yetişmezse G-085 düşer; G-084'ü tek almak için dalı G-085'siz kurmak gerekir. nisan tabanını 49a206b yapmış (ayrı dal `nisan-taban-g085`): birleştirirken o commit'in `main`'den erişilebilir olduğunu denetle (etiketle ya da dalı koru).
-2. **P1** dal `worktree-agent-a4ce9b40392866851`: G-074/075 (2-4. bölüme birer dövüş odası, arena dalgaları +1, yüksekte tükürücü/kalkanlı ×1,6; bot süresi 326→446 sn). EKİP KARARI ("bekle"): giriş sınırı 15:30. Şartlar: `ckdugme` "bölüm 3 orta: ölüm olmadı" nedeni KANITLANACAK (gerçek hata mı, kurulum mu); üç imza testinde "habersiz bot" bandı lider kararıyla 0,25-0,70; nisan/ses bayat önbellek. Tabanlar `g074.mjs` ile yamalanıyor (hash değişmiyor).
-
-- İkinci gelen dal `merge main` yapar. Yeni test dosyalarını (`g074.mjs` kapı değilse hariç, `hud.mjs`, kanal güncellemeleri) `kapilar.mjs`'e ekle.
-- Hepsi girince: 5 bölüm bot ölçümü (toplam etki), belge turu (haiku), `python araclar/paketle.py`, paketi kullanıcıya SendUserFile ile gönder (kullanıcı arkadaşına oynatıyor; 13:46'da `kararli-46` paketi gönderildi).
-- 15:00-17:00: yalnız oynarken bulunan hatalar. Bekleyen küçük iş: vitrin kanca odası ipucu çift zıplamayı söylemiyor ("…kendini bana çek ve havada zıpla." denedim, `sema` tabanı değişen satıra izin vermedi, geri aldım; istenirse `sema.mjs`'e değişen-satır istisnasıyla yapılır).
-- Haftalık kota %89: yeni büyük iş başlatma.
-- Ekibe bırakılanlar: 0,35 sn'den kısa boss hazırlıkları, Kuluçka pençesi iki yöne vuruyor, Şişkin parlaması; kalkan sayısı 4 (önerim 6); buhar %10; yapay zekânın yazdığı metinlerin onayı; müzik boşluğu yalnız çift tıklamayla açılışta (itch.io'da yok).
+- DONMA (15:00-17:00): yeni istek yok; yalnız ekibin oynarken bulduğu hatalar. Son etiket 17:00, teslim 18:30. Kod değişirse: kapılar, `kararli-50`, `python araclar/paketle.py`, paketi SendUserFile ile gönder, SURUM_GECMISI'ye girdi.
+- Haftalık kota %90 (15 Aralık'ta sıfırlanır): yeni büyük iş başlatma; hata düzeltmesi için tek ajan, küçük fark.
+- Yapılmayanlar (ekibe söylendi): 3-4. bölüm havuz odası; toplam etki bot ölçümü (bot 3-4. bölümde zaten ölüyor); vitrin kanca odası ipucu havada zıplamayı söylemiyor (`sema` tabanı değişen satıra izin vermiyor; istenirse istisnayla yapılır).
+- Ekibin bakacakları: 3-4. bölüm sertliği, Lora'nın canı iniyor mu, havuzlu oda anlaşılıyor mu, toplam süre, tünel fazla kolay mı, sesler; yapay zekânın yazdığı metinlerin onayı; itch.io taslağında deneme (müzik boşluğu orada olmamalı, denenmedi); depo görünürlüğü, formlar.
+- Testlerde RNG tabanları: `g074.mjs` eski taban metnine G-074 farkını uyguluyor; nisan tabanı 49a206b (`taban-nisan-g085` etiketi). İmza isabet bantları 0,25-0,70 (lider kararı).
 
 ## Birleştirme kalıbı
 
