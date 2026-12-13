@@ -680,20 +680,6 @@ duct:{w:46,show:1,m3:{gc:22,mc:16,vc:34,st:[21,28]},hint:'Sen sığmazsın. Beni
 '................++++++++++++++++++++#.........',
 '....L...........++++++++++++++++++++#.....L...',
 F,F,F,F,F]},
-pool:{w:48,show:1,pool:1,l:[ /* G-076: 3-4. bölüm havuz odası (vitrin düzeni; Uzun Kablo ile fırlatış uzadığı için havuz kancadan 2 karo daha uzakta; öbür yakada iki düşman) */
-'............======================..............',
-'................................................',
-'................................................',
-'..........H.....................................',
-'................................................',
-'................................................',
-'................................................',
-'................................................',
-'................................................',
-'......L.................................w.L..R..',
-'#################...................############',
-'#################~~~~~~~~~~~~~~~~~~~############',
-F,F,F]},
 den:{w:36,boss:true,l:[
 '....====......................====..',
 '....................................',
@@ -723,7 +709,6 @@ function genLevel(stage){
 const bi=BIOMES[[0,1,1,2,2][Math.min(4,stage-1)]],boss=stage===5,rr=mulberry((Math.random()*1e9|0)^stage*7919);
 const list=['start'],SHOW=[null,null,'gallery','gauntlet','horde','swarm'][stage],n=stage===1?2:1,bag=POOL.slice().sort(()=>rr()-.5);
 if(SHOW)list.push(SHOW);if(stage===2)list.push('hook','climb','fork');else if(stage===3||stage===4)list.push('climb');if(stage===1||boss)list.push(bag.pop());if(!boss)list.push('arena');if(stage===2)list.push('duct');
-if(stage===3||stage===4)list.push('pool'); /* G-076: havuz odası (arenadan sonra) */
 list.push(boss?'boss':'den');list.push('end');
 const rows=22;let cols=0;for(const k of list)cols+=RM[k].w;
 const t=new Uint8Array(cols*rows),spawns=[],its=[],lamps=[],arenas=[],hints=[],hooks=[],pools=[];let station=null,bossA=null,x0=0,m3=null,cg=null,vh=null;
