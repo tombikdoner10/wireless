@@ -51,6 +51,7 @@ Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrınt�
 - **kararli-51 (G-087, G-090):** Ekip oynarken buldu: havuzlu kanca odası insan elinde geçilmiyordu (fırlatış fareyi kullanmıyor, kanca yerden ulaşılmıyordu). Kanca çıkıntının üstüne taşındı, çekiliş Liam'ı çıkıntıya bırakıyor, fırlatışta nişan yardımı var, kamera bu odada kancayı gösteriyor. İpucu eski metnine döndü (havada zıplamak gerekmiyor). Kuluçka: gövdeye temas hasarında görünür efekt; pençe ve ezme pozu hasar karesine hizalandı (önce 11-20 kare gerideydi). Hasar sayıları aynı.
 - **kararli-52 (G-091):** Tünel bitince Lora çizimde Liam'ın yanına kayarak geliyor (0,35 sn, yalnız görüntü; oyun durumu aynı). Ekip isteği.
 - **kararli-53 (G-089):** Ekip oynarken buldu: Lora duvar dibinde sıkışınca Liam sürünerek sınırsız uzaklaşabiliyordu (ilk sürümden beri). Lora en az 0,4 sn kıpırdayamıyor ve kablo boyu belirgin aşılmışsa Liam'ın dışa doğru adımı geri alınıyor. Bilinen ve kalan: kablo çizimi asılı blokların üstünden dolanabiliyor (yalnız görüntü); Liam havadayken kural işlemiyor.
+- **kararli-54 (G-092):** Ekip oynarken istedi: havuzlu kanca odasında Liam çıkıntıya çıkıp 0,3 sn durunca Lora kancayı kendiliğinden bırakır ve yanına gelir (önce taşıma tuşuyla almak gerekiyordu). Tırmanış odası ve çatal aynı.
 
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.
