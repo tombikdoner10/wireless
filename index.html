@@ -580,16 +580,16 @@ climb:{w:36,show:1,cg:{gc:21},l:[
 '.....................|..............',
 '.....................|..............',
 '.....................|..............',
+'.....................|..............',
+'.....................|..............',
+'.....................|..............',
 '............H........|..............',
 '.....................|..............',
-'.....................|..............',
+'.................L...|..............',
 '............==############..........',
 '..............############..........',
-'..............############..........',
-'..............############...====...',
-'..............############..........',
-'..............############..........',
-'....L.........############..........',
+'.........===..############..........',
+'....L.........############.....L....',
 F,F,F,F,F]},
 fork:{w:44,show:1,hint:'Yukarısı sessiz ama kan yok. Aşağısı kalabalık.',l:[
 '..........................H.................',
@@ -1972,8 +1972,8 @@ if(y-6>top){fr(x-2,top,4,y-6-top,'#14181a');fr(x-1,top,1,y-6-top,'#3a4448');fr(x
 light(x,y,near?44:22,'#ffd27a',near?.4+.12*Math.sin(T*5):.22,.6)}}
 // M3 vanası: kanalın sonunda borunun üstünde; kapalıyken kırmızı, açılınca camgöbeği
 function drawValve(){const m=L.m3;if(!m)return;const x=m.vx,y=15*TS-8,c=m.open?'#5ff6ff':'#ff3a4a',a=m.open?.8:S.time*.6;fr(x-1,y,2,8,'#22282a');X.strokeStyle='#3a4448';X.lineWidth=2;X.beginPath();X.arc(x,y,5,0,6.2832);X.stroke();for(let i=0;i<3;i++){const an=a+i*2.094;pl(x,y,x+Math.cos(an)*5,y+Math.sin(an)*5,'#3a4448',1.2)}pc(x,y,1.6,c);light(x,y,30,c,.5+.15*Math.sin(S.time*4),.6);if(m.open){let n=0;for(const p of parts)if(p.vt&&n++<10)light(p.x,p.y,14,'#5ff6ff',.6,.6)}}
-// L2: kancadan tırmanış kapısına giden hat (K-027); kapalıyken kırmızı, Lora tutunup kapı açılınca camgöbeği ve kapıya akan ışık
-function drawCgLink(){const g=L.cg;if(!g||!g.hk)return;const hk=g.hk,gx=g.gc*TS+8;let fy=3;while(fy<17&&tAt(g.gc,fy)!==1)fy++;const x0=hk.x+5,y0=hk.y,x1=gx-5,y1=fy*TS-2,c=g.open?'#5ff6ff':'#ff3a4a';pl(x0,y0,x1,y1,'#14181a',2);pl(x0,y0,x1,y1,c,1);const n=5;for(let i=0;i<n;i++){const t=g.open?(S.time*.8+i/n)%1:i/n,on=g.open||Math.floor(S.time*2)%n===i;if(on)pc(x0+(x1-x0)*t,y0+(y1-y0)*t,1.2,c)}light(x1,y1,26,c,g.open?.5:.3+.1*Math.sin(S.time*4),.6)}
+// L2: kancadan tırmanış kapısına giden hat (K-027); kapalıyken kırmızı, Lora tutunup kapı açılınca camgöbeği ve kapıya akan ışık; kanca ve kapı ışıması
+function drawCgLink(){const g=L.cg;if(!g||!g.hk)return;const hk=g.hk,gx=g.gc*TS+8,T=S.time,pu=.5+.5*Math.sin(T*4);let fy=3;while(fy<17&&tAt(g.gc,fy)!==1)fy++;const x0=hk.x+5,y0=hk.y,x1=gx-5,y1=fy*TS-3,c=g.open?'#5ff6ff':'#ff3a4a';pl(x0,y0,x1,y1,'#14181a',4);pl(x0,y0,x1,y1,c,2);const n=6;for(let i=0;i<n;i++){const t=g.open?(T*.8+i/n)%1:i/n,on=g.open||Math.floor(T*3)%n===i;if(on){const px=x0+(x1-x0)*t,py=y0+(y1-y0)*t;pc(px,py,1.8,'#ffffff');light(px,py,18,c,.45,.6)}}light((x0+x1)/2,(y0+y1)/2,70,c,.2,.5);light(hk.x,hk.y,56,c,.35+.15*pu,.6);for(let y=3;y<fy;y+=3)light(gx,y*TS+8,40,c,g.open?.25:.3+.15*pu,.5)}
 function drawDeco(cx){
 const T=S.time;
 for(const d of L.deco){if(d.x<cx-40||d.x>cx+LW+40)continue;const x=d.x,y=d.y,f=d.f,s=d.s;

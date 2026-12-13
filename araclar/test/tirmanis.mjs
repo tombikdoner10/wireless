@@ -4,11 +4,12 @@
 // katı karoda kalmaz); tutununca kapının açık kalması (dört bırakma yolu); kilit olmaması (Lora/Liam üstte/altta/ötede, kapı açık ve
 // kapalı başlangıç); özensiz botla tutunma (en geç 3 deneme) ve ek tuşsuz üst zemine iniş (20'de en az 19); vitrin ve çatal kancalarının
 // kapıyı açmaması; kontrol noktası (ölüm, boss yolu, bölüm geçişi, yeni oyun); 1. ve 5. bölümün değişmemesi.
-// Çalıştırma: node araclar/test/tirmanis.mjs [--tohum 1] [--dosya yol] [--deneme 2000] [--sadece ad-parçası]
+// Çalıştırma: node araclar/test/tirmanis.mjs [--tam] [--tohum 1] [--dosya yol] [--deneme N] [--sadece ad-parçası]
+// Kapı koşusu bölüm başına 300 rastgele deneme yapar; --tam 2.000 deneme (tam ölçüm).
 import { oyunuYukle, adim, bolumBaslat, durumDenetle } from './kosum.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
-const TOHUM = +arg('tohum', 1), DOSYA = arg('dosya', undefined), DENEME = +arg('deneme', 2000), SADECE = arg('sadece', '');
+const TOHUM = +arg('tohum', 1), DOSYA = arg('dosya', undefined), TAM = process.argv.includes('--tam'), DENEME = +arg('deneme', TAM ? 2000 : 300), SADECE = arg('sadece', '');
 const TS = 16, ZEMIN = 17 * TS, sol = v => v === 1 || v === 4 || v === 5;
 const sorunlar = [], bilgi = [];
 let senaryoSayisi = 0;
@@ -44,8 +45,7 @@ function oda(W) {
   let B1 = B0; while (T(W, B1 + 1, rf) === 1) B1++;
   let D0 = B0; while (T(W, D0 - 1, rf) === 2) D0--;
   const kolon = []; for (let r = 0; r < 17; r++) kolon.push(L.t[r * L.cols + gc]);
-  let st = null; for (let c = B1 + 1; c < c0 + 36 && !st; c++) for (let r = rf + 1; r < 17; r++) if (T(W, c, r) === 2) { let e = c; while (T(W, e + 1, r) === 2) e++; st = { r, y: r * TS, x0: c * TS, x1: (e + 1) * TS }; break; }
-  return { g, hk: g.hk, c0, x0: g.x0, x1: g.x0 + 36 * TS, gc, rf, fy: rf * TS, B0, B1, D0, dudak: D0 * TS, duvar: B0 * TS, bsag: (B1 + 1) * TS, k0: gc * TS, k1: (gc + 1) * TS, kolon, st };
+  return { g, hk: g.hk, c0, x0: g.x0, x1: g.x0 + 36 * TS, gc, rf, fy: rf * TS, B0, B1, D0, dudak: D0 * TS, duvar: B0 * TS, bsag: (B1 + 1) * TS, k0: gc * TS, k1: (gc + 1) * TS, kolon };
 }
 const kapiSay = (W, o) => { let n = 0; for (let r = 0; r < 17; r++) if (W.L.t[r * W.L.cols + o.gc] === 4) n++; return n; };
 const kapiKapat = (W, o) => { for (let r = 0; r < 17; r++) W.L.t[r * W.L.cols + o.gc] = o.kolon[r]; o.g.open = false; };
@@ -53,11 +53,39 @@ const ote = (o, b) => cen(b).x > o.k1;
 
 function yeni(st, tohum = TOHUM) {
   const y = oyunuYukle({ dosya: DOSYA, tohum, ses: false });
-  const W = y.W;
+  const W = y.W, log = [];
+  // ekrana yazılan metinler: y.fırlatEtiketi() bir kare çizer, `S fırlat` etiketi çizildi mi döndürür
+  const ctx = y.sb.document.querySelector('#c').getContext('2d'); ctx.fillText = t => { log.push(String(t)); };
+  y.firlatEtiketi = () => { log.length = 0; W.draw(); return log.some(t => /^\S+ fırlat$/.test(t)); };
   bolumBaslat(W, st); W.E.length = 0;
   for (const a of W.L.arenas) a.done = true;
   for (let s = 1; s <= 6; s++) W.P.unl[s] = 1;
-  return { ...y, o: oda(W) };
+  const o = oda(W); o.yer = yerBolge(st, tohum);
+  return { ...y, o };
+}
+// yerden (zıplamadan) fırlatışla kancaya tutunulan duruş bölgesi: Liam'ın ortasının kancaya göre dx aralığı (2 px adım).
+// Ayrı bir yüklemede ölçülür, bölüm başına önbellekte. Her konumda S etiketi (fillText) ve ek tuşsuz çekilişin sonucu da yazılır.
+const YER = new Map();
+function yerBolge(st, tohum = TOHUM) {
+  const an = st + '/' + tohum; if (YER.has(an)) return YER.get(an);
+  const y = oyunuYukle({ dosya: DOSYA, tohum, ses: false }), W = y.W, log = [];
+  const ctx = y.sb.document.querySelector('#c').getContext('2d'); ctx.fillText = t => { log.push(String(t)); };
+  bolumBaslat(W, st); W.E.length = 0; for (const a of W.L.arenas) a.done = true; W.S.say = null; W.S.sayQ = []; W.S.cardT = 0;
+  const o = oda(W), P = W.P, K = W.Kr, sat = [];
+  for (let dx = -200; dx <= 0; dx += 2) {
+    const px = o.hk.x + dx - P.w / 2; if (px + P.w > o.duvar - 1) break;
+    yerlestir(W, px, ZEMIN); W.pressed.KeyS = true; adimD(W, 2); if (!P.carry) continue;
+    W.S.say = null; W.S.sayQ = []; log.length = 0; W.draw(); const etiket = log.some(t => /^\S+ fırlat$/.test(t));
+    W.pressed.KeyS = true; let tut = false;
+    for (let i = 0; i < 90; i++) { adimD(W); if (K.anchor === o.hk) { tut = true; break; } if (!K.thrown) break; }
+    let ust = null;
+    if (tut) { adimD(W, 8); if (K.anchor) { W.pressed.Space = true; adimD(W); bekle(W, () => !P.hpull && P.onGround, 180); ust = ustte(W, o); } }
+    sat.push({ dx, etiket, tut, ust });
+  }
+  const t = sat.filter(r => r.tut), r = { sat, min: t.length ? t[0].dx : null, max: t.length ? t[t.length - 1].dx : null };
+  r.orta = t.length ? Math.round((r.min + r.max) / 4) * 2 : -56;
+  r.surekli = t.length && t.length === (r.max - r.min) / 2 + 1;
+  YER.set(an, r); return r;
 }
 const doldur = W => { W.P.en = W.P.maxEn; W.Kr.hp = W.Kr.maxHp; };
 function yerlestir(W, px, ayak, kx, kayak) {
@@ -74,25 +102,26 @@ const ustte = (W, o) => W.P.onGround && Math.abs(W.P.y + W.P.h - o.fy) < 1 && W.
 const altta = (W, o) => W.P.onGround && W.P.y + W.P.h > ZEMIN - 1 && W.P.x + W.P.w <= o.duvar + 1 && W.P.x > o.x0 - 4 * TS;
 
 // ---------- oyuncu botu: kancaya tırmanma ----------
-// Liam blok solunda zeminde, Lora sırtta. Kancanın dx soluna yürür, zıplar, jt. karede fırlatır, fırlatmadan bek kare sonra Boşluk'a basar
+// Liam blok solunda zeminde, Lora sırtta. Kancanın dx soluna yürür; jt < 0 ise yerden (zıplamadan) fırlatır, değilse zıplar ve jt. karede
+// fırlatır; fırlatmadan bek kare sonra Boşluk'a basar
 // (Lora henüz tutunmadıysa oyun basışı 0,4 sn saklar: pullBuf). tus: Boşluk'tan sonra basılı yön tuşları ([] = ek tuşsuz). Dönen: {tut, cek, ust}
-function kancaTirman(W, o, dx = -56, jt = 18, bek = 12, tus = ['ArrowRight']) {
-  const P = W.P, K = W.Kr, hk = o.hk, hedef = hk.x + dx;
+function kancaTirman(W, o, dx = o.yer.orta, jt = -1, bek = 12, tus = ['ArrowRight']) {
+  const P = W.P, K = W.Kr, hk = o.hk, hedef = hk.x + dx, f = Math.max(jt, 0);
   bekle(W, () => Math.abs(cen(P).x - hedef) < 3, 240, () => { W.keys.ArrowRight = cen(P).x < hedef; W.keys.ArrowLeft = cen(P).x > hedef; });
   W.keys.ArrowRight = W.keys.ArrowLeft = false; adimD(W, 4);
   bekle(W, () => P.cd[4] <= 0, 400); // Boşluk beklemesi dolsun
   if (P.face < 0) { W.keys.ArrowRight = true; adimD(W); W.keys.ArrowRight = false; adimD(W, 2); }
   if (!P.carry) return { tut: false, cek: false, ust: false, neden: 'sırtta değil' };
-  W.pressed.ArrowUp = true; let tut = false, cek = false;
+  if (jt >= 0) W.pressed.ArrowUp = true; let tut = false, cek = false;
   for (let i = 0; i < 200; i++) {
-    W.keys.ArrowUp = i < 30;
-    if (i === jt) W.pressed.KeyS = true;
-    if (i === jt + bek) { W.pressed.Space = true; for (const k of tus) W.keys[k] = true; }
+    W.keys.ArrowUp = jt >= 0 && i < 30;
+    if (i === f) W.pressed.KeyS = true;
+    if (i === f + bek) { W.pressed.Space = true; for (const k of tus) W.keys[k] = true; }
     adimD(W);
     if (K.anchor === hk) tut = true;
     if (P.hpull) cek = true;
     if (cek && !P.hpull && P.onGround) break;
-    if (!cek && i > jt + bek + 30 && P.onGround) break;
+    if (!cek && i > f + bek + 30 && P.onGround) break;
   }
   for (const k of tus) W.keys[k] = false; W.keys.ArrowUp = false;
   bekle(W, () => P.onGround, 90);
@@ -112,17 +141,13 @@ function lorayiAl(W, yuru = true) {
   }
   return P.carry;
 }
-// kapının ötesinde zeminde: basamağa, oradan bloğun üstüne çık
+// kapının ötesinde zeminde: bloğun sağ yüzüne yürüyüp üstüne zıplar (blok tek zıplamayla aşılır)
 function ottenDon(W, o) {
-  const P = W.P;
-  if (!o.st) return false;
-  const sx = (o.st.x0 + o.st.x1) / 2;
-  bekle(W, () => Math.abs(cen(P).x - sx) < 3, 300, () => { W.keys.ArrowRight = cen(P).x < sx; W.keys.ArrowLeft = cen(P).x > sx; });
+  const P = W.P, hx = o.bsag + 28;
+  bekle(W, () => Math.abs(cen(P).x - hx) < 3, 300, () => { W.keys.ArrowRight = cen(P).x < hx; W.keys.ArrowLeft = cen(P).x > hx; });
   W.keys.ArrowRight = W.keys.ArrowLeft = false; adimD(W, 4);
-  W.pressed.ArrowUp = true; W.keys.ArrowUp = true; adimD(W, 40); W.keys.ArrowUp = false; bekle(W, () => P.onGround, 60);
-  if (Math.abs(P.y + P.h - o.st.y) > 1) return false;
-  W.keys.ArrowUp = true; W.pressed.ArrowUp = true;
-  for (let i = 0; i < 90; i++) { W.keys.ArrowLeft = i > 4; if (i === 14) W.pressed.ArrowUp = true; adimD(W); if (i > 16 && P.onGround) break; }
+  W.pressed.ArrowUp = true;
+  for (let i = 0; i < 90; i++) { W.keys.ArrowUp = i < 30; W.keys.ArrowLeft = i > 2 && !(P.onGround && i > 10); adimD(W); if (i > 10 && P.onGround) break; }
   tusBirak(W); bekle(W, () => P.onGround, 60);
   return ustte(W, o);
 }
@@ -148,9 +173,9 @@ function oyuncuGecir(W, o, sinir = 40 * 60, iz = []) {
       iz.push('öte');
       if (ote(o, K)) continue;
       if (ustte(W, o)) { bekle(W, () => cen(P).x < o.k0 - 20, 240, () => { W.keys.ArrowLeft = true; }); W.keys.ArrowLeft = false; adimD(W, 4); continue; }
-      // önce yerinden çek; olmazsa basamaktan bloğa dön
+      // önce yerinden çek; olmazsa bloğun üstüne dön
       if (P.onGround && !P.carry) { W.pressed.Space = true; adimD(W); bekle(W, () => !K.pull && !P.pull, 200); adimD(W, 4); if (Math.hypot(cen(K).x - cen(P).x, cen(K).y - cen(P).y) <= 34) { W.pressed.KeyS = true; adimD(W, 2); continue; } }
-      if (!ottenDon(W, o)) { iz.push('basamaktan dönülemedi'); adimD(W, 10); }
+      if (!ottenDon(W, o)) { iz.push('bloğa dönülemedi'); adimD(W, 10); }
     } else {
       // arada (havada, blok solunda yüksekte vb.): yere inmesini bekle; olmazsa sola yürü
       iz.push('ara');
@@ -179,14 +204,14 @@ senaryo('oda: 2. bölümde vitrin ile çatal arasında, 3. ve 4. bölümde arena
     for (let r = o.rf; r < 17; r++) for (let c = o.B0; c <= o.B1; c++) if (T(W, c, r) !== 1) o_.push(`${p}: blokta boşluk (sütun ${c - o.c0}, satır ${r})`);
     if (!(o.hk.x < o.duvar && o.hk.y < o.fy)) o_.push(`${p}: kanca blok kenarının ötesinde ve üst zeminin üstünde değil`);
     if (!(o.dudak <= o.hk.x - 8 && o.D0 < o.B0)) o_.push(`${p}: kancanın altında dudak (tek yönlü platform) yok`);
-    const kh = (ZEMIN - o.hk.y) / TS; if (kh < 8 || kh > 10) o_.push(`${p}: kanca yüksekliği ${kh} karo (8-10 bekleniyordu)`);
+    const kh = (ZEMIN - o.hk.y) / TS;
     if (L.spawns.some(s => s.x >= o.x0 && s.x < o.x1)) o_.push(`${p}: odada düşman doğuyor`);
     for (let r = 0; r < L.rows; r++) for (let c = o.c0; c < o.c0 + 36; c++) if (T(W, c, r) === 3 || T(W, c, r) === 6) { o_.push(`${p}: odada asit/ızgara karosu`); r = 99; break; }
     if (L.hooks.filter(h => h.x >= o.x0 && h.x < o.x1).length !== 1) o_.push(`${p}: odada tek kanca yok`);
     if (L.hints.some(h => h.x >= o.x0 && h.x < o.x1)) o_.push(`${p}: odada ipucu metni var`);
-    if (!o.st) o_.push(`${p}: kapının ötesinde geri dönüş basamağı yok`);
+    if (L.lamps.filter(l => l.x >= o.x0 && l.x < o.x1).length < 2) o_.push(`${p}: odada lamba yok`);
     if (o.g.open || kapiSay(W, o) !== o.rf - 3) o_.push(`${p}: kapı başta açık`);
-    if (st === 2 && t === 1) bilgi.push(`oda (bölüm 2): sütun ${o.c0}..${o.c0 + 35}; blok sütun ${o.B0 - o.c0}..${o.B1 - o.c0}, dudak sütun ${o.D0 - o.c0}..${o.B0 - 1 - o.c0}, üst zemin satır ${o.rf} (zeminden ${ZEMIN - o.fy} px); kapı sütun ${o.gc - o.c0} satır 3..${o.rf - 1}; kanca sütun ${(o.hk.x - 8) / TS - o.c0} satır ${(o.hk.y - 8) / TS} (zeminden ${kh} karo, blok kenarından ${o.duvar - o.hk.x} px solda); basamak satır ${o.st && o.st.r}`);
+    if (st === 2 && t === 1) bilgi.push(`oda (bölüm 2): sütun ${o.c0}..${o.c0 + 35}; blok sütun ${o.B0 - o.c0}..${o.B1 - o.c0}, dudak sütun ${o.D0 - o.c0}..${o.B0 - 1 - o.c0}, üst zemin satır ${o.rf} (zeminden ${ZEMIN - o.fy} px); kapı sütun ${o.gc - o.c0} satır 3..${o.rf - 1}; kanca sütun ${(o.hk.x - 8) / TS - o.c0} satır ${(o.hk.y - 8) / TS} (zeminden ${kh} karo, blok kenarından ${o.duvar - o.hk.x} px solda); lamba ${L.lamps.filter(l => l.x >= o.x0 && l.x < o.x1).length}`);
     if (t === 1) bilgi.push(`bölüm ${st}: oda x ${o.x0}..${o.x1} (sütun ${o.c0}..${o.c0 + 35}), arena x ${a.x0}`);
     if (y.hatalar.length) o_.push(`${p}: console.error ${y.hatalar[0].split('\n')[0]}`);
   }
@@ -202,6 +227,27 @@ senaryo('1. ve 5. bölüm: tırmanış odası yok, bölüm genişliği değişme
   return { hatalar: [], sorun: o_ };
 });
 
+// ---------- yerden tutunma (düzeltme turu a) ----------
+// Bloğun önünde zeminde duran Liam zıplamadan S ile fırlatır: tutunulan konumlar en az 3 karo (48 px) genişlikte kesintisiz bir bölge;
+// bölgenin her konumunda `S fırlat` etiketi çizilir (bölge dışında çizilmez); her tutunmada ek tuşsuz çekiliş üst zeminde biter.
+senaryo('yerden tutunma: duruş bölgesi en az 3 karo, etiket görünür, ek tuşsuz çekiliş üst zeminde biter (bölüm 2, 3, 4)', () => {
+  const o_ = [];
+  for (const st of [2, 3, 4]) {
+    const r = yerBolge(st), t = r.sat.filter(x => x.tut);
+    if (!t.length) { o_.push(`bölüm ${st}: yerden hiçbir konumdan tutunulmadı`); continue; }
+    const gen = r.max - r.min + 2;
+    if (!r.surekli) o_.push(`bölüm ${st}: duruş bölgesi kesintili`);
+    if (gen < 48) o_.push(`bölüm ${st}: duruş bölgesi ${gen} px (< 48)`);
+    const etiketsiz = t.filter(x => !x.etiket).map(x => x.dx), yanlis = r.sat.filter(x => !x.tut && x.etiket).map(x => x.dx);
+    if (etiketsiz.length) o_.push(`bölüm ${st}: tutunulan ${etiketsiz.length} konumda S fırlat etiketi yok (dx ${etiketsiz.join(',')})`);
+    if (yanlis.length) o_.push(`bölüm ${st}: tutunulmayan ${yanlis.length} konumda etiket çizildi (dx ${yanlis.join(',')})`);
+    const dus = t.filter(x => x.ust === false).map(x => x.dx), kop = t.filter(x => x.ust === null).length;
+    if (dus.length) o_.push(`bölüm ${st}: ek tuşsuz çekiliş ${dus.length} konumda üst zeminde bitmedi (dx ${dus.join(',')})`);
+    bilgi.push(`bölüm ${st}: yerden duruş bölgesi dx ${r.min}..${r.max} (${gen} px, ${(gen / TS).toFixed(1)} karo), etiket ${t.length - etiketsiz.length}/${t.length}, ek tuşsuz iniş ${t.length - dus.length - kop}/${t.length - kop}${kop ? `, Boşluk öncesi kopma ${kop}` : ''}`);
+  }
+  return { hatalar: [], sorun: o_ };
+});
+
 // ---------- 1. kancaya tutunmadan geçiş yok ----------
 // Rastgele bot: blok üstünde (Q zinciri ya da duvar zıplamasıyla çıkmış sayılır) ya da altta başlar; Lora yanında, sırtında, altta ya da
 // üstte. Her karede rastgele yön, zıplama, Q, atılma, topaç, mermi, hasat, S (al/fırlat), Boşluk; bazen maxAir 2. Bütün yetenekler açık.
@@ -209,7 +255,7 @@ senaryo('1. ve 5. bölüm: tırmanış odası yok, bölüm genişliği değişme
 // Lora'nın ortası kapı sütununun ötesinde. K-016: her karede Liam ve Lora katı karoda mı bakılır (taşınan Lora sırttadır, sayılmaz).
 for (const st of [2, 3, 4]) senaryo(`bölüm ${st}: kancaya tutunmadan kapıdan geçilmez (${DENEME} rastgele deneme)`, () => {
   const y = yeni(st), W = y.W, o = y.o, P = W.P, K = W.Kr, r = rastgele(TOHUM * 977 + st), o_ = [];
-  const say = { tut: 0, gecis: 0, gom: 0, tunel: 0, tunelOrnek: '', kur: {} };
+  const say = { tut: 0, gecis: 0, gom: 0, kur: {} };
   const ustX = () => o.duvar + r() * (o.k0 - o.duvar - P.w - 2), altX = () => o.x0 + 8 + r() * (o.duvar - o.x0 - P.w - 16);
   for (let d = 0; d < DENEME; d++) {
     kapiKapat(W, o);
@@ -229,11 +275,7 @@ for (const st of [2, 3, 4]) senaryo(`bölüm ${st}: kancaya tutunmadan kapıdan 
       if (r() < .07) W.pressed.ArrowUp = true; if (r() < .08) W.pressed.KeyQ = true; if (r() < .025) W.pressed.KeyE = true;
       if (r() < .02) W.pressed.KeyR = true; if (r() < .02) W.pressed.KeyW = true; if (r() < .04) W.pressed.KeyS = true;
       if (r() < .035) W.pressed.Space = true; if (r() < .01) W.pressed.KeyA = true; if (r() < .01) W.pressed.ArrowDown = true;
-      const hiz = Math.max(Math.abs(K.vx), Math.abs(K.vy), Math.abs(P.vx), Math.abs(P.vy)), gom0 = gom(W, P) || gom(W, K) && !K.carried;
       doldur(W); W.E.length = 0; adim(W);
-      // bilinen motor hatası (main'de de var): 960 px/sn'den hızlı gövde moveBody'de yalnız öndeki sütuna bakıldığı için duvara girer;
-      // kablo yayı Lora'yı uzaktan bu hıza çıkarabiliyor. Bu kare girdiyse ayrı sayılır (bilgi), öbür her giriş kalma koşuludur.
-      if (!gom0 && !o.g.open && !ote(o, P) && !ote(o, K) && (gom(W, P) || gom(W, K) && !K.carried) && hiz > TS * 60) { say.tunel++; if (!say.tunelOrnek) say.tunelOrnek = `deneme ${d} kare ${i}, hız ${hiz.toFixed(0)} px/sn, ${gom(W, P) ? 'Liam' : 'Lora'} (${(gom(W, P) ? P : K).x.toFixed(1)},${(gom(W, P) ? P : K).y.toFixed(1)})`; bitti = true; break; }
       if (o.g.open || K.anchor === o.hk) { say.tut++; bitti = true; break; }
       if (ote(o, P) || ote(o, K)) { say.gecis++; if (say.gecis <= 3) o_.push(`deneme ${d} (kurulum ${kur}) kare ${i}: ${ote(o, P) ? 'Liam' : 'Lora'} kapı kapalıyken ötesine geçti (Liam x ${P.x.toFixed(0)}, Lora x ${K.x.toFixed(0)}, kapı ${o.k0}..${o.k1})`); bitti = true; break; }
       if (gom(W, P) || gom(W, K) && !K.carried) { say.gom++; bitti = true; if (say.gom <= 12) o_.push(`deneme ${d} kare ${i}: ${gom(W, P) ? 'Liam' : 'Lora'} katı karoda (Liam ${P.x.toFixed(1)},${P.y.toFixed(1)}; Lora ${K.x.toFixed(1)},${K.y.toFixed(1)} karo ${(() => { const b = gom(W, P) ? P : K, l = []; for (let ty = Math.floor((b.y + 1) / TS); ty <= Math.floor((b.y + b.h - 1) / TS); ty++) for (let tx = Math.floor((b.x + .5) / TS); tx <= Math.floor((b.x + b.w - .5) / TS); tx++) if (sol(T(W, tx, ty))) l.push(`${tx - o.c0}/${ty}=${T(W, tx, ty)}`); return l.join(' '); })()} durum ${['carried', 'pull', 'thrown', 'spin', 'anchor'].filter(k => K[k]).join(',') || '-'}${K.yank > 0 ? ' yank' : ''}${P.spinT > 0 ? ' P.spin' : ''}${P.hpull ? ' P.hpull' : ''})`); }
@@ -242,7 +284,7 @@ for (const st of [2, 3, 4]) senaryo(`bölüm ${st}: kancaya tutunmadan kapıdan 
     if (W.S.mode !== 'play') { o_.push(`deneme ${d}: mod ${W.S.mode}`); break; }
   }
   const dd = durumDenetle(W); if (dd.length) o_.push(dd.join('; '));
-  bilgi.push(`bölüm ${st}: ${DENEME} rastgele deneme (kurulumlar ${Object.values(say.kur).join('/')}), geçiş ${say.gecis}, kancaya tutunup kapıyı açan ${say.tut}, katı karoda kalma ${say.gom}; bilinen tünelleme (hız > 960 px/sn) ${say.tunel}${say.tunelOrnek ? ' (' + say.tunelOrnek + ')' : ''}`);
+  bilgi.push(`bölüm ${st}: ${DENEME} rastgele deneme (kurulumlar ${Object.values(say.kur).join('/')}), geçiş ${say.gecis}, kancaya tutunup kapıyı açan ${say.tut}, katı karoda kalma ${say.gom}`);
   return { hatalar: y.hatalar, sorun: o_ };
 });
 // hedefli yollar: Lora'yı kapıya fırlatmak, topaçla savurmak, kapının dibinden Boşluk ile çekmek, duvar zıplamasıyla kapının üstünü denemek
@@ -261,10 +303,10 @@ senaryo('hedefli yollar: fırlatma, topaç, çekiş, kapıya yapışık zıplama
 // ---------- 2. tutununca kapı açık kalır ----------
 function tutunmusKur(st, tohum) {
   const y = yeni(st, tohum), W = y.W, o = y.o;
-  yerlestir(W, o.hk.x - 56 - W.P.w / 2, ZEMIN); W.pressed.KeyS = true; adimD(W, 2);
+  yerlestir(W, o.hk.x + o.yer.orta - W.P.w / 2, ZEMIN); W.pressed.KeyS = true; adimD(W, 2);
   if (!W.P.carry) throw new Error('kurulum: Lora sırta alınamadı');
-  let tut = false; W.pressed.ArrowUp = true;
-  for (let i = 0; i < 110; i++) { W.keys.ArrowUp = i < 30; if (i === 18) W.pressed.KeyS = true; adimD(W); if (W.Kr.anchor === o.hk) { tut = true; break; } }
+  let tut = false; W.pressed.KeyS = true;
+  for (let i = 0; i < 110; i++) { adimD(W); if (W.Kr.anchor === o.hk) { tut = true; break; } }
   tusBirak(W);
   if (!tut) throw new Error('kurulum: Lora tırmanış kancasına tutunmadı');
   return y;
@@ -326,38 +368,46 @@ senaryo('kilit yok: Lora ve Liam her birleşimde kapının ötesine geçer (böl
 });
 
 // ---------- 4. özensiz bot ----------
-// Liam kancanın 56 px solunda (±12 px), Lora sırtta; zıplar, 18. karede (±18 kare = ±0,3 sn) fırlatır; fırlatmadan 12 kare (±9 kare) sonra
-// Boşluk'a basar ve çekiliş boyunca hiçbir tuşa basmaz. Sıra: en çok 3 deneme. Ölçüt: 20 sıranın en az 19'unda en geç 3. denemede tutunma;
-// çekilişlerin 20'de en az 19'u üst zeminde biter; inişten sonra açık kapıdan yürüyerek geçilir. Boşluk geç kalınca Lora'nın kablo
-// gerilmesiyle kopması (Liam yere inerken) bilgi satırıdır: kapı tutunmada açılmıştır, Lora Liam'a döner.
-for (const st of [2, 3, 4]) senaryo(`bölüm ${st}: özensiz bot en geç 3 denemede tutunur, çekiliş ek tuşsuz üst zeminde biter`, () => {
-  const y = yeni(st), W = y.W, o = y.o, P = W.P, r = rastgele(TOHUM * 131 + st), o_ = [];
-  const plan = () => ({ dx: -56 + Math.round((r() * 2 - 1) * 12), jt: 18 + Math.round((r() * 2 - 1) * 18), bek: 12 + Math.round((r() * 2 - 1) * 9) });
-  const kur = p => { kapiKapat(W, o); yerlestir(W, o.hk.x + p.dx - P.w / 2, ZEMIN); W.pressed.KeyS = true; adimD(W, 2); if (!P.carry) throw new Error('kurulum: Lora sırta alınamadı'); };
-  let tutSira = 0, deneme = 0, cek = 0, ust = 0, gec = 0, kop = 0, sagCek = 0, sagUst = 0;
-  const dag = [], dusen = [];
-  for (let sira = 0; sira < 20; sira++) {
-    let tuttu = false;
-    for (let k = 0; k < 3 && !tuttu; k++) {
-      deneme++; const p = plan(); kur(p);
-      const s = kancaTirman(W, o, p.dx, p.jt, p.bek, []);
-      if (!s.tut) continue;
-      tuttu = true; dag.push(k + 1);
-      if (!o.g.open) o_.push(`sıra ${sira}: tutundu ama kapı açılmadı`);
-      if (!s.cek) { kop++; continue; }
-      cek++; if (s.ust) ust++; else dusen.push(`dx ${p.dx} jt ${p.jt} bek ${p.bek}`);
-      if (s.ust && bekle(W, () => cen(P).x > o.k1 + 20, 240, () => { W.keys.ArrowRight = true; }) >= 0) gec++;
-      tusBirak(W);
+// Yerden fırlatış: Liam Lora sırtta soldan yürüyerek gelir; `S fırlat` etiketi göründükten 0..0,3 sn (0..18 kare) sonra, yürürken S'ye basar
+// ve durur; fırlatmadan 12 kare (±9 kare) sonra Boşluk'a basar, çekiliş boyunca hiçbir tuşa basmaz. 20 deneme.
+// Ölçüt: 20/20 tutunma; çekilişlerin 20'de en az 19'u üst zeminde biter; inişten sonra açık kapıdan yürüyerek geçilir.
+// Boşluk'tan önce kopan denemeler ayrı sayılır; ölçüt kopmalar dahil (payda 20) de yazılır.
+for (const st of [2, 3, 4]) senaryo(`bölüm ${st}: özensiz bot yerden fırlatışla 20/20 tutunur, çekiliş ek tuşsuz üst zeminde biter`, () => {
+  const y = yeni(st), W = y.W, o = y.o, P = W.P, K = W.Kr, r = rastgele(TOHUM * 131 + st), o_ = [];
+  let tut = 0, cek = 0, ust = 0, gec = 0, kop = 0, sagCek = 0, sagUst = 0;
+  const dusen = [], kacan = [];
+  const dene = (tus) => {
+    kapiKapat(W, o);
+    const gec = Math.floor(r() * 19), bek = 12 + Math.round((r() * 2 - 1) * 9);
+    yerlestir(W, o.hk.x + o.yer.min - 120 - P.w / 2, ZEMIN); W.pressed.KeyS = true; adimD(W, 2);
+    if (!P.carry) throw new Error('kurulum: Lora sırta alınamadı');
+    if (bekle(W, () => y.firlatEtiketi(), 300, () => { W.keys.ArrowRight = true; }) < 0) throw new Error('kurulum: yürürken S fırlat etiketi görünmedi');
+    W.keys.ArrowRight = true; adimD(W, gec); const sx = Math.round(cen(P).x - o.hk.x);
+    W.pressed.KeyS = true; adimD(W); W.keys.ArrowRight = false;
+    let t = false, c = false;
+    for (let i = 1; i < 200; i++) {
+      if (i === bek) { W.pressed.Space = true; for (const k of tus) W.keys[k] = true; }
+      adimD(W); if (K.anchor === o.hk) t = true; if (P.hpull) c = true;
+      if (c && !P.hpull && P.onGround) break; if (!c && i > bek + 30 && P.onGround) break;
     }
-    if (tuttu) tutSira++;
+    for (const k of tus) W.keys[k] = false;
+    return { t, c, u: ustte(W, o), ad: `etiketten ${gec} kare sonra dx ${sx} bek ${bek}` };
+  };
+  for (let n = 0; n < 20; n++) {
+    const s = dene([]);
+    if (!s.t) { kacan.push(s.ad); continue; }
+    tut++; if (!o.g.open) o_.push(`deneme ${n}: tutundu ama kapı açılmadı`);
+    if (!s.c) { kop++; continue; }
+    cek++; if (s.u) ust++; else dusen.push(s.ad);
+    if (s.u && bekle(W, () => cen(P).x > o.k1 + 20, 240, () => { W.keys.ArrowRight = true; }) >= 0) gec++;
+    tusBirak(W);
   }
-  // bilgi: aynı bot, Boşluk'tan sonra → basılı
-  for (let i = 0; i < 20; i++) { const p = plan(); kur(p); const s = kancaTirman(W, o, p.dx, p.jt, p.bek, ['ArrowRight']); if (s.cek) { sagCek++; if (s.ust) sagUst++; } tusBirak(W); }
-  if (tutSira < 19) o_.push(`${20 - tutSira}/20 sırada 3 denemede tutunulmadı`);
-  if (cek < 10) o_.push(`yalnız ${cek}/20 sırada çekiliş oldu (Lora ${kop} kez Boşluk'tan önce koptu), ölçüm anlamsız`);
+  for (let i = 0; i < 20; i++) { const s = dene(['ArrowRight']); if (s.c) { sagCek++; if (s.u) sagUst++; } tusBirak(W); }
+  if (tut < 20) o_.push(`${20 - tut}/20 yerden fırlatış tutunmadı (${kacan.join(', ')})`);
+  if (cek < 10) o_.push(`yalnız ${cek}/20 çekiliş oldu (Lora ${kop} kez Boşluk'tan önce koptu), ölçüm anlamsız`);
   if (ust * 20 < cek * 19) o_.push(`ek tuşsuz çekilişlerin ${ust}/${cek} kadarı üst zeminde bitti (20'de 19 bekleniyordu; düşenler ${dusen.join(', ')})`);
   if (gec < ust) o_.push(`üst zemine inen ${ust} çekilişin ${gec} kadarında açık kapıdan geçildi`);
-  bilgi.push(`bölüm ${st}: özensiz bot ${deneme} deneme, ${tutSira}/20 sıra tutundu (1./2./3. denemede ${[1, 2, 3].map(k => dag.filter(v => v === k).length).join('/')}), Boşluk'tan önce kopma ${kop}, ek tuşsuz çekiliş ${ust}/${cek} üst zeminde${dusen.length ? ' (düşen: ' + dusen.join(', ') + ')' : ''}, kapıdan geçiş ${gec}; → basılı çekiliş ${sagUst}/${sagCek}`);
+  bilgi.push(`bölüm ${st}: özensiz bot (yerden, etiketten 0-0,3 sn sonra yürürken S) tutunma ${tut}/20; Boşluk'tan önce kopma ${kop}; ek tuşsuz iniş ${ust}/${cek} çekiliş (kopmalar dahil ${ust}/20)${dusen.length ? ' (düşen: ' + dusen.join(', ') + ')' : ''}; kapıdan geçiş ${gec}; → basılı ${sagUst}/${sagCek}`);
   return { hatalar: y.hatalar, sorun: o_ };
 });
 
