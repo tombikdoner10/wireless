@@ -12,13 +12,14 @@ Lider oturumunun belleği özetlendiğinde önce bu dosyayı oku. Son güncellem
 
 ## Açık işler
 
-14:55 itibarıyla `main` = `kararli-49` (36 kapı) + belge turu (f075538 cherry-pick). Ekibin 12:05 listesi (G-074..G-085) TAMAMI `main`'de; çalışan ajan yok. Paket `dagitim/wireless.zip` 14:50'de `kararli-49`'dan üretildi ve kullanıcıya gönderildi.
+17:05 itibarıyla `main` = `kararli-53` (37 kapı), GitHub ile eşit; paket `dagitim/wireless.zip` bu sürümden, kullanıcıya gönderildi. Çalışan ajan yok. SON ETİKET 17:15 (ekip kararı), teslim 18:30. Yeni iş AÇMA; haftalık kota %94.
 
-- DONMA (15:00-17:00): yeni istek yok; yalnız ekibin oynarken bulduğu hatalar. Son etiket 17:00, teslim 18:30. Kod değişirse: kapılar, `kararli-50`, `python araclar/paketle.py`, paketi SendUserFile ile gönder, SURUM_GECMISI'ye girdi.
-- Haftalık kota %90 (15 Aralık'ta sıfırlanır): yeni büyük iş başlatma; hata düzeltmesi için tek ajan, küçük fark.
-- Yapılmayanlar (ekibe söylendi): 3-4. bölüm havuz odası; toplam etki bot ölçümü (bot 3-4. bölümde zaten ölüyor); vitrin kanca odası ipucu havada zıplamayı söylemiyor (`sema` tabanı değişen satıra izin vermiyor; istenirse istisnayla yapılır).
-- Ekibin bakacakları: 3-4. bölüm sertliği, Lora'nın canı iniyor mu, havuzlu oda anlaşılıyor mu, toplam süre, tünel fazla kolay mı, sesler; yapay zekânın yazdığı metinlerin onayı; itch.io taslağında deneme (müzik boşluğu orada olmamalı, denenmedi); depo görünürlüğü, formlar.
-- Testlerde RNG tabanları: `g074.mjs` eski taban metnine G-074 farkını uyguluyor; nisan tabanı 49a206b (`taban-nisan-g085` etiketi). İmza isabet bantları 0,25-0,70 (lider kararı).
+- 15:00 sonrası girenler: `-50` G-086 (kusurlar 1-5), `-51` G-087 havuzlu kanca odası insan için geçilir + kamera, G-090 Kuluçka teması/pençe hizası, `-52` G-091 tünel sonu çekiş görseli, `-53` G-089 sıkışan Lora (dar koşul: `ex>50 && Kr.nf>=24 && !Kr.anchor`).
+- B PLANI: ekip "havuzlu oda geçilmiyor" derse `g076-geri` dalı (cb835a5, `kararli-50` tabanlı, havuzsuz oda, tam kapı geçmişti). `main`'e uygulamak: G-087 birleştirmelerini (4b60e55 ve kamera e803746 öncesi merge) revert etmek yerine `g076-geri`'deki oda/ipucu/test farkını almak gerekir; kapı koş, yeni etiket, paket. 17:15'ten sonra yapma.
+- İptal/düşen: G-088 atılım baştan açık (ekip iptal etti), atılımda 2 yük (ekip vazgeçti), G-086/6 kısa boss hazırlıkları (K-031), 3-4. bölüm havuz odası.
+- Teslimde kalan bilinenler: kablo çizimi asılı bloğa dolanıyor (yalnız görüntü), Liam havadayken kablo kuralı yok, havuz odasında Liam yetenek çubuğu arkasında, Kuluçka temas kutusu 2-10 px taşıyor, pençe iki yöne vuruyor.
+- Ekibin işi: son paketi oynamak (özellikle havuzlu oda), beyanı okumak, formlar, depo görünürlüğü, itch.io yüklemesi.
+- Test notu: iki tam kapı aynı anda koşarsa `sema` geçici dosyada ENOENT verir; tarayıcı bölmesi görüntüsü için `document.documentElement.style.zoom=0.8`.
 
 ## Birleştirme kalıbı
 

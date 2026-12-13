@@ -27,6 +27,12 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 
 ## Kayıtlar
 
+### Döngü 12: donma içi ekip istekleri ve oynarken bulunan hatalar (yardımcı lider, 13 Aralık 14:40-17:05)
+- `main`'e girenler: G-084/085 tünelde savunma ve HUD (kararli-49), belgeler kararli-44..49, G-086 (1-5) bilinen kusurlar (kararli-50), G-087 havuzlu kanca odası insanla geçilir + kamera kancayı gösterir ve G-090 Kuluçka temas geri bildirimi (kararli-51), G-091 tünel sonu Lora kayması (kararli-52), G-089 sıkışan Lora'dan uzaklaşma yalnız gerçek sıkışmada engellenir (kararli-53). Son etiket adayı kararli-53.
+- Düşenler/iptaller: G-086/6 boss hazırlıkları ≥0,35 sn (imza.mjs SIG.off eşitliğini kırdı, K-031 kapandı); G-088 atılım baştan açık (ekip kararıyla iptal, dal duruyor).
+- Bu sürümde kalan bilinenler: kablo çiziminde ip asılı bloğun üstünde takılı kalabiliyor (yalnız çizim; düzeltmesi nisan tabanını bozuyordu); Liam havadayken kablo uzaklaşma kuralı yok; havuz odasında yakın kıyıda Liam yetenek çubuğunun arkasında kalıyor (kamera kancayı göstermek için yukarıda); Kuluçka temas kutusu arkada 2-5 px, hücum hazırlığında önde 5-10 px gövdeden taşıyor (daraltma ekipte); Kuluçka pençesinin iki yöne vurması ekibe soruldu.
+- Ders: tarayıcı bölmesi DPR 1,25 ile çiziyor, ekran görüntüsü tuvalin sol üst %80'ini alıyor; `document.documentElement.style.zoom=0.8` ile tam tuval görünür (P7 "gerileme" alarmının nedeni buydu). Eşzamanlı iki tam kapı aynı sema geçici dosyasını kullanıp ENOENT ile çöküyor; kapılar tek tek koşulmalı. Ajanların ortak scratchpad'deki kapı çıktı dosyaları birbirini ezebiliyor; sonuç çıkış kodundan okunmalı.
+
 ### Döngü 11: sabah ekip istekleri ve M4 (yardımcı lider, 13 Aralık)
 - `main`'e girenler: G-059 K4 (kararli-32), G-048 Tükürücü yaylımı (kararli-33), G-065 buhar Lora'ya hasar (kararli-34), G-063/G-064 tırmanış yönlendirmesi ve nişan 360° (kararli-35), G-066 imza sertleştirme + G-071a (kararli-36), G-067 buhar uyarısı ve vana izi (kararli-37), G-068 kamera ve ×N + PAKET D: Esc menüsü, giriş ekranı, ölüm ekranı düğmesi (kararli-38). Her biri için belge turu (haiku).
 - Düşenler: G-049, G-050 (zaman ve kota). Yapılmayanlar: G-067 (2) ve G-068 (1)(2); denendi, Klasik taban ya da oyun fiziği izin vermedi.
