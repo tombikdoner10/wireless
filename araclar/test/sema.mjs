@@ -331,6 +331,7 @@ function kos(dosya, { dokumYaz = false } = {}) {
     const i = kA.findIndex((_, j) => blok.every((l, k) => kA[j + k] === l) && (j + blok.length === kA.length || kA[j + blok.length].startsWith('## ')));
     if (i < 0) o.push(`beklenen ek dizgi Klasik dökümde yok ya da farklı: ${blok.join(' | ')}`); else kA.splice(i, blok.length);
   }
+  for (let i; (i = kA.indexOf('  Güçlendirmeler')) >= 0;) { let j = i; while (j < kA.length && !kA[j].startsWith('## ')) j++; kA.splice(i, j - i); } // G-082: duraklatma ekranı listesi (taban sonrası ek); bölüm sonuna kadar
   const mKt = kA.join('\n');
   if (!Buffer.from(mKt).equals(Buffer.from(mT))) {
     const a = mKt.split('\n'), b = mT.split('\n'), fark = [];
