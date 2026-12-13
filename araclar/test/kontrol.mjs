@@ -302,7 +302,28 @@ for (const t of [1, 2, 3, 4, 5]) senaryo(`8: rastgele girdi ve ölüm, tohum ${t
   return { hatalar: y.hatalar, sorun: o };
 });
 
-// 9 (L1 ipucu yinelemesi kontrol noktası dönüşünde): L1 main'e girince eklenecek.
+// ---------- 9. L1 ipucu yinelemesi kontrol noktası dönüşünde ----------
+// hook/fork/duct ipuçları yalnız 2. bölümde; odanın ipucu görülmüşken arena sonrası ölüm → dönüşte kayıt silinmiş; odaya yeniden girince ipucu bir kez daha söylenir
+const IPUCU = ['showhook', 'showfork', 'showduct'];
+const soylendi = (W, hn) => (W.S.say && W.S.say.text === hn.msg) || (W.S.sayQ || []).some(q => q && (q.text || q) === hn.msg);
+function odayaGir(W, hn) {
+  W.E.length = 0; isinla(W, hn.x - 120, 17 * TS, hn.x - 150); tusBirak(W); W.S.say = null; W.S.sayQ = [];
+  const n = bekle(W, () => W.S.said[hn.id], 240, () => { doldur(W); W.keys.ArrowRight = true; }); tusBirak(W); return n >= 0;
+}
+for (const t of [1, 2, 3]) senaryo(`9: 2. bölüm (tohum ${t}) ipucu yinelemesi kontrol noktası dönüşünde`, () => {
+  const y = yukle(2, 60 + t), W = y.W, o = [], a = W.L.arenas[0];
+  const hs = W.L.hints.filter(h => IPUCU.includes(h.id));
+  if (!hs.length) return { hatalar: y.hatalar, sorun: ['kurulum: bölümde hook/fork/duct ipucu yok'] };
+  arenaBitir(W, a); const k = W.S.bck; adim(W, 30);
+  for (const hn of hs) {
+    if (!odayaGir(W, hn) || !soylendi(W, hn)) { o.push(`${hn.id}: ilk girişte ipucu söylenmedi`); continue; }
+    const L0 = W.L; ol(W); noktaDenetle(W, a, k, L0, o, hn.id + ' dönüş');
+    if (W.S.said[hn.id]) o.push(`${hn.id}: dönüşte ipucu kaydı silinmedi`);
+    if (!odayaGir(W, hn) || !soylendi(W, hn)) o.push(`${hn.id}: dönüşten sonra odaya girince ipucu yinelenmedi`);
+  }
+  bilgi.push(`9: tohum ${t} ipuçları: ${hs.map(h => h.id).join(', ')}`);
+  return { hatalar: y.hatalar, sorun: o };
+});
 
 for (const b of bilgi) console.log('  bilgi: ' + b);
 if (sorunlar.length) { for (const s of sorunlar) console.log('KALDI ' + s); console.log(`kontrol: ${senaryoSayisi} senaryo, ${sorunlar.length} sorun — KALDI`); process.exit(1); }
