@@ -249,8 +249,8 @@ const el=()=>{const a=new Audio(src);a.loop=true;a.preload='auto';a.volume=0;MUS
 if(location.protocol==='file:'||!MUS.raw[src]){el();return}
 MUS.raw[src].then(a=>{if(!a)throw 0;return AC.decodeAudioData(a)}).then(b=>{MUS.buf[src]=b;delete MUS.raw[src]}).catch(()=>el())}
 function musStart(k){const m=MUSIC[k],b=MUS.buf[m.src],tr={k,src:m.src,v:0,tv:1,f:1/(m.fade||1.8),mv:m.vol??1};
-if(b instanceof AudioBuffer){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.loop=true;if(m.loopEnd){s.loopStart=m.loopStart||0;s.loopEnd=m.loopEnd}g.gain.value=0;s.connect(g);g.connect(MUS.g);s.start();tr.set=v=>g.gain.setTargetAtTime(v,AC.currentTime,.03);tr.stop=()=>{try{s.stop()}catch(e){}g.disconnect()}}
-else{const a=b.el;try{a.currentTime=0}catch(e){}a.play().catch(()=>{});tr.set=v=>{a.volume=Math.max(0,Math.min(1,v*MUS.base))};tr.stop=()=>a.pause()}
+if(b instanceof AudioBuffer){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.loop=true;if(m.loopEnd){s.loopStart=m.loopStart||0;s.loopEnd=m.loopEnd}g.gain.value=0;s.connect(g);g.connect(MUS.g);s.start(0,m.loopStart||0);tr.set=v=>g.gain.setTargetAtTime(v,AC.currentTime,.03);tr.stop=()=>{try{s.stop()}catch(e){}g.disconnect()}}
+else{const a=b.el;try{a.currentTime=m.loopStart||0}catch(e){}if(m.loopEnd){tr.el=a;tr.lb=m.loopStart||0;tr.le=m.loopEnd}a.play().catch(()=>{});tr.set=v=>{a.volume=Math.max(0,Math.min(1,v*MUS.base))};tr.stop=()=>a.pause()}
 MUS.tr.push(tr)}
 function musPick(){const M=S.mode,c=(...ks)=>{for(const k of ks)if(k&&MUSIC[k])return k;return undefined};
 if(M==='title')return c('title')||null;
@@ -268,7 +268,7 @@ if(src&&src===MUS.src)MUS.key=k; // aynı parça: kesmeden devam
 else{const b=src&&MUS.buf[src];if(!k||(b&&b!=='loading')){for(const t of MUS.tr)t.tv=0;if(k)musStart(k);MUS.key=k;MUS.src=src||null}}}
 MUS.dk=Math.min(1,MUS.dk+dt*.9);
 const duck=S.paused?.4:S.mode==='dead'?.55:1,mv=muted?0:MUS.vol*VOL.a*duck*MUS.dk;
-for(let i=MUS.tr.length-1;i>=0;i--){const t=MUS.tr[i];t.v+=Math.sign(t.tv-t.v)*Math.min(Math.abs(t.tv-t.v),t.f*dt);const e=t.tv>0?Math.sin(t.v*Math.PI/2):t.v*t.v;t.set(e*t.mv*mv);if(t.tv===0&&t.v<=0){t.stop();MUS.tr.splice(i,1)}}
+for(let i=MUS.tr.length-1;i>=0;i--){const t=MUS.tr[i];t.v+=Math.sign(t.tv-t.v)*Math.min(Math.abs(t.tv-t.v),t.f*dt);if(t.el&&t.el.currentTime>=t.le){try{t.el.currentTime=t.lb}catch(x){}} /* G-083: baş/son (sn) tanımlı parçada döngü atlaması; loop yedek */ const e=t.tv>0?Math.sin(t.v*Math.PI/2):t.v*t.v;t.set(e*t.mv*mv);if(t.tv===0&&t.v<=0){t.stop();MUS.tr.splice(i,1)}}
 if(drone)drone.gain.setTargetAtTime(muted?0:MUS.src?.015:.03,AC.currentTime,.6);
 const live=(S.mode==='play'||S.mode==='boot'||S.mode==='cine'||S.mode==='title')&&!S.paused;if(!live)return;
 AMB.t-=dt;AMB.c-=dt;AMB.s-=dt;
