@@ -1,12 +1,12 @@
 // G-074/G-075 (bölüm uzunluğu, zombi sayısı): sabit taban kullanan eşitlik testleri için taban metne aynı değişikliği uygular.
-// Değişiklik G074_ONCE -> G074_SONRA commit'leri arasındaki index.html satır farkıdır (4 satır: oda listesi, stagePick, ek doğuş, arena dalgaları).
+// Değişiklik G074_ONCE (main, kararli-47) -> G074_SONRA (G-074 son hali) arasındaki index.html satır farkıdır (4 satır: oda listesi, stagePick, ek doğuş, arena dalgaları).
 // Taban bu değişikliği zaten içeriyorsa (yeni satırların hepsi var) metin olduğu gibi döner; eski satır tek değilse hata fırlatır.
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const G074_ONCE = 'a0c01bc', G074_SONRA = '9f41cce';
+export const G074_ONCE = '4f326a3', G074_SONRA = '70ba1ee';
 let cifler = null;
 export function g074Uygula(metin) {
   if (!cifler) {
