@@ -367,8 +367,6 @@ const EK_DIZGI = [
 // Tabandan sonra ekip isteğiyle metni değişen satırlar: [bölüm başlığı, taban satırı, yeni satır] (Klasik döküm biçiminde).
 // Yalnız bu satırlar, yalnız tam yeni hâlleriyle tabana eşlenir; başka satırda ya da başka biçimde değişiklik kapıda kalır.
 const DEGISEN = [
-  // G-086 (ekip isteği): vitrin kanca ipucuna kancadan sonra havada zıplama eklendi
-  ['## ipucu showhook', '  Kancayı görüyor musun? Beni ona fırlat (S), sonra Boşluk ile kendini bana çek.', '  Kancayı görüyor musun? Beni ona fırlat (S), sonra Boşluk ile kendini bana çek ve havada zıpla.'],
 ];
 
 const ana = kos(DOSYA, { dokumYaz: DOKUM });
@@ -398,8 +396,6 @@ if (MUTASYON && !sorunlar.length) {
     ['G-068 ×N önünde normal boşluk', "'}\\u00a0×'+m.split", "'} ×'+m.split"],
     ['G-068 sayı yanlış', "'}\\u00a0×'+m.split(' ').length", "'}\\u00a0×'+(m.split(' ').length+1)"],
     ['liste dışı metin farkı (vitrin kanca ipucu)', 'Kancayı görüyor musun?', 'Kancayı görüyor musun!'],
-    ['G-086 değişen satır listedekinden farklı', 'kendini bana çek ve havada zıpla.', 'kendini bana çek ve havada zıpla!'],
-    ['G-086 değişen satır eski hâline döndü', 'kendini bana çek ve havada zıpla.', 'kendini bana çek.'],
     ['G-086 istisna başka satıra izin vermez (çatal ipucu)', 'Yukarısı sessiz ama kan yok.', 'Yukarısı sessiz ama kan yok!'],
   ];
   const sonuc = [];

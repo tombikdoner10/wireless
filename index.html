@@ -612,11 +612,15 @@ swarm:{w:36,show:1,ban:'YENİ: {KeyA^} · KAN HASADI',hint:'Kalabalığın ortas
 '..........w.w.ww.r.ww.w.w.s.........',
 '####################################',
 F,F,F,F]},
-hook:{w:36,show:1,pool:1,hint:'Kancayı görüyor musun? Beni ona fırlat ({KeyS}), sonra {Space} ile kendini bana çek ve havada zıpla.',l:[ /* G-076: kanca zorunlu; çıkıntının altında atlanamayan asit havuzu (19 karo, 1 karo derin: kısa sıçrayış da kıyıya çıkarır) */
+hook:{w:36,show:1,pool:1,hint:'Kancayı görüyor musun? Beni ona fırlat ({KeyS}), sonra {Space} ile kendini bana çek.',l:[ /* G-076: kanca zorunlu; çıkıntının altında atlanamayan asit havuzu (19 karo, 1 karo derin: kısa sıçrayış da kıyıya çıkarır); G-087: kanca çıkıntının üstünde (11. sütun, 3. satır), çekiliş Liam'ı çıkıntının üstüne bırakır */
+'...........H........................',
+'....................................',
+'....................................',
+'....................................',
 '.......====================.........',
 '....................................',
 '....................................',
-'.....H..............................',
+'....................................',
 '....................................',
 '....................................',
 '....................................',
@@ -1076,7 +1080,7 @@ loraYerles(Kr.x,Kr.y);Kr.vx=d*P.cableLen*2.6;Kr.vy=-320;Kr.thrown={hit:new Set()
 function drawMarks(){const T=S.time;for(const e of E){if(!e.alive||!(e.markT>T))continue;const c=cen(e),r=e.w*.7+7,left=e.markT-T;if(left<1&&Math.floor(T*10)%2)continue;X.globalAlpha=.85;X.strokeStyle='#ff3a50';X.lineWidth=1;for(let i=0;i<4;i++){const a=T*3+i*1.5708;X.beginPath();X.arc(c.x,c.y,r,a,a+.9);X.stroke()}pc(c.x,e.y-6,1.4,'#ff3a50');X.globalAlpha=1;light(c.x,c.y,30,'#ff3a50',.35,.6)}}
 function nearFoe(r){const c=cen(P);return E.some(e=>e.alive&&e.awake&&Math.abs(cen(e).x-c.x)<r&&Math.abs(cen(e).y-c.y)<90)}
 function carryKey(){if(lcTry())return;if(Kr.anchor){hookRel();return}if(Kr.spin&&P.spinT>0&&Kr.spin.t>.1){spinThrow();return}if(P.spinT>0||Kr.spin)return;
-if(P.carry){P.carry=false;Kr.carried=false;Kr.x=P.x+P.w/2-Kr.w/2;Kr.y=P.y-4;if(sol(tAt(Math.floor((Kr.x+Kr.w/2)/TS),Math.floor(Kr.y/TS))))Kr.y=P.y+P.h-Kr.h;loraYerles(Kr.x,Kr.y);Kr.vx=P.face*P.cableLen*2.1+P.vx*.3;Kr.vy=-300;Kr.thrown={hit:new Set(),t:0};P.throwT=.25;P.cd[5]=P.cdMax[5]=2;sfx.dash();sfx.grab();kick(P.face,0,2);return}
+if(P.carry){P.carry=false;Kr.carried=false;Kr.x=P.x+P.w/2-Kr.w/2;Kr.y=P.y-4;if(sol(tAt(Math.floor((Kr.x+Kr.w/2)/TS),Math.floor(Kr.y/TS))))Kr.y=P.y+P.h-Kr.h;loraYerles(Kr.x,Kr.y);Kr.vx=P.face*P.cableLen*2.1+P.vx*.3;Kr.vy=-300;{const v=vhVel(vhAim());if(v){Kr.vx=v.vx;Kr.vy=v.vy}}Kr.thrown={hit:new Set(),t:0};P.throwT=.25;P.cd[5]=P.cdMax[5]=2;sfx.dash();sfx.grab();kick(P.face,0,2);return}
 // sırta alma: düşman yakında olsa da olur, ama Lora'nın yanında olmak gerekir; fırlattıktan sonra 2 sn bekleme
 if(P.cd[5]>0){sfx.err();P.noEn[5]=.3;return}
 if(Kr.pull||Kr.thrown||P.pull||(P.atk&&P.atk.c===4))return;
@@ -1115,9 +1119,14 @@ function hookRel(){const hk=Kr.anchor;if(!hk)return;Kr.anchor=null;hk.cd=HK.cd;K
 function hpOk(){const p=P;return p.cd[4]<=0&&!p.atk&&p.dashT<=0&&p.beamT<=0&&p.harvT<=0&&!(p.spinT>0)&&p.hurtT<=0}
 // S şimdi fırlatırsa Lora hangi kancada asılı kalır: carryKey'in fırlatışı, updLora'nın uçuşu ve havadaki Liam'ın kablo koptu kuralı (updCable) 1/60 sn adımlarla yan etkisiz taklit edilir (Liam'ın yatay hızı sabit sayılır)
 function hookAim(){if(S.lc||!P.carry||Kr.spin||P.spinT>0||lcOk())return null;const hs=L.hooks.filter(hk=>hk.cd<=0&&Math.abs(hk.x-P.x)<480);if(!hs.length)return null;
-const ox=Kr.x,oy=Kr.y;let y=P.y-4;if(sol(tAt(Math.floor((P.x+P.w/2)/TS),Math.floor(y/TS))))y=P.y+P.h-Kr.h;loraYerles(P.x+P.w/2-Kr.w/2,y);const b={x:Kr.x,y:Kr.y,w:Kr.w,h:Kr.h,vx:P.face*P.cableLen*2.1+P.vx*.3,vy:-300,dropT:Kr.dropT};Kr.x=ox;Kr.y=oy;
+const ox=Kr.x,oy=Kr.y;let y=P.y-4;if(sol(tAt(Math.floor((P.x+P.w/2)/TS),Math.floor(y/TS))))y=P.y+P.h-Kr.h;loraYerles(P.x+P.w/2-Kr.w/2,y);const b={x:Kr.x,y:Kr.y,w:Kr.w,h:Kr.h,vx:P.face*P.cableLen*2.1+P.vx*.3,vy:-300,dropT:Kr.dropT};{const v=vhVel(vhAim());if(v){b.vx=v.vx;b.vy=v.vy}}Kr.x=ox;Kr.y=oy;
 const p={x:P.x,y:P.y,w:P.w,h:P.h,vx:P.vx,vy:P.vy,dropT:P.dropT,onGround:P.onGround},h=1/60,pm=()=>{if(p.onGround&&p.vy>=0)return;if(!keys.ArrowUp&&p.vy<-120)p.vy+=G*1.3*h;p.vy+=G*h;moveBody(p,h)};
-for(let t=0;;){pm();t+=h;b.vy+=G*h;moveBody(b,h);const c=cen(b);for(const hk of hs)if(Math.hypot(c.x-hk.x,c.y-(hk.y+HK.hy+Kr.h/2))<HK.r){for(let n=0;n<120;n++){const f=p.x+p.w/2>hk.x?1:-1;if(!p.onGround&&Math.hypot(p.x+p.w/2-4-hk.x-f*3,p.y+p.h-15-(hk.y+HK.hy+Kr.h-11))-P.cableLen>4)return null;if(p.onGround)break;pm()}return hk}if(b.onGround||b.hitWall||t>2||inAcid(b))return null}}
+for(let t=0;;){pm();t+=h;b.vy+=G*h;moveBody(b,h);const c=cen(b);for(const hk of hs)if(Math.hypot(c.x-hk.x,c.y-(hk.y+HK.hy+Kr.h/2))<HK.r){for(let n=0;n<120;n++){const f=p.x+p.w/2>hk.x?1:-1;if(!p.onGround&&!(L.vh&&hk===L.vh.hk&&p.x+p.w/2<hk.x)&&Math.hypot(p.x+p.w/2-4-hk.x-f*3,p.y+p.h-15-(hk.y+HK.hy+Kr.h-11))-P.cableLen>4)return null;if(p.onGround)break;pm()}return hk}if(b.onGround||b.hitWall||t>2||inAcid(b))return null}}
+/* G-087 vitrin kanca odası nişan yardımı: Liam odadayken kancaya dönükse (yeni şemada fare kancanın 120 px yakınındaysa da) Lora kancanın altına tepe noktasıyla varan yayla fırlatılır; vhAim kancayı, vhVel hızı verir (apex payı 6 px, yatay hız sınırı 420) */
+function vhAim(){const v=L.vh;if(!v||P.x<v.x0||P.x>=v.x0+RM.hook.w*TS||v.hk.cd>0)return null;const hk=v.hk,d=Math.sign(hk.x-(P.x+P.w/2))||1;if(P.face===d)return hk;if(KS&&MS.on){const a=aimPt();if(Math.hypot(a.x-hk.x,a.y-hk.y)<120)return hk}return null}
+function vhVel(hk){if(!hk)return null;const c=cen(Kr),ty=hk.y+HK.hy+Kr.h/2,rise=c.y-ty;if(rise<8)return null;const vy=-Math.sqrt(2*G*(rise+6)),t=(-vy-Math.sqrt(vy*vy-2*G*rise))/G;return{vx:clamp((hk.x-c.x)/t,-420,420),vy}}
+/* G-087: Lora vitrin kancasındayken kablo gerilince (havadaki Liam ya da uzun bekleme) Liam kancanın berisindeyse kancadan düşmez; kanca çıkıntının üstünde, yerdeki Liam'a uzaklığı kablo boyunu aşar */
+function vhHeld(){return!!(L.vh&&Kr.anchor&&Kr.anchor===L.vh.hk&&P.x+P.w/2<L.vh.hk.x)}
 function hookPull(){P.hpull={t:0,sp:140};P.jumpBuf=0;P.atk=null;sfx.reel();S.shake=Math.max(S.shake,3);sparks(P.x+P.w/2,P.y+P.h/2,8,'#ffd27a',120)}
 function updHookPull(h){const p=P,u=p.hpull,k=Kr;u.t+=h;u.sp=Math.min(470*p.pullSp,u.sp+1500*h*p.pullSp);const dx=k.x+k.w/2-p.x-p.w/2,dy=k.y+k.h/2-p.y-p.h/2,d=Math.hypot(dx,dy)||1;p.face=Math.sign(dx)||p.face;p.vx=dx/d*u.sp;p.vy=dy/d*u.sp;if(Math.random()<.5)ghosts.push({x:p.x,y:p.y,f:p.face,t:0,pose:playerPose(p)});if(d<14||u.t>HK.max)hookEnd()}
 function hookEnd(){P.hpull=null;P.airJumps=0;P.coyote=0;P.cd[4]=P.cdMax[4]=P.pullCd}
@@ -1239,7 +1248,7 @@ function updCable(h){
 if(Kr.pull||Kr.carried||Kr.thrown||Kr.spin||P.hpull||S.lc){Kr.ten=0;updRope(h);return}
 const a=kPort(),b=pPort(),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,ex=d-P.cableLen;
 Kr.ten=Kr.yank>0?0:Math.max(0,ex);
-if(ex>4&&Kr.yank<=0&&(!P.onGround||Kr.inAcidT>0)){hookRel();const tx=P.x+P.w/2+P.vx*.3,ty=P.y+P.h,Tf=.55,kx=Kr.x+Kr.w/2,ky=Kr.y+Kr.h;
+if(ex>4&&Kr.yank<=0&&(!P.onGround||Kr.inAcidT>0)&&!vhHeld()){hookRel();const tx=P.x+P.w/2+P.vx*.3,ty=P.y+P.h,Tf=.55,kx=Kr.x+Kr.w/2,ky=Kr.y+Kr.h;
 Kr.vx=clamp((tx-kx)/Tf,-620,620);Kr.vy=clamp((ty-ky)/Tf-.5*G*Tf,-640,-160);Kr.yank=.5;Kr.onGround=false;sfx.grab();sparks(kx,ky-6,8,'#ffd27a',120);dust(kx,ky,4)}
 if(ex>0&&Kr.yank<=0){
 const nx=dx/d,ny=dy/d;
@@ -1248,7 +1257,7 @@ const pn=P.vx*nx+P.vy*ny,kn=Kr.vx*nx+Kr.vy*ny;
 if(kn<pn*.85&&pn>0){Kr.vx+=nx*(pn*.85-kn);if(ny<0)Kr.vy+=ny*(pn*.85-kn)*.6}
 if(pn>0&&P.dashT<=0&&P.onGround){const f=ex>40?1:.3;P.vx-=nx*pn*f;if(ex>40&&ny<0)P.vy-=ny*pn*f}
 if(Kr.hitWall&&Kr.hopCd<=0){Kr.vy=-Math.min(560,300+ex*4);Kr.hopCd=.4;sparks(Kr.x+Kr.w/2,Kr.y+Kr.h,8,'#ffcf8a',120)}
-if(ex>70){Kr.stuck+=h;if(Kr.stuck>1.2){hookRel();Kr.vy=-560;Kr.vx=nx*180;Kr.stuck=0}}else Kr.stuck=0;
+if(ex>70&&!vhHeld()){Kr.stuck+=h;if(Kr.stuck>1.2){hookRel();Kr.vy=-560;Kr.vx=nx*180;Kr.stuck=0}}else Kr.stuck=0;
 }
 updRope(h);
 }

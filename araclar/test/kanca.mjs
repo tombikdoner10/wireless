@@ -26,7 +26,7 @@ function senaryo(ad, f) {
 }
 
 // 2. bölüm, vitrin odası: kanca, oda başı (ipucu kaydı), çıkıntı (tek yönlü platform satırı ve sütunları)
-function yeni(tohum = TOHUM) {
+function yeni(tohum = TOHUM, gercek = false) {
   const y = oyunuYukle({ dosya: DOSYA, tohum });
   const W = y.W;
   bolumBaslat(W, 2); W.E.length = 0;
@@ -34,6 +34,8 @@ function yeni(tohum = TOHUM) {
   if (!hk) throw new Error('2. bölümde kanca yok (L.hooks boş ya da tanımsız)');
   const hn = W.L.hints.find(h => h.id === 'showhook');
   if (!hn) throw new Error('vitrin odasının ipucu kaydı yok');
+  // G-087: vitrin kancası çıkıntının üstüne taşındı ve nişan yardımı aldı (havuz.mjs sınar); genel kanca mekaniği burada kancanın eski yerinde (oda 5. sütun, 10. satır) ve yardımsız sınanır. gercek: odanın kendi düzeni
+  if (!gercek) { hk.x = hn.x + 5 * TS + 8; hk.y = 10 * TS + 8; W.L.vh = null; }
   const c0 = hn.x / TS, ck = { satir: -1, s0: 1e9, s1: -1 };
   for (let r = 3; r < 17; r++) for (let c = c0; c < c0 + 36; c++) if (T(W, c, r) === 2) { if (ck.satir < 0) ck.satir = r; if (r === ck.satir) { ck.s0 = Math.min(ck.s0, c); ck.s1 = Math.max(ck.s1, c); } }
   if (ck.satir < 0) throw new Error('vitrin odasında çıkıntı (tek yönlü platform) yok');
@@ -282,7 +284,7 @@ senaryo('restart (boss dövüşü yolu): anchor boss kaydına girmez, dönüşte
 // ---------- vitrin odası ----------
 const ustte = (W, ck) => W.P.onGround && Math.abs(W.P.y + W.P.h - ck.y) < 1 && W.P.x + W.P.w > ck.x0 && W.P.x < ck.x1;
 senaryo('vitrin: kancayla çıkıntıya çıkılır', () => {
-  const y = tutunmus(yeni()), W = y.W, P = W.P;
+  const y = tutunmus(yeni(TOHUM, true)), W = y.W, P = W.P;
   W.keys.ArrowUp = true; W.pressed.Space = true; adim(W);
   if (!P.hpull) { tusBirak(W); return { hatalar: y.hatalar, sorun: 'çekiliş başlamadı' }; }
   const n = bekle(W, () => ustte(W, y.ck), 240, () => { W.keys.ArrowRight = true; W.keys.ArrowUp = true; if (!P.hpull && P.vy > -60 && P.airJumps === 0 && !P.onGround) W.pressed.ArrowUp = true; });
@@ -349,7 +351,7 @@ senaryo('vitrin bilgi: Q zinciri ve maxAir 2 ile kancasız deneme (ölçüm)', (
 senaryo('vitrin: duman botu odadan geçer', () => {
   const o = [];
   for (const tohum of [1, 2]) {
-    const y = yeni(tohum), W = y.W;
+    const y = yeni(tohum, true), W = y.W;
     yerlestir(W, y.c0 * TS + 8, 1, -20);
     const bitis = (y.c0 + 36) * TS;
     let k = 0;
