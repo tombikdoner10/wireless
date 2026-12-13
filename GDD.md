@@ -48,7 +48,7 @@ Oyuncu, güç hücresi sökülmüş savunma androidi **Liam**'ı yönetir. Liam'
 | Eylem | Tuş | Açıklama |
 |---|---|---|
 | Sürükleme | (otomatik) | Lora kablo uzunluğu kadar arkandan sürüklenir. Zıplarken Lora sana doğru savrulur. |
-| Kendine çekme | Boşluk | Liam kabloya asılır, Lora ona doğru savrulur ve yolundaki zombileri biçer. Bekleme süresi 2 saniye. |
+| Kendine çekme | Boşluk | Liam kabloya asılır, Lora ona doğru savrulur ve yolundaki zombileri biçer. Bekleme süresi 2 saniye. Lora tek yönlü platformun üstündeyse ve çekiş hedefi (Liam'ın ayaklarının hizası) Lora'dan 8 pikselden fazla aşağıdaysa platformdan aşağı geçer. Liam yerdeyken önündeki zeminde boşluk ya da asit varsa Lora Liam'ın ortasına çekilir; varış yalnız Liam'a yaklaşınca sayılır, bu yüzden Lora çukurda kalmaz. |
 | Sırta alma / fırlatma | S | Lora'nın yanındayken alınır; düşman yakında olsa da olur. Fırlattıktan sonra 2 saniye yeniden alınamaz (bekleme süresi S düğmesinde görünür). Sırttayken sadece W ve E kullanılır. Fırlatılan Lora düştüğü yeri sarsar. |
 | Kancaya tutunma | S (fırlatırken) | 2. bölümde işaretli bir kanca var (tavandan sarkan halka; Lora yakınken hafifçe parlar). Fırlatılan Lora, kancanın 24 piksel yakınına girerse kancaya tutunur ve halkanın altında asılı kalır. Sürüklenen ya da çekilen Lora tutunmaz. |
 | Kancaya çekilme | Boşluk (Lora tutunuyorken) | Liam kancaya, yani Lora'ya doğru çekilir ve hızını koruyarak serbest kalır; havada zıplama hakkı yenilenir. Kancaya varınca ya da 0,6 saniye dolunca biter. Bekleme süresi Lora'yı çekmeyle aynıdır. Çekiliş hasar vermez. |
@@ -57,11 +57,19 @@ Oyuncu, güç hücresi sökülmüş savunma androidi **Liam**'ı yönetir. Liam'
 **Kancadan bırakma.** Lora kancadan şu durumlarda ayrılır: S'ye basılırsa; kablo gerilir ya da takılma sıçraması çalışırsa (Liam kablo boyundan uzaklaşırsa); Lora hasar alırsa; bölüm yeniden yüklenirse. Bırakılan kancaya 0,5 saniye yeniden tutunulmaz. Liam çekiliş sırasında hasar alırsa çekiliş biter. Lora tutunuyorken R (topaç) çalışmaz. Kontrol noktasına dönüşte Lora yerde başlar. Kanca çekilişinden önce basılmış (bayat) bir zıplama tuşu çekiliş başlarken silinir; çekiliş bitince kendiliğinden zıplatmaz.
 
 **Kanal odası.** 2. bölümde arena odasından sonra, boss odasından önce bir kanal odası gelir (40 karo genişliğinde). Yolu bir kapı keser; kanalın ağzı kapının solunda, vana sağındadır. Kanal yeni bir ızgara karosuyla kurulmuştur: Liam, düşmanlar ve normal durumdaki Lora için katıdır; yalnızca oyuncu yönetirken Lora içinden geçer. Kapı vana açılana kadar geçilmez. Oda ipucu olarak "Sen sığmazsın. Beni kanala bırak (S); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın." cümlesini gösterir.
-- **Lora:** ← → ile sürünür. Zıplamaz, saldırmaz. Kamera onu izler; kablo çizilmeye devam eder, Lora yönetilirken kablo sınırı askıdadır. Vanaya ulaşınca kapı kalıcı olarak açılır, açık durumu kontrol noktasına yazılır; kontrol Liam'a döner ve Lora kanal ağzına alınır.
+- **Lora:** ← → ile sürünür. Zıplamaz, saldırmaz. Kamera onu izler; kablo çizilmeye devam eder, Lora yönetilirken kablo sınırı askıdadır. Vanaya ulaşınca kapı kalıcı olarak açılır, açık durumu kontrol noktasına yazılır; kontrol Liam'a döner ve Lora kanal ağzına alınır. Vana açılınca vanadan kapının sütununa doğru camgöbeği ve beyaz bir parçacık izi çıkar.
 - **Liam savunmasızdır:** Hareket etmez, saldırmaz; enerjisi normal hızda tükenir. Kontrol Lora'ya geçtikten 1,2 saniye sonra ağzın yaklaşık 300 piksel solunda iki düşman (koşucu ve yürüyen) belirir ve Liam'a yürür. Vururlarsa Liam normal hasar alır; hasar modu bitirmez. Enerjisi biterse normal ölüm olur.
 - **Vazgeçme:** Boşluk kontrolü hemen Liam'a döndürür ve Lora kanal ağzına alınır. Kapı kapalı kalır, yeniden denenebilir. Önceki denemeden canlı kalan düşmanlar sayılır; yeni denemede toplam ikiye tamamlanır.
 - **Düşük enerji:** Odaya az enerjiyle gelen oyuncunun enerjisi vanaya varmadan bitebilir. Ölçüm (botla): 30 enerjiyle girip yavaş sürünen ya da 2 saniye duraksayan oyuncu kanalda ölüyor; 30 enerjiyle girip vazgeçerek düşmanları öldüren ve yeniden deneyen oyuncu 8 tohumun 8'inde vanaya ulaşıyor (vanada 3-7 enerjiyle). Kanalda ölen oyuncu 2. bölümü baştan oynar, çünkü odadan önce kontrol noktası yoktur.
 - Sürünme hızı, düşman gecikmesi, sayısı ve uzaklığı gibi ilk sayı değerlerini ekip oynayarak ayarlayabilir (`ajan/ONERILER.md`, Ö-009).
+
+**Tuş etiketleri.** 2. bölümde, ilgili mekanik o an çalışacaksa tuşun adı kısa bir etiketle gösterilir. Etiket yalnızca çizimdir; koşulunu mekaniğin kendisi belirler.
+- "S fırlat": S Lora'yı bir kancaya fırlatacaksa, kancanın yanında.
+- "Boşluk çekil": Lora kancadayken Liam çekilebiliyorsa, Liam'ın Lora'nın karşısındaki yanında.
+- "S Lora'yı gönder": Lora kanal ağzından gönderilebiliyorsa, kanal ağzının yanında.
+- "← → sürün · Boşluk vazgeç": Lora kanalda yönetilirken, ekranın altında yetenek çubuğunun üstünde ortada.
+
+Etiketlerdeki tuş adları ileride kontrol şemasına bağlanacaktır (K-025, M6); şimdilik sabit metindir.
 
 ### Yetenekler
 
@@ -84,6 +92,7 @@ Oyuncu, güç hücresi sökülmüş savunma androidi **Liam**'ı yönetir. Liam'
 
 - Bölüm içinde ölürsen bölümün başından devam edersin.
 - Boss dövüşünde ölürsen dövüşün başından devam edersin.
+- Ölünce kanca, çatal ve kanal odalarının ipuçları yeniden gösterilebilir olur; odaya yeniden girilince tekrar çıkar.
 
 ### Kombolar (yeni yetenek eklemeden)
 
@@ -103,6 +112,7 @@ Kombolar eğitim sayfalarında (sarı "KOMBO" satırları) ve duraklatma ekranı
 - Kusursuz pencere açıldığında Liam'ın elinde küçük beyaz bir parıltı çakar; o anda Q'ya basmak kusursuz vuruştur.
 - Dördüncü vuruş (ezici darbe) yarıda kesilemez; ardından Q yalnızca 0,12 saniye bekler. Vuruşlar arasında 0,4 saniye içinde Q'ya basılırsa kombo devam eder. Önceden bu darbe yeni bir komboyla iptal edilip bekleme süresi atlanabiliyordu.
 - Darbe yiyince kombo ve kusursuz sayacı sıfırlanır.
+- Hiçbir vuruşu isabet etmeyen zincirde (boşa Q) kombo efektleri oynamaz: "KOMBO" ve "KUSURSUZ" yazıları, halka, flaş, yavaşlama, sesler, kombo sayacı (artmaz) ve Lora'nın kombo repliği; dördüncü vuruşun yere çarpma efektleri (şok, moloz, sarsıntı, flaş, slam sesi) de oynamaz. Zincirde önceki bir vuruş isabet ettiyse bunların hepsi oynar. Hasar ve zamanlama değişmez.
 - Ekranın üstünde art arda vuruş sayacı çıkar (1,4 saniye içinde vuruş gelmezse sıfırlanır); 8 ve 15 vuruşta rengi değişir.
 
 ## 5a. Denge modeli
@@ -236,7 +246,7 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 - Ark Mermisi üç katmanlıdır: keskin çatlama, alçak gövde ve kısa yankı kuyruğu. Her atışta ton hafifçe değişir.
 - Zombi iniltileri ve çığlıklar ses yolu (formant) filtreleriyle üretilir; kükremeler alçak ve hırıltılıdır.
 - Arayüz tıkları, ara sahne yazı tıkırtısı, enerji küresi, hazır bildirimi, zıplama, iniş, tekme ve hata sesleri kaldırıldı; Q savuruşu yalnızca güçlü vuruşlarda boğuk bir hışırtı çıkarır.
-- Bütün sesler bir alçak geçiren filtreden geçer, yankı koyu tutulur; metal çınlamaları ve darbeler alçak frekanslıdır. Düşük enerjide bip yerine kalp atışı gibi boğuk bir darbe duyulur.
+- Bütün sesler bir alçak geçiren filtreden geçer, yankı koyu tutulur; metal çınlamaları ve darbeler alçak frekanslıdır. Düşük enerjide (enerji %30'un altındayken, en çok 1,1 saniye arayla) bip yerine iki kısa, boğuk vuruşlu kalp atışı sesi duyulur.
 - Arka planda alçak bir uğultu ile rüzgâr benzeri bir doku sürekli çalar. Müzik çalarken bu katman biraz kısılır ama kapanmaz.
 - Ortam sesleri: 14–32 saniyede bir uzaktan ya da yakından yuvarlanan gök gürültüsü (küçük hoparlörlerde de duyulsun diye orta frekans katmanı var; gürlerken müzik bir anlığına geri çekilir), 35–70 saniyede bir uzak bir metal inlemesi, birkaç dakikada bir çok uzaktan duyulan boğuk bir siren. Hepsi müziğin arkasında, düşük seviyede kalır; duraklatma ve menülerde susar.
 - Müzik yerleşimi:
