@@ -19,6 +19,7 @@ Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrınt�
 - **kararli-24 (G-060):** Kablo yayından sonra Lora'nın hızı kare başına bir karodan az tutulur; hızlanan Lora duvardan geçmez (K-028).
 - **kararli-25 (G-056, M6, K1):** Varsayılan kontrol şeması Fare + WASD. Başlık ekranındaki Kontroller düğmesiyle Klasik şema seçilebilir. Sol tık dövüş kombosu, sağ tık Ark Mermisi; Faz Atılımı Shift'e, Topaç C'ye, Kan Hasadı V'ye, Lora'yı çekme Q'ya, Lora'yı sırta alma E'ye atandı. Ekrandaki tuş adları seçili şemaya göre değişir. Ok tuşları iki şemada da çalışır (K-025).
 - **kararli-26 (G-052):** 2., 3. ve 4. bölümlerde tırmanış odası: yüksek blok, blok üstünde kapı ve kenarın ötesinde kanca. Kapı yalnız Lora kancaya tutununca kalıcı açılır; kancasız geçiş yoktur. 2. bölümde vitrin kanca odasından sonra, çataldan önce; 3. ve 4. bölümde arenadan önce (K-027).
+- **kararli-27 (G-057, M6, K2):** Yalnız Fare + WASD şemasında fare ile nişan. Kamera fareye doğru yumuşakça kayar (en çok 60 piksel yatay, 35 piksel dikey); kanal odasında ve duraklatmada kapalı. Silah kolu fareye döner. Sol tıkta Liam farenin tarafına döner; atılımda dönmez. Sağ tık Ark Mermisi fareye doğru çıkar; hasar ve hız aynı. Oyun içinde nişan imleci görünür. Klasik şema değişmedi (K-025).
 
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.
