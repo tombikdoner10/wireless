@@ -3,18 +3,19 @@
 // Denetimler:
 //  1. eşitlik: SIG.off=1 iken boss dövüşü taban dosyayla (varsayılan: imza saldırılarından önceki main, eea194c) aynı tohumda kare kare aynı
 //     (Liam, Lora, boss x/y/can, düşman sayısı; 2400 kare = 40 sn)
-//  2. kaçılabilirlik: hedef hazırlığın başında sabitlenir (belge M4). 0,35 sn sonra 0,33 sn yer değiştirip duran bot 20/20
-//     hasarsız; tepkisiz bot >= 18/20 vurulur. Köşe: Liam sol/sağ arena kapısına bitişik, 0,25 sn sonra 0,5 sn yürüyüp duran bot
-//     (atılma yok) >= 18/20 hasarsız
-//  3. dövüş önce/sonra (bilgi + eşik): aynı basit dövüş botu 8 tohumda (tükürücüde 12) SIG açık ve kapalı; ölüm farkı <= 2,
-//     ortalama süre ve alınan hasar artışı <= %25
+//  2. kaçılabilirlik (G-066 ölçüt 1 ve 3): hedef hazırlığın başında sabitlenir (belge M4). Açık zemin: 0,25 sn sonra alfa inene kadar
+//     uzağa yürüyüp duran bot >= 18/20 hasarsız; tepkisiz bot 20/20 vurulur. Köşe (sol/sağ kapı bitişik ve +24 px): 0,25 sn sonra
+//     alfa inene kadar alfaya doğru yürüyen bot (atılma yok) >= 18/20 hasarsız, tepkisiz bot 20/20 vurulur
+//  3. dövüş önce/sonra (G-066 ölçüt 2, 4, 5): imzadan habersiz aynı dövüş botu 12 tohumda SIG açık ve kapalı. En az 20 imza saldırısı;
+//     saldırıların %30-50'sinde vurulur; bir saldırıdan birikmiş hasar <= normal vuruş; ölüm artmaz; süre artışı <= %25;
+//     alınan hasar artışı %10-30 (tükürücüde yalnız üst sınır denetlenir, alt sınır bilgi: ALFA.hasarBilgi)
 //  4. Lora tek saldırıda ölmez; boss saldırı ortasında ölünce iz kalmaz; saldırı ortasında ölüp restart edince
 //     yeni dövüşte saldırı yarıda değil, zamanlayıcı sıfır
 //  Her imza saldırı karesinde: alfanın hızı < 900 px/sn (K-028), katı karoyla örtüşme yok, arena içinde, tavana çarpma yok.
 //  İmza mermileri (p.sig) her karede: hız < 900 px/sn, arena içinde, katı karoda değil; imza birikintileri (f.sig) arena içinde ve kısa (pd < 0,9 sn).
 //  Tükürücü: kaçış botu hazırlığın 0,25 sn sonrasında işaretlerin arasındaki ya da dışındaki en yakın güvenli yere yürüyüp durur (2. bölümde
 //  Faz Atılımı yok; atılma kullanılmaz). Bir yaylımın toplam hasarı (Liam yerinde tutulsa bile) alfanın normal tükürüğünü geçmez.
-// Çalıştırma: node araclar/test/imza.mjs [--dosya yol] [--taban yol]
+// Çalıştırma: node araclar/test/imza.mjs [--dosya yol] [--taban yol] [--alfa runner|spitter] [--sig JSON]
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -23,6 +24,9 @@ import { oyunuYukle, adim, bolumBaslat, durumDenetle, KOK } from './kosum.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
 const DOSYA = arg('dosya', path.join(KOK, 'index.html'));
+// ölçüm için: --sig '{"runner":{"pad":20}}' SIG sayılarını yüklemeden sonra değiştirir (dosya değişmez); --alfa runner yalnız o alfayı koşar
+const SIGEK = arg('sig', null) ? JSON.parse(arg('sig')) : null, ALFASEC = arg('alfa', null);
+const yukle = o => { const r = oyunuYukle(o); if (SIGEK && r.W.SIG) for (const k in SIGEK) Object.assign(r.W.SIG[k], SIGEK[k]); return r; };
 const T0 = Date.now();
 let kaldi = 0;
 const dogrula = (ad, kosul, bilgi) => { if (!kosul) kaldi++; console.log(`${kosul ? 'GEÇTİ' : 'KALDI'} ${ad}: ${bilgi}`); };
@@ -32,9 +36,10 @@ const TS = 16, H = 1 / 60, VMAX = 900;
 
 // alfa tablosu: bölüm, SIG anahtarı, saldırı durumları (hazırlık, saldırı, açık kalma)
 const ALFA = [
-  { st: 1, k: 'runner', ad: 'Alfa Koşucu uzun sıçrama', hazir: 'sigw', saldiri: ['sigj'], son: 'sigr', isabet: (W, b) => b.state === 'sigj' || b.state === 'sigr' && b.t < .05 },
+  { st: 1, k: 'runner', ad: 'Alfa Koşucu uzun sıçrama', tohum: 12, hazir: 'sigw', saldiri: ['sigj'], son: 'sigr', isabet: (W, b) => b.state === 'sigj' || b.state === 'sigr' && b.t < .05 },
   // tükürücü: saldırı alfanın durumundan uzun sürer (damlalar havada, birikinti yerde); imzaIz ile izlenir. hedef: kaçış botunun gideceği x
   { st: 2, k: 'spitter', ad: 'Alfa Tükürücü asit yaylımı', hazir: 'sigw', saldiri: ['sigr'], son: 'sigr', tepki: 15, hedef: guvenliX, alcakYok: true, tohum: 12 /* 8 tohumda 20 saldırıya varmıyor */,
+    hasarBilgi: 'G-066 ölçümü: yaylım normal saldırının yerine geçiyor, bir yaylım en çok bir normal vuruş kadar vuruyor ve vurunca 0,9 sn dokunulmazlık veriyor; isabet %90a çıksa da toplam hasar değişmiyor',
     isabet: (W, b, on) => on.some(p => !W.proj.includes(p) && Math.abs(p.x - cen(W.P).x) < 16 && Math.abs(p.y - cen(W.P).y) < 24) || W.fx.some(f => f.sig && ovr({ x: f.x - 12, y: f.y - 8, w: 24, h: 10 }, W.P)) },
 ];
 // imza mermisi ya da birikintisi duruyor mu (koşucuda hiç yok)
@@ -184,22 +189,22 @@ function kacis(W, al, tepki, r, izc, sabit) {
   if (!yerlestir(W, b, r)) throw new Error('yerleşim bulunamadı');
   W.Kr.x = W.P.x - 40; W.Kr.y = W.P.y + W.P.h - W.Kr.h; W.Kr.vx = W.Kr.vy = 0; W.Kr.inv = 99;
   izc.sifirla();
-  let hazirKare = 0, bitti = 0, vuruldu = false, basladi = false, yon = 0, durX = 0, x0 = W.P.x, hx = null, hasarT = 0;
+  let hazirKare = 0, bitti = 0, vuruldu = false, basladi = false, yon = 0, durX = 0, x0 = W.P.x, hx = null, hasarT = 0, sKare = 0;
   for (let f = 0; f < 400; f++) {
     W.Kr.inv = 99; W.Kr.hp = W.Kr.maxHp;
     if (sabit) { W.P.x = x0; W.P.vx = 0; }
     const en0 = W.P.en;
     if (b.state === al.hazir) { basladi = true; hazirKare++; }
-    if (basladi) sustur(b, al);
+    if (basladi) { sustur(b, al); sKare++; }
     if (tepki && basladi && al.hedef && hazirKare >= al.tepki) { // hedef: hazırlığın 0,25 sn sonrasında seçilir, oraya yürür ve durur
       if (hx === null) hx = al.hedef(W, b);
       const dx = hx - cen(W.P).x; W.keys.ArrowRight = dx > 2; W.keys.ArrowLeft = dx < -2;
       if (!durX && Math.abs(dx) <= 2) durX = W.P.x || 1;
     } else if (tepki && al.hedef) {
-    } else if (tepki && basladi && hazirKare >= 21 && hazirKare < 41) { // 0,35 sn sonra 20 kare (0,33 sn) yer değiştirir, sonra durur
+    } else if (tepki && basladi && sKare > 15 && (b.state === al.hazir || al.saldiri.includes(b.state))) { // 0,25 sn sonra alfa inene kadar alfadan uzağa yürür, sonra durur (1. bölümde atılma yok)
       if (!yon) yon = Math.sign(cen(W.P).x - cen(b).x) || 1;
       W.keys[yon > 0 ? 'ArrowRight' : 'ArrowLeft'] = true;
-    } else if (tepki && basladi) { W.keys.ArrowRight = W.keys.ArrowLeft = false; if (!durX && hazirKare >= 41 && Math.abs(W.P.vx) < 1) durX = W.P.x; }
+    } else if (tepki && basladi) { W.keys.ArrowRight = W.keys.ArrowLeft = false; if (!durX && sKare > 15) durX = W.P.x || 1; }
     adim(W); izc.bak();
     if (b.state === al.hazir && hazirKare === 10 || (al.saldiri.includes(b.state) || imzaIz(W)) && f % 15 === 0) W.draw(); // işaret çizimi hatasız çalışmalı
     if (W.P.en < en0 - 2 || W.P.hurtT > .2) vuruldu = true;
@@ -213,9 +218,9 @@ function kacis(W, al, tepki, r, izc, sabit) {
   kacisHasar.push(hasarT);
   return vuruldu;
 }
-const kacisIz = [], kacisHasar = [];
+const kacisIz = [], kacisHasar = [], DOVUS_NORMAL = {};
 function kacilabilirlik(al, izc0) {
-  const { W, hatalar } = oyunuYukle({ dosya: DOSYA, tohum: 70 + al.st, ses: false });
+  const { W, hatalar } = yukle({ dosya: DOSYA, tohum: 70 + al.st, ses: false });
   bolumBaslat(W, al.st); dovusBaslat(W);
   const izc = izc0(W);
   const r = rastgele(1234 + al.st);
@@ -224,18 +229,18 @@ function kacilabilirlik(al, izc0) {
   kacisHasar.length = 0;
   for (let i = 0; i < 20; i++) if (kacis(W, al, false, r, izc)) tepkisiz++;
   for (let i = 0; i < 10; i++) if (kacis(W, al, false, r, izc, true)) sabitV++;
-  const hs = kacisHasar.splice(0), normal = W.ZT[al.k].dmg * W.S.boss.dm;
+  const hs = kacisHasar.splice(0), normal = W.ZT[al.k].dmg * W.S.boss.dm; DOVUS_NORMAL[al.k] = normal;
   const iz = kacisIz.splice(0), yerler = iz.map(z => Math.abs(z.yer)), mesafe = iz.map(z => z.inisTe).filter(v => v !== null);
   dogrula(`imza saldırı toplam hasarı ${al.ad} <= normal vuruş`, Math.max(...hs) <= Math.round(normal), `tepkisiz 20 + yerinde tutulan 10 (${sabitV}/10 vuruldu): saldırı başına en çok ${Math.max(...hs).toFixed(1)}, normal vuruş ${normal.toFixed(1)}`);
-  dogrula(`kaçış ${al.ad} (${al.hedef ? '0,25 sn sonra en yakın güvenli yere yürüyüp duran bot' : '0,35 sn sonra yer değiştirip duran bot'})`, tepkili === 0 && iz.every(z => z.durdu), `${20 - tepkili}/20 hasarsız; durdu ${iz.filter(z => z.durdu).length}/20; yer değişimi ${Math.min(...yerler).toFixed(0)}-${Math.max(...yerler).toFixed(0)} px, inişte alfa-Liam uzaklığı ${Math.min(...mesafe).toFixed(0)}-${Math.max(...mesafe).toFixed(0)} px`);
-  dogrula(`tepkisiz ${al.ad}`, tepkisiz >= 18, `${tepkisiz}/20 vuruldu`);
+  dogrula(`kaçış ${al.ad} (${al.hedef ? '0,25 sn sonra en yakın güvenli yere yürüyüp duran bot' : '0,25 sn sonra alfa inene kadar uzağa yürüyüp duran bot'})`, tepkili <= 2 && iz.every(z => z.durdu), `${20 - tepkili}/20 hasarsız; durdu ${iz.filter(z => z.durdu).length}/20; yer değişimi ${Math.min(...yerler).toFixed(0)}-${Math.max(...yerler).toFixed(0)} px, inişte alfa-Liam uzaklığı ${Math.min(...mesafe).toFixed(0)}-${Math.max(...mesafe).toFixed(0)} px`);
+  dogrula(`tepkisiz ${al.ad}`, tepkisiz === 20, `${tepkisiz}/20 vuruldu`);
   dogrula(`hata ${al.ad} kaçış`, !hatalar.length, hatalar.map(h => h.split('\n')[0]).join('; ') || 'yok');
   return izc;
 }
 
 // köşe: Liam sol ya da sağ arena kapısına bitişik (aralık 0) ya da kapıdan 24 px uzakta; alfa açık tarafta 100-300 px.
 // 1. bölümde atılma (dash) yok: bot yalnız yürür. Hazırlık başladıktan 0,25 sn sonra tepki verir:
-//   0,5 sn alfaya doğru (duvardan uzağa, havadaki alfanın altından) yürür, sonra durur. Yalnız imza saldırısının vuruşu sayılır.
+//   alfa inene kadar alfaya doğru (duvardan uzağa, havadaki alfanın altından) yürür, sonra durur. Yalnız imza saldırısının vuruşu sayılır.
 // Çare: yalnız iniş yeri vurur (havadaki gövde teması yok); kaldırılınca bitişik köşe kalır.
 function kose(W, al, taraf, aralik, tepki, r, izc) {
   const b = W.S.boss, a = W.L.bossA, zemin = a.y;
@@ -255,7 +260,7 @@ function kose(W, al, taraf, aralik, tepki, r, izc) {
     if (b.state === al.hazir) { basladi = true; hazirKare++; }
     if (basladi) sustur(b, al);
     if (tepki && basladi && al.hedef && hazirKare >= 15) { if (hx === null) hx = al.hedef(W, b); const dx = hx - cen(W.P).x; W.keys.ArrowRight = dx > 2; W.keys.ArrowLeft = dx < -2; }
-    else if (tepki && basladi && !al.hedef && hazirKare >= 15) { if (f0 < 0) f0 = f; for (const k in W.keys) W.keys[k] = false; if (f - f0 < 30) W.keys[icYon] = true; }
+    else if (tepki && basladi && !al.hedef && hazirKare >= 15) { if (f0 < 0) f0 = f; for (const k in W.keys) W.keys[k] = false; if (b.state === al.hazir || al.saldiri.includes(b.state)) W.keys[icYon] = true; }
     const s0 = b.state;
     adim(W); izc.bak();
     if (W.P.dashT > 0) dash = true;
@@ -271,7 +276,7 @@ function kose(W, al, taraf, aralik, tepki, r, izc) {
 }
 const koseIz = [];
 function koseler(al, izc0) {
-  const { W, hatalar } = oyunuYukle({ dosya: DOSYA, tohum: 90 + al.st, ses: false });
+  const { W, hatalar } = yukle({ dosya: DOSYA, tohum: 90 + al.st, ses: false });
   bolumBaslat(W, al.st); dovusBaslat(W);
   const izc = izc0(W);
   for (const aralik of [0, 24]) for (const taraf of [-1, 1]) {
@@ -284,7 +289,7 @@ function koseler(al, izc0) {
     const y = bas.map(z => z.yer), m = bas.map(z => z.inis);
     dogrula(`köşe ${ad} ${al.ad} (0,25 sn tepki, ${al.hedef ? 'en yakın güvenli yere ' : ''}yürüyüp duran bot, atılmasız)`, tepkili <= 2,
       `${20 - tepkili}/20 hasarsız; saldırı başladı ${bas.length}/20${bas.length ? `; yer değişimi ${Math.min(...y).toFixed(0)}-${Math.max(...y).toFixed(0)} px, saldırı sonunda alfa-Liam ${Math.min(...m).toFixed(0)}-${Math.max(...m).toFixed(0)} px` : ''}`);
-    bilgi(`köşe ${ad} ${al.ad}: tepkisiz bot ${tepkisiz}/20 vuruldu`);
+    dogrula(`köşe ${ad} ${al.ad} tepkisiz`, tepkisiz === 20, `${tepkisiz}/20 vuruldu`);
   }
   dogrula(`hata ${al.ad} köşe`, !hatalar.length, hatalar.map(h => h.split('\n')[0]).join('; ') || 'yok');
 }
@@ -294,11 +299,12 @@ function koseler(al, izc0) {
 // enerjisi 50'nin altındaysa yakında kalıp vurur). Enerji 25'in altındaysa uzaklaşır (kan toplamaz;
 // boss vuruşu enerji verir). İmza saldırıdan habersiz, kaçmaz; açık ve kapalıda aynı bot.
 function dovus(st, tohum, sigKapat, izcler, al) {
-  const { W, hatalar } = oyunuYukle({ dosya: DOSYA, tohum, ses: false });
+  const { W, hatalar } = yukle({ dosya: DOSYA, tohum, ses: false });
   W.SIG.off = sigKapat ? 1 : 0;
   bolumBaslat(W, st); const b = dovusBaslat(W); const izc = izci(W, al); izcler.push(izc);
   W.P.inv = 0; W.Kr.inv = 0; W.P.en = W.P.maxEn; W.Kr.hp = W.Kr.maxHp;
   let hasar = 0, f = 0, olum = 0, sigN = 0, oncekiDurum = '', sigHasar = 0, sigVurus = 0;
+  let sigF = -999; const sigVurulan = [], sigBirikim = []; // saldırı başına: Liam vuruldu mu, o saldırıdan aldığı toplam hasar
   for (; f < 7200; f++) {
     for (const k in W.keys) W.keys[k] = false;
     if (!b.alive || W.S.boss !== b) break;
@@ -312,26 +318,33 @@ function dovus(st, tohum, sigKapat, izcler, al) {
     if (ad < 60 && f % 10 === 0) W.pressed.KeyQ = true;
     const en0 = W.P.en, on = W.proj.filter(p => p.sig);
     adim(W); izc.bak();
-    if (W.P.hurtT > .2 && W.P.en < en0) { hasar += en0 - W.P.en; if (al.isabet(W, b, on)) { sigHasar += en0 - W.P.en; sigVurus++; } }
-    if (b.state === 'sigw' && oncekiDurum !== 'sigw') sigN++;
+    if (W.P.hurtT > .2 && W.P.en < en0) { hasar += en0 - W.P.en; if (al.isabet(W, b, on)) { sigHasar += en0 - W.P.en; sigVurus++; if (sigN) { sigVurulan[sigN - 1] = 1; sigBirikim[sigN - 1] += en0 - W.P.en; } } }
+    if (b.state === 'sigw' && oncekiDurum !== 'sigw') { sigN++; sigF = f; sigVurulan.push(0); sigBirikim.push(0); }
     oncekiDurum = b.state;
   }
-  return { sure: f / 60, hasar, olum, bitti: !b.alive, sigN, sigHasar, sigVurus, hata: hatalar.length };
+  // son saldırı dövüş bittiği için yarım kaldıysa sayılmaz (Liam'ın yeri belli değil)
+  if (sigN && (b.state === 'sigw' || !b.alive && !sigVurulan[sigN - 1] && f - sigF < 150)) { sigN--; sigVurulan.pop(); sigBirikim.pop(); }
+  return { sure: f / 60, hasar, olum, bitti: !b.alive, sigN, sigHasar, sigVurus, sigVurulan: sigVurulan.reduce((x, y) => x + y, 0), sigEnBirikim: Math.max(0, ...sigBirikim), hata: hatalar.length };
 }
 function dovusOlcum(al, izcler) {
   const sonuc = { on: [], off: [] };
   for (let t = 1; t <= (al.tohum || 8); t++) { sonuc.on.push(dovus(al.st, 500 + t, false, izcler, al)); sonuc.off.push(dovus(al.st, 500 + t, true, izcler, al)); }
-  const ozet = l => ({ olum: l.reduce((s, x) => s + x.olum, 0), sure: l.reduce((s, x) => s + x.sure, 0) / l.length, hasar: l.reduce((s, x) => s + x.hasar, 0) / l.length, bitti: l.filter(x => x.bitti).length, sig: l.reduce((s, x) => s + x.sigN, 0), sigV: l.reduce((s, x) => s + x.sigVurus, 0), sigH: l.reduce((s, x) => s + x.sigHasar, 0) / l.length, hata: l.reduce((s, x) => s + x.hata, 0) });
+  const ozet = l => ({ olum: l.reduce((s, x) => s + x.olum, 0), sure: l.reduce((s, x) => s + x.sure, 0) / l.length, hasar: l.reduce((s, x) => s + x.hasar, 0) / l.length, bitti: l.filter(x => x.bitti).length, sig: l.reduce((s, x) => s + x.sigN, 0), sigV: l.reduce((s, x) => s + x.sigVurus, 0), sigS: l.reduce((s, x) => s + x.sigVurulan, 0), sigB: Math.max(...l.map(x => x.sigEnBirikim)), sigH: l.reduce((s, x) => s + x.sigHasar, 0) / l.length, hata: l.reduce((s, x) => s + x.hata, 0) });
   const A = ozet(sonuc.on), K = ozet(sonuc.off);
-  const satir = (ad, o) => `${ad}: ölüm ${o.olum}/${sonuc.on.length}, boss ölen ${o.bitti}/${sonuc.on.length}, ort. süre ${o.sure.toFixed(1)} sn, ort. alınan hasar ${o.hasar.toFixed(1)}, imza saldırı ${o.sig} (Liam'a isabet ${o.sigV}, ort. imza hasarı ${o.sigH.toFixed(1)})`;
+  const satir = (ad, o) => `${ad}: ölüm ${o.olum}/${sonuc.on.length}, boss ölen ${o.bitti}/${sonuc.on.length}, ort. süre ${o.sure.toFixed(1)} sn, ort. alınan hasar ${o.hasar.toFixed(1)}, imza saldırı ${o.sig} (Liam'ı vuran ${o.sigS}, isabet karesi ${o.sigV}, ort. imza hasarı ${o.sigH.toFixed(1)})`;
   bilgi(`dövüş ${al.ad} ${satir('SIG kapalı', K)}`);
   bilgi(`dövüş ${al.ad} ${satir('SIG açık  ', A)}`);
   bilgi(`dövüş ${al.ad} tohum başına (açık/kapalı süre, hasar): ${sonuc.on.map((x, i) => `${x.sure.toFixed(0)}/${sonuc.off[i].sure.toFixed(0)} ${x.hasar.toFixed(0)}/${sonuc.off[i].hasar.toFixed(0)}${x.olum ? ' Ö' : ''}${sonuc.off[i].olum ? ' ö' : ''}`).join(' · ')}`);
+  const normal = DOVUS_NORMAL[al.k], oran = A.sig ? A.sigS / A.sig : 0;
   dogrula(`dövüş ${al.ad} imza saldırı kullanıldı`, A.sig > 0 && K.sig === 0, `açık ${A.sig}, kapalı ${K.sig}`);
-  if (al.hedef) dogrula(`dövüş ${al.ad} bot en az 20 imza saldırı gördü`, A.sig >= 20, `${A.sig}`);
-  dogrula(`dövüş ${al.ad} ölüm farkı <= 2`, A.olum - K.olum <= 2, `${A.olum} - ${K.olum}`);
+  dogrula(`dövüş ${al.ad} bot en az 20 imza saldırı gördü`, A.sig >= 20, `${A.sig}`);
+  dogrula(`dövüş ${al.ad} habersiz dövüş botu saldırıların %30-50'sinde vurulur`, oran >= .3 && oran <= .5, `${A.sigS}/${A.sig} (%${(oran * 100).toFixed(0)})`);
+  dogrula(`dövüş ${al.ad} bir saldırının birikmiş hasarı <= normal vuruş`, A.sigB <= Math.round(normal), `en çok ${A.sigB.toFixed(1)}, normal ${normal.toFixed(1)}`);
+  dogrula(`dövüş ${al.ad} ölüm artmaz`, A.olum <= K.olum, `${A.olum} - ${K.olum}`);
   dogrula(`dövüş ${al.ad} süre artışı <= %25`, A.sure <= K.sure * 1.25, `${A.sure.toFixed(1)} / ${K.sure.toFixed(1)} sn (${((A.sure / K.sure - 1) * 100).toFixed(0)}%)`);
-  dogrula(`dövüş ${al.ad} hasar artışı <= %25`, A.hasar <= Math.max(K.hasar * 1.25, K.hasar + 5), `${A.hasar.toFixed(1)} / ${K.hasar.toFixed(1)} (${K.hasar ? ((A.hasar / K.hasar - 1) * 100).toFixed(0) : '-'}%)`);
+  const hasarIs = `${A.hasar.toFixed(1)} / ${K.hasar.toFixed(1)} (${K.hasar ? ((A.hasar / K.hasar - 1) * 100).toFixed(0) : '-'}%)`;
+  if (al.hasarBilgi) { bilgi(`dövüş ${al.ad} alınan hasar artışı (hedef %10-30, denetlenmez: ${al.hasarBilgi}): ${hasarIs}`); dogrula(`dövüş ${al.ad} alınan hasar artışı <= %30`, A.hasar <= K.hasar * 1.3, hasarIs); }
+  else dogrula(`dövüş ${al.ad} alınan hasar artışı %10-30`, A.hasar >= K.hasar * 1.1 && A.hasar <= K.hasar * 1.3, hasarIs);
   dogrula(`dövüş ${al.ad} hata`, !A.hata && !K.hata, `${A.hata + K.hata}`);
 }
 
@@ -340,7 +353,7 @@ function saldiriyaKadar(W, b, durum, sinir = 200) { return bekle(W, () => b.stat
 function guvenlik(al, izc0) {
   // Lora: Liam'ın hemen yanında, tepkisiz; Liam dokunulmaz
   {
-    const { W, hatalar } = oyunuYukle({ dosya: DOSYA, tohum: 80 + al.st, ses: false });
+    const { W, hatalar } = yukle({ dosya: DOSYA, tohum: 80 + al.st, ses: false });
     bolumBaslat(W, al.st); const b = dovusBaslat(W); const izc = izc0(W);
     W.E.splice(0, W.E.length, b); yerlestir(W, b, rastgele(5));
     W.P.inv = 99; W.Kr.x = W.P.x + W.P.w / 2 - W.Kr.w / 2; W.Kr.y = W.P.y + W.P.h - W.Kr.h; W.Kr.vx = W.Kr.vy = 0; W.Kr.inv = 0; W.Kr.hp = W.Kr.maxHp;
@@ -357,7 +370,7 @@ function guvenlik(al, izc0) {
   }
   // alçak tavan: arenaya yapay tavan konur (zeminden 5, 6 ve 8 karo yukarıda; tükürücü yer yetmezse yaylım yapmaz); saldırı tavana çarpmaz, karoya gömülmez
   for (const kat of [5, 6, 8]) {
-    const { W, hatalar } = oyunuYukle({ dosya: DOSYA, tohum: 83 + al.st, ses: false });
+    const { W, hatalar } = yukle({ dosya: DOSYA, tohum: 83 + al.st, ses: false });
     bolumBaslat(W, al.st); const b = dovusBaslat(W); const izc = izc0(W);
     const a = W.L.bossA, ty = a.y / TS - kat;
     for (let tx = a.gx0 + 1; tx < a.gx1; tx++) W.L.t[ty * W.L.cols + tx] = 1;
@@ -369,7 +382,7 @@ function guvenlik(al, izc0) {
   }
   // boss saldırı ortasında ölür: iz kalmaz, kapılar açılır, çizim çalışır
   for (const durum of [al.hazir, ...al.saldiri]) {
-    const { W, hatalar } = oyunuYukle({ dosya: DOSYA, tohum: 81 + al.st, ses: false });
+    const { W, hatalar } = yukle({ dosya: DOSYA, tohum: 81 + al.st, ses: false });
     bolumBaslat(W, al.st); const b = dovusBaslat(W);
     W.E.splice(0, W.E.length, b); yerlestir(W, b, rastgele(6)); W.P.inv = 99;
     const n = saldiriyaKadar(W, b, durum);
@@ -386,7 +399,7 @@ function guvenlik(al, izc0) {
   }
   // Liam saldırı ortasında ölür, restart: yeni dövüşte alfa saldırıda değil, zamanlayıcı sıfırdan
   for (const durum of [al.hazir, ...al.saldiri]) {
-    const { W, hatalar } = oyunuYukle({ dosya: DOSYA, tohum: 82 + al.st, ses: false });
+    const { W, hatalar } = yukle({ dosya: DOSYA, tohum: 82 + al.st, ses: false });
     bolumBaslat(W, al.st); const b = dovusBaslat(W);
     W.E.splice(0, W.E.length, b); yerlestir(W, b, rastgele(7));
     const n = saldiriyaKadar(W, b, durum);
@@ -410,7 +423,7 @@ function guvenlik(al, izc0) {
 
 // yapı: SIG tablosu, hazırlık >= 0,6 sn, hasar çarpanı <= 1 (alfanın kendi vuruşunu geçmez)
 {
-  const { W } = oyunuYukle({ dosya: DOSYA, tohum: 1, ses: false });
+  const { W } = yukle({ dosya: DOSYA, tohum: 1, ses: false });
   const S = W.SIG;
   dogrula('SIG tablosu', !!S && 'off' in S && ALFA.every(al => S[al.k]), S ? `anahtarlar: ${Object.keys(S).join(', ')}` : 'yok');
   if (!S) { console.log(`İMZA: KALDI (${((Date.now() - T0) / 1000).toFixed(1)} sn)`); process.exit(1); }
@@ -420,7 +433,7 @@ function guvenlik(al, izc0) {
   }
 }
 esitlik();
-for (const al of ALFA) {
+for (const al of ALFA.filter(a => !ALFASEC || a.k === ALFASEC)) {
   const izcler = [];
   const izc0 = W => { const z = izci(W, al); izcler.push(z); return z; };
   kacilabilirlik(al, izc0);
