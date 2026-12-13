@@ -1168,7 +1168,7 @@ for(const e of E)if(e.alive&&!p.dashHit.has(e)&&ov(p,e,3)){p.dashHit.add(e);hurt
 if(p.dashT<=0){p.vx=p.face*150;if(p.eShock)fx.push({k:'static',x0:Math.min(p.dashX0,p.x+p.w/2),x1:Math.max(p.dashX0,p.x+p.w/2),y:p.y+p.h-3,t:0,dur:1.3,tick:0})}
 }else{
 const lock=p.atk||p.hurtT>0||p.pull||p.harvT>0;
-if(p.wallLock<=0&&!p.pull){if(ix&&!lock&&!(KS&&MS.on&&p.shootT>0))p.face=ix;else if(KS&&MS.on&&!ix&&!lock&&p.onGround&&!p.hpull&&!(p.throwT>0)&&!(p.pickT>0)&&!(p.spinT>0)&&!(p.beamT>0)){const d=aimPt().x-(p.x+p.w/2);if(Math.abs(d)>8)p.face=Math.sign(d)} /* G-064: yeni şemada boştayken fareye dön (±8 px ölü bölge) */const tgt=lock?0:ix*p.speed*(p.carry?.82:1)*(p.spinT>0?.45:1),acc=p.onGround?(lock?900:1500):950;p.vx=p.vx<tgt?Math.min(tgt,p.vx+acc*h):Math.max(tgt,p.vx-acc*h)}
+p.cfH=0;if(p.wallLock<=0&&!p.pull){if(ix&&!lock&&!(KS&&MS.on&&p.shootT>0))p.face=ix;else if(KS&&MS.on&&!ix&&!lock&&p.onGround&&!p.hpull&&!(p.throwT>0)&&!(p.pickT>0)&&!(p.spinT>0)&&!(p.beamT>0)){const d=aimPt().x-(p.x+p.w/2);if(Math.abs(d)>8)p.face=Math.sign(d);p.cfH=1} /* G-064: yeni şemada boştayken fareye dön (±8 px ölü bölge); G-068: bu dal kamera bakış payını (camFace) tutar, hareket ve saldırı (lock) dalı dışında olduğundan onlar değiştirir */const tgt=lock?0:ix*p.speed*(p.carry?.82:1)*(p.spinT>0?.45:1),acc=p.onGround?(lock?900:1500):950;p.vx=p.vx<tgt?Math.min(tgt,p.vx+acc*h):Math.max(tgt,p.vx-acc*h)}
 if(pressed.ArrowUp)p.jumpBuf=.13;
 p.jumpBuf-=h;p.coyote=p.onGround?.1:p.coyote-h;
 const wl=!p.onGround&&touchWall(p,-1),wr=!p.onGround&&touchWall(p,1);
@@ -1580,7 +1580,7 @@ camUpd(h);
 const CAMAX=60,CAMAY=35,CAMAK=4;
 function aimCam(h){const on=MS.on&&S.mode==='play'&&!S.paused&&!S.lc&&!(S.boss&&S.boss.state==='intro'),gx=on?clamp((MS.x-LW/2)/(LW/2),-1,1)*CAMAX:0,gy=on?clamp((MS.y-LH/2)/(LH/2),-1,1)*CAMAY:0,k=1-Math.exp(-CAMAK*h);cam.ax=lerp(cam.ax,gx,k);cam.ay=lerp(cam.ay,gy,k);if(!on&&Math.abs(cam.ax)<.05&&Math.abs(cam.ay)<.05)cam.ax=cam.ay=0}
 const aimPt=()=>({x:cam.x+cam.kx+MS.x,y:cam.y+cam.ky+MS.y}); // farenin dünya koordinatı (sarsıntı ve yakınlaşma hariç)
-function camUpd(h){if(KS)aimCam(h);const tx=S.lc?Kr.x+Kr.w/2-LW/2+(P.x-Kr.x)*.3:P.x+P.w/2+P.face*40-LW/2+(Kr.x-P.x)*.1,ty=S.lc?Kr.y+Kr.h-P.h-LH*.55:P.y-LH*.55;cam.x=lerp(cam.x,tx+cam.ax,1-Math.exp(-5*h));cam.y=lerp(cam.y,ty+cam.ay,1-Math.exp(-4*h));clampCam()}
+function camUpd(h){if(KS)aimCam(h);if(!P.cfH||!P.camFace)P.camFace=P.face;const tx=S.lc?Kr.x+Kr.w/2-LW/2+(P.x-Kr.x)*.3:P.x+P.w/2+P.camFace*40-LW/2+(Kr.x-P.x)*.1,ty=S.lc?Kr.y+Kr.h-P.h-LH*.55:P.y-LH*.55;cam.x=lerp(cam.x,tx+cam.ax,1-Math.exp(-5*h));cam.y=lerp(cam.y,ty+cam.ay,1-Math.exp(-4*h));clampCam()}
 
 /* ---------- cinematics ---------- */
 let CI=null,cZ=null;const skyCache={};
