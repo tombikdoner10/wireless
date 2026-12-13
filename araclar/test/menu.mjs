@@ -192,6 +192,31 @@ function saklama(src) {
   return o;
 }
 
+// G-086: kontrol şeması localStorage'da ('wireless.kontrol', '0' Klasik / '1' Fare + WASD); kayıt yoksa ya da bozuksa varsayılan (Fare + WASD); depo hatası yutulur
+function semaSaklama(src) {
+  const o = [], SK = 'wireless.kontrol', btn = yy => yy.sb.document.querySelector('#ctlBtn').textContent;
+  const y = yukle(src, { ls: { veri: {} } }), m = y.sb.__LSM;
+  if (y.MN.KS !== 1) o.push(`kayıt yokken varsayılan değil (KS ${y.MN.KS})`); // düğme yazısı HTML'de; sahte DOM HTML'i okumaz
+  if (m.has(SK)) o.push(`kayıt yokken yüklemede kayıt yazıldı (${m.get(SK)})`);
+  y.W.K1.ctlSet(0);
+  if (m.get(SK) !== '0') o.push(`Klasik seçilince yazılan kayıt ${m.get(SK)}`);
+  const y2 = yukle(src, { ls: { veri: Object.fromEntries(m) } });
+  if (y2.MN.KS !== 0 || btn(y2) !== 'Kontroller: Klasik') o.push(`yeniden yüklemede Klasik geri gelmedi (KS ${y2.MN.KS}, "${btn(y2)}")`);
+  if (!/: yürü/.test(y2.sb.document.querySelector('#tHint').textContent) || y2.sb.document.querySelector('#tHint').textContent.includes('A / D')) o.push(`yeniden yüklemede başlık satırı şemaya uymuyor: "${y2.sb.document.querySelector('#tHint').textContent}"`);
+  y2.W.K1.ctlSet(1);
+  const y3 = yukle(src, { ls: { veri: Object.fromEntries(y2.sb.__LSM) } });
+  if (y3.MN.KS !== 1) o.push(`Fare + WASD'ye dönüş saklanmadı (KS ${y3.MN.KS})`);
+  for (const v of ['x', '2', '']) { const z = yukle(src, { ls: { veri: { [SK]: v } } }); if (z.MN.KS !== 1) o.push(`bozuk kayıt "${v}": varsayılan değil (KS ${z.MN.KS})`); }
+  for (const ls of ['erisim', 'yaz', 'oku', null]) {
+    let z; try { z = yukle(src, { ls }); } catch (e) { o.push(`depo ${ls}: yükleme çöktü: ${e.message}`); continue; }
+    if (z.MN.KS !== 1) o.push(`depo ${ls}: varsayılan değil`);
+    try { z.W.K1.ctlSet(0); } catch (e) { o.push(`depo ${ls}: şema değişince hata: ${e.message}`); continue; }
+    if (z.MN.KS !== 0) o.push(`depo ${ls}: şema bellekte değişmedi`);
+    if (z.hatalar.length) o.push(`depo ${ls}: console.error: ${z.hatalar[0].split('\n')[0]}`);
+  }
+  return o;
+}
+
 // ana menüye dönüş: kur() oyunu bir duruma getirir; dönüş iki adımlı onayla klavyeden yapılır
 function donus(src, ad, kur, { tohum = 5, yeniOyun = true } = {}) {
   const o = [], y = yukle(src, { tohum }), { W, MN } = y;
@@ -314,7 +339,7 @@ function guclendirmeler(src) {
   return o;
 }
 
-const DENETIM = { 'aç/kapa': acKapa, 'kaydırıcı': kaydirici, 'saklama': saklama, 'dönüş': src => donuslar(src, true), 'güçlendirmeler': guclendirmeler };
+const DENETIM = { 'aç/kapa': acKapa, 'kaydırıcı': kaydirici, 'saklama': saklama, 'şema saklama': semaSaklama, 'dönüş': src => donuslar(src, true), 'güçlendirmeler': guclendirmeler };
 const src = fs.readFileSync(DOSYA, 'utf8');
 let kaldi = 0;
 for (const [ad, f] of Object.entries(DENETIM)) {
@@ -336,7 +361,11 @@ const MUT = [
   ['onaysız dönüş', "else if(id==='#pmHome')pmAsk(true)", "else if(id==='#pmHome')goTitle()", ['aç/kapa', 'dönüş']],
   ['Esc menüyü kapatmıyor', 'if(!sl)pmAct();return true}return false}', 'if(!sl)pmAct();return true}return true}', ['aç/kapa']],
   ['menü açılmıyor', 'if(v!==PM.on)pmShow(v)}', 'if(v!==PM.on&&!v)pmShow(v)}', ['aç/kapa']],
-  ['başlık satırı şemayla güncellenmiyor', "'Kontroller: '+(KS?'Fare + WASD':'Klasik');ttlHint()}", "'Kontroller: '+(KS?'Fare + WASD':'Klasik')}", ['aç/kapa']],
+  ['başlık satırı şemayla güncellenmiyor', "'Kontroller: '+(KS?'Fare + WASD':'Klasik');ttlHint();", "'Kontroller: '+(KS?'Fare + WASD':'Klasik');", ['aç/kapa']],
+  ['G-086 şema yazılmıyor', 'try{localStorage.setItem(CTLK,', 'try{0&&localStorage.setItem(CTLK,', ['şema saklama']],
+  ['G-086 şema okunmuyor', 'const v=localStorage.getItem(CTLK);', 'const v=null;', ['şema saklama']],
+  ['G-086 şema yazma hatası yakalanmıyor', 'try{localStorage.setItem(CTLK,String(KS))}catch(e){}', 'localStorage.setItem(CTLK,String(KS))', ['şema saklama']],
+  ['G-086 bozuk şema kaydı kabul ediliyor', "if(v==='0'||v==='1')ctlSet(+v)", 'if(v!==null)ctlSet(+v)', ['şema saklama']],
   ['güçlendirmeler listesi çizilmiyor', "ht('Güçlendirmeler',LW/2,155,8,'#5ff6ff','center');", "", ['güçlendirmeler']],
   ['G-086 liste 10 girdiyle kesiliyor', 'PU.slice(0,24).forEach', 'PU.slice(0,10).forEach', ['güçlendirmeler']],
   ['G-086 liste Esc panelinin altına iniyor', 'y=167+(i%pr)*10;', 'y=187+(i%pr)*10;', ['güçlendirmeler']],
