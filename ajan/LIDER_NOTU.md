@@ -12,21 +12,16 @@ Lider oturumunun belleği özetlendiğinde önce bu dosyayı oku. Son güncellem
 
 ## Açık işler
 
-13:32 itibarıyla `main` = `kararli-46` (33 kapı), sıradaki etiket `kararli-47`. Ekibin 12:05 listesi (G-074..G-085) altı pakette; üçü girdi, üçü yolda. Ajan teslimi 14:15, `main`'e giriş sınırı 14:50, donma 15:00 (K-030); düzeltme turu yok.
+14:20 itibarıyla `main` = `kararli-47` (34 kapı), sıradaki etiket `kararli-48`. Ekibin 12:05 listesinden dört paket girdi (`-44` boss uyarıları+Kuluçka, `-45` tükürücü işareti/Delici Ark/Güçlendirmeler/müzik, `-46` Lora hedeflemesi, `-47` vitrin kanca odasında zorunlu asit havuzu). İki paket yolda:
 
-Girenler: `-44` P3 G-077/078 (13 boss saldırısına karanlığın üstünde uyarı; Kuluçka pençe pozu, birikintiler, temas kutusu), `-45` P5+P6 G-080..083 (tükürücü işareti, Delici Ark seçimden çıktı, Esc menüsünde Güçlendirmeler, müzik: dosyalarda boşluk YOK, boşluk `file:` protokolünde `<audio loop>` yolundan; itch.io'da olmaz, iş açılmadı), `-46` P4 G-079 (düşman yakındaki yerdeki Lora'yı hedefler; boss arenasında eski kural).
+1. **P7** dal `worktree-agent-ac75ed7566702d49c`: G-084 tünelde Liam saldırabilir (iyi) + G-085 boss çubuğu/HUD (ilk teslimde sağ üst panel ekran dışına kaymıştı; düzeltme 14:30'da bekleniyor). Sınır 14:50. Düzeltme yetişmezse G-085 düşer; G-084'ü tek almak için dalı G-085'siz kurmak gerekir. nisan tabanını 49a206b yapmış (ayrı dal `nisan-taban-g085`): birleştirirken o commit'in `main`'den erişilebilir olduğunu denetle (etiketle ya da dalı koru).
+2. **P1** dal `worktree-agent-a4ce9b40392866851`: G-074/075 (2-4. bölüme birer dövüş odası, arena dalgaları +1, yüksekte tükürücü/kalkanlı ×1,6; bot süresi 326→446 sn). EKİP KARARI ("bekle"): giriş sınırı 15:30. Şartlar: `ckdugme` "bölüm 3 orta: ölüm olmadı" nedeni KANITLANACAK (gerçek hata mı, kurulum mu); üç imza testinde "habersiz bot" bandı lider kararıyla 0,25-0,70; nisan/ses bayat önbellek. Tabanlar `g074.mjs` ile yamalanıyor (hash değişmiyor).
 
-Yolda (dalları yardımcı lider bildirecek; birleştirme sırası bu):
-1. P7 G-085 boss can çubuğu / HUD çakışması (dal `worktree-agent-ac75ed7566702d49c`; aynı dalda G-084 de var, nisan tabanını 49a206b yapmış).
-2. P1 G-074/075 bölümler uzar, zombi artar (dal `worktree-agent-a4ce9b40392866851`).
-3. P2 G-076 zehir havuzu: vitrin kanca odasında kanca zorunlu; 3-4. bölüm ayrı havuz odası GERİ ALINDI (dal `worktree-agent-aad9814bb2ce12d30`).
-4. P7 G-084 tünelde Liam saldırabilir.
-
-- RNG tabanları: `ses.mjs` `TABAN` şu an aeda48a (geçiyor). P1/P2/P7 kendi tabanlarını yeniliyor; her birleştirmeden sonra kapı KALIRSA ilgili testin taban sabitini yeni `main` commit'ine çek (önce commit, sonra sabiti o commit'e yaz, yeniden commit). `imza_siskin` tabanı c7c94ca kalmalı (SIG'siz taban).
-- Yeni test dosyalarını `kapilar.mjs` listesine ben ekliyorum (python ile, son eklenen girdinin ardına).
-- Hepsi girince: 5 bölümü botla koşturup toplam etkiye bak (zombi + Lora hedefi + uzunluk); sertse `LT.p` kıs. Sonra tek belge turu (haiku), `python araclar/paketle.py`.
-- Ekibe söylenenler: yüksek duvar yok; ikinci tünel ve yeni mekanikler yok; 0,35 sn'den kısa boss hazırlıkları, Kuluçka pençesinin iki yöne vurması, Şişkin parlaması ekibe bırakıldı; müzik için itch.io taslağından oynatmalarını önerdim.
-- Ekipten yanıt bekleyenler: sesler oldu mu; buhar %10; kalkan sayısı 4 (önerim 6); yapay zekânın yazdığı metinlerin onayı.
+- İkinci gelen dal `merge main` yapar. Yeni test dosyalarını (`g074.mjs` kapı değilse hariç, `hud.mjs`, kanal güncellemeleri) `kapilar.mjs`'e ekle.
+- Hepsi girince: 5 bölüm bot ölçümü (toplam etki), belge turu (haiku), `python araclar/paketle.py`, paketi kullanıcıya SendUserFile ile gönder (kullanıcı arkadaşına oynatıyor; 13:46'da `kararli-46` paketi gönderildi).
+- 15:00-17:00: yalnız oynarken bulunan hatalar. Bekleyen küçük iş: vitrin kanca odası ipucu çift zıplamayı söylemiyor ("…kendini bana çek ve havada zıpla." denedim, `sema` tabanı değişen satıra izin vermedi, geri aldım; istenirse `sema.mjs`'e değişen-satır istisnasıyla yapılır).
+- Haftalık kota %89: yeni büyük iş başlatma.
+- Ekibe bırakılanlar: 0,35 sn'den kısa boss hazırlıkları, Kuluçka pençesi iki yöne vuruyor, Şişkin parlaması; kalkan sayısı 4 (önerim 6); buhar %10; yapay zekânın yazdığı metinlerin onayı; müzik boşluğu yalnız çift tıklamayla açılışta (itch.io'da yok).
 
 ## Birleştirme kalıbı
 
