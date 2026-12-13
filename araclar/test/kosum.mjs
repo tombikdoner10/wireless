@@ -35,7 +35,7 @@ export function kancaEkle(kod) {
   return kod.slice(0, i) + KANCA + kod.slice(i);
 }
 
-function sahteCtx(canvas) {
+function sahteCtx(canvas, cizim) {
   const grad = { addColorStop() {} };
   const taban = {
     canvas, filter: 'none', globalAlpha: 1, globalCompositeOperation: 'source-over', fillStyle: '#000', strokeStyle: '#000',
@@ -44,11 +44,12 @@ function sahteCtx(canvas) {
     createLinearGradient: () => grad, createRadialGradient: () => grad, createPattern: () => grad,
     getImageData: (x, y, w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(Math.max(1, w * h * 4)) }),
   };
-  const bos = () => undefined;
-  return new Proxy(taban, { get: (t, p) => (p in t ? t[p] : bos), set: (t, p, v) => { t[p] = v; return true; } });
+  const bos = () => undefined, kayitli = cizim ? new Map() : null;
+  const al = p => { let f = kayitli.get(p); if (!f) kayitli.set(p, f = (...a) => { cizim(p, a); }); return f; };
+  return new Proxy(taban, { get: (t, p) => (p in t ? t[p] : cizim ? al(p) : bos), set: (t, p, v) => { t[p] = v; return true; } });
 }
 
-function sahteOge(etiket) {
+function sahteOge(etiket, cizim) {
   const o = {
     tagName: etiket, width: 960, height: 540, style: {}, dataset: {}, textContent: '', innerHTML: '',
     classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
@@ -57,7 +58,7 @@ function sahteOge(etiket) {
     getBoundingClientRect: () => ({ left: 0, top: 0, width: 960, height: 540 }),
   };
   let ctx = null;
-  o.getContext = () => (ctx ||= sahteCtx(o));
+  o.getContext = () => (ctx ||= sahteCtx(o, cizim));
   return o;
 }
 
@@ -66,7 +67,8 @@ function sahteOge(etiket) {
 //   "ses: ..." önekiyle hatalar listesine düşer. AC yine null kalırsa (audioInit hatayı yuttuysa) yükleme hata fırlatır.
 // muzik: 'tampon' = müzik çözülmüş AudioBuffer gibi çalar (http/itch.io yolu; fetch+decode sonucu eşzamanlı taklit edilir),
 //   'oge' = <audio> öğesiyle çalar (file:// yolu). Yalnızca ses açıkken anlamlı.
-export function oyunuYukle({ dosya = path.join(KOK, 'index.html'), tohum = null, ses = true, muzik = 'tampon' } = {}) {
+// cizim: verilirse her sahte çizim bağlamındaki her yöntem çağrısı cizim(ad, argümanlar) ile bildirilir (çizim karşılaştırması için).
+export function oyunuYukle({ dosya = path.join(KOK, 'index.html'), tohum = null, ses = true, muzik = 'tampon', cizim = null } = {}) {
   const html = fs.readFileSync(dosya, 'utf8');
   const { kod, satir } = betigiAyikla(html);
   const hatalar = [], uyarilar = [], ogeler = {}, dinleyiciler = {};
@@ -79,7 +81,7 @@ export function oyunuYukle({ dosya = path.join(KOK, 'index.html'), tohum = null,
     console: { log() {}, info() {}, debug() {}, warn: (...a) => uyarilar.push(a.map(String).join(' ')),
       error: (...a) => hatalar.push(a.map(x => (x && x.stack) || String(x)).join(' ')) },
     document: {
-      querySelector: s => (ogeler[s] ||= sahteOge(s)), createElement: t => sahteOge(t),
+      querySelector: s => (ogeler[s] ||= sahteOge(s, cizim)), createElement: t => sahteOge(t, cizim),
       fullscreenElement: null, activeElement: null,
       documentElement: { requestFullscreen: () => Promise.resolve() }, exitFullscreen: () => Promise.resolve(),
     },
