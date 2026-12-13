@@ -60,7 +60,7 @@ Tuş adları yeni şemaya (Fare + WASD) göredir; klasik karşılıkları §9'da
 
 **Kanal odası.** 2. bölümde arena odasından sonra, boss odasından önce bir kanal odası gelir (46 karo genişliğinde; ağızdan vanaya 296 piksel, önceden 200 piksel). Yolu bir kapı keser; kanalın ağzı kapının solunda, vana sağındadır. Kanal yeni bir ızgara karosuyla kurulmuştur: Liam, düşmanlar ve normal durumdaki Lora için katıdır; yalnızca oyuncu yönetirken Lora içinden geçer. Kapı vana açılana kadar geçilmez. Oda ipucu olarak "Sen sığmazsın. Beni kanala bırak (E); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın." cümlesini gösterir.
 - **Lora:** A / D ile sürünür. Zıplamaz, saldırmaz. Kamera onu izler; kablo çizilmeye devam eder, Lora yönetilirken kablo sınırı askıdadır. Vanaya ulaşınca kapı kalıcı olarak açılır, açık durumu kontrol noktasına yazılır; kontrol Liam'a döner ve Lora kanal ağzına alınır. Vana açılınca vanadan kapının sütununa doğru camgöbeği ve beyaz bir parçacık izi çıkar.
-- **Buhar püskürtücüler:** Kanalda iki püskürtücü vardır; ağızdan 88 ve 200 piksel içeridedir. Döngü 3 saniyedir: her biri 0,8 saniye açık kalır ve açılmadan 0,7 saniye önce uyarı gösterir. İkisi 1,5 saniye faz farkıyla çalışır. Açık buharın içindeki Lora hasar almaz; ağza doğru geri itilir (200 piksel/saniye) ve buharın kenarından 24 piksel önde durur. Buhar yalnız kanal modunda çalışır, Liam'ı etkilemez.
+- **Buhar püskürtücüler:** Kanalda iki püskürtücü vardır; ağızdan 88 ve 200 piksel içeridedir. Döngü 3 saniyedir: her biri 0,8 saniye açık kalır ve açılmadan 0,7 saniye önce uyarı gösterir. İkisi 1,5 saniye faz farkıyla çalışır. Açık buharın içindeki Lora vuruş başına Lora canının %10'u kadar hasar alır (`LCB.dmg=.1`); vuruşlar arasında 0,8 saniye dokunulmazlık vardır (`LCB.iv=.8`), bu dokunulmazlık iki püskürtücüde ortaktır. Vuruştan sonra Lora ağza doğru geri itilir (200 piksel/saniye) ve buharın kenarından 24 piksel önde durur. Buhar yalnız kanal modunda çalışır; Liam etkilenmez. Lora kanalda ölürse kontrol noktasına dönülür ve Lora tam canla gelir. Dürüst not: canı %20 civarındaki Lora yavaş geçişte kanalda ölebilir; kontrol noktası tam canla döndürür (lider kararı).
 - **Liam savunmasızdır:** Hareket etmez, saldırmaz; enerjisi kanal modunda daha yavaş tükenir (bkz. §5a). Kontrol Lora'ya geçtikten 1,2 saniye sonra ağzın yaklaşık 300 piksel solunda ilk düşman (koşucu) belirir ve Liam'a yürür. İkinci düşman (yürüyen) ilkinden 6 saniye sonra, 28 piksel daha solda doğar. Durmadan giden oyuncu ikinci düşmanı görmez; baskı yalnız kanalda oyalanan oyuncuda artar. Vururlarsa Liam normal hasar alır; hasar modu bitirmez. Enerjisi biterse normal ölüm olur.
 - **Vazgeçme:** Q kontrolü hemen Liam'a döndürür ve Lora kanal ağzına alınır. Kapı kapalı kalır, yeniden denenebilir. Önceki denemeden canlı kalan düşmanlar sayılır; yeni denemede toplam ikiye tamamlanır.
 - **Düşük enerji:** Odaya az enerjiyle gelen oyuncunun enerjisi vanaya varmadan bitebilir. Ölçüm (botla, 8 tohum): 30 enerjiyle girip durmadan süren oyuncu vanaya ulaşıyor (vanada yaklaşık 4-5 enerji kalıyor); 30 enerjiyle girip yavaş sürünen ya da 2 saniye duraksayan oyuncu kanalda ölüyor. Vazgeçip dışarıda düşman öldürmek enerji biriktirmiyor, çünkü her yeni girişte kanal düşmanları yeniden doğuyor; az enerjiyle gelen oyuncunun çaresi kanaldan önce enerji toplamak. Kanalda ölen oyuncu arenanın çıkışındaki kontrol noktasından sürer (enerji en az 70).
@@ -163,6 +163,23 @@ Alfa Koşucu uzun sıçrama (G-047, M4) sayıları. Kod: `SIG.runner`.
 | Zıplama yüksekliği | 56 pikselden başlar; hedef yukarıdaysa artar (en çok 300), tavan varsa azalır | `up` |
 | İniş vuruş payı (yatay) | 6 piksel | `pad` |
 
+Alfa Tükürücü asit yaylımı (G-048, M4) sayıları. Kod: `SIG.spitter`.
+
+| Değer | Sayı | Kod |
+|---|---|---|
+| Hazırlık | 0,7 sn | `tel` |
+| Bekleme (iki hazırlık arası) | 6 sn | `cd` |
+| Düşüş yeri | 5, aralarında 80 piksel | `n`, `sp` |
+| Hasar | tükürüğün 0,5 katı (2. bölümde yaklaşık 6) | `dmg` |
+| Damlanın ağızdan yükselişi | 150 piksel; tavan alçaksa azalır; 40 pikselin altındaysa yaylım yok | `up`, `upMin` |
+| Yerçekimi | 560 | `g` |
+| Birikinti süresi | 0,85 sn | `pd` |
+| Yaylımdan sonra açık kalma | 0,9 sn | `rec` |
+| Liam'a yatay uzaklık (en çok) | 420 piksel | `rmax` |
+| Ayakların dikey farkı (en çok) | 20 piksel | kodda sabit (`sigSpitGo`) |
+
+Kodda sabit: yaylım, boss arenası varken ve Liam'ın ayağı alfanın ayağıyla aynı hizadayken başlar. Liam'ın yerde olduğuna (`P.onGround`) ve arenanın içinde durduğuna bakılmaz. Düşüş yerleri arena içinde kalan kadarıdır: Liam arena kenarındaysa ortadaki yer kenardan en az 14 piksel içeri alınır ve arena dışına düşen yer atlanır.
+
 ## 5b. Düşmanlar
 
 Her bölümde yeni bir tür eklenir.
@@ -186,6 +203,7 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 - **Alfa Koşucu (1. bölüm):** Yakındaki oyuncuya kızıl uyarıdan sonra (0,38 sn) pençe savurur; uzaktaysa (250 piksele kadar) atılır. Atılışın inişi zemini sarsar ve yakında yerde duranı vurur. Canı yarıya inince öfkelenir: kükrer, oyuncuyu iter; daha hızlı yürür, iki kez arka arkaya atılır, pençeyi ikili savurur.
 - **Alfa Koşucu uzun sıçrama (G-047, M4):** Liam yatayda 90–320 piksel, dikeyde en çok 120 piksel uzaktayken alfa eğilip 0,7 sn hazırlanır ve Liam'a döner; yerinde durur. Hazırlığın başında Liam'ın durduğu yerin altındaki zemin hedef olur (arena varsa sınırları içinde) ve yerde hedef işareti görünür. Alfa oraya sıçrar. Yalnız iniş noktasındaki oyuncuyu vurur; havadayken altından geçilebilir. Vuruş hasarı alfa vuruşunun 0,7 katıdır (1. bölümde 9; öfkedeyken ×1,25 çarpan dahil). İnişten sonra 1,4 sn yerinde kalır. Bir hazırlık ile sonrakinin başlaması arasında en az 6 sn geçer. Sayılar yukarıdaki denge tablosunda. Dürüst not: Kaçınılabilir ve hafif; hareket eden oyuncu çoğu zaman vurulmaz (Ö-018). Ekip oynayıp sertleştirebilir.
 - **Alfa Tükürücü (2. bölüm):** Mesafe korur ve yelpaze halinde 3 asit atar (öfkede 5). Her üç saldırısından biri asit yağmurudur: oyuncunun çevresine yüksekten 6 (öfkede 8) damla düşer. Ona yapışan oyuncuya kabarıp asit patlaması yapar (0,5 sn uyarı, 3,8 sn bekleme), iki yanına asit gölü bırakır. Canı yarıya inince öfkelenir; daha sık saldırır.
+- **Alfa Tükürücü asit yaylımı (G-048, M4):** Liam'ın ayağı alfanın ayağıyla aynı hizadayken (20 piksele kadar fark) ve yatayda en çok 420 piksel uzaktayken, bekleme (6 sn) dolunca ve alfa vurulup sarsılmıyor ya da sersemlemiyorsa, alfa 0,7 sn hazırlanır. Hazırlığın başında Liam'ın durduğu yerin ve iki yanında, 80 piksel aralıkla, beş düşüş yeri yerde işaretlenir. Alfa beş damlayı ağzından yukarı atar; damlalar işaretlere düşer, her biri tükürüğün 0,5 katı hasar verir (2. bölümde yaklaşık 6) ve düştüğü yerde 0,85 sn kalan birikinti bırakır. Alfa yaylımdan sonra 0,9 sn yerinde kalır. Yaylım uygun olduğunda, o sırada gelen tükürük ya da asit yağmuru saldırısının yerine geçer. Dürüst not: kaçınılabilir ve hafif (Ö-020); damlalar tek yönlü platformdan geçer (mevcut asit kuralı). Sayılar yukarıdaki denge tablosunda.
 - Alfalar her zaman Kuluçka'dan kolaydır. Ölçüm (bossun dibinde kaçmadan sol tık ile vuran oyuncu, 20 sn): Alfa Koşucu 0 → 6–8 darbe, Alfa Tükürücü 5–6 → 9–14 darbe (asit gölleri dahil), Kuluçka 4–7 darbe ama çok daha ağır.
 - **Boss can çubuğu:** Kaybedilen can kısa süre beyaz iz olarak kalır. Faz eşikleri çubukta işaretlidir: Alfa Koşucu ve Alfa Tükürücü'de %50'de (öfke evresi), Kuluçka'da %60 ve %30'da. Alfa Kalkanlı ve Alfa Şişkin'de öfke evresi olmadığı için çubukta işaret yoktur. Öfke evresinde çubuk kırmızı yanıp söner ve yanında "ÖFKE" yazar.
 - 5. bölümün sonunda Kuluçka'nın kendisiyle savaşılır. Üç fazlıdır:

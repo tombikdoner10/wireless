@@ -25,6 +25,8 @@ Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrınt�
 - **kararli-30 (G-053, L3):** 2. bölümün kanal odası uzadı (ağızdan vanaya 200'den 296 piksele) ve kanala iki buhar püskürtücü eklendi. Açık buhar Lora'yı geri iter, hasar vermez. Kanal modunda Liam'ın enerjisi daha yavaş tükenir; ikinci düşman ilkinden 6 saniye sonra gelir. Kanalda ölen ilk düşman ikinci doğuşta yeniden doğmaz.
 - **kararli-31 (G-047, M4):** Alfa Koşucu (1. bölüm boss'u) yeni bir saldırı kazandı: uzun sıçrama. Alfa eğilip hazırlanır. Hazırlığın başında Liam'ın durduğu yeri hedefler; hedef yerde işaret olarak görünür. Oraya sıçrar. Yalnız indiği yeri vurur; havadayken altından geçilebilir. İnince kısa süre açık kalır.
 - **kararli-32 (G-059, M6, K4):** Hafif kombonun ilk iki vuruşu artık her zincirde üç görsel çeşitten biriyle çizilir: eski zincir; ters sıra; dürtme + dikey kesik. Hasar, süre ve kusursuz zamanlama aynı; yalnız görünüş değişir.
+- **kararli-33 (G-048, M4):** Alfa Tükürücü (2. bölüm boss'u) yeni bir saldırı kazandı: asit yaylımı. Alfa önce hazırlanır. Hazırlığın başında Liam'ın durduğu yerin ve iki yanının beş noktası yerde işaretlenir. Damlalar oraya düşer ve kısa süren birikinti bırakır. İşaretlerin arasında durmak yeter.
+- **kararli-34 (G-065):** Kanaldaki buhar artık Lora'ya da hasar veriyor: vuruş başına Lora canının %10'u; vuruşlar arasında 0,8 sn dokunulmazlık. İtme aynı kalıyor. Lora kanalda ölürse kontrol noktasına dönülür ve Lora tam canla gelir.
 
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.
