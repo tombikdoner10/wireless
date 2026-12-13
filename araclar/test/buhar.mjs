@@ -203,6 +203,26 @@ senaryo('tükenme çarpanı (K-029): modda BAL.drain × LC.dr, mod dışında BA
   return { hatalar: y.hatalar, sorun: o };
 });
 
+// ---------- 3c. kademeli doğuş (K-029) ----------
+// ilk kanal düşmanı LC.dl'de, ikincisi LC.d2 sn sonra doğar; S.lc.sp: 0 → .5 → 1
+senaryo('kademeli doğuş (K-029): ilk düşman LC.dl\'de, ikincisi LC.d2 sn sonra; sp=1 iken yeni doğuş yok', () => {
+  const y = yeni(1), W = y.W, LC = y.LC, o = [];
+  if (!(LC.d2 > 0)) o.push(`LC.d2 ${LC.d2} (0'dan büyük bekleniyordu)`);
+  moda(y);
+  const say = () => W.E.filter(e => e.m3).length; let t1 = -1, t2 = -1;
+  for (let n = 0; n < 15 * 60 && W.S.lc; n++) { W.P.en = W.P.maxEn; W.P.inv = 99; W.Kr.hp = W.Kr.maxHp; adim(W); const t = W.S.lc ? W.S.lc.t : -1; if (t1 < 0 && say() >= 1) t1 = t; if (t2 < 0 && say() >= 2) t2 = t; if (t2 >= 0) break; }
+  const h = 1.5 / 60;
+  if (Math.abs(t1 - LC.dl) > h) o.push(`ilk düşman ${t1.toFixed(3)} sn'de doğdu (beklenen ${LC.dl})`);
+  if (Math.abs(t2 - (LC.dl + LC.d2)) > h) o.push(`ikinci düşman ${t2.toFixed(3)} sn'de doğdu (beklenen ${LC.dl + LC.d2})`);
+  if (W.S.lc && W.S.lc.sp !== 1) o.push(`ikinci doğuştan sonra sp ${W.S.lc.sp} (1 bekleniyordu)`);
+  // testlerin kullandığı sp=1: hiç doğuş olmaz
+  const y2 = yeni(2), W2 = y2.W; moda(y2); W2.S.lc.sp = 1;
+  for (let n = 0; n < 10 * 60 && W2.S.lc; n++) { W2.P.en = W2.P.maxEn; adim(W2); }
+  if (W2.E.some(e => e.m3)) o.push('sp=1 iken kanal düşmanı doğdu');
+  bilgi.push(`kademeli doğuş: ilk ${t1.toFixed(2)} sn, ikinci ${t2.toFixed(2)} sn (LC.dl ${LC.dl}, LC.d2 ${LC.d2})`);
+  return { hatalar: [...y.hatalar, ...y2.hatalar], sorun: o };
+});
+
 // ---------- 4. kilit yok ----------
 senaryo('kilit yok: ağızda 0..T sn bekleyip sağa basan (tam / yarı / üçte iki hız) her zaman vanaya varır; dikkatli bot hiç itilmez', () => {
   const o = [], kim = new Set(), hat = [];
