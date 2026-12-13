@@ -23,6 +23,7 @@ Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrınt�
 - **kararli-28 (K2 eki):** Yalnız Fare + WASD şemasında, nişanlı Ark Mermisi atışta namlu parlaması atış yönüne döner.
 - **kararli-29 (G-019):** Oyuncu ile boss aynı karede ölürse ölüm geçerli sayılır; boss ölmez ve dövüş başından sürer. Ölüm ekranındaki düğme "Boss dövüşünü tekrar dene" der.
 - **kararli-30 (G-053, L3):** 2. bölümün kanal odası uzadı (ağızdan vanaya 200'den 296 piksele) ve kanala iki buhar püskürtücü eklendi. Açık buhar Lora'yı geri iter, hasar vermez. Kanal modunda Liam'ın enerjisi daha yavaş tükenir; ikinci düşman ilkinden 6 saniye sonra gelir. Kanalda ölen ilk düşman ikinci doğuşta yeniden doğmaz.
+- **kararli-31 (G-047, M4):** Alfa Koşucu (1. bölüm boss'u) yeni bir saldırı kazandı: uzun sıçrama. Alfa eğilip hazırlanır. Hazırlığın başında Liam'ın durduğu yeri hedefler; hedef yerde işaret olarak görünür. Oraya sıçrar. Yalnız indiği yeri vurur; havadayken altından geçilebilir. İnince kısa süre açık kalır.
 
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.
