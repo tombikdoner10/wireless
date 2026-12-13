@@ -55,6 +55,7 @@ function ozet(y) {
 // ates = 2. vuruşun ortasında Ark Mermisi, sema = 0 Klasik / 1 Fare + WASD (fare yön: fy = -1 sol, 1 sağ)
 function kos(dosya, sc, cesit, zincirN = 1, cizim = null) {
   const y = yukle(dosya, sc.sema, cizim), W = y.W;
+  y.sb.__QV.r = 0x2545f491; /* oyunda tohum Date.now; testte sabit */
   if (cesit != null) y.sb.__QV.f = cesit;
   bolumBaslat(W, 1);
   W.E.length = 0; W.S.say = null; W.S.sayQ = []; W.S.cardT = 0; W.L.hints.forEach(h => { W.S.said[h.id] = 1; });
