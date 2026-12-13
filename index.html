@@ -1255,7 +1255,7 @@ const nx=dx/d,ny=dy/d;
 Kr.vx+=nx*ex*40*h;Kr.vy+=ny*ex*34*h;
 const pn=P.vx*nx+P.vy*ny,kn=Kr.vx*nx+Kr.vy*ny;
 if(kn<pn*.85&&pn>0){Kr.vx+=nx*(pn*.85-kn);if(ny<0)Kr.vy+=ny*(pn*.85-kn)*.6}
-if(pn>0&&P.dashT<=0&&P.onGround){const f=ex>40?1:.3;P.vx-=nx*pn*f;if(ex>40&&ny<0)P.vy-=ny*pn*f}
+if(pn>0&&P.dashT<=0&&P.onGround){const f=ex>40?1:.3;P.vx-=nx*pn*f;if(ex>40&&ny<0)P.vy-=ny*pn*f;if(ex>40&&!Kr.anchor){const v0=P.vx+nx*pn*f,bx=P.x-v0*h;if(v0*nx>0&&!solBox(bx,P.y,P.w,P.h))P.x=bx}} /* G-089: kablo 40 birimden fazla gerginken (mevcut "Liam ilerleyemez" eşiği, Lora kancada değilken) Liam'ın bu karedeki dışa yatay adımı geri alınır (sıkışan Lora'dan sürünerek uzaklaşma deliği) */
 if(Kr.hitWall&&Kr.hopCd<=0){Kr.vy=-Math.min(560,300+ex*4);Kr.hopCd=.4;sparks(Kr.x+Kr.w/2,Kr.y+Kr.h,8,'#ffcf8a',120)}
 if(ex>70&&!vhHeld()){Kr.stuck+=h;if(Kr.stuck>1.2){hookRel();Kr.vy=-560;Kr.vx=nx*180;Kr.stuck=0}}else Kr.stuck=0;
 }
