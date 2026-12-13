@@ -58,9 +58,10 @@ Tuş adları yeni şemaya (Fare + WASD) göredir; klasik karşılıkları §9'da
 
 **Kancadan bırakma.** Lora kancadan şu durumlarda ayrılır: E'ye basılırsa; kablo gerilir ya da takılma sıçraması çalışırsa (Liam kablo boyundan uzaklaşırsa); Lora hasar alırsa; bölüm yeniden yüklenirse. Bırakılan kancaya 0,5 saniye yeniden tutunulmaz. Liam çekiliş sırasında hasar alırsa çekiliş biter. Lora tutunuyorken C (topaç) çalışmaz. Kontrol noktasına dönüşte Lora yerde başlar. Kanca çekilişinden önce basılmış (bayat) bir zıplama tuşu çekiliş başlarken silinir; çekiliş bitince kendiliğinden zıplatmaz.
 
-**Kanal odası.** 2. bölümde arena odasından sonra, boss odasından önce bir kanal odası gelir (40 karo genişliğinde). Yolu bir kapı keser; kanalın ağzı kapının solunda, vana sağındadır. Kanal yeni bir ızgara karosuyla kurulmuştur: Liam, düşmanlar ve normal durumdaki Lora için katıdır; yalnızca oyuncu yönetirken Lora içinden geçer. Kapı vana açılana kadar geçilmez. Oda ipucu olarak "Sen sığmazsın. Beni kanala bırak (E); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın." cümlesini gösterir.
+**Kanal odası.** 2. bölümde arena odasından sonra, boss odasından önce bir kanal odası gelir (46 karo genişliğinde; ağızdan vanaya 296 piksel, önceden 200 piksel). Yolu bir kapı keser; kanalın ağzı kapının solunda, vana sağındadır. Kanal yeni bir ızgara karosuyla kurulmuştur: Liam, düşmanlar ve normal durumdaki Lora için katıdır; yalnızca oyuncu yönetirken Lora içinden geçer. Kapı vana açılana kadar geçilmez. Oda ipucu olarak "Sen sığmazsın. Beni kanala bırak (E); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın." cümlesini gösterir.
 - **Lora:** A / D ile sürünür. Zıplamaz, saldırmaz. Kamera onu izler; kablo çizilmeye devam eder, Lora yönetilirken kablo sınırı askıdadır. Vanaya ulaşınca kapı kalıcı olarak açılır, açık durumu kontrol noktasına yazılır; kontrol Liam'a döner ve Lora kanal ağzına alınır. Vana açılınca vanadan kapının sütununa doğru camgöbeği ve beyaz bir parçacık izi çıkar.
-- **Liam savunmasızdır:** Hareket etmez, saldırmaz; enerjisi normal hızda tükenir. Kontrol Lora'ya geçtikten 1,2 saniye sonra ağzın yaklaşık 300 piksel solunda iki düşman (koşucu ve yürüyen) belirir ve Liam'a yürür. Vururlarsa Liam normal hasar alır; hasar modu bitirmez. Enerjisi biterse normal ölüm olur.
+- **Buhar püskürtücüler:** Kanalda iki püskürtücü vardır; ağızdan 88 ve 200 piksel içeridedir. Döngü 3 saniyedir: her biri 0,8 saniye açık kalır ve açılmadan 0,7 saniye önce uyarı gösterir. İkisi 1,5 saniye faz farkıyla çalışır. Açık buharın içindeki Lora hasar almaz; ağza doğru geri itilir (200 piksel/saniye) ve buharın kenarından 24 piksel önde durur. Buhar yalnız kanal modunda çalışır, Liam'ı etkilemez.
+- **Liam savunmasızdır:** Hareket etmez, saldırmaz; enerjisi kanal modunda daha yavaş tükenir (bkz. §5a). Kontrol Lora'ya geçtikten 1,2 saniye sonra ağzın yaklaşık 300 piksel solunda ilk düşman (koşucu) belirir ve Liam'a yürür. İkinci düşman (yürüyen) ilkinden 6 saniye sonra, 28 piksel daha solda doğar. Durmadan giden oyuncu ikinci düşmanı görmez; baskı yalnız kanalda oyalanan oyuncuda artar. Vururlarsa Liam normal hasar alır; hasar modu bitirmez. Enerjisi biterse normal ölüm olur.
 - **Vazgeçme:** Q kontrolü hemen Liam'a döndürür ve Lora kanal ağzına alınır. Kapı kapalı kalır, yeniden denenebilir. Önceki denemeden canlı kalan düşmanlar sayılır; yeni denemede toplam ikiye tamamlanır.
 - **Düşük enerji:** Odaya az enerjiyle gelen oyuncunun enerjisi vanaya varmadan bitebilir. Ölçüm (botla): 30 enerjiyle girip yavaş sürünen ya da 2 saniye duraksayan oyuncu kanalda ölüyor; 30 enerjiyle girip vazgeçerek düşmanları öldüren ve yeniden deneyen oyuncu 8 tohumun 8'inde vanaya ulaşıyor (vanada 3-7 enerjiyle). Kanalda ölen oyuncu 2. bölümü baştan oynar, çünkü odadan önce kontrol noktası yoktur.
 - Sürünme hızı, düşman gecikmesi, sayısı ve uzaklığı gibi ilk sayı değerlerini ekip oynayarak ayarlayabilir (`ajan/ONERILER.md`, Ö-009).
@@ -93,7 +94,7 @@ Etiketlerdeki tuş adları seçili kontrol şemasına göre yazılır (§9). Yuk
 ### Ölüm ve kontrol noktası
 
 - Bölüm içinde ölürsen bölümün başından devam edersin; bir arenayı temizledikten sonra ölürsen arenanın sonundaki kontrol noktasından devam edersin.
-- Boss dövüşünde ölürsen dövüşün başından devam edersin.
+- Boss dövüşünde ölürsen dövüşün başından devam edersin. Oyuncu ile boss aynı karede ölürse ölüm geçerli sayılır: oyuncu öldükten sonra aynı karede boss'a gelen vuruşlar işlenmez, boss ölmez. Ölüm ekranındaki düğme "Boss dövüşünü tekrar dene" der.
 - Ölünce kanca, çatal ve kanal odalarının ipuçları yeniden gösterilebilir olur; odaya yeniden girilince tekrar çıkar.
 
 ### Kombolar (yeni yetenek eklemeden)
@@ -125,6 +126,7 @@ Bütün can ve hasar değerleri tek bir kural setinden gelir (kodda `BAL` ve `ZT
 - **Enerji kazanımı:** Verilen gerçek hasara bağlıdır (ölmüş düşmana fazladan vurmak enerji vermez). Yakın dövüş tam, uzak menzilli Ark Mermisi yarım kazandırır, çünkü kan Lora'ya ulaşmaz. Böylece risk alan oyuncu ödüllendirilir.
 - **Bölüm ölçeklemesi:** Her bölümde düşman canı %11, hasarı %10 artar (5. bölümde can ×1,44, hasar ×1,40). Elitler can ×1,6, hasar ×1,25. Elit çıkma şansı bölüm başına %4 + %2,5 (5. bölümde %16,5).
 - **İnfaz:** Yakın dövüşte (sol tık, Shift) canı %10'un altına inen normal zombi o vuruşta ölür; son bir iki can için kovalamak gerekmez.
+- **Kanal modu (2. bölüm):** Lora yönetilirken Liam'ın enerji tükenmesi 0,64 çarpanla yavaşlar (`LC.dr`); enerji %25'in altındaysa %62 çarpanı da uygulanır. Kanalın ikinci düşmanı birinciden 6 saniye sonra doğar (`LC.d2`).
 - **Kalkan:** Kalkanlının kalkanı önden gelen hasarın %75'ini keser (önceden %88).
 - **Sıralama kuralı:** Can bakımından sıradan düşman < alfa boss < Kuluçka. Hasarda kural yalnızca en sert vuruş için geçerlidir: o her zaman son boss'undur (Kuluçka 38). Sıradan bir düşmanın vuruşu bazı alfa vuruşlarından güçlü olabilir (5. bölümde Şişkin patlaması 28, Alfa Koşucu atılışı 14).
 
