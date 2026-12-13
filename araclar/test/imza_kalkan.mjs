@@ -18,6 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { oyunuYukle, adim, bolumBaslat, durumDenetle, KOK } from './kosum.mjs';
+import { g074Uygula } from './g074.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
 const DOSYA = arg('dosya', path.join(KOK, 'index.html'));
@@ -115,7 +116,7 @@ function esitlik() {
   let taban = arg('taban', null), gecici = false;
   if (!taban) try {
     const metin = execFileSync('git', ['show', 'c7c94ca:index.html'], { cwd: KOK, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
-    taban = path.join(os.tmpdir(), `imza_kalkan_taban_${process.pid}.html`); fs.writeFileSync(taban, metin); gecici = true;
+    taban = path.join(os.tmpdir(), `imza_kalkan_taban_${process.pid}.html`); fs.writeFileSync(taban, g074Uygula(metin)); gecici = true; /* G-074: tabana bölüm uzunluğu değişikliği uygulanır */
   } catch { taban = null; }
   if (!taban) { dogrula('eşitlik bölüm 3 (SIG.off)', false, 'taban c7c94ca okunamadı'); return; }
   try {
