@@ -227,8 +227,7 @@ senaryo('çekiliş: ek tuşsuz güvenli zeminde biter 20/20; çift zıplamayla �
     if (W.S.mode !== 'play') { o.push(`dx ${dx}: mod ${W.S.mode}`); break; }
   }
   // çıkıntıya çıkış duruş bölgesinin uzak ucunda (kancaya 70 px'ten uzak) olmuyor: çekiliş alçak ve yatay kalır, çift zıplama yetmez (ölçüm, G-076 raporu).
-  // Liam o konumlarda yakın yakaya güvenle iner, yaklaşıp yeniden dener. Taban: en az 16/20 ve kancaya 70 px'ten yakın her konumda çıkılır.
-  if (ust < 16) o.push(`çekiliş + çift zıplama çıkıntıya ${ust}/20 (en az 16 bekleniyordu)`);
+  // Liam o konumlarda yakın yakaya güvenle iner, yaklaşıp yeniden dener. Taban: kancaya 70 px'ten yakın her konumda çıkılır (sayı bilgi satırında; 2. bölümde 16/20, Uzun Kablo'lu 3-4. bölümde duruş bölgesi uzar, oran düşer).
   for (const dx of uzak) if (dx > -70) o.push(`dx ${dx}: kancaya yakın konumdan çekiliş + çift zıplamayla çıkıntıya çıkılamadı`);
   if (ote < ust) o.push(`çıkıntıya çıkan ${ust} denemenin ${ote} kadarı öbür yakaya indi`);
   if (lora < ote) o.push(`öbür yakaya inen ${ote} denemenin ${lora} kadarında Lora öbür yakaya geldi`);

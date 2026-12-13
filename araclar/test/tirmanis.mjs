@@ -196,7 +196,7 @@ senaryo('oda: 2. bölümde vitrin ile çatal arasında, 3. ve 4. bölümde arena
     if (!a || !(o.x1 <= a.x0)) o_.push(`${p}: oda arenadan önce değil`);
     if (st === 2) {
       const v = L.hints.find(h => h.id === 'showhook'), f = L.hints.find(h => h.id === 'showfork');
-      if (!v || !f || !(v.x + 36 * TS === o.x0 && o.x1 === f.x)) o_.push(`${p}: oda vitrin ile çatal arasında değil`);
+      if (!v || !f || !(v.x + 48 * TS === o.x0 && o.x1 === f.x)) /* G-076: vitrin odası 48 karo */ o_.push(`${p}: oda vitrin ile çatal arasında değil`);
       if (L.hooks.indexOf(o.hk) !== 1) o_.push(`${p}: tırmanış kancası kanca dizisinde 2. değil (vitrin kancası önce gelmeli)`);
     }
     if (o.kolon.slice(3, o.rf).some(v => v !== 4) || o.kolon.slice(0, 3).some(v => v !== 1)) o_.push(`${p}: kapı sütunu beklenen değil (${o.kolon.join('')})`);
