@@ -60,7 +60,7 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 
 ## Jüri geri bildirimi sonrası istekler ve kararlar (13 Aralık, K-020 – K-029)
 
-M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay zekâ, ekibin verdiği karar yetkisiyle (K-023) işleri sürdürdü. Kayıtlar: `ajan/KARARLAR.md` (K-020 – K-029); sürüm notları: `SURUM_GECMISI.md` (kararli-19 – kararli-50).
+M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay zekâ, ekibin verdiği karar yetkisiyle (K-023) işleri sürdürdü. Kayıtlar: `ajan/KARARLAR.md` (K-020 – K-029); sürüm notları: `SURUM_GECMISI.md` (kararli-19 – kararli-53).
 
 - **Ekibe ait:**
   - Lora mekaniklerinin yetersiz bulunması ve "güzelleştir ve işe yarar yap" isteği (K-020).
@@ -82,12 +82,13 @@ M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay z
   - K-028 (kablo yayıyla hızlanan Lora'nın duvardan geçmesini önleyen hız sınırı, G-060) ve K-029 (kanal modunda enerji tükenme çarpanı ve ikinci düşmanın gecikmesi, G-053): yapay zekâ ajanları ekip uyurken verdi; ekip henüz görmedi.
 - **Gözden geçirme:** Yukarıdaki yapay zekâ kararları ve tasarım ayrıntıları ekip tarafından henüz gözden geçirilmedi.
 
-## Ekip istekleri: kararli-44 – kararli-50 (13 Aralık, G-074 – G-085)
+## Ekip istekleri: kararli-44 – kararli-53 (13 Aralık, G-074 – G-085)
 
 Bu turun istekleri ekibindir; her biri ajan kayıtlarında "ekip isteği" olarak işaretlidir: boss saldırı uyarıları ve Kuluçka zehirlerinin görünürlüğü, düşmanların Lora'yı tercih etmesi, kanca zorunlu asit havuzu, tükürücü işareti, Delici Ark'ın seçimden çıkarılması, Esc ekranındaki güçlendirme listesi, müzik döngüsü başı, bölümlerin uzaması ve zombi sayısı, kanal modunda saldırı, boss çubuğu ile HUD çakışması.
 
 - **Yapay zekâya ait:** Bu isteklerin uygulaması (kod ve çizim), sayılar ve yeni ekran metinleri. Sayılar: `PL.v=150` (havuzda itme hızı); çıkıntıda tükürücü ve kalkanlı ağırlığı ×1,6; 3. bölümden itibaren arena dalgası başına birer zombi fazla; hedef kuralı ve `LT` (0,6 sn değişme süresi); HUD ölçeği 0,85. Yeni ekran metinleri: "Güçlendirmeler", "Henüz yok", "Sol tık: savun" ve "Q: savun". Lider bunları onayladı; ekibin onayı bekleniyor.
 - **kararli-50 (G-086):** Ekip "bilinen kusurlar düzeltilsin" dedi; hangi kusurların ele alınacağını lider yapay zekâ önerdi, ekip onayladı. İpucuna eklenen "ve havada zıpla" sözü, liste düzeni ve çizim değişiklikleri yapay zekânındır.
+- **kararli-51 – kararli-53 (G-087, G-089, G-090, G-091):** Hataları ekip oynarken buldu (kanca odası geçilmiyor, Lora sıkışınca kablo sınırsız uzuyor, son boss'ta temas hasarı anlaşılmıyor) ve tünel sonu görselini ekip istedi. Nedenlerin bulunması, düzeltmelerin tasarımı ve kodu, yeni sayılar (nişan yardımı yarıçapı 120 px, kamera payı 34 px, kablo kuralında 50 / 24 kare / 0,5 px, görsel süresi 0,35 sn) yapay zekânındır; lider yapay zekâ onayladı. İlk kanca odası düzeltmesi (kararli-47) yapay zekânın bot ölçümüne dayanıyordu ve insan elinde geçilmedi; bunu ekip yakaladı.
 - **Test:** İmza saldırılarının isabet bantları (0,25–0,70) lider kararıyla genişletildi; bu bir oyun sayısı değil, ölçüm eşiğidir.
 
 ## Otonom ajan sistemi (12-13 Aralık)
