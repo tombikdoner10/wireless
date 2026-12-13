@@ -21,7 +21,7 @@ step,draw,newGame,loadStage,safeLoad,saveCk,nextStage,restart,start,gameOver,onK
 mkEnemy,hurtEnemy,hurtPlayer,hurtLora,inBossFight,get cgOpen(){return typeof cgOpen==='function'?cgOpen:undefined},
 get AC(){return AC},audioInit,musTick,sfx,MUS,get SIG(){return typeof SIG==='undefined'?undefined:SIG},
 get K1(){return typeof ctlSet==='function'?{get KS(){return KS},ctlSet,ctlClick,kt,kn,mapKey,held}:null}};
-globalThis.__W.M3={get LC(){return typeof LC!=='undefined'?LC:undefined},get LCB(){return typeof LCB!=='undefined'?LCB:undefined},get lcPh(){return typeof lcPh==='function'?lcPh:undefined}};
+globalThis.__W.M3={get LC(){return typeof LC!=='undefined'?LC:undefined},get LCB(){return typeof LCB!=='undefined'?LCB:undefined},get lcPh(){return typeof lcPh==='function'?lcPh:undefined},get lcOff(){return typeof lcOff==='function'?lcOff:undefined}};
 `;
 
 export function betigiAyikla(html) {

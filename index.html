@@ -1145,7 +1145,7 @@ const fl=17*TS,o=P.carry?cen(P).x:cen(Kr).x,ok=Math.abs(P.y+P.h-fl)<1&&(P.carry|
 function lcTry(){if(!lcOk())return false;const m=L.m3,fl=17*TS;
 P.carry=false;Kr.carried=false;Kr.x=m.mx-Kr.w-.5;Kr.y=fl-Kr.h;Kr.vx=Kr.vy=0;Kr.yank=0;Kr.stuck=0;Kr.face=1;P.vx=0;P.qBuf=P.wBuf=P.pullBuf=P.jumpBuf=0;S.lc={t:0,sp:0};for(const k in pressed)delete pressed[k];sfx.grab();sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,8,'#ffd27a',90);return true}
 // mod biter: Lora kanal ağzına (boş konum) alınır, sonrası mevcut kurallar (K-016); ok: vana açıldı
-function lcEnd(ok){if(!S.lc)return;S.lc=null;const m=L.m3;sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,10,'#ffd27a',120);Kr.x=m.mx-Kr.w-.5;Kr.y=17*TS-Kr.h;Kr.vx=Kr.vy=0;Kr.yank=0;Kr.stuck=0;sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,10,'#ffd27a',120);sfx.grab();if(ok)m3Open(0)}
+function lcEnd(ok){if(!S.lc)return;S.lc=null;const m=L.m3;Kr._lcFx={x:Kr.x,y:Kr.y,t:S.time};/* G-091: yalnız çizim okur */sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,10,'#ffd27a',120);Kr.x=m.mx-Kr.w-.5;Kr.y=17*TS-Kr.h;Kr.vx=Kr.vy=0;Kr.yank=0;Kr.stuck=0;sparks(Kr.x+Kr.w/2,Kr.y+Kr.h/2,10,'#ffd27a',120);sfx.grab();if(ok)m3Open(0)}
 function m3Open(q){const m=L.m3;m.open=true;for(let y=0;y<17;y++){const i=y*L.cols+m.gc;if(L.t[i]===4)L.t[i]=0}if(S.ck&&S.ck.stage===S.stage)S.ck.m3=1;if(!q){m.ot=S.time;sfx.gate();S.shake=Math.max(S.shake,5);const gx=m.gc*TS+TS/2;for(let i=0;i<16;i++){const o={x:m.vx+R(-3,3),y:15*TS-8+R(-3,3),vx:R(-60,60),vy:R(-90,-20),k:'suck',tx:gx,ty:R(10,16.5)*TS};part({...o,life:2,s:3,c:'#5ff6ff',vt:1});part({...o,life:2,s:2,c:'#ffffff'})}}}
 // modda Liam yerinde durur, yalnız saldırır (G-084): Q (yakın) ve W (ateş) updPlayer'a geçer, öbür tuşlar işlemez; yön yeni şemada fare (startQ/doW), fare yoksa ya da Klasik'te en yakın düşman. Boşluk vazgeçer ve o kare Liam'a normal gider
 function lcPl(h){if(pressed.Space){lcEnd(0);if(Math.hypot(Kr.x-P.x,Kr.y-P.y)<=30)delete pressed.Space;updPlayer(h);return}const kk=Object.assign({},keys),pq=pressed.KeyQ,pw=pressed.KeyW;for(const k in keys)keys[k]=false;for(const k in pressed)delete pressed[k];if(pq)pressed.KeyQ=true;if(pw)pressed.KeyW=true;if((pq||pw)&&!(KS&&MS.on)){let b=null,bd=1e9;for(const e of E){const d=e.x+e.w/2-P.x-P.w/2;if(e.alive&&Math.abs(d)<Math.abs(bd)){b=e;bd=d}}if(b&&Math.abs(bd)>=1)P.face=Math.sign(bd)}try{updPlayer(h)}finally{Object.assign(keys,kk);delete pressed.KeyQ;delete pressed.KeyW}}
@@ -2293,10 +2293,13 @@ torso:(H,S_)=>{const m=[lerp(H[0],S_[0],.5),lerp(H[1],S_[1],.5)];pl(H[0],H[1],S_
 head:S_=>{pmap(KHEAD,{h:'#3a1658',H:'#c86cff',p:'#fff0fa',R:S.mode==='cine'&&evilNow()&&Math.sin(T2*7)>.35?'#ff0a0a':eyeOn?(k.gulp>0?'#ffb0b8':'#ff4a5a'):'#5a1a20',m:'#9c5ad0',s:'#2a1638',x:'#ff6a9a'},S_[0]-3,S_[1]-8);fr(S_[0]-3,S_[1]-9,1,2,'#9c5ad0');fr(S_[0]-3,S_[1]-10,1,1,Math.floor(T*2)%2?'#ff6a9a':'#4a1a2a');fr(S_[0]+1,S_[1]-4,4,1,'#2a1638');fr(S_[0]+2,S_[1]-2,3,1,'#c8a0e8')},
 shoulder:S_=>{fr(S_[0]-3,S_[1]-1,6,3,'#9c60dc');fr(S_[0]-2,S_[1]-1,4,2,'#e6c8ff');fr(S_[0]-2,S_[1]-1,4,1,'#fbf0ff');fr(S_[0],S_[1],1,1,'#4c2868')},
 hand:(i,A)=>{fr(A[1][0]-1,A[1][1]-1,2,2,'#2a1638');fr(A[1][0],A[1][1]+1,1,1,'#9c5ad0')}}}
+/* G-091: kanal bitince Lora'nın eski konumundan Liam'ın yanına çekiliyormuş gibi kayması; yalnız çizim ofseti (0,35 sn, ease-out), RNG yok */
+function lcOff(){const f=Kr._lcFx;if(!f||Kr.carried)return null;const u=(S.time-f.t)/.35;if(!(u>=0&&u<1))return null;const e=Math.pow(1-u,3);return{x:(f.x-Kr.x)*e,y:(f.y-Kr.y)*e,u}}
+function drawLcFx(cx,cy){const o=lcOff();if(!o)return;const a=1-o.u,kx=Kr.x+Kr.w/2+o.x-cx,ky=Kr.y+Kr.h/2+o.y-cy,px=P.x+P.w/2-cx,py=P.y+P.h/2-cy;X.globalAlpha=a;for(let i=1;i<=4;i++){const t=i/5;X.globalAlpha=a*.35*(1-t);pc(kx+o.x*t*.6,ky+o.y*t*.6,6-i,'#ffa8e0')}X.globalAlpha=a;pl(px,py,kx,ky,'#ffd27a',2.4);pl(px,py,kx,ky,'#ffffff',1);X.globalAlpha=1}
 function drawLora(){
-const k=Kr,T=S.time,lv=k.blood/k.maxBlood;
+const k=Kr,T=S.time,lv=k.blood/k.maxBlood,o_=lcOff(),ox_=o_?o_.x:0,oy_=o_?o_.y:0;
 if(k.carried){const hy=P.lastPose?hipOf(P.lastPose):-16;let dx_=P.x+P.w/2-P.face*5,dy_=P.y+P.h+Math.round(hy)-1;const pf=P.pickFrom;if(pf){const u=(S.time-pf.t0)/(pf.d>32?.22:.12);if(u<1){const e_=1-Math.pow(1-u,3);dx_=lerp(pf.x,dx_,e_);dy_=lerp(pf.y,dy_,e_)-Math.sin(u*Math.PI)*Math.min(26,pf.d*.3)}else P.pickFrom=null}sprite(()=>hum(loraSkel(),loraPose()),dx_,dy_,{rim:'#ffa8e0',face:P.face})}
-else sprite(()=>hum(loraSkel(),loraPose()),k.x+k.w/2,k.y+k.h,{rim:'#ffa8e0',face:k.face,flash:k.flash>0?'#ffffff':null,outline:k.pull||k.thrown?'#3a1a08':null});
+else sprite(()=>hum(loraSkel(),loraPose()),k.x+k.w/2+ox_,k.y+k.h+oy_,{rim:'#ffa8e0',face:k.face,flash:k.flash>0?'#ffffff':null,outline:k.pull||k.thrown?'#3a1a08':null});
 if(lv>0)light(k.x+k.w/2-k.face*8,k.y+k.h-10,46,'#e0253f',.4+lv*.5,.45);
 light(k.x+k.w/2+k.face*2,k.y,24,'#ff4a5a',.5,.6);
 if(k.pull)light(k.x+k.w/2,k.y+k.h/2,50,'#ffd27a',.6,.5);
@@ -2704,7 +2707,7 @@ for(const e of E)if(e.x>cx-80&&e.x<cx+LW+80)drawZombie(e);drawMarks();
 drawGhosts();drawPlayer();drawProj();drawFx();drawOrbs();drawParts();drawAcid(cx,cy);
 LO.restore();
 drawLighting(cx,cy);drawSteam(cx,cy);if(S.lgt>.45){const l=S.lgt,fl=(l>.82?1:l>.7?.15:l>.55?.85:.1)*(S.lgtA||1)*(S.lgtV??1);X.globalCompositeOperation='lighter';X.fillStyle=`rgba(140,160,220,${.07*fl})`;X.fillRect(0,0,LW,LH);X.globalCompositeOperation='source-over'}drawMist(cx,cy);drawAmb();{const oX=X;FGX.setTransform(1,0,0,1,0,0);FGX.clearRect(0,0,fgc.width,fgc.height);FGX.setTransform(.5,0,0,.5,0,0);X=FGX;try{drawFG(cx,cy)}finally{X=oX}LO.drawImage(fgc,0,0,LW,LH)}drawGrade();
-X.drawImage(vig,0,0);drawSig(cx,cy);drawPool(cx,cy);drawBossWarn(cx,cy);drawSpitMark(cx,cy);drawShieldCrack(cx,cy);
+X.drawImage(vig,0,0);drawSig(cx,cy);drawPool(cx,cy);drawBossWarn(cx,cy);drawSpitMark(cx,cy);drawShieldCrack(cx,cy);drawLcFx(cx,cy);
 drawLcTop(cx,cy);{const low=clamp((.35-P.en/P.maxEn)/.35,0,1),a=Math.max(S.hurt>0?S.hurt*1.3:0,low*(.55+.3*Math.sin(T2*(4+low*4))));if(a>0&&S.mode!=='dead'){X.globalAlpha=Math.min(1,a);X.drawImage(rvig,0,0);X.globalAlpha=1}if(S.hurt>0)fr(0,0,LW,LH,`rgba(200,10,30,${S.hurt*.12})`)}
 if(P.en<P.maxEn*.15&&S.mode==='play'){const a=(.5+.5*Math.sin(T2*6))*.22;X.fillStyle=`rgba(255,60,40,${a})`;X.fillRect(0,0,LW,3);X.fillRect(0,LH-3,LW,3);X.fillRect(0,0,3,LH);X.fillRect(LW-3,0,3,LH)}
 if(S.flash>0)fr(0,0,LW,LH,`rgba(220,255,255,${S.flash*.55})`);
