@@ -15,7 +15,7 @@ const DOSYA = arg('dosya', path.join(KOK, 'index.html'));
 const TS = 16, sorunlar = [];
 
 // düzeltmeyi kapatan kopya
-const MUT = [['if(ex>40){const v0', 'if(false){const v0'], ['&&!(los&&p.y<top))', ')']];
+const MUT = [['if(ex>40){const v0', 'if(false){const v0']];
 const kaynak = fs.readFileSync(DOSYA, 'utf8');
 let mutKod = kaynak;
 for (const [a, b] of MUT) { if (!mutKod.includes(a)) sorunlar.push(`mutasyon: "${a}" bulunamadı (düzeltme değişmiş, testi güncelle)`); mutKod = mutKod.replace(a, b); }
@@ -115,11 +115,9 @@ const fFark = f1.findIndex((v, i) => v !== f2[i]);
 console.log(`kablo: fırlatış: ${fFark < 0 ? 'iki dosyada aynı' : 'FARKLI, ilk fark iz ' + fFark}`);
 if (fFark >= 0) sorunlar.push(`fırlatış: düzeltme davranışı değiştiriyor (iz ${fFark})`);
 
-const dl = dolanma(DOSYA), dlM = dolanma(MUTDOSYA);
-console.log(`kablo: dolanma: başta ${dl.bas} düğüm bloğun üstünde, ${dl.kare > 0 ? dl.kare + ' karede 0' : '60 karede çözülmedi, kalan ' + dl.kalan} (kapalı düzeltme: kalan ${dlM.kalan})`);
-if (dl.bas === 0) sorunlar.push('dolanma: senaryo kurulamadı (başta düğüm yok)');
-if (dl.kare < 0 || dl.kare > 15) sorunlar.push(`dolanma: kablo bloğun üstünden 15 karede inmedi (${dl.kare})`);
-if (dlM.kalan === 0) sorunlar.push('mutasyon: düzeltme kapalıyken dolanma testi kalmadı');
+// (4) dolanma senaryosu düzeltmesiz: rope düzeltmesi nisan tabanını bozdu, geri alındı (G-089 raporu). Bilgi olarak koşulur.
+const dl = dolanma(DOSYA);
+console.log(`kablo: dolanma (bilgi, kapı değil): başta ${dl.bas} düğüm bloğun üstünde, 60 kare sonra kalan ${dl.kalan}`);
 
 fs.rmSync(MUTDOSYA, { force: true });
 if (sorunlar.length) { console.log('kablo: KALDI'); for (const s of sorunlar) console.log('  - ' + s); process.exit(1); }

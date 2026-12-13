@@ -1254,11 +1254,11 @@ updRope(h);
 }
 function initRope(){const a=kPort(),b=pPort();rope=[];for(let i=0;i<=RN;i++){const t=i/RN,x=lerp(a.x,b.x,t),y=lerp(a.y,b.y,t);rope.push({x,y,px:x,py:y})}}
 function updRope(h){
-const a=kPort(),b=pPort(),d=Math.hypot(b.x-a.x,b.y-a.y),taut=!!Kr.pull,seg=(taut?d:Math.max(d,P.cableLen*.85))/RN,top=Math.min(a.y,b.y);let los=true;for(let s=1,n=Math.ceil(d/6)+1;s<n;s++)if(sol(tAt(Math.floor(lerp(a.x,b.x,s/n)/TS),Math.floor(lerp(a.y,b.y,s/n)/TS)))){los=false;break} /* G-089: uçlar arası görüş açıksa iki ucun üstündeki düğümler karoya takılmaz (asılı bloğun üstüne dolanmış kablo kendini çözer); kablo yalnız çizimdir */
+const a=kPort(),b=pPort(),d=Math.hypot(b.x-a.x,b.y-a.y),taut=!!Kr.pull,seg=(taut?d:Math.max(d,P.cableLen*.85))/RN;
 for(let i=1;i<RN;i++){const p=rope[i],damp=taut?.6:.97,vx=(p.x-p.px)*damp,vy=(p.y-p.py)*damp;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+(taut?0:600*h*h)}
 const f0=rope[0],f1=rope[RN];f0.x=f0.px=a.x;f0.y=f0.py=a.y;f1.x=f1.px=b.x;f1.y=f1.py=b.y;
 for(let it=0;it<8;it++){for(let i=0;i<RN;i++){const p=rope[i],q=rope[i+1],dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy)||1,df=(dd-seg)/dd*.5,ox=dx*df,oy=dy*df;if(i>0){p.x+=ox;p.y+=oy}if(i+1<RN){q.x-=ox;q.y-=oy}}
-if(!taut)for(let i=1;i<RN;i++){const p=rope[i],v=tAt(Math.floor(p.x/TS),Math.floor(p.y/TS));if(sol(v)&&!(S.lc&&v===6)&&!(los&&p.y<top))p.y=Math.floor(p.y/TS)*TS-1}}
+if(!taut)for(let i=1;i<RN;i++){const p=rope[i],v=tAt(Math.floor(p.x/TS),Math.floor(p.y/TS));if(sol(v)&&!(S.lc&&v===6))p.y=Math.floor(p.y/TS)*TS-1}}
 if(taut)for(let i=1;i<RN;i++)rope[i].y+=Math.sin(S.time*60+i*2)*.6;
 }
 function updLora(h){
