@@ -166,6 +166,16 @@ function testB(dosya, o, bilgi) {
     if (!W.P.atk) o.push(`b: sol tık saldırı başlatmadı`); else if (W.P.face !== f) o.push(`b: sol tık saldırısında Liam farenin tarafına dönmedi (face ${W.P.face}, beklenen ${f})`); else qd++;
     adim(W, 40);
   }
+  // namlu parlaması (K-025): nişanlı atışta muzzle fx'i atış açısına döner (çizimde rotate); Klasik'te dönme yok
+  { const cz = [], cy = [];
+    const yN = yukle(dosya, 1, 3, (ad, a) => { if (ad === 'rotate') cz.push(a[0]); }), yKl = yukle(dosya, 0, 3, (ad, a) => { if (ad === 'rotate') cy.push(a[0]); });
+    hazir(yN.W, 1); koy(yN.W, yN.W.P.x + 40); hazir(yKl.W, 1); koy(yKl.W, yKl.W.P.x + 40);
+    yN.fare(420, 60); const aN = ates(yN, 1); cz.length = 0; yN.W.draw();
+    const aci = aN.yeni.length === 1 ? Math.atan2(aN.yeni[0].p.vy, aN.yeni[0].p.vx) : NaN, nN = cz.filter(v => Math.abs(v - aci) < 1e-6).length;
+    if (nN < 2) o.push(`b: nişanlı atışta namlu parlaması atış açısına dönmedi (açıya eşit ${nN} rotate; en az 2 beklenir: mermi ve parlama)`);
+    ates(yKl, 0); cy.length = 0; yKl.W.draw();
+    if (cy.length) o.push(`b: Klasik atışta çizimde ${cy.length} rotate (beklenen 0)`);
+    for (const y of [yN, yKl]) if (y.hatalar.length) o.push(`b: console.error: ${y.hatalar[0].split('\n')[0]}`); }
   for (const y of [yK, yY]) if (y.hatalar.length) o.push(`b: console.error: ${y.hatalar[0].split('\n')[0]}`);
   bilgi.push(`b: ${say} fare konumu: mermi fareye (en büyük açı farkı ${enBuyuk.toExponential(1)} rad), hız ${vK}; fare yokken yatay; atılımda dönmez; üçlü atış; sol tık ${qd}/2 yön`);
 }
