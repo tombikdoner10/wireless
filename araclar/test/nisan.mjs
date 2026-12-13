@@ -18,7 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { oyunuYukle, adim, bolumBaslat, KOK } from './kosum.mjs';
-import { g074Uygula } from './g074.mjs';
+import { g074Uygula, G074_SONRA } from './g074.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
 const DOSYA = arg('dosya', path.join(KOK, 'index.html')), TABAN = arg('taban', '2269c3f');
@@ -27,7 +27,7 @@ const TS = 16, LW = 480, LH = 270, HIZ = 470;
 const t0 = Date.now();
 
 function tabanDosya() {
-  const t = path.join(os.tmpdir(), `nisan_taban_${TABAN}_g074.html`); /* G-074: tabana bölüm uzunluğu değişikliği uygulanır (g074.mjs) */
+  const t = path.join(os.tmpdir(), `nisan_taban_${TABAN}_g074_${G074_SONRA}.html`); /* G-074: tabana bölüm uzunluğu değişikliği uygulanır (g074.mjs) */
   if (!fs.existsSync(t)) fs.writeFileSync(t, g074Uygula(execFileSync('git', ['-C', KOK, 'show', `${TABAN}:index.html`], { maxBuffer: 64 << 20, encoding: 'utf8' })));
   return t;
 }

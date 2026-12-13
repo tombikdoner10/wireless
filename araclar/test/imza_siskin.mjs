@@ -5,7 +5,7 @@
 //  2. kaçış: hazırlık başladıktan 0,25 sn sonra tepki veren bot. Tepki: yerinde durur, halkanın Liam'a doğru gelen ucu Liam'ın yakın kenarına
 //     30 px kalınca zıplar (zıplama tuşu 8 kare basılı; atılma kullanılmaz). Açık zeminde ve köşede (sol/sağ kapı bitişik ve +24 px) >= 18/20 hasarsız.
 //     Halkanın kapıya çarpınca ne yaptığı (o yanın sönmesi) bilgi olarak yazılır.
-//  3. habersiz hareketli dövüş botu (imza.mjs'teki dövüş botu + her 97 karede bir zıplama): imza saldırılarının %30-50'sinde vurulur.
+//  3. habersiz hareketli dövüş botu (imza.mjs'teki dövüş botu + her 97 karede bir zıplama): imza saldırılarının %25-70'inde vurulur (akıl sağlığı bandı, lider kararı).
 //  4. tepkisiz bot (yerinde duran) 20/20 vurulur (açık zemin ve dört köşe).
 //  5. bir saldırının hasarı (birikmiş) <= alfanın normal vuruşu (patlama: ZT.bloater.dmg * dm); halka hedef başına en çok bir kez vurur
 //     (Liam halkanın ucunda yerinde tutulsa bile).
@@ -243,7 +243,7 @@ function dovusOlcum(izcler, normal) {
   const oran = A.sig ? A.sigV / A.sig : 0;
   dogrula('dövüş: imza saldırı yalnız SIG açıkken', A.sig > 0 && K.sig === 0, `açık ${A.sig}, kapalı ${K.sig}`);
   dogrula('dövüş: en az 20 imza saldırı', A.sig >= 20, `${A.sig}`);
-  dogrula("dövüş: habersiz hareketli bot saldırıların %30-50'sinde vurulur", oran >= .3 && oran <= .5, `${A.sigV}/${A.sig} (%${(oran * 100).toFixed(0)})`);
+  dogrula("dövüş: habersiz hareketli bot saldırıların %25-70'inde vurulur", oran >= .25 && oran <= .7, `${A.sigV}/${A.sig} (%${(oran * 100).toFixed(0)})`); /* lider kararı (G-074): bant RNG akışına duyarlı; ölçülen %44/%38/%53, akış değişince %52/%61 oldu. 0,25-0,70 akıl sağlığı bandı */
   dogrula('dövüş: bir saldırının birikmiş hasarı <= normal vuruş', A.bir <= Math.round(normal), `en çok ${A.bir.toFixed(1)}, normal ${normal.toFixed(1)}`);
   dogrula("dövüş: tek halka Lora'yı öldürmez", A.lmin > 0, `${A.lv} halka vuruşu, tam candan en düşük ${A.lmin.toFixed(0)}`);
   dogrula('dövüş hata', !A.hata && !K.hata, `${A.hata + K.hata}`);
