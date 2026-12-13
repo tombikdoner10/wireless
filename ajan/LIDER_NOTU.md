@@ -12,14 +12,13 @@ Lider oturumunun belleği özetlendiğinde önce bu dosyayı oku. Son güncellem
 
 ## Açık işler
 
-17:05 itibarıyla `main` = `kararli-53` (37 kapı), GitHub ile eşit; paket `dagitim/wireless.zip` bu sürümden, kullanıcıya gönderildi. Çalışan ajan yok. SON ETİKET 17:15 (ekip kararı), teslim 18:30. Yeni iş AÇMA; haftalık kota %94.
+18:00 itibarıyla TESLİM SÜRÜMÜ `kararli-54` (`main`, GitHub ile eşit; `dagitim/wireless.zip` 17:56, kullanıcıya gönderildi). Yedek: `dagitim/wireless-kararli-52.zip` ve `kararli-53` etiketi. Çalışan ajan yok. YENİ İŞ AÇMA; haftalık kota %95. Teslim 18:30.
 
-- 15:00 sonrası girenler: `-50` G-086 (kusurlar 1-5), `-51` G-087 havuzlu kanca odası insan için geçilir + kamera, G-090 Kuluçka teması/pençe hizası, `-52` G-091 tünel sonu çekiş görseli, `-53` G-089 sıkışan Lora (dar koşul: `ex>50 && Kr.nf>=24 && !Kr.anchor`).
-- B PLANI: ekip "havuzlu oda geçilmiyor" derse `g076-geri` dalı (cb835a5, `kararli-50` tabanlı, havuzsuz oda, tam kapı geçmişti). `main`'e uygulamak: G-087 birleştirmelerini (4b60e55 ve kamera e803746 öncesi merge) revert etmek yerine `g076-geri`'deki oda/ipucu/test farkını almak gerekir; kapı koş, yeni etiket, paket. 17:15'ten sonra yapma.
-- İptal/düşen: G-088 atılım baştan açık (ekip iptal etti), atılımda 2 yük (ekip vazgeçti), G-086/6 kısa boss hazırlıkları (K-031), 3-4. bölüm havuz odası.
-- Teslimde kalan bilinenler: kablo çizimi asılı bloğa dolanıyor (yalnız görüntü), Liam havadayken kablo kuralı yok, havuz odasında Liam yetenek çubuğu arkasında, Kuluçka temas kutusu 2-10 px taşıyor, pençe iki yöne vuruyor.
-- Ekibin işi: son paketi oynamak (özellikle havuzlu oda), beyanı okumak, formlar, depo görünürlüğü, itch.io yüklemesi.
-- Test notu: iki tam kapı aynı anda koşarsa `sema` geçici dosyada ENOENT verir; tarayıcı bölmesi görüntüsü için `document.documentElement.style.zoom=0.8`.
+- `-54` G-092: havuzlu odada Liam çıkıntıda 0,3 sn durunca Lora kancayı kendiliğinden bırakır (oynanarak doğrulanmadı; test 20/20). Ekip "bozuk" derse `kararli-53`'e dönülür (paketi `git show kararli-53:index.html` ile üret).
+- Ekibin işleri: itch.io yüklemesi, 2 dk oynanış videosu (senaryo sohbette verildi; kayıt `Win+Alt+R`, `http://localhost:8765/index.html`), depo görünürlüğü, beyanı okumak, formlar. Slayt istenmiyor.
+- Bölüm atlama (yalnız `test.html`): `(W=>{W.newGame();for(let s=1;s<N;s++){W.RELIC[s].ap();W.P.unl[W.RELIC[s].sk]=1}W.S.stage=N;W.safeLoad();W.saveCk();W.S.mode='play';W.S.paused=false;W.S.fade=0})(__W)`.
+- Teslimde kalan bilinenler: kablo çizimi asılı bloğa dolanıyor, Liam havadayken kablo kuralı yok, havuz odasında Liam yetenek çubuğu arkasında, Kuluçka temas kutusu taşması, pençe iki yöne vuruyor; atılımda 2 yük ve kısa boss hazırlıkları yapılmadı.
+- Teslimden sonra: kalp atışı ve kota nöbeti zamanlayıcılarını kapat (CronList/CronDelete), keep-awake'i bırak.
 
 ## Birleştirme kalıbı
 
