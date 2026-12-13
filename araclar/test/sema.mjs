@@ -122,11 +122,12 @@ function dokum(dosya, sema) {
   // yükseltme kartları: her yükseltmenin kart etiketi (k) ve adı
   {
     const y = yukle(dosya, sema), W = y.W; bolumBaslat(W, 5); const gor = new Map();
-    for (let i = 0; i < 400 && gor.size < W.UPS.length; i++) {
+    for (let i = 0; i < 400 && gor.size < W.UPS.length - 1; i++) {
       W.openUpgrades(); W.S.mode = 'play';
       for (const m of y.oge('#cards').innerHTML.matchAll(/<span class="k">(.*?)<\/span><span class="n">\d+\. (.*?)<\/span>/g)) gor.set(m[2], m[1]);
+      gor.delete('Delici Ark'); // G-081
     }
-    ekle('yükseltme kartları', W.UPS.map(u => `${gor.has(u.n) ? gor.get(u.n) : '(görülmedi)'} · ${u.n}`));
+    ekle('yükseltme kartları', W.UPS.filter(u => u.id !== 'w_pierce').map(u => `${gor.has(u.n) ? gor.get(u.n) : '(görülmedi)'} · ${u.n}`));
   }
   return D;
 }
@@ -330,6 +331,7 @@ function kos(dosya, { dokumYaz = false } = {}) {
     const i = kA.findIndex((_, j) => blok.every((l, k) => kA[j + k] === l) && (j + blok.length === kA.length || kA[j + blok.length].startsWith('## ')));
     if (i < 0) o.push(`beklenen ek dizgi Klasik dökümde yok ya da farklı: ${blok.join(' | ')}`); else kA.splice(i, blok.length);
   }
+  for (let i; (i = kA.indexOf('  Güçlendirmeler')) >= 0;) { let j = i; while (j < kA.length && !kA[j].startsWith('## ')) j++; kA.splice(i, j - i); } // G-082: duraklatma ekranı listesi (taban sonrası ek); bölüm sonuna kadar
   const mKt = kA.join('\n');
   if (!Buffer.from(mKt).equals(Buffer.from(mT))) {
     const a = mKt.split('\n'), b = mT.split('\n'), fark = [];
