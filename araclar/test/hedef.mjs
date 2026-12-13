@@ -87,6 +87,23 @@ function denetimler() {
     for (let i = 0; i < 20; i++) s.kare(50, -45, false);
     sinav('boss hedef seçimine girmez', b.ltK === undefined, `ltK ${b.ltK}`);
   }
+  // 4b) boss/alfa dövüşü sürerken (inBossFight) arenadaki sıradan düşman eski kuralda (oran ~0,9 > 0,7: Liam), ltK atanmaz
+  for (const bolum of [1, 4]) {
+    const { W } = yukle(1);
+    bolumBaslat(W, bolum); W.E.length = 0; for (const a of W.L.arenas) a.done = true; W.S.cardT = 0; W.L.hints.forEach(h => { W.S.said[h.id] = 1; });
+    const a = W.L.bossA, P = W.P, K = W.Kr;
+    P.x = a.x0 + 200; P.y = a.y - P.h - 2; P.vx = P.vy = 0; K.x = a.x0 + 140; K.y = a.y - K.h - 2; K.vx = K.vy = 0;
+    for (let n = 0; n < 240 && !W.inBossFight(); n++) { P.inv = 9; adim(W, 1); }
+    const savas = W.inBossFight(), ayak = a.y, e = W.mkEnemy('walker', a.x0 + 160, ayak, false);
+    e.awake = true; e.state = 'walk'; e.alertT = 0; e.hp = e.max = 1e6; W.E.push(e);
+    let f = 0, hep = true;
+    for (let i = 0; i < 20; i++) {
+      const ec = e.x + e.w / 2; P.x = ec + 50 - P.w / 2; P.y = ayak - P.h; P.vx = P.vy = 0; P.inv = 9; P.en = P.maxEn; P.carry = false;
+      K.carried = false; K.pull = K.thrown = K.spin = K.anchor = null; K.x = ec - 45 - K.w / 2; K.y = ayak - K.h; K.vx = K.vy = 0; K.hp = K.maxHp; K.inv = 9;
+      e.y = ayak - e.h; e.vy = 0; e.cd = 99; adim(W, 1); f = e.face; if (!W.inBossFight()) hep = false;
+    }
+    sinav(`bölüm ${bolum} boss dövüşünde sıradan düşman eski kuralda: Liam`, savas && hep && f === 1 && e.ltK === undefined, `dövüş ${savas && hep}, yüz ${f}, ltK ${e.ltK}`);
+  }
   // 5) kanal modu (S.lc, 2. bölüm): eski kural, ltK atanmaz
   {
     const s = sahne('walker', false, 2); const W = s.W; let ltK;
