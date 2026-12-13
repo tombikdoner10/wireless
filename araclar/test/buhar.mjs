@@ -19,6 +19,8 @@
 //     aceleci ve dikkatli, 70 enerjiyle dikkatli ölmez (8 tohum); kontrol noktası dönüşünden (enerji max(kayıt,70)) dikkatli ve
 //     aceleci kanalı geçer, ölmez. Vanaya varış enerjisi dağılımı bilgi satırı (yavaş botlar dahil; 50 + %50 yavaş kanal.mjs'te).
 //     G-065: yarı canla (K-018 kurulumu) giren Lora hiçbir botla buhardan ölmez; dikkatli botlar 0 vuruş alır.
+//  8. Çizim (G-067): uyarı evresinde her püskürtücünün ızgarasından yükselen turuncu sütun, karanlık katmandan ve vinyetten
+//     (X.drawImage(vig)) SONRA çizilir, ızgaranın üstünde en az 2 karo yükselir; sessiz evrede ve mod dışında çizilmez.
 // Çalıştırma: node araclar/test/buhar.mjs [--dosya yol]
 import { oyunuYukle, adim, bolumBaslat, durumDenetle } from './kosum.mjs';
 
@@ -49,8 +51,8 @@ function senaryo(ad, f) {
 }
 
 // 2. bölüm kanal odası; arenalar bitmiş sayılır (kontrol noktası yazılmaz), düşmanlar silinir. dusmansiz: kanal düşmanı gelmez
-function yeni(tohum = 1, dusmansiz = false, arena = false) {
-  const y = oyunuYukle({ dosya: DOSYA, tohum });
+function yeni(tohum = 1, dusmansiz = false, arena = false, cizim = null) {
+  const y = oyunuYukle({ dosya: DOSYA, tohum, cizim });
   const W = y.W;
   if (W.K1) W.K1.ctlSet(0);
   bolumBaslat(W, 2);
@@ -478,7 +480,32 @@ senaryo('kontrol noktası dönüşünden kanal: kayıt enerjisi 20 → dönüş 
   return { hatalar: hat, sorun: o };
 });
 
+// ---------- 8. çizim (G-067): katman sırası ----------
+// bir kare çizer; dönüş: çağrılar ve vinyet (son 3 argümanlı tam ekran drawImage) sırası. Kırmızı vinyet çizilmesin diye enerji tam, hasar yok.
+function kare(y, log) {
+  const W = y.W; W.P.en = W.P.maxEn; W.S.hurt = 0; log.length = 0; W.draw();
+  let v = -1, n = 0; for (let i = 0; i < log.length; i++) { const [p, a] = log[i]; if (p === 'drawImage' && a.length === 3 && a[0] && a[0].width === 480 && a[0].height === 270) { v = i; n++; } }
+  return { v, n };
+}
+const sutun = (y, log, v, i) => log.slice(v + 1).filter(([p, a]) => p === 'fillRect' && Math.abs(a[0] + a[2] / 2 - y.m.st[i]) < 12 && a[1] < 15 * TS && a[1] > 15 * TS - 100);
+senaryo('çizim: uyarı sütunu karanlık ve vinyetten sonra; ızgaradan en az 2 karo yükselir; sessiz evrede ve mod dışında yok', () => {
+  const o = [], log = [], y = yeni(1, true, false, (p, a) => log.push([p, a])), W = y.W, B = y.B;
+  let r = kare(y, log);
+  if (r.n < 2) o.push(`vinyet çizimi bulunamadı (tam ekran drawImage ${r.n})`);
+  for (let i = 0; i < 2; i++) if (sutun(y, log, r.v, i).length) o.push(`mod dışında püskürtücü ${i} sütunu çizildi`);
+  moda(y);
+  for (let i = 0; i < 2; i++) {
+    bekle(W, () => y.ph(i) >= B.T - B.w + .4 * B.w, 400); r = kare(y, log);
+    const s = sutun(y, log, r.v, i), ust = Math.min(...s.map(([, a]) => a[1]));
+    if (s.length < 10) o.push(`püskürtücü ${i}: uyarıda vinyetten sonra ${s.length} sütun dikdörtgeni (en az 10 bekleniyordu)`);
+    else if (!(ust <= 15 * TS - 2 * TS)) o.push(`püskürtücü ${i}: sütun ızgaradan ${15 * TS - ust} px yükseliyor (en az ${2 * TS})`);
+    bekle(W, () => y.ph(i) > B.o + .05 && y.ph(i) < B.T - B.w - .05, 400); r = kare(y, log);
+    if (sutun(y, log, r.v, i).length) o.push(`püskürtücü ${i}: sessiz evrede sütun çizildi`);
+  }
+  return { hatalar: y.hatalar, sorun: o };
+});
+
 for (const b of bilgi) console.log('  bilgi: ' + b);
 if (sorunlar.length) { console.error(`BUHAR: KALDI (${sorunlar.length} sorun / ${senaryoSayisi} senaryo)`); for (const s of sorunlar) console.error(' - ' + s); process.exit(1); }
-console.log(`BUHAR: GEÇTİ (${senaryoSayisi} senaryo: yapı, itme (iki püskürtücü, sağ basılı/değil), Liam etkilenmez, kilit yok, vazgeç (Boşluk/Q), ölüm (kontrol noktası/bölüm başı), enerji dağılımı, kontrol noktası dönüşü)`);
+console.log(`BUHAR: GEÇTİ (${senaryoSayisi} senaryo: yapı, itme (iki püskürtücü, sağ basılı/değil), Liam etkilenmez, kilit yok, vazgeç (Boşluk/Q), ölüm (kontrol noktası/bölüm başı), enerji dağılımı, kontrol noktası dönüşü, çizim katmanı)`);
 process.exit(0);
