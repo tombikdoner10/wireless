@@ -5,6 +5,7 @@
 //     Klasik döküm, K1 öncesi kodun (--taban, varsayılan 3aac1f5) dökümüyle bayt bayt aynı; yalnız EK_DIZGI listesindeki (ekip isteğiyle sonradan eklenen) bölümler çıkarılır.
 //     Yeni şema dökümü satır satır Klasik'le eşlenir: tuş adları çıkarılınca kalan metin aynı, tuş adlarının iç kod dizisi aynı
 //     (eski tuş adı yanlış anlamda kalmamış; yer tutucu kalmamış).
+//     Tek istisna YENI_KATLAMA (G-068): yeni şemada kombo satırlarındaki "ad ×N" katlaması yalnız listedeki bölümlerde beklenir ve karşılaştırmadan önce açılır.
 //  2. Yeni şemada her fiziksel girdi (klavye e.code, fare düğmesi) doğru iç kodu tetikler; R ve B hiçbir şey yapmaz;
 //     Klasik şemada mapKey eskisiyle birebir (harfler e.key ile), fare bir şey yapmaz.
 //  3. W + Boşluk birlikte: biri bırakılınca keys.ArrowUp true kalır; oyunda değişken zıplama kesilmez.
@@ -157,7 +158,9 @@ function eslestir(DK, DY) {
     const [ady, ly] = DY[b];
     if (ad !== ady) { o.push(`bölüm adı farklı: ${ad} / ${ady}`); return; }
     n += ly.length;
-    const k = lk.join(' '), y = ly.join(' ');
+    const k = lk.join(' '); let y = ly.join(' ');
+    // G-068: yeni şemada beklenen ×N katlamaları açılır (yalnız listedeki bölüm ve dizgi); bulunmazsa sorun
+    for (const [re, kat, acik] of YENI_KATLAMA) if (re.test(ad)) { if (!y.includes(kat)) o.push(`${ad}: yeni şemada beklenen katlama yok: "${kat}"`); else y = y.replace(kat, acik); }
     if (/\{\w+[\^+.]?\}/.test(y) || /\{\w+[\^+.]?\}/.test(k)) { o.push(`${ad}: yer tutucu kaldı`); return; }
     const a = cozumle(k, AD_KLASIK), c = cozumle(y, AD_YENI);
     tus += a.kod ? a.kod.split(' ').length : 0;
@@ -341,6 +344,12 @@ function kos(dosya, { dokumYaz = false } = {}) {
   return { o, bilgi };
 }
 let TABAN_DOKUM = null;
+// G-068 (ekip isteği): yeni şemada kombo satırlarında art arda yinelenen tuş adı "ad ×N" yazılır. Yalnız bu bölümlerde ve tam bu
+// biçimde beklenir; eslestir karşılaştırmadan önce açar (Klasik metin değişmez, taban karşılaştırması etkilenmez).
+const YENI_KATLAMA = [
+  [/^eğitim tut\/4$/, 'sol\u00a0tık\u00a0×3', 'sol\u00a0tık sol\u00a0tık sol\u00a0tık'],
+  [/^duraklatma \(kombolar (açık|kilitli)\)$/, 'Sol\u00a0tık\u00a0×3', 'Sol\u00a0tık sol\u00a0tık sol\u00a0tık'],
+];
 // Taban (K1 öncesi) koddan sonra ekip isteğiyle eklenen dizgiler: Klasik döküm satırları, bölüm başlığıyla birlikte, bölümün tamamı.
 // Yalnız bunlar tabanla karşılaştırmadan önce çıkarılır; liste dışındaki her fark yine kapıda kalır. Yeni şemadaki hâlleri eslestir ile sınanır.
 const EK_DIZGI = [
@@ -370,6 +379,10 @@ if (MUTASYON && !sorunlar.length) {
     ['G-063 alma etiketinde sabit tuş adı', `keyTag(KEYN.s+" Lora'yı al"`, `keyTag("S Lora'yı al"`],
     ['G-063 ipucu metni listedekinden farklı', "kapıyı ben açarım.'", "kapıyı ben açarım!'"],
     ['G-063 alma etiketi çizilmez', `keyTag(KEYN.s+" Lora'yı al"`, `0&&keyTag(KEYN.s+" Lora'yı al"`],
+    ['G-068 Klasik şemada da ×N', "(KS?s.replace(/\\{(\\w+)\\}(?: \\{\\1\\})+/g", "(1?s.replace(/\\{(\\w+)\\}(?: \\{\\1\\})+/g"],
+    ['G-068 yeni şemada ×N yok', "(KS?s.replace(/\\{(\\w+)\\}(?: \\{\\1\\})+/g", "(0?s.replace(/\\{(\\w+)\\}(?: \\{\\1\\})+/g"],
+    ['G-068 ×N önünde normal boşluk', "'}\\u00a0×'+m.split", "'} ×'+m.split"],
+    ['G-068 sayı yanlış', "'}\\u00a0×'+m.split(' ').length", "'}\\u00a0×'+(m.split(' ').length+1)"],
     ['liste dışı metin farkı (vitrin kanca ipucu)', 'Kancayı görüyor musun?', 'Kancayı görüyor musun!'],
   ];
   const sonuc = [];
