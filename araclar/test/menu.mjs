@@ -116,6 +116,10 @@ function acKapa(src) {
   const b1 = y.sb.document.querySelector('#ctlBtn').textContent, b2 = y.sb.document.querySelector('#pmCtl').textContent;
   if (MN.KS === ks || b1 !== b2 || b1 !== 'Kontroller: ' + (MN.KS ? 'Fare + WASD' : 'Klasik')) o.push(`Kontroller düğmesi şemayı çevirmedi (KS ${ks}->${MN.KS}, "${b1}" / "${b2}")`);
   tus(y, 'Enter'); if (MN.KS !== ks) o.push('Kontroller ikinci basışta geri dönmedi');
+  // G-070 başlık kontrol satırı şemaya göre (tuş adları KN tablosundan)
+  const th = () => y.sb.document.querySelector('#tHint').textContent, TH = ['Enter: başla  ·  ← →: yürü  ·  ↑: zıpla', 'Enter: başla  ·  A / D: yürü  ·  W: zıpla'];
+  if (th() !== TH[MN.KS]) o.push(`başlık kontrol satırı "${th()}" (beklenen "${TH[MN.KS]}")`);
+  y.W.K1.ctlSet(!MN.KS); if (th() !== TH[MN.KS]) o.push(`şema değişince başlık satırı "${th()}"`); y.W.K1.ctlSet(ks);
   tus(y, 'Escape');
   // ara sahne: Esc ara sahneyi atlar (menü açılmaz)
   W.start(); MN.pmSync();
@@ -277,6 +281,7 @@ const MUT = [
   ['onaysız dönüş', "else if(id==='#pmHome')pmAsk(true)", "else if(id==='#pmHome')goTitle()", ['aç/kapa', 'dönüş']],
   ['Esc menüyü kapatmıyor', 'if(!sl)pmAct();return true}return false}', 'if(!sl)pmAct();return true}return true}', ['aç/kapa']],
   ['menü açılmıyor', 'if(v!==PM.on)pmShow(v)}', 'if(v!==PM.on&&!v)pmShow(v)}', ['aç/kapa']],
+  ['başlık satırı şemayla güncellenmiyor', "'Kontroller: '+(KS?'Fare + WASD':'Klasik');ttlHint()}", "'Kontroller: '+(KS?'Fare + WASD':'Klasik')}", ['aç/kapa']],
   ['başlık katmanı açılmıyor', "$('#title').classList.add('on');$('#startBtn').focus()}", "$('#startBtn').focus()}", ['dönüş']],
 ];
 if (!MUTASYONSUZ) {
