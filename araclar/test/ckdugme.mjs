@@ -31,7 +31,7 @@ function bossBaslat(W) {
   bekle(W, () => false, 120, () => doldur(W));
 }
 // doğal ölüm: enerjiyi sıfırla, bir adım at; ölüm ekranı 900 ms sonra (setTimeout sahte) açılır, düğme metni gameOver'da yazılır
-function ol(W) { W.P.inv = 0; W.P.en = 0; adim(W, 1); if (W.S.mode !== 'dead') throw new Error('ölüm olmadı (mod ' + W.S.mode + ')'); adim(W, 30); W.draw(); }
+function ol(W) { for (let k = 0; k < 20 && W.S.mode !== 'dead'; k++) { W.P.inv = 0; W.P.en = 0; adim(W, 1); } /* G-074: Lora'nın enerji darbesi (16 karede bir +3,65) ölüm karesine denk gelirse en>0 kalır; enerji 20 kareye kadar 0'da tutulur */ if (W.S.mode !== 'dead') throw new Error('ölüm olmadı (mod ' + W.S.mode + ')'); adim(W, 30); W.draw(); }
 
 function senaryo(s, durum) {
   const ad = `bölüm ${s} ${durum}`;
