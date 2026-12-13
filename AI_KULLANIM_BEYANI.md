@@ -47,7 +47,7 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 - **Seslerin kodu:** Ses efektleri ve ambiyans, dosya yerine Web Audio API ile çalışma anında üretiliyor. Ekibin tarif ettiği sesleri üreten bu kodu yapay zekâ yazdı.
 - **Müziğin oyuna yerleştirilmesi:** Yapay zekâ müzik üretmedi. Ahmet Ata Tuncer'in parçalarını ekibin belirlediği döngü noktalarından kesen, ek yerlerini yumuşatan ve seviyelerini eşitleyen betikleri ve oyundaki müzik geçişleriyle ses karışımının kodunu yapay zekâ yazdı.
 - **Metinlerin yazımı:** Ara sahne diyaloglarının, Lora'nın "gizli iç kayıtlarının", eğitim metinlerinin ve oyun içi repliklerin ilk taslaklarını ekibin hikâyesine ve yönlendirmesine göre yapay zekâ yazdı; hangilerinin kalacağını ekip seçti.
-- **Hata ayıklama ve test:** Yapay zekâ, oyunu tarayıcıda otomatik senaryolarla test edip hataları düzeltti, performans ölçümleri yaptı. Denge sayılarına dair karar vermedi; 12-13 Aralık'taki çalışması için aşağıdaki "Otonom ajan sistemi" bölümüne bakın.
+- **Hata ayıklama ve test:** Yapay zekâ, oyunu tarayıcıda otomatik senaryolarla test edip hataları düzeltti, performans ölçümleri yaptı. Bu dönemde denge sayılarına dair karar vermedi; 12-13 Aralık'taki çalışması için aşağıdaki "Otonom ajan sistemi" bölümüne bakın.
 - **Belgeler:** README, GDD, bu beyan ve itch.io metni yapay zekâyla hazırlandı; ekip tarafından kontrol edildi.
 
 ## Jüri geri bildirimi ve yeni mekanikler (12 Aralık)
@@ -102,7 +102,7 @@ Alt ajanların modelleri `.claude/agents/` altındaki tanım dosyalarında `sonn
 
 Hata düzeltme, çökme ve kilitlenme giderme, performans, kod temizliği, mevcut efektlerin düzeltilmesi (görsel ve işitsel cila), belgelerin koda uydurulması ve test araçları.
 
-**Denge sayılarını ajanlar değiştirmez.** Ajanlar denge sayılarını yalnızca ölçer ve öneriyi gerekçesiyle `ajan/ONERILER.md`'ye yazar; karar ekibindir. Anayasada iki istisna vardır, ikisi de hata düzeltmesidir: kod ile GDD çelişiyorsa ve hangisinin doğru olduğu belliyse belge koda uydurulur; bir sayı oyunu bitirilemez yapıyorsa (kilitlenme, geçilemeyen yer) lider bunu düzeltir ve günlüğe yazar.
+**Denge sayılarını ajanlar değiştirmez.** Ajanlar denge sayılarını yalnızca ölçer ve öneriyi gerekçesiyle `ajan/ONERILER.md`'ye yazar; karar ekibindir. Anayasada iki istisna vardır, ikisi de hata düzeltmesidir: kod ile GDD çelişiyorsa ve hangisinin doğru olduğu belliyse belge koda uydurulur; bir sayı oyunu bitirilemez yapıyorsa (kilitlenme, geçilemeyen yer) lider bunu düzeltir ve günlüğe yazar. Bu kurala bir istisna da var: 13 Aralık gecesi ekip uyurken lider ajan, ekibin verdiği K-023 yetkisiyle iki karar verdi ve yeni sayılar koydu. K-028: Lora'nın hızı 900 piksel/saniye ile sınırlandı (kablo yayıyla hızlanan Lora'nın duvardan geçmesini önlemek için). K-029: kanal modunda Liam'ın enerji tükenme çarpanı 0,64 ve kanalın ikinci düşmanı birinciden 6 saniye sonra doğar. Mevcut denge tablolarındaki (`BAL`, `ZT`, `GIANT`) sayılara dokunulmadı. Ekip bu kararları henüz gözden geçirmedi.
 
 **Ajanlara yasak olanlar**
 
