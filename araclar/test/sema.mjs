@@ -132,7 +132,8 @@ const dokumMetni = D => D.map(([ad, l]) => `## ${ad}\n${l.map(s => '  ' + s).joi
 // '→' tek başına tuş sayılmaz: duraklatma kombo listesinde ok işareti olarak geçer; ok tuşları eğitimde '← →' ve '↑' '↓' olarak geçer.
 const AD_KLASIK = [['← →', 'ArrowLeft ArrowRight'], ["Boşluk'a", 'Space'], ['BOŞLUK', 'Space'], ['Boşluk', 'Space'], ['␣', 'Space'], ["S'ye", 'KeyS'], ["Q'ya", 'KeyQ'],
   ['Q', 'KeyQ'], ['W', 'KeyW'], ['E', 'KeyE'], ['R', 'KeyR'], ['A', 'KeyA'], ['S', 'KeyS'], ['↑', 'ArrowUp'], ['↓', 'ArrowDown']];
-const AD_YENI = [['A / D', 'ArrowLeft ArrowRight'], ['A D', 'ArrowLeft ArrowRight'], ['sol tıka', 'KeyQ'], ['Sol tıka', 'KeyQ'], ['SOL TIK', 'KeyQ'], ['sol tık', 'KeyQ'], ['Sol tık', 'KeyQ'], ['SAĞ TIK', 'KeyW'], ['sağ tık', 'KeyW'], ['Sağ tık', 'KeyW'],
+// yeni şemada çok kelimeli adlar bölünmez boşlukla (U+00A0) yazılır; normal boşluklu hâli ad sayılmaz (eğitim kartında satır sonunda bölünürdü)
+const AD_YENI = [['A / D', 'ArrowLeft ArrowRight'], ['A D', 'ArrowLeft ArrowRight'], ['sol\u00a0tıka', 'KeyQ'], ['Sol\u00a0tıka', 'KeyQ'], ['SOL\u00a0TIK', 'KeyQ'], ['sol\u00a0tık', 'KeyQ'], ['Sol\u00a0tık', 'KeyQ'], ['SAĞ\u00a0TIK', 'KeyW'], ['sağ\u00a0tık', 'KeyW'], ['Sağ\u00a0tık', 'KeyW'],
   ['Sol', 'KeyQ'], ['Sağ', 'KeyW'], ['SHIFT', 'KeyE'], ['Shift', 'KeyE'], ["Q'ya", 'Space'], ["E'ye", 'KeyS'],
   ['C', 'KeyR'], ['V', 'KeyA'], ['E', 'KeyS'], ['Q', 'Space'], ['A', 'ArrowLeft'], ['D', 'ArrowRight'], ['W', 'ArrowUp'], ['S', 'ArrowDown']];
 const HARF = /[A-Za-zÇĞİÖŞÜçğıöşü]/;
@@ -263,7 +264,23 @@ function girdi(dosya) {
   const btn = y.oge('#ctlBtn');
   if (btn.textContent !== 'Kontroller: Fare + WASD') o.push(`başlık düğmesi (yeni): "${btn.textContent}"`);
   W.K1.ctlSet(0); if (btn.textContent !== 'Kontroller: Klasik' || W.K1.KS !== 0) o.push(`başlık düğmesi (Klasik): "${btn.textContent}"`);
-  W.S.mode = 'title'; doc.activeElement = btn; W.onKey('Enter', tusE('Enter')); if (W.S.mode !== 'title') o.push('başlık: şema düğmesi odaktayken Enter oyunu başlattı'); doc.activeElement = null;
+  // Enter'da tarayıcı odaktaki düğmeye tık gönderir (detail 0); sahte DOM bunu yapmadığı için burada taklit edilir
+  btn.blur = () => { if (doc.activeElement === btn) doc.activeElement = null; };
+  const enter = () => { const odak = doc.activeElement === btn; olay(y, 'keydown', tusE('Enter')); if (odak) W.K1.ctlClick({ detail: 0, currentTarget: btn }); olay(y, 'keyup', tusE('Enter')); };
+  // klavye: Tab ile odak + Enter -> şema değişir, oyun başlamaz, odak kalır
+  W.S.mode = 'title'; doc.activeElement = btn; { const ks = W.K1.KS; enter();
+    if (W.S.mode !== 'title') o.push('başlık: Tab ile odaklanan şema düğmesinde Enter oyunu başlattı');
+    if (W.K1.KS === ks) o.push('başlık: Tab ile odaklanan şema düğmesinde Enter şemayı değiştirmedi'); }
+  // fare: düğmeye tıkla (odak alır, detail 1) + Enter -> oyun başlar, seçilen şema korunur
+  for (const once of [0, 1]) {
+    const z = yukle(dosya, once), Z = z.W, zd = z.sb.document, zb = z.oge('#ctlBtn');
+    zb.blur = () => { if (zd.activeElement === zb) zd.activeElement = null; };
+    zd.activeElement = zb; Z.K1.ctlClick({ detail: 1, currentTarget: zb }); const secilen = Z.K1.KS;
+    const odak = zd.activeElement === zb; olay(z, 'keydown', tusE('Enter')); if (odak) Z.K1.ctlClick({ detail: 0, currentTarget: zb });
+    if (Z.S.mode === 'title') o.push(`başlık: fareyle şema seçildikten sonra Enter oyunu başlatmadı (${once ? 'yeni' : 'Klasik'}tan)`);
+    if (Z.K1.KS !== secilen || secilen === once) o.push(`başlık: fareyle seçilen şema Enter'dan sonra korunmadı (seçilen ${secilen}, şimdi ${Z.K1.KS})`);
+  }
+  doc.activeElement = null; W.K1.ctlSet(0); // aşağıdaki denetimler Klasik şemada
   W.S.mode = 'play'; W.S.paused = false;
   if (!cift()) o.push('Klasik: oynanışta çift tık tam ekran yapmadı');
   // 2. Klasik: mapKey eskisiyle birebir; keydown/keyup eski yolla; fare bir şey yapmaz; sağ tık menüsü serbest
@@ -302,8 +319,9 @@ function kos(dosya, { dokumYaz = false } = {}) {
   DT = TABAN_DOKUM || (TABAN_DOKUM = dokum(tabanDosyasi()));
   const mT = dokumMetni(DT);
   if (!Buffer.from(mK).equals(Buffer.from(mT))) {
-    const a = mK.split('\n'), b = mT.split('\n'); const i = a.findIndex((s, j) => s !== b[j]);
-    o.push(`Klasik döküm taban (${TABAN}) dökümünden farklı; ilk fark satır ${i + 1}: "${a[i]}" / taban "${b[i]}"`);
+    const a = mK.split('\n'), b = mT.split('\n'), fark = [];
+    for (let j = 0; j < Math.max(a.length, b.length) && fark.length < 5; j++) if (a[j] !== b[j]) fark.push(`satır ${j + 1}: "${a[j] ?? '(yok)'}" / taban "${b[j] ?? '(yok)'}"`);
+    o.push(`Klasik döküm taban (${TABAN}) dökümünden farklı (Klasik ${a.length} satır, taban ${b.length}); ilk farklar: ${fark.join('; ')}. Metin bilerek değiştiyse --taban <commit> ile güncelle (varsayılanı sema.mjs'te TABAN).`);
   }
   const e = eslestir(DK, DY);
   if (Array.isArray(e)) o.push(...e); else { o.push(...e.o.slice(0, 15)); if (e.o.length > 15) o.push(`... toplam ${e.o.length}`); bilgi.push(`döküm: ${DK.length} bölüm, yeni şemada ${e.n} dizgi, ${e.tus} tuş adı; Klasik = taban ${mK.length} karakter`); }
@@ -326,14 +344,16 @@ if (MUTASYON && !sorunlar.length) {
     ['sağ tık menüsü engellenmez', "if(KS&&e.target===cv)e.preventDefault()", 'if(0)e.preventDefault()'],
     ['duraklatmada fare tıkı girer', "S.mode!=='play'||S.paused||!c)return;", "!c)return;"],
     ['HUD sırt yazısında çevirici yok', "ht(kt('LORA SIRTINDA · sadece {KeyW} ve {KeyE} · {KeyS}: fırlat')", "ht(('LORA SIRTINDA · sadece W ve E · S: fırlat')"],
-    ['yeni şemada eski tuş adı (Ark Mermisi W)', "KeyW:['W','sağ tık',0,'Sağ']", "KeyW:['W','W',0,'W']"],
+    ['yeni şemada eski tuş adı (Ark Mermisi W)', "KeyW:['W','sağ\\u00a0tık',0,'Sağ']", "KeyW:['W','W',0,'W']"],
+    ['şema düğmesi fareyle tıklanınca odağı bırakmaz', "ctlSet(!KS);if(e.detail)e.currentTarget.blur()}", "ctlSet(!KS)}"],
+    ['çok kelimeli adda normal boşluk', "KeyQ:['Q','sol\\u00a0tık',0,'Sol']", "KeyQ:['Q','sol tık',0,'Sol']"],
     ['Klasik eşlemede harf e.code ile', "const mapKey=e=>KS?(e.code in MAPN?MAPN[e.code]:e.code):mapOld(e);", "const mapKey=e=>KS?(e.code in MAPN?MAPN[e.code]:e.code):e.code==='Space'?'Space':e.code;"],
     ['R yeni şemada Topaç (boş değil)', "KeyR:'',KeyB:''", "KeyR:'KeyR',KeyB:''"],
     ['oynanışta çift tık tam ekran', "if(e.target===cv&&!(KS&&S.mode==='play'&&!S.paused))goFull()", 'if(e.target===cv)goFull()'],
   ];
   const sonuc = [];
   for (const [ad, a, b] of MUT) {
-    if (!kod.includes(a)) { sorunlar.push(`mutasyon "${ad}": kaynak dizgi bulunamadı (kod değişmiş; testi güncelle)`); continue; }
+    if (!kod.includes(a)) { sorunlar.push(`mutasyon kalıbı bulunamadı: ${ad}; testi güncelle`); continue; }
     const f = path.join(os.tmpdir(), `sema_mut_${sonuc.length}.html`); fs.writeFileSync(f, kod.replace(a, b));
     const r = kos(f); sonuc.push(`${ad}: ${r.o.length ? 'kaldı' : 'GEÇTİ'}`);
     if (!r.o.length) sorunlar.push(`mutasyon "${ad}" kapıdan geçti (test bunu yakalamıyor)`);

@@ -20,7 +20,7 @@ keys,pressed,ups,cam,BAL,ZT,UPS,SK,RELIC,CINE,LINES,BIOMES,
 step,draw,newGame,loadStage,safeLoad,saveCk,nextStage,restart,start,gameOver,onKey,playCine,pickEnd,openUpgrades,chooseUp,
 mkEnemy,hurtEnemy,hurtPlayer,hurtLora,inBossFight,
 get AC(){return AC},audioInit,musTick,sfx,MUS,
-get K1(){return typeof ctlSet==='function'?{get KS(){return KS},ctlSet,kt,kn,mapKey,held}:null}};
+get K1(){return typeof ctlSet==='function'?{get KS(){return KS},ctlSet,ctlClick,kt,kn,mapKey,held}:null}};
 `;
 
 export function betigiAyikla(html) {

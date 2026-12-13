@@ -148,13 +148,14 @@ const keys={},pressed={};
 // kontrol şeması (K-025): KS=1 Fare + WASD (fiziksel e.code -> iç kod), KS=0 Klasik (eski eşleme aynen). Oyun içi kod hep iç kodla çalışır.
 let KS=1;const held={};
 const MAPN={KeyA:'ArrowLeft',KeyD:'ArrowRight',KeyW:'ArrowUp',Space:'ArrowUp',KeyS:'ArrowDown',ShiftLeft:'KeyE',ShiftRight:'KeyE',KeyC:'KeyR',KeyV:'KeyA',KeyE:'KeyS',KeyQ:'Space',KeyR:'',KeyB:'',M0:'KeyQ',M2:'KeyW'};
-// ekrandaki tuş adları: [klasik, yeni, klasik kısa, yeni kısa]; KNA yönelme ekli hâl. Metinlerde {KeyS} ad, {KeyS^} büyük harf, {KeyS+} ekli, {KeyS.} kısa
-const KN={KeyQ:['Q','sol tık',0,'Sol'],KeyW:['W','sağ tık',0,'Sağ'],KeyE:['E','Shift'],KeyR:['R','C'],KeyA:['A','V'],KeyS:['S','E'],Space:['Boşluk','Q','␣'],ArrowLeft:['←','A'],ArrowRight:['→','D'],ArrowUp:['↑','W'],ArrowDown:['↓','S'],LR:['← →','A / D']},KNA={KeyQ:["Q'ya",'sol tıka'],KeyS:["S'ye","E'ye"],Space:["Boşluk'a","Q'ya"]};
+// ekrandaki tuş adları: [klasik, yeni, klasik kısa, yeni kısa]; KNA yönelme ekli hâl (çok kelimeli adlarda bölünmez boşluk: wrapT satır sonunda bölmesin). Metinlerde {KeyS} ad, {KeyS^} büyük harf, {KeyS+} ekli, {KeyS.} kısa
+const KN={KeyQ:['Q','sol\u00a0tık',0,'Sol'],KeyW:['W','sağ\u00a0tık',0,'Sağ'],KeyE:['E','Shift'],KeyR:['R','C'],KeyA:['A','V'],KeyS:['S','E'],Space:['Boşluk','Q','␣'],ArrowLeft:['←','A'],ArrowRight:['→','D'],ArrowUp:['↑','W'],ArrowDown:['↓','S'],LR:['← →','A / D']},KNA={KeyQ:["Q'ya",'sol\u00a0tıka'],KeyS:["S'ye","E'ye"],Space:["Boşluk'a","Q'ya"]};
 function kn(c,v){const n=KN[c];if(v==='+')return KNA[c][KS];if(v==='.')return n[2+KS]||n[KS];const s=n[KS];return v==='^'?(s==='Shift'?'SHIFT':s.toLocaleUpperCase('tr')):s}
 const kt=s=>typeof s!=='string'||!s.includes('{')?s:s.replace(/\{(\w+)([\^+.]?)\}/g,(m,c,v,i)=>{const r=kn(c,v);return i===0||/[.!?] $/.test(s.slice(Math.max(0,i-2),i))?r[0].toLocaleUpperCase('tr')+r.slice(1):r});
 const knL=(s,v='')=>{const c=Object.keys(KN).find(k=>KN[k][0]===s);return c?kt('{'+c+v+'}'):s};
 function ctlSet(v){KS=v?1:0;for(const k in keys)keys[k]=false;for(const k in held)delete held[k];$('#ctlBtn').textContent='Kontroller: '+(KS?'Fare + WASD':'Klasik')}
-$('#ctlBtn').addEventListener('click',()=>ctlSet(!KS));
+function ctlClick(e){ctlSet(!KS);if(e.detail)e.currentTarget.blur()} // fareyle tıklanınca odak bırakılır: sonraki Enter oyunu başlatır, şemayı geri çevirmez
+$('#ctlBtn').addEventListener('click',ctlClick);
 const mapOld=e=>{const k=(e.key||'').toLowerCase();if(k.length===1&&'qwersa'.includes(k))return'Key'+k.toUpperCase();if(k===' ')return'Space';return e.code;};
 const mapKey=e=>KS?(e.code in MAPN?MAPN[e.code]:e.code):mapOld(e);
 addEventListener('keydown',e=>{const c=mapKey(e);if(c==='')return;if(KS)held[e.code]=c;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(c)&&S.mode!=='title'&&document.activeElement!==$('#startBtn'))e.preventDefault();if(!keys[c])pressed[c]=true;keys[c]=true;onKey(c,e);});
