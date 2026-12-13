@@ -345,7 +345,7 @@ senaryo('vitrin bilgi: Q zinciri ve maxAir 2 ile kancasız deneme (ölçüm)', (
   bilgi.push(`kapsam dışı, maxAir 2 (Sıçrama İticileri), Q'suz: en yüksek ayak y ${m.en.toFixed(1)}, çıkıntıya ${m.ust ? 'ÇIKILDI' : 'çıkılmadı'} (${m.ad})`);
   return { hatalar: y.hatalar, sorun: null };
 });
-// duman botu vitrin odasının başından bırakılır: takılmadan geçer, hata yok
+// duman botu vitrin odasının başından bırakılır: hata yok; havuzu geçemezse (G-076, kanca zorunlu) kancayla geçilir
 senaryo('vitrin: duman botu odadan geçer', () => {
   const o = [];
   for (const tohum of [1, 2]) {
@@ -365,7 +365,15 @@ senaryo('vitrin: duman botu odadan geçer', () => {
       doldur(W); adim(W); if (k % 6 === 0) W.draw();
     }
     tusBirak(W);
-    if (W.P.x < bitis) o.push(`tohum ${tohum}: bot 30 sn içinde odayı geçemedi (x ${W.P.x.toFixed(0)} / ${bitis})`);
+    // G-076: odada kanca zorunlu (çıkıntının altında asit havuzu). Rastgele bot havuzu geçemezse kancayla geçiş denenir:
+    // Lora kancaya fırlatılır, Boşluk ile çekilir, çift zıplamayla çıkıntıya çıkılır, Liam çıkıntıdan sağa yürür
+    if (W.P.x < bitis) {
+      tutunmus(y); W.keys.ArrowUp = true; W.pressed.Space = true; adim(W);
+      bekle(W, () => ustte(W, y.ck), 240, () => { W.keys.ArrowRight = true; W.keys.ArrowUp = true; if (!W.P.hpull && W.P.vy > -60 && W.P.airJumps === 0 && !W.P.onGround) W.pressed.ArrowUp = true; }); tusBirak(W);
+      for (k = 0; k < 15 * 60 && W.P.x < bitis; k++) { W.keys.ArrowRight = true; doldur(W); adim(W); if (k % 6 === 0) W.draw(); }
+      tusBirak(W);
+    }
+    if (W.P.x < bitis) o.push(`tohum ${tohum}: bot odayı geçemedi, kancayla da geçilemedi (x ${W.P.x.toFixed(0)} / ${bitis})`);
     const d = durumDenetle(W); if (d.length) o.push(`tohum ${tohum}: ${d.join('; ')}`);
     if (y.hatalar.length) o.push(`tohum ${tohum}: console.error ${y.hatalar[0].split('\n')[0]}`);
   }
