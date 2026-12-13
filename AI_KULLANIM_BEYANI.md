@@ -82,7 +82,7 @@ M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay z
   - K-028 (kablo yayıyla hızlanan Lora'nın duvardan geçmesini önleyen hız sınırı, G-060) ve K-029 (kanal modunda enerji tükenme çarpanı ve ikinci düşmanın gecikmesi, G-053): yapay zekâ ajanları ekip uyurken verdi; ekip henüz görmedi.
 - **Gözden geçirme:** Yukarıdaki yapay zekâ kararları ve tasarım ayrıntıları ekip tarafından henüz gözden geçirilmedi.
 
-## Ekip istekleri: kararli-44 – kararli-54 (13 Aralık, G-074 – G-085)
+## Ekip istekleri: kararli-44 – kararli-54 (13 Aralık, G-074 – G-092)
 
 Bu turun istekleri ekibindir; her biri ajan kayıtlarında "ekip isteği" olarak işaretlidir: boss saldırı uyarıları ve Kuluçka zehirlerinin görünürlüğü, düşmanların Lora'yı tercih etmesi, kanca zorunlu asit havuzu, tükürücü işareti, Delici Ark'ın seçimden çıkarılması, Esc ekranındaki güçlendirme listesi, müzik döngüsü başı, bölümlerin uzaması ve zombi sayısı, kanal modunda saldırı, boss çubuğu ile HUD çakışması.
 
@@ -107,7 +107,7 @@ Bu turun istekleri ekibindir; her biri ajan kayıtlarında "ekip isteği" olarak
 | Kod inceleyici (alt ajan) | Claude, Opus sınıfı |
 | Belge yazarı (alt ajan) | Claude, Sonnet sınıfı |
 
-Alt ajanların modelleri `.claude/agents/` altındaki tanım dosyalarında `sonnet` ve `opus` olarak yazılıdır. Lider görev önceliğini ve kararları verir, birleştirme onayını verir. Yardımcı lider görev seçer, alt ajanlara görev yazar, çıktıları inceler ve kapıları koşar. Oyun testçisi ve kod inceleyici dosya yazmaz. Uygulayıcı `index.html` ve `araclar/` altında, belge yazarı kök dizindeki `.md` dosyalarında kendi ayrı çalışma kopyasında çalışır.
+Alt ajanların modelleri `.claude/agents/` altındaki tanım dosyalarında `sonnet` ve `opus` olarak yazılıdır. 13 Aralık'ta model atamasını işin büyüklüğüne göre lider ajan yaptı (K-030); o günün belge turları Haiku sınıfı bir modelle yazıldı. Lider görev önceliğini ve kararları verir, birleştirme onayını verir. Yardımcı lider görev seçer, alt ajanlara görev yazar, çıktıları inceler ve kapıları koşar. Oyun testçisi ve kod inceleyici dosya yazmaz. Uygulayıcı `index.html` ve `araclar/` altında, belge yazarı kök dizindeki `.md` dosyalarında kendi ayrı çalışma kopyasında çalışır.
 
 **Ajanların kendi başına karar verdiği alan**
 
@@ -117,13 +117,13 @@ Hata düzeltme, çökme ve kilitlenme giderme, performans, kod temizliği, mevcu
 
 **Ajanlara yasak olanlar**
 
-Yeni mekanik, yetenek, düşman türü, bölüm, yükseltme ya da kombo eklemek veya var olanı kaldırmak; hikâyeyi, ara sahne metinlerini, diyalogları, karakter adlarını ve sonları değiştirmek (yazım hatası düzeltmek serbesttir); kontrol tuşlarını değiştirmek; müzik dosyalarına dokunmak. Bu alanlarla ilgili fikirler `ajan/ONERILER.md`'ye öneri olarak yazılır, karar ekibindir.
+Yeni mekanik, yetenek, düşman türü, bölüm, yükseltme ya da kombo eklemek veya var olanı kaldırmak; hikâyeyi, ara sahne metinlerini, diyalogları, karakter adlarını ve sonları değiştirmek (yazım hatası düzeltmek serbesttir); kontrol tuşlarını değiştirmek; müzik dosyalarına dokunmak. Bu alanlarla ilgili fikirler `ajan/ONERILER.md`'ye öneri olarak yazılır, karar ekibindir. Ekibin 12-13 Aralık'ta açıkça istediği işler (yeni odalar, alfa saldırıları, kalkan kırılması, kanal modunda savunma, bölümlerin uzaması gibi) bu yasağın dışındadır; onlar yukarıdaki "ekip istekleri" bölümlerinde sayılmıştır.
 
 **Denetim**
 
 - `main` dalına yalnızca lider birleştirir.
 - Her değişiklik, birleştirilmeden önce otomatik kapılardan geçer (`node araclar/test/kapilar.mjs`: sözdizimi, oyunu tarayıcısız yükleyip botla oynayan duman testi, GDD tablosu ile kodun eşleşmesi).
-- Kod değişiklikleri ayrıca, yalnızca görevi ve farkı gören ayrı bir kod inceleyici ajanın (Claude) incelemesinden geçer. Her değişiklik için yetki sınırı denetimi de yapılır: fark yasak listesine girmemelidir.
+- Kural olarak kod değişiklikleri ayrıca, yalnızca görevi ve farkı gören ayrı bir kod inceleyici ajanın (Claude) incelemesinden geçer. Bu, 13 Aralık'ta ekip isteklerinin yapıldığı son turlarda (kararli-44 – kararli-54) zaman darlığı nedeniyle uygulanmadı: o değişiklikleri lider ajan farkı okuyarak ve otomatik kapılarla, yardımcı lider ekran görüntüleriyle denetledi; son sürümleri ekip oynayarak sınadı. Her değişiklik için yetki sınırı denetimi de yapılır: fark yasak listesine girmemelidir.
 - Otomatik kapılar oynanışın ve görsel hataların yerini tutmaz; bu sınır anayasada da yazılıdır.
 - Kararlar `ajan/KARARLAR.md`'de, döngü kayıtları `ajan/GUNLUK.md`'de, iş listesi `ajan/GOREVLER.md`'de, ekibin kararını bekleyen öneriler `ajan/ONERILER.md`'de tutulur. Ajanların yaptığı değişikliklerin listesi `SURUM_GECMISI.md`'ye işlenecektir; commit geçmişi de korunur.
 
