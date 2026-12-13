@@ -47,7 +47,7 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 - **Seslerin kodu:** Ses efektleri ve ambiyans, dosya yerine Web Audio API ile çalışma anında üretiliyor. Ekibin tarif ettiği sesleri üreten bu kodu yapay zekâ yazdı.
 - **Müziğin oyuna yerleştirilmesi:** Yapay zekâ müzik üretmedi. Ahmet Ata Tuncer'in parçalarını ekibin belirlediği döngü noktalarından kesen, ek yerlerini yumuşatan ve seviyelerini eşitleyen betikleri ve oyundaki müzik geçişleriyle ses karışımının kodunu yapay zekâ yazdı.
 - **Metinlerin yazımı:** Ara sahne diyaloglarının, Lora'nın "gizli iç kayıtlarının", eğitim metinlerinin ve oyun içi repliklerin ilk taslaklarını ekibin hikâyesine ve yönlendirmesine göre yapay zekâ yazdı; hangilerinin kalacağını ekip seçti.
-- **Hata ayıklama ve test:** Yapay zekâ, oyunu tarayıcıda otomatik senaryolarla test edip hataları düzeltti, performans ölçümleri yaptı. Denge sayılarına dair karar vermedi; 12-13 Aralık'taki çalışması için aşağıdaki "Otonom ajan sistemi" bölümüne bakın.
+- **Hata ayıklama ve test:** Yapay zekâ, oyunu tarayıcıda otomatik senaryolarla test edip hataları düzeltti, performans ölçümleri yaptı. Bu dönemde denge sayılarına dair karar vermedi; 12-13 Aralık'taki çalışması için aşağıdaki "Otonom ajan sistemi" bölümüne bakın.
 - **Belgeler:** README, GDD, bu beyan ve itch.io metni yapay zekâyla hazırlandı; ekip tarafından kontrol edildi.
 
 ## Jüri geri bildirimi ve yeni mekanikler (12 Aralık)
@@ -57,9 +57,9 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 - **Ekibe ait:** Üç mekaniğin seçimi ve dört tasarım kararı (Lora yalnızca işaretli kancalara tutunur, Liam Boşluk ile Lora'ya çekilir, çatallanan yolun biçimi, Lora yönetilirken Liam'ın savunmasız olması). Oyundaki M1 ipucu cümlesini yapay zekâ yazdı, ekip onayladı. M2 için ekibe ait: yolların farkı kararı (üst yol güvenli ve kansız, alt yol kanlı; K-009) ve onayladıkları ipucu cümlesi (yapay zekâ yazdı, ekip onayladı). M3 için ekibe ait: "Lora yönetilirken Liam savunmasız" kararı (K-009) ve onayladıkları ipucu cümlesi (yapay zekâ yazdı, ekip onayladı).
 - **Yapay zekâya ait:** M1'in uygulaması (kod), ilk sayı değerleri (tutunma yarıçapı, çekiş süre sınırı, bırakma sonrası bekleme gibi; `ajan/ONERILER.md`, Ö-007, ekip ayarlayabilir) ve K-011'de listelenen on bir uygulama ayrıntısı. Ekip K-011'i henüz gözden geçirmedi. M2 için yapay zekâya ait: M2'nin uygulaması, oda yerleşimi ve düşman yerleri (ilk sayılar `ajan/ONERILER.md`, Ö-008, ekip ayarlayabilir). K-012 ve K-013, lider yapay zekânın ekip yokken verdiği kararlardır; ekip bunları henüz gözden geçirmedi. M3 için yapay zekâya ait: M3'ün uygulaması, oda yerleşimi, yeni ızgara karosu ve sayılar (`ajan/ONERILER.md`, Ö-009, ekip ayarlayabilir). K-014 – K-018, lider yapay zekânın ekip yokken verdiği kararlardır (K-014 ve K-015 bayat tuş düzeltmesi, K-016 – K-018 M3'ün uygulaması); ekip bunları henüz gözden geçirmedi.
 
-## Jüri geri bildirimi sonrası istekler ve kararlar (13 Aralık, K-020 – K-027)
+## Jüri geri bildirimi sonrası istekler ve kararlar (13 Aralık, K-020 – K-029)
 
-M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay zekâ, ekibin verdiği karar yetkisiyle (K-023) işleri sürdürdü. Kayıtlar: `ajan/KARARLAR.md` (K-020 – K-027); sürüm notları: `SURUM_GECMISI.md` (kararli-19 – kararli-27).
+M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay zekâ, ekibin verdiği karar yetkisiyle (K-023) işleri sürdürdü. Kayıtlar: `ajan/KARARLAR.md` (K-020 – K-029); sürüm notları: `SURUM_GECMISI.md` (kararli-19 – kararli-30).
 
 - **Ekibe ait:**
   - Lora mekaniklerinin yetersiz bulunması ve "güzelleştir ve işe yarar yap" isteği (K-020).
@@ -78,6 +78,7 @@ M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay z
   - Kancaya bağlı kapı kararı (K-027). Uygulaması henüz birleştirilmedi.
   - K-026 (en çok iki uygulayıcının aynı anda çalışması): lider önerisi; kayıtta ekibin onayı yazılı.
   - Küçük düzeltmelerin uygulaması (G-040 çekiş, G-028 asit çukuru çekişi, G-026 Kuluçka giriş).
+  - K-028 (kablo yayıyla hızlanan Lora'nın duvardan geçmesini önleyen hız sınırı, G-060) ve K-029 (kanal modunda enerji tükenme çarpanı ve ikinci düşmanın gecikmesi, G-053): yapay zekâ ajanları ekip uyurken verdi; ekip henüz görmedi.
 - **Gözden geçirme:** Yukarıdaki yapay zekâ kararları ve tasarım ayrıntıları ekip tarafından henüz gözden geçirilmedi.
 
 ## Otonom ajan sistemi (12-13 Aralık)
@@ -101,7 +102,7 @@ Alt ajanların modelleri `.claude/agents/` altındaki tanım dosyalarında `sonn
 
 Hata düzeltme, çökme ve kilitlenme giderme, performans, kod temizliği, mevcut efektlerin düzeltilmesi (görsel ve işitsel cila), belgelerin koda uydurulması ve test araçları.
 
-**Denge sayılarını ajanlar değiştirmez.** Ajanlar denge sayılarını yalnızca ölçer ve öneriyi gerekçesiyle `ajan/ONERILER.md`'ye yazar; karar ekibindir. Anayasada iki istisna vardır, ikisi de hata düzeltmesidir: kod ile GDD çelişiyorsa ve hangisinin doğru olduğu belliyse belge koda uydurulur; bir sayı oyunu bitirilemez yapıyorsa (kilitlenme, geçilemeyen yer) lider bunu düzeltir ve günlüğe yazar.
+**Denge sayılarını ajanlar değiştirmez.** Ajanlar denge sayılarını yalnızca ölçer ve öneriyi gerekçesiyle `ajan/ONERILER.md`'ye yazar; karar ekibindir. Anayasada iki istisna vardır, ikisi de hata düzeltmesidir: kod ile GDD çelişiyorsa ve hangisinin doğru olduğu belliyse belge koda uydurulur; bir sayı oyunu bitirilemez yapıyorsa (kilitlenme, geçilemeyen yer) lider bunu düzeltir ve günlüğe yazar. Bu kuralın bir istisnası daha var: ekibin 12-13 Aralık'ta istediği yeni işlerin (yeni odalar, kontrol noktası, kontrol şeması, alfa saldırıları) getirdiği YENİ sayıları lider ajan koydu; 13 Aralık gecesi ekip uyurken bunu ekibin verdiği karar yetkisiyle (K-023) ekibe sormadan yaptı. Örnekler: kontrol noktasından dönüşte enerji en az 70 (K-024); Lora'nın hızı 900 piksel/saniye ile sınırlı (K-028, kablo yayıyla hızlanan Lora'nın duvardan geçmesini önlemek için); kanal modunda Liam'ın enerji tükenme çarpanı 0,64 ve kanalın ikinci düşmanı birinciden 6 saniye sonra doğar (K-029). Tam liste ve gerekçeler `ajan/KARARLAR.md`'dedir (K-018 ve K-021 – K-029; sonrakiler de oraya yazılır). Bu işlerden önce var olan denge tablolarındaki (`BAL`, `ZT`, `GIANT`) sayılara dokunulmadı. Ekip gece verilen kararları henüz gözden geçirmedi.
 
 **Ajanlara yasak olanlar**
 
