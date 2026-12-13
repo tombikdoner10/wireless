@@ -4,6 +4,8 @@
 //  2. her saldırı durumunda (5 boss) uyarı en az bir dikdörtgen çizer, bütün sayılar sonludur; boştayken boss uyarısı çizilmez.
 //  3. birikinti (fx puddle) varken çizim yapılır.
 //  4. drawBossWarn Math.random tüketmez (RNG tabanı korunur).
+//  5. G-090: Kuluçka pençesinde hasar karesi (swipe -> walk geçişi) ile pozun tepe karesi (ön elin en ileri olduğu kare) farkı <= 2 kare, üç fazda.
+//  6. G-090: temas hasarı geri bildirimi temas anında çizilir, Math.random tüketmez, 0,25 sn sonra söner.
 // Test kopyasına işaret satırları eklenir; teslim edilen index.html değişmez.
 // Çalıştırma: node araclar/test/boss_uyari.mjs [--dosya yol]
 import fs from 'node:fs';
@@ -22,6 +24,7 @@ function isaretli() {
   deg('drawLighting(cx,cy);', "globalThis.__o('dark');drawLighting(cx,cy);");
   deg('X.drawImage(vig,0,0);drawSig(', "globalThis.__o('vig');X.drawImage(vig,0,0);drawSig(");
   deg('drawBossWarn(cx,cy);', "globalThis.__o('warn');{const __m=Math.random;Math.random=()=>{globalThis.__rc++;return __m()};try{drawBossWarn(cx,cy)}finally{Math.random=__m}}globalThis.__o('/warn');");
+  deg('hand:(i,A)=>{const h=A[1];', 'hand:(i,A)=>{const h=A[1];if(i===1)globalThis.__hd=h[0];');
   const d = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'bossuyari-')), 'k.html');
   fs.writeFileSync(d, h);
   return d;
@@ -86,6 +89,29 @@ for (const s of [1, 2, 3, 4, 5]) {
   W.fx.push(p); k = kare();
   dogrula(`bölüm ${s} birikinti`, k.n > 0 && !k.bozuk, `dikdörtgen ${k.n}, birikinti x-cam ${(p.x - W.cam.x) | 0}`);
   W.fx.length = 0;
+}
+// 6. temas hasarı geri bildirimi (G-090): temas anından sonra uyarı katmanı çizer, Math.random tüketmez; 0,25 sn sonra çizmez
+{
+  const b = dovus(5); b.state = 'walk'; b.t = 0; b.cd = 9;
+  W.P.x = b.x + b.w / 2 - 40 - W.P.w / 2;
+  let k0 = kare(); b.tchT = W.S.time; b.tchX = b.x + 6; rc0 = sb.__rc; const k1 = kare(); const rc1 = sb.__rc - rc0; b.tchT = W.S.time - .3; const k2 = kare();
+  dogrula('temas geri bildirimi', k1.n > k0.n && !k1.bozuk && rc1 === 0 && k2.n === k0.n, `önce ${k0.n}, temas anında ${k1.n} dikdörtgen (bozuk ${k1.bozuk}, Math.random ${rc1}), 0,3 sn sonra ${k2.n}`);
+}
+// 5. pençe pozu ile hasar karesi (G-090)
+for (const [ad, oran] of [['1. faz', 1], ['2. faz', .5], ['3. faz', .2]]) {
+  const b = dovus(5);
+  b.hp = b.max * oran; b.ph2s = b.ph3s = 1; b.face = -1; b.state = b.lastA = 'swipe'; b.t = 0; b.cd = 9; /* oyunda saldırıya girerken lastA kurulur */
+  const kay = []; let vur = -1;
+  for (let n = 0; n < 60; n++) {
+    W.P.inv = 99; W.P.en = W.P.maxEn; W.Kr.hp = W.Kr.maxHp;
+    W.P.x = b.x + b.w / 2 - 60 - W.P.w / 2; W.P.vx = 0;
+    const st0 = b.state; adim(W); sb.__hd = null; W.draw(); kay.push(sb.__hd);
+    if (vur < 0 && st0 === 'swipe' && b.state !== 'swipe') vur = n;
+    if (vur >= 0 && n > vur + 15) break;
+  }
+  let tepe = -1, m = -1e9;
+  kay.forEach((x, i) => { if (x !== null && x > m + 1e-6) { m = x; tepe = i; } });
+  dogrula(`pençe ${ad}`, vur >= 0 && tepe >= 0 && Math.abs(tepe - vur) <= 2, `hasar karesi ${vur}, poz tepe karesi ${tepe}, fark ${tepe - vur}`);
 }
 dogrula('sıra', sira, 'karanlık < vinyet < drawBossWarn (her bölümde)');
 dogrula('hata', !hatalar.length, hatalar.map(h => h.split('\n')[0]).join('; ') || 'yok');
