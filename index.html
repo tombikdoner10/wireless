@@ -1476,7 +1476,7 @@ updSay(h);
 S.hsAcc=Math.max(0,(S.hsAcc||0)-h*.35);if(S.hitstop>0){if(S.hsAcc<.14){S.hitstop-=h;S.hsAcc+=h;updParts(h*.2);S.keepKeys=1;return}S.hitstop=0}
 if(S.slow>0){S.slow-=h;h*=.35}
 S.time+=h;
-if(S.lc)lcPl(h);else updPlayer(h);updLora(h);updCable(h);
+if(S.lc)lcPl(h);else updPlayer(h);updLora(h);updCable(h);{const v=Math.hypot(Kr.vx,Kr.vy),m=(TS-1)*60;if(v>m){Kr.vx*=m/v;Kr.vy*=m/v}} // G-060 (K-028): Lora bir karede bir karodan az yol alsın (moveBody duvarı atlamasın); yön korunur
 for(const e of E)if(e.alive)updEnemy(e,h);
 E=E.filter(e=>e.alive);
 updProj(h);updOrbs(h);updPulses(h);updParts(h);updFx(h);updItems(h);updArenas(h);updStation(h);
