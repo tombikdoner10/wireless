@@ -232,7 +232,8 @@ function dovus(tohum, sigKapat, dolu) {
 function dovusOlcum() {
   const on = [], off = [];
   const dl = [];
-  for (let t = 1; t <= 12; t++) { on.push(dovus(500 + t, false)); off.push(dovus(500 + t, true)); dl.push(dovus(500 + t, false, true)); }
+  for (let t = 1; t <= 12; t++) { on.push(dovus(500 + t, false)); off.push(dovus(500 + t, true)); }
+  for (let t = 1; t <= 24; t++) dl.push(dovus(500 + t, false, true)); // isabet ölçümü 24 tohum (12 tohumda saldırı sayısı ~35, oran gürültüsü ±8 puan)
   const oz = l => ({ olum: l.reduce((s, x) => s + x.olum, 0), sure: l.reduce((s, x) => s + x.sure, 0) / l.length, hasar: l.reduce((s, x) => s + x.hasar, 0) / l.length, top: l.reduce((s, x) => s + x.hasar, 0), bitti: l.filter(x => x.bitti).length, sig: l.reduce((s, x) => s + x.sigN, 0), sigS: l.reduce((s, x) => s + x.sigS, 0), sigB: Math.max(...l.map(x => x.sigB)), hata: l.reduce((s, x) => s + x.hata, 0) });
   const A = oz(on), Kp = oz(off);
   const satir = (ad, o) => `${ad}: ölüm ${o.olum}/12 (%${(o.olum / 12 * 100).toFixed(0)}), boss ölen ${o.bitti}/12, ort. süre ${o.sure.toFixed(1)} sn, toplam alınan hasar ${o.top.toFixed(0)} (ort. ${o.hasar.toFixed(1)}), imza saldırı ${o.sig} (Liam'ı vuran ${o.sigS})`;
