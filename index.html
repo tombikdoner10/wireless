@@ -2689,7 +2689,7 @@ for(const e of E)if(e.x>cx-80&&e.x<cx+LW+80)drawZombie(e);drawMarks();
 drawGhosts();drawPlayer();drawProj();drawFx();drawOrbs();drawParts();drawAcid(cx,cy);
 LO.restore();
 drawLighting(cx,cy);drawSteam(cx,cy);if(S.lgt>.45){const l=S.lgt,fl=(l>.82?1:l>.7?.15:l>.55?.85:.1)*(S.lgtA||1)*(S.lgtV??1);X.globalCompositeOperation='lighter';X.fillStyle=`rgba(140,160,220,${.07*fl})`;X.fillRect(0,0,LW,LH);X.globalCompositeOperation='source-over'}drawMist(cx,cy);drawAmb();{const oX=X;FGX.setTransform(1,0,0,1,0,0);FGX.clearRect(0,0,fgc.width,fgc.height);FGX.setTransform(.5,0,0,.5,0,0);X=FGX;try{drawFG(cx,cy)}finally{X=oX}LO.drawImage(fgc,0,0,LW,LH)}drawGrade();
-X.drawImage(vig,0,0);drawPool(cx,cy);drawSig(cx,cy);drawBossWarn(cx,cy);drawSpitMark(cx,cy);
+X.drawImage(vig,0,0);drawSig(cx,cy);drawPool(cx,cy);drawBossWarn(cx,cy);drawSpitMark(cx,cy);
 drawLcTop(cx,cy);{const low=clamp((.35-P.en/P.maxEn)/.35,0,1),a=Math.max(S.hurt>0?S.hurt*1.3:0,low*(.55+.3*Math.sin(T2*(4+low*4))));if(a>0&&S.mode!=='dead'){X.globalAlpha=Math.min(1,a);X.drawImage(rvig,0,0);X.globalAlpha=1}if(S.hurt>0)fr(0,0,LW,LH,`rgba(200,10,30,${S.hurt*.12})`)}
 if(P.en<P.maxEn*.15&&S.mode==='play'){const a=(.5+.5*Math.sin(T2*6))*.22;X.fillStyle=`rgba(255,60,40,${a})`;X.fillRect(0,0,LW,3);X.fillRect(0,LH-3,LW,3);X.fillRect(0,0,3,LH);X.fillRect(LW-3,0,3,LH)}
 if(S.flash>0)fr(0,0,LW,LH,`rgba(220,255,255,${S.flash*.55})`);
