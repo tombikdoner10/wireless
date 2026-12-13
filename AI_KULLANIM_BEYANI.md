@@ -59,20 +59,20 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 
 ## Jüri geri bildirimi sonrası istekler ve kararlar (13 Aralık, K-020 – K-027)
 
-M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay zekâ, ekibin verdiği karar yetkisiyle (K-023) işleri sürdürdü. Kayıtlar: `ajan/KARARLAR.md` (K-020 – K-027); sürüm notları: `SURUM_GECMISI.md` (kararli-19 – kararli-22).
+M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay zekâ, ekibin verdiği karar yetkisiyle (K-023) işleri sürdürdü. Kayıtlar: `ajan/KARARLAR.md` (K-020 – K-027); sürüm notları: `SURUM_GECMISI.md` (kararli-19 – kararli-26).
 
 - **Ekibe ait:**
   - Lora mekaniklerinin yetersiz bulunması ve "güzelleştir ve işe yarar yap" isteği (K-020).
   - Bilinen zayıflıkların da düzeltilmesi isteği (K-022).
   - Düşük enerji uyarısının kalp atışına benzetilmesi isteği (kararli-19).
   - Boşa Q basınca kombo efektlerinin oynamaması isteği (K-021, kararli-22).
-  - Kontrol şeması ve fare isteği (K-025). Bu sürümde uygulanmadı.
+  - Kontrol şeması ve fare isteği (K-025). Kararli-25'te uygulandı.
 - **Yapay zekâya ait:**
   - Lora mekaniklerinin iyileştirme tarifi (K-020'deki L1-L3). L1 için etiket metinleri (`S fırlat`, `Boşluk çekil`, `S Lora'yı gönder`, `← → sürün · Boşluk vazgeç`), etiketlerin yerleri, ipucu yinelemesi ve vana izi.
   - Kalp atışı sesinin biçimi (iki kısa vuruş, aralık ve düzey) ve uygulaması (kararli-19).
   - Boşa Q kuralı (K-021): isabet koşulu ve hangi efektlerin kesileceği.
   - Bölüm ortası kontrol noktası kararı, Plan A (K-024).
-  - K-025'in ayrıntıları: eşleme tablosu, C ve V yetenek atamaları, sol tıkta fareye dönme. Uygulaması yapılmadı.
+  - K-025'in ayrıntıları: eşleme tablosu, C ve V yetenek atamaları, sol tıkta fareye dönme. Uygulaması kararli-25'te yapıldı; ekip henüz gözden geçirmedi.
   - Kancaya bağlı kapı kararı (K-027). Uygulaması henüz birleştirilmedi.
   - K-026 (en çok iki uygulayıcının aynı anda çalışması): lider önerisi; kayıtta ekibin onayı yazılı.
   - Küçük düzeltmelerin uygulaması (G-040 çekiş, G-028 asit çukuru çekişi, G-026 Kuluçka giriş).

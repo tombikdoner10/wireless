@@ -26,7 +26,7 @@ Bu dosya, Wireless'ı teslime kadar geliştiren otonom ajan sisteminin kurallar�
 **Yasak (yalnızca `ONERILER.md`'ye yazılır, ekip karar verir):**
 - Yeni mekanik, yetenek, düşman türü, bölüm, yükseltme ya da kombo eklemek ya da var olanı kaldırmak.
 - Hikâyeyi, ara sahne metinlerini, diyalogları, karakter adlarını, sonları değiştirmek. (Yazım hatası düzeltmek serbest.)
-- Kontrol tuşlarını değiştirmek.
+- Kontrol tuşlarını değiştirmek. (İstisna: ekibin 12-13 Aralık isteğiyle yapılan kontrol şeması işi, K-025 / M6.)
 - **Denge sayılarını değiştirmek:** `BAL`, `ZT`, `UPS`, `RELIC`, boss tabloları; can, hasar, hız, süre, bekleme, enerji, maliyet, olasılık gibi oynanışı etkileyen her sayı.
 - Müzik dosyaları, `muzik/`, `kaynak/`, `eski_surumler/` klasörleri.
 - Kodu modüllere bölmek, kayıt sistemi, oyun kolu ya da dokunmatik desteği gibi büyük işler.
