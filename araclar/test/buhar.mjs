@@ -187,6 +187,22 @@ senaryo('Liam etkilenmez: modda buhar açılırken yerinde; mod dışında püsk
   return { hatalar: [...y.hatalar, ...y2.hatalar], sorun: o };
 });
 
+// ---------- 3b. enerji tükenme çarpanı (K-029) ----------
+// LC.dr yalnız kanal modunda Liam'ın tükenmesine uygulanır; mod dışında tükenme BAL.drain ile birebir aynı
+senaryo('tükenme çarpanı (K-029): modda BAL.drain × LC.dr, mod dışında BAL.drain (çarpansız)', () => {
+  const y = yeni(1, true), W = y.W, m = y.m, P = W.P, o = [], dr = y.LC.dr, h = 1 / 60;
+  if (!(dr > 0 && dr < 1)) o.push(`LC.dr ${dr} (0 ile 1 arasında bekleniyordu)`);
+  const bek = (en, c) => W.BAL.drain(W.S.stage) * (en < P.maxEn * .25 ? .62 : 1) * c * h;
+  const olc = (ad, c) => { let enKotu = 0; for (let n = 0; n < 120; n++) { if (P.en < 60) P.en = 90; const e0 = P.en; W.S.hitstop = 0; adim(W); const d = e0 - P.en; if (P.hurtT > 0) continue; enKotu = Math.max(enKotu, Math.abs(d - bek(e0, c))); } if (enKotu > 1e-9) o.push(`${ad}: kare başına tükenme beklenenden ${enKotu.toExponential(2)} farklı`); };
+  // Lora'nın kan haznesi ve yoldaki kan atımları enerji verir; ölçümden önce boşaltılır
+  const bosalt = () => { W.Kr.blood = 0; W.Kr.buf = 0; W.orbs.length = 0; adim(W, 90); W.Kr.blood = 0; W.Kr.buf = 0; };
+  yerlestir(W, m.mx - 120, m.mx - 140); bosalt(); olc('mod dışında', 1);
+  moda(y); W.S.lc.sp = 1; W.Kr.blood = 0; W.Kr.buf = 0; adim(W, 30); olc('modda', dr);
+  if (!W.S.lc) o.push('kurulum: mod kapandı');
+  bilgi.push(`tükenme çarpanı: LC.dr ${dr}; modda kare başı ${bek(90, dr).toFixed(4)}, mod dışında ${bek(90, 1).toFixed(4)} (2. bölüm, enerji 90)`);
+  return { hatalar: y.hatalar, sorun: o };
+});
+
 // ---------- 4. kilit yok ----------
 senaryo('kilit yok: ağızda 0..T sn bekleyip sağa basan (tam / yarı / üçte iki hız) her zaman vanaya varır; dikkatli bot hiç itilmez', () => {
   const o = [], kim = new Set(), hat = [];
