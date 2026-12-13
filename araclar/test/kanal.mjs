@@ -12,7 +12,7 @@ import { oyunuYukle, adim, bolumBaslat, durumDenetle } from './kosum.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
 const DOSYA = arg('dosya', undefined);
-const TS = 16, ZEMIN = 17 * TS, GEN = 40;
+const TS = 16, ZEMIN = 17 * TS, GEN = 46; // G-053: oda 40 → 46 sütun (kanal ~1,5 kat)
 const METIN = 'Sen sığmazsın. Beni kanala bırak (S); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın.';
 const katiK = v => v === 1 || v === 4 || v === 5 || v === 6;
 const sorunlar = [], bilgi = [];
@@ -229,7 +229,7 @@ senaryo('vana: kapı kalıcı açılır, kontrol noktasına yazılır, mod kapan
   return { hatalar: y.hatalar, sorun: [...o, ...gomSonuc()] };
 });
 // G-041: modda ← Lora'yı ağızdaki başlangıç konumunun soluna geçirmez (önceden arena ve çatal odalarına kadar sürünüyordu)
-senaryo('G-041: 10 sn ← basılı → Lora ağızda, hasar 0; sonra sağa sürünme ve vana süresi değişmez (4,43 sn)', () => {
+senaryo('G-041: 10 sn ← basılı → Lora ağızda, hasar 0; sonra sağa sürünme ve vana süresi değişmez (7,12 sn; G-053 öncesi 4,43)', () => {
   const y = yeni(), W = moda(y), m = y.m, K = W.Kr, o = [], x0 = m.mx - K.w - .5, hp0 = K.hp;
   let enSol = 1e9;
   for (let k = 0; k < 600 && W.S.lc; k++) { W.P.en = W.P.maxEn; W.keys.ArrowLeft = true; ad1(W); enSol = Math.min(enSol, K.x); }
@@ -242,11 +242,12 @@ senaryo('G-041: 10 sn ← basılı → Lora ağızda, hasar 0; sonra sağa sür�
   // sürünme süresi düşmansız karşılaştırılır (Liam'a gelen vuruşun hitstop'u kare sayısını değiştirir)
   if (W.S.lc) { W.S.lc.sp = 1; W.E.length = 0; }
   const n1 = W.S.lc ? surun(W) : -1;
-  const y3 = yeni(), W3 = moda(y3); W3.S.lc.sp = 1; const nT = surun(W3);
+  // G-053: buhar fazı mod süresine bağlı; karşılaştırma aynı fazdan başlasın diye ağızda aynı kare sayısı (600) beklenir
+  const y3 = yeni(), W3 = moda(y3); W3.S.lc.sp = 1; for (let k = 0; k < 600 && W3.S.lc; k++) { W3.P.en = W3.P.maxEn; ad1(W3); } W3.E.length = 0; const nT = surun(W3);
   if (n1 !== nT) o.push(`← sonrası (düşmansız) vana süresi ${(n1 / 60).toFixed(3)} sn, doğrudan düşmansız ${(nT / 60).toFixed(3)} sn`);
-  // doğrudan, düşmanlı (vana senaryosuyla aynı kurulum): 4,43 sn
+  // doğrudan, düşmanlı (vana senaryosuyla aynı kurulum): 7,12 sn (G-053: uzun kanal ve buhar; önceden 4,43)
   const y2 = yeni(), W2 = moda(y2), n0 = surun(W2);
-  if (n0 < 0 || Math.abs(n0 / 60 - 4.43) > .005) o.push(`vana süresi ${(n0 / 60).toFixed(3)} sn (4,43 bekleniyordu)`);
+  if (n0 < 0 || Math.abs(n0 / 60 - 7.12) > .005) o.push(`vana süresi ${(n0 / 60).toFixed(3)} sn (7,12 bekleniyordu)`);
   bilgi.push(`G-041: 10 sn ←: Lora en sol x ağız konumunun ${(x0 - enSol).toFixed(1)} px solunda, hasar ${(hp0 - K.hp).toFixed(1)}; ardından düşmansız vana ${(n1 / 60).toFixed(2)} sn (doğrudan düşmansız ${(nT / 60).toFixed(2)}, düşmanlı ${(n0 / 60).toFixed(2)} sn)`);
   return { hatalar: [...y.hatalar, ...y2.hatalar, ...y3.hatalar], sorun: [...o, ...gomSonuc()] };
 });
