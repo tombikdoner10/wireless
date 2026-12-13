@@ -872,7 +872,7 @@ function flushStains(){for(const [k,q] of STQ){const ch=chunks.get(k);if(ch&&q.l
 /* ---------- combat ---------- */
 const PIERCE={r:1,pull:1,boom:1,acid:1,a:1,static:1,mark:1};
 function hurtEnemy(e,dmg,src){
-if(!e.alive)return;if(src.type!=='acid')dmg*=P.dmgM;
+if(!e.alive)return;if(S.mode==='dead'&&(e.type==='boss'||e.giant))return;/* G-019: oyuncu bu karede öldüyse boss ölmez; düğme ve restart boss dalında kalır */if(src.type!=='acid')dmg*=P.dmgM;
 let blocked=false,crit=false;const c=cen(e);
 const fromBehind=(src.x-c.x)*e.face<0&&!PIERCE[src.type]&&e.type!=='boss';if(e.giant&&src.type==='r')dmg*=.6;
 if(e.shield&&!PIERCE[src.type]&&e.stun<=0&&!fromBehind){dmg*=.25;blocked=true}
