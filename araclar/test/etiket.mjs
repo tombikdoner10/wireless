@@ -10,6 +10,7 @@
 //  6. İpuçları: showhook/showfork/showduct aynı canda bir kez, ölüp yeniden girince bir kez daha; öbür ipuçları (1-2. bölüm) ölümden sonra yinelenmez.
 //     Yinelenen ipucu ekrandayken Lora hasarı ve düşük enerji: iki replik de sonra gösterilir; gecikme bilgi satırında.
 //  7. Vana izi: vana açılınca vanadan kapı sütununa giden parçacıklar (k 'suck', hedef kapı) oluşur ve kapıya yaklaşır; açılmadan önce yok.
+//  8. G-063 (ekip isteği): tırmanış ve vitrin kanca odasında `{KeyS} Lora'yı al` etiketi ⇔ S ile alma; sırtta fırlat etiketi yokken kancada çağrı işareti; kanca kullanılınca hiçbiri; iki şema. showclimb da ölümden sonra yinelenir.
 // Çalıştırma: node araclar/test/etiket.mjs [--dosya yol] [--tohum 1,2]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -200,7 +201,7 @@ senaryo('duraklatma, ara sahne, ölüm, etiketsiz yer: etiket yok; çizim durumu
 });
 
 // ---------- 6. ipuçlarının ölümden sonra yinelenmesi ----------
-const UC = ['showhook', 'showfork', 'showduct'];
+const UC = ['showhook', 'showfork', 'showduct', 'showclimb']; // showclimb: G-063, ekip isteği
 function gosterimSay(W, msg, kare, her) {
   let n = 0, son = W.S.say;
   for (let k = 0; k < kare; k++) { if (her) her(k); adim(W); const s = W.S.say; if (s !== son) { if (s && s.text === msg && !(son && son.text === msg)) n++; son = s; } }
@@ -297,6 +298,73 @@ senaryo('vana izi: vana açılınca vanadan kapıya parçacık izi', () => {
     hatalar.push(...y.hatalar);
   }
   return { hatalar, sorun: o };
+});
+
+// ---------- 8. G-063 (ekip isteği): tırmanış ve vitrin kanca odasında yönlendirme ----------
+// `{KeyS} Lora'yı al`: odada (kapı kapalı / kanca kullanılmamış), Lora yerde; etiket ⇔ S Lora'yı sırta alır (alma uzaklığı); uzakta yok; odanın dışında yok.
+// Çağrı işareti (metinsiz; arc 7, 6, 6..22 px aynı merkezde): Lora sırtta ve fırlat etiketi yokken var, fırlat etiketi varken yok.
+// Lora kancaya tutunup kapı açılınca / kanca kullanılınca etiket de işaret de yok. İki şemada tuş adı ve ipucu metni şemadan.
+const ALIP = { 0: "S Lora'yı al", 1: "E Lora'yı al" }, FIRLAT_Y = { 0: 'S fırlat', 1: 'E fırlat' };
+const IPUCU_CLIMB = { 0: 'Kapı kilitli. Beni şu kancaya fırlat (S); kapıyı ben açarım.', 1: 'Kapı kilitli. Beni şu kancaya fırlat (E); kapıyı ben açarım.' };
+function yukleY(t, sema) {
+  const y = oyunuYukle({ dosya: DOSYA, tohum: t, ses: false }), log = [], arcs = [];
+  if (y.W.K1) y.W.K1.ctlSet(sema);
+  const ctx = y.sb.document.querySelector('#c').getContext('2d');
+  ctx.fillText = s => { log.push(String(s)); }; ctx.arc = (...a) => { arcs.push(a); };
+  y.bak = () => {
+    log.length = 0; arcs.length = 0; const a0 = anlik(y.W); y.W.draw(); if (anlik(y.W) !== a0) cizimBozdu++;
+    let cagri = false;
+    for (let i = 0; i + 2 < arcs.length; i++) { const [p, q, r] = [arcs[i], arcs[i + 1], arcs[i + 2]]; if (p[2] === 7 && q[2] === 6 && r[2] >= 6 && r[2] <= 22 && p[0] === q[0] && q[0] === r[0] && p[1] === q[1] && q[1] === r[1]) cagri = true; }
+    return { al: log.includes(ALIP[sema]), yanlisAl: log.includes(ALIP[1 - sema]), firlat: log.includes(FIRLAT_Y[sema]), cagri }; // tam eşleşme: replik kutusu metni harf harf yazar ('... beni fırlat' ara hâli etiket değil)
+  };
+  return y;
+}
+function odalar(W) { const r = []; if (W.L.cg) r.push(['tırmanış', W.L.cg.x0, W.L.cg.hk]); if (W.L.vh) r.push(['vitrin kanca', W.L.vh.x0, W.L.vh.hk]); return r; }
+senaryo("G-063: Lora'yı al etiketi alma uzaklığında, çağrı işareti fırlat bölgesi dışında, kapı/kanca kullanılınca hiçbiri; iki şema", () => {
+  const o = [], hatalar = [], say = { al: 0, alYok: 0, cagri: 0, firlat: 0 };
+  for (const sema of [0, 1]) for (const st of [2, 3, 4]) {
+    const y = yukleY(1, sema), W = y.W; bolumBaslat(W, st); W.E.length = 0; ortaDurum(W); for (const h of W.L.hints) W.S.said[h.id] = 1;
+    const ip = W.L.hints.find(h => h.id === 'showclimb');
+    if (!ip || ip.msg !== IPUCU_CLIMB[sema]) o.push(`şema ${sema} bölüm ${st}: tırmanış ipucu "${ip && ip.msg}"`);
+    const rs = odalar(W); if (!rs.length || (st === 2) !== (rs.length === 2)) o.push(`şema ${sema} bölüm ${st}: oda sayısı ${rs.length}`);
+    for (const [ad, x0, hk] of rs) {
+      const p = `şema ${sema} bölüm ${st} ${ad}`;
+      // alma etiketi: Lora yerde, Liam'a göre -80..80 px; etiket ⇔ S ile sırta alma
+      let evet = 0, hayir = 0;
+      for (let kdx = -80; kdx <= 80; kdx += 4) {
+        yerlestir(W, x0 + 100, 1, kdx); doldur(W); const b = y.bak();
+        if (b.yanlisAl) o.push(`${p} kdx ${kdx}: öbür şemanın tuş adı çizildi`);
+        if (b.cagri || b.firlat) o.push(`${p} kdx ${kdx}: Lora yerdeyken çağrı/fırlat`);
+        W.pressed.KeyS = true; adim(W); const aldi = W.P.carry;
+        if (b.al !== aldi) o.push(`${p} kdx ${kdx}: etiket ${b.al ? 'var' : 'yok'}, S ${aldi ? 'aldı' : 'almadı'}`);
+        if (b.al) { evet++; say.al++; } else { hayir++; say.alYok++; }
+      }
+      if (!evet || !hayir) o.push(`${p}: alma etiketi iki durumda da görülmeli (var ${evet}, yok ${hayir})`);
+      // Lora sırtta, oda boyunca (iki yöne bakış): çağrı ⇔ fırlat etiketi yok
+      let c = 0, f = 0;
+      for (const face of [1, -1]) for (let dx = 0; dx < 36 * TS - 20; dx += 8) {
+        yerlestir(W, x0 + dx, face); sirtDogrudan(W); const b = y.bak();
+        if (b.al) o.push(`${p} dx ${dx}: Lora sırttayken alma etiketi`);
+        if (b.cagri === b.firlat) o.push(`${p} dx ${dx} yön ${face}: çağrı ${b.cagri ? 'var' : 'yok'}, fırlat ${b.firlat ? 'var' : 'yok'} (biri olmalı)`);
+        if (b.cagri) c++; if (b.firlat) f++;
+      }
+      say.cagri += c; say.firlat += f;
+      if (!c || !f) o.push(`${p}: sırtta çağrı ${c}, fırlat ${f} konum (ikisi de görülmeli)`);
+    }
+    // odaların dışında (bölüm başı): Lora yanında da sırtta da hiçbiri
+    yerlestir(W, 6 * TS, 1, -2); { const b = y.bak(); if (b.al || b.cagri) o.push(`şema ${sema} bölüm ${st}: oda dışında alma/çağrı`); }
+    sirtDogrudan(W); { const b = y.bak(); if (b.cagri) o.push(`şema ${sema} bölüm ${st}: oda dışında sırtta çağrı`); }
+    // kanca kullanılınca / kapı açılınca hiçbiri
+    for (const [ad, x0, hk] of rs) {
+      if (!tutun(y, hk)) { o.push(`şema ${sema} bölüm ${st} ${ad}: kurulum: kancaya tutunulamadı`); continue; }
+      if (ad === 'tırmanış' && !W.L.cg.open) o.push(`bölüm ${st}: tutununca kapı açılmadı`);
+      for (const kdx of [-2, 12]) { yerlestir(W, x0 + 100, 1, kdx); const b = y.bak(); if (b.al || b.cagri) o.push(`şema ${sema} bölüm ${st} ${ad}: kullanıldıktan sonra Lora yerde: alma ${b.al}, çağrı ${b.cagri}`); }
+      for (let dx = 0; dx < 36 * TS - 20; dx += 16) { yerlestir(W, x0 + dx, 1); sirtDogrudan(W); if (y.bak().cagri) { o.push(`şema ${sema} bölüm ${st} ${ad}: kullanıldıktan sonra sırtta çağrı (dx ${dx})`); break; } }
+    }
+    hatalar.push(...y.hatalar);
+  }
+  bilgi.push(`G-063: alma etiketi ${say.al} konumda (S ile aldı), ${say.alYok} konumda yok (almadı); sırtta çağrı ${say.cagri}, fırlat ${say.firlat} konum; iki şema, bölüm 2-4`);
+  return { hatalar, sorun: o.slice(0, 12).concat(o.length > 12 ? [`... toplam ${o.length}`] : []) };
 });
 
 if (CIZILEN.size !== 4) sorunlar.push(`[metinler] dört etiketin hepsi M5 metniyle aynı çizilmedi; çizilen: ${[...CIZILEN].join(' | ')}`);

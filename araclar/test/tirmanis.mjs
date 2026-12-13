@@ -208,7 +208,8 @@ senaryo('oda: 2. bölümde vitrin ile çatal arasında, 3. ve 4. bölümde arena
     if (L.spawns.some(s => s.x >= o.x0 && s.x < o.x1)) o_.push(`${p}: odada düşman doğuyor`);
     for (let r = 0; r < L.rows; r++) for (let c = o.c0; c < o.c0 + 36; c++) if (T(W, c, r) === 3 || T(W, c, r) === 6) { o_.push(`${p}: odada asit/ızgara karosu`); r = 99; break; }
     if (L.hooks.filter(h => h.x >= o.x0 && h.x < o.x1).length !== 1) o_.push(`${p}: odada tek kanca yok`);
-    if (L.hints.some(h => h.x >= o.x0 && h.x < o.x1)) o_.push(`${p}: odada ipucu metni var`);
+    // G-063 (ekip isteği): odada yalnız tırmanış ipucu (showclimb) var
+    { const ih = L.hints.filter(h => h.x >= o.x0 && h.x < o.x1); if (ih.length !== 1 || ih[0].id !== 'showclimb' || ih[0].x !== o.x0) o_.push(`${p}: odada ipucu ${ih.map(h => h.id).join(',') || 'yok'} (yalnız showclimb, oda başında bekleniyordu)`); }
     if (L.lamps.filter(l => l.x >= o.x0 && l.x < o.x1).length < 2) o_.push(`${p}: odada lamba yok`);
     if (o.g.open || kapiSay(W, o) !== o.rf - 3) o_.push(`${p}: kapı başta açık`);
     if (st === 2 && t === 1) bilgi.push(`oda (bölüm 2): sütun ${o.c0}..${o.c0 + 35}; blok sütun ${o.B0 - o.c0}..${o.B1 - o.c0}, dudak sütun ${o.D0 - o.c0}..${o.B0 - 1 - o.c0}, üst zemin satır ${o.rf} (zeminden ${ZEMIN - o.fy} px); kapı sütun ${o.gc - o.c0} satır 3..${o.rf - 1}; kanca sütun ${(o.hk.x - 8) / TS - o.c0} satır ${(o.hk.y - 8) / TS} (zeminden ${kh} karo, blok kenarından ${o.duvar - o.hk.x} px solda); lamba ${L.lamps.filter(l => l.x >= o.x0 && l.x < o.x1).length}`);
