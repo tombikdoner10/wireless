@@ -61,7 +61,7 @@ Tuş adları yeni şemaya (Fare + WASD) göredir; klasik karşılıkları §9'da
 **Kanal odası.** 2. bölümde arena odasından sonra, boss odasından önce bir kanal odası gelir (46 karo genişliğinde; ağızdan vanaya 296 piksel, önceden 200 piksel). Yolu bir kapı keser; kanalın ağzı kapının solunda, vana sağındadır. Kanal yeni bir ızgara karosuyla kurulmuştur: Liam, düşmanlar ve normal durumdaki Lora için katıdır; yalnızca oyuncu yönetirken Lora içinden geçer. Kapı vana açılana kadar geçilmez. Oda ipucu olarak "Sen sığmazsın. Beni kanala bırak (E); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın." cümlesini gösterir.
 - **Lora:** A / D ile sürünür. Zıplamaz, saldırmaz. Kamera onu izler; kablo çizilmeye devam eder, Lora yönetilirken kablo sınırı askıdadır. Vanaya ulaşınca kapı kalıcı olarak açılır, açık durumu kontrol noktasına yazılır; kontrol Liam'a döner ve Lora kanal ağzına alınır. Vana açılınca vanadan kapının sütununa 2 saniye kalan bir iz çıkar: camgöbeği bir hat, üzerinde beyaz parçacıklar akar.
 - **Buhar püskürtücüler:** Kanalda iki püskürtücü vardır; ağızdan 88 ve 200 piksel içeridedir. Döngü 3 saniyedir: her biri 0,8 saniye açık kalır ve açılmadan 0,7 saniye önce uyarı gösterir; uyarı ızgaradan yükselen turuncu bir sütundur. İkisi 1,5 saniye faz farkıyla çalışır. Açık buharın içindeki Lora vuruş başına Lora canının %10'u kadar hasar alır (`LCB.dmg=.1`); vuruşlar arasında 0,8 saniye dokunulmazlık vardır (`LCB.iv=.8`), bu dokunulmazlık iki püskürtücüde ortaktır. Vuruştan sonra Lora ağza doğru geri itilir (200 piksel/saniye) ve buharın kenarından 24 piksel önde durur. Buhar yalnız kanal modunda çalışır; Liam etkilenmez. Lora kanalda ölürse kontrol noktasına dönülür ve Lora tam canla gelir. Dürüst not: canı %20 civarındaki Lora yavaş geçişte kanalda ölebilir; kontrol noktası tam canla döndürür (lider kararı).
-- **Liam savunmasızdır:** Hareket etmez, saldırmaz; enerjisi kanal modunda daha yavaş tükenir (bkz. §5a). Kontrol Lora'ya geçtikten 1,2 saniye sonra ağzın yaklaşık 300 piksel solunda ilk düşman (koşucu) belirir ve Liam'a yürür. İkinci düşman (yürüyen) ilkinden 6 saniye sonra, 28 piksel daha solda doğar. Durmadan giden oyuncu ikinci düşmanı görmez; baskı yalnız kanalda oyalanan oyuncuda artar. Vururlarsa Liam normal hasar alır; hasar modu bitirmez. Enerjisi biterse normal ölüm olur.
+- **Liam savunmasızdır:** Hareket etmez, ama saldırabilir; enerjisi kanal modunda daha yavaş tükenir (bkz. §5a). Yeni şemada sol tık (yakın dövüş) ve sağ tık (Ark Mermisi) fareye doğru çıkar; Klasik şemada Q ve W. Yön, fare oyun alanındaysa fareye, değilse en yakın düşmana göre seçilir; düşman yoksa son yön kalır. Atılım, zıplama, Lora çekişi, fırlatma ve topaç kapalıdır. Nişan imleci kanal modunda da görünür; kamera kaymaz (G-084). Kontrol Lora'ya geçtikten 1,2 saniye sonra ağzın yaklaşık 300 piksel solunda ilk düşman (koşucu) belirir ve Liam'a yürür. İkinci düşman (yürüyen) ilkinden 6 saniye sonra, 28 piksel daha solda doğar. Durmadan giden oyuncu ikinci düşmanı görmez; baskı yalnız kanalda oyalanan oyuncuda artar. Vururlarsa Liam normal hasar alır; hasar modu bitirmez. Enerjisi biterse normal ölüm olur.
 - **Vazgeçme:** Q kontrolü hemen Liam'a döndürür ve Lora kanal ağzına alınır. Kapı kapalı kalır, yeniden denenebilir. Önceki denemeden canlı kalan düşmanlar sayılır; yeni denemede toplam ikiye tamamlanır.
 - **Düşük enerji:** Odaya az enerjiyle gelen oyuncunun enerjisi vanaya varmadan bitebilir. Ölçüm (botla, 8 tohum): 30 enerjiyle girip durmadan süren oyuncu vanaya ulaşıyor (vanada yaklaşık 4-5 enerji kalıyor); 30 enerjiyle girip yavaş sürünen ya da 2 saniye duraksayan oyuncu kanalda ölüyor. Vazgeçip dışarıda düşman öldürmek enerji biriktirmiyor, çünkü her yeni girişte kanal düşmanları yeniden doğuyor; az enerjiyle gelen oyuncunun çaresi kanaldan önce enerji toplamak. Kanalda ölen oyuncu arenanın çıkışındaki kontrol noktasından sürer (enerji en az 70).
 - Sürünme hızı, düşman gecikmesi, sayısı ve uzaklığı gibi ilk sayı değerlerini ekip oynayarak ayarlayabilir (`ajan/ONERILER.md`, Ö-009).
@@ -71,6 +71,7 @@ Tuş adları yeni şemaya (Fare + WASD) göredir; klasik karşılıkları §9'da
 - "Q çekil": Lora kancadayken Liam çekilebiliyorsa, Liam'ın Lora'nın karşısındaki yanında.
 - "E Lora'yı gönder": Lora kanal ağzından gönderilebiliyorsa, kanal ağzının yanında.
 - "A / D sürün · Q vazgeç": Lora kanalda yönetilirken, ekranın altında yetenek çubuğunun üstünde ortada.
+- "Sol tık: savun" (klasikte "Q: savun"): kanal modunda Liam'ın üstünde (G-084).
 
 Etiketlerdeki tuş adları seçili kontrol şemasına göre yazılır (§9). Yukarıdaki etiketler yeni şemadadır; klasik şemada bunlar "S fırlat", "Boşluk çekil", "S Lora'yı gönder" ve "← → sürün · Boşluk vazgeç" olarak görünür.
 
@@ -89,7 +90,7 @@ Etiketlerdeki tuş adları seçili kontrol şemasına göre yazılır (§9). Yuk
 1-4. bölümlerin sonunda iki aşama vardır. 5. bölümün sonunda Kuluçka'nın ardından final gelir, geliştirme yoktur.
 
 1. **Pilon modülü (sabit):** Boss ölünce Lora pilona götürülür ve çıkan modül toplanır. Modül hem yeteneği açar hem sabit bir etki verir: 1. bölümde Hasar +%35 (sağ tık), 2. bölümde Kablo +40 birim (Shift), 3. bölümde bekleme süreleri −%30 ve silah ısınması %25 daha yavaş (C), 4. bölümde Kan Hasadı (V; ek sayısal etkisi yok).
-2. **Yükseltme kartı (seçim):** Bölüm sonu sahnesi ve eğitim sayfasından sonra 20 yükseltmelik havuzdan rastgele 3 kart sunulur, oyuncu 1 tanesini seçer. Havuzun ve seçimin ayrıntısı §6'dadır.
+2. **Yükseltme kartı (seçim):** Bölüm sonu sahnesi ve eğitim sayfasından sonra yükseltme havuzundan rastgele 3 kart sunulur, oyuncu 1 tanesini seçer. Havuzun ve seçimin ayrıntısı §6'dadır.
 
 ### Ölüm ve kontrol noktası
 
@@ -222,16 +223,20 @@ Her bölümde yeni bir tür eklenir.
 |---|---|---|
 | 1 | Yürüyen | Yavaş, pençeyle saldırır. Saldırmadan önce kırmızı yanıp söner. |
 | 2 | Koşucu | Hızlı ve zayıf. Belli bir mesafeden atılır. |
-| 3 | Tükürücü | Mesafeyi korur, oyuncunun gideceği yere asit tükürür. |
+| 3 | Tükürücü | Mesafeyi korur, oyuncunun gideceği yere asit tükürür. Ağzının altında sarımsı yeşil bir işaret taşır; işaret karanlık katmanın üstünde çizildiği için karanlıkta da seçilir (G-080). |
 | 4 | Kalkanlı | Önden gelen vuruşu bloklar; dördüncü bloklanan vuruşta kalkanı kırılır (§5a). Arkasına geçmek ya da kalkanını kırmak gerekir. |
 | 5 | Şişkin | Ölünce patlar. |
 | 5 | Çığlıkçı (nadir; yalnızca 5. bölümde, bazı yerleşimlerde) | Saldırmaz. Çığlık atar; çevresindeki (130 piksele kadar) zombileri 7 saniye öfkelendirir, uyuyanları uyandırır. Önce onu öldürmek gerekir. |
 
 Çığlıkçı "her bölümde yeni bir tür" kuralına uymaz: yeni tür olarak değil, 5. bölümde bazı yerleşimlerde tek başına çıkar.
 
+**Hedef seçimi (G-079, `LT`).** Sıradan düşman Lora'ya mı Liam'a mı yöneleceğini seçer. Lora sırtta, fırlatılmış, çekiliyor ya da topaçla dönüyor değilse ve Lora'ya uzaklığı Liam'a uzaklığından kısaysa Lora'ya yürür ve vurur; değilse Liam'a. Tükürücüde eşik 1,3 kat, öbür düşmanlarda 1 kattır (`LT.p=1`). Hedef en erken 0,6 saniyede bir değişir (`LT.hold`); Lora sırta alınınca hemen Liam'a döner. Boss dövüşünde, alfalarda ve kanal modunda eski kural geçerlidir: Lora'ya yalnız Lora'nın uzaklığı Liam'ın uzaklığının 0,7 katından kısaysa (tükürücüde 1,3 katından kısaysa) yönelirler.
+
 ### Alfa boss'lar
 
 Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle biter. Bu, yeni türün oyuncuya ilk kez gösterildiği an olur.
+
+**Uyarılar (G-077, G-078).** Boss ve alfa saldırılarının hazırlık süresinde karanlık katmanın üstünde ünlem, zeminde kırmızı hat ya da hedef işareti ve düşüş yerleri çizilir. Bu yalnız çizimdir; sayılar değişmez. Kuluçka'nın pençe ve hazırlık pozları faz hızına göre kısalır (2. faz ×0,68, 3. faz ×0,55 çarpanı; kodda `pcB`). Asit birikintilerinin kenarı belirgin çizilir.
 
 - Alfalar yalnızca belirli yollarla sersemler: Lora çekişi (0,6 saniye), Kan Hasadı (0,8 saniye) ve Lora'nın iniş patlaması (0,9 saniye). Alfa Kalkanlı ayrıca kalkanı Lora Topacı, çekiş ya da patlamayla kırılınca (1,6 saniye) ve hücumda duvara çarpınca (1,8 saniye) sersemler. Arka arkaya vurulurlarsa (7 vuruş) kükreyip yakındaki oyuncuyu geri fırlatırlar ve 4 saniye öfkelenirler.
 - **Alfa Koşucu (1. bölüm):** Yakındaki oyuncuya kızıl uyarıdan sonra (0,38 sn) pençe savurur; uzaktaysa (250 piksele kadar) atılır. Atılışın inişi zemini sarsar ve yakında yerde duranı vurur. Canı yarıya inince öfkelenir: kükrer, oyuncuyu iter; daha hızlı yürür, iki kez arka arkaya atılır, pençeyi ikili savurur.
@@ -258,18 +263,20 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 | 5 | Virüs Laboratuvarı (çekirdek) | Şişkin | Kuluçka | – |
 
 - Her bölüm el yapımı odaların rastgele birleşiminden oluşur: başlangıç, yeteneği tanıtan vitrin odası, parkur, kapıları kilitlenen arena, boss ve bölüm sonu.
-- 2. bölümde, yeteneği tanıtan galeri odasından sonra bir kanca vitrin odası gelir: çift zıplama ve duvar sekmesiyle çıkılamayan bir çıkıntı ve çıkıntıya çıkmak için kullanılan bir kanca (kanca çıkıntının sol altındadır). Oda ipucu olarak "Kancayı görüyor musun? Beni ona fırlat (E), sonra Q ile kendini bana çek." cümlesini gösterir (klasik şemada S ve Boşluk). Oda zorunlu değildir: zemin yolu açıktır. Çıkıntıya havada sol tık ile çift zıplama ve "Sıçrama İticileri" yükseltmesiyle üçlü zıplama da ulaşır. Kanca kullanılmadan önce bu odada da "Lora'yı al" etiketi ve sırttayken çağrı halkası, tırmanış odasıyla aynı kurallarla çıkar.
+- 2. bölümde, yeteneği tanıtan galeri odasından sonra bir kanca vitrin odası gelir: çift zıplama ve duvar sekmesiyle çıkılamayan bir çıkıntı ve çıkıntıya çıkmak için kullanılan bir kanca (kanca çıkıntının sol altındadır). Oda ipucu olarak "Kancayı görüyor musun? Beni ona fırlat (E), sonra Q ile kendini bana çek." cümlesini gösterir (klasik şemada S ve Boşluk). Oda zorunludur: kancanın altındaki zemin asit havuzudur ve kancasız geçilemez (G-076). Havuza düşen Liam asit hasarı alır ve son bastığı yakaya doğru itilir (150 piksel/saniye, `PL.v`); itme sürerken yön tuşu hızı değiştirmez. Havuzun yüzeyi karanlıkta parlar. Çıkıntıya havada sol tık ile çift zıplama ve "Sıçrama İticileri" yükseltmesiyle üçlü zıplama da ulaşır. Kanca kullanılmadan önce bu odada da "Lora'yı al" etiketi ve sırttayken çağrı halkası, tırmanış odasıyla aynı kurallarla çıkar.
 - 2. bölümde kanca vitrin odasından sonra bir tırmanış odası gelir, çatal odasından önce: yüksek bir blok, blok üstünde kapı ve bloğun kenarının ötesinde bir kanca. Kapı yalnız Lora kancaya tutununca kalıcı açılır; kancaya tutunmadan kapıdan geçilmez. Kapının üstünden kancaya kırmızı bir hat çekilir; kapı açılınca hat camgöbeğine döner. Kapı kapalıyken oda ipucu olarak "Kapı kilitli. Beni şu kancaya fırlat (E); kapıyı ben açarım." cümlesini gösterir (klasik şemada S). Lora kancanın altındaki alma uzaklığındaysa ve yerdeyse üstünde "E Lora'yı al" etiketi çıkar (klasikte "S Lora'yı al"). Liam Lora'yı sırtına alınca kancada nabız gibi atan bir çağrı halkası görünür.
-- 3. ve 4. bölümde arenadan önce de birer tırmanış odası gelir; kuralı 2. bölümdekiyle aynıdır.
+- 3. ve 4. bölümde arenadan önce birer tırmanış odası gelir; kuralı 2. bölümdekiyle aynıdır. Tırmanış odasından sonra bir dövüş odası da gelir (G-074).
 - 2. bölümde kanca vitrin odasından sonra bir çatal odası gelir (44 karo genişliğinde). Yol ikiye ayrılır ve oda sonunda birleşir. Oda ipucu olarak "Yukarısı sessiz ama kan yok. Aşağısı kalabalık." cümlesini gösterir.
   - **Üst yol:** iki kanca ve tek yönlü iki platformdan oluşur; düşman yoktur. Kanca fırlatmasıyla geçilir; kan kazanılmaz, enerji tükenmeye devam eder.
   - **Alt yol:** zeminde 9 düşman (6 yürüyen, 3 koşucu) bulunur; arena kapısı yoktur. Kan kazanılır.
   - Üst yola çift zıplama, duvar sekmesi ve normal zıplamayla çıkılamaz. Havada sol tık zinciriyle ve "Sıçrama İticileri" yükseltmesiyle çıkılabilir. Alt yol kancasız geçilir. Üstten düşen oyuncu alt yola iner ve devam eder.
-- 2. bölümde çatal odasından sonra arena odası, ardından kanal odası gelir (yukarıda "Kanal odası"); bölüm boss odasıyla (Alfa Tükürücü) ve bölüm sonuyla biter.
-- Parkur havuzunda 10 oda var (tepe, çukurlar, tünelli yayla, salon, köprü, havza, iki katlı yıkık bina, adacıklar, üst geçit, kanyon). Bir bölüm yaklaşık 140 karo genişliğindedir.
+- 2. bölümde çatal odasından sonra arena odası, ardından kanal odası gelir (yukarıda "Kanal odası"), kanal odasından sonra bir dövüş odası daha (G-074); bölüm boss odasıyla (Alfa Tükürücü) ve bölüm sonuyla biter.
+- Parkur havuzunda 10 oda var (tepe, çukurlar, tünelli yayla, salon, köprü, havza, iki katlı yıkık bina, adacıklar, üst geçit, kanyon). Bir bölüm yaklaşık 140 karo genişliğindedir. Her bölümde bu havuzdan rastgele bir dövüş odası vardır; 2-4. bölümde bu oda G-074 ile eklendi (2. bölümde kanal odasından sonra, 3-4. bölümde tırmanış odasından sonra).
+- Dövüş odalarında yüksek zeminde (çıkıntıda) doğan düşmanlarda tükürücü ve kalkanlı seçilme ağırlığı 1-4. bölümde ×1,6'dır (G-075).
+- Arena odasında 1-2. bölümde tek dalga vardır (5 zombi). 3-4. bölümde iki dalga vardır: 6 ve 7 zombi (G-075).
 - Her odanın arkasında ortama özel büyük yapılar durur. Şehirde yıkık otoyol köprüsü, neon reklam panosu, yanık kule, vinç ve su kulesi; kanalizasyonda asit akıtan kanal ağzı, vana, asılı kafes ve kemerler; laboratuvarda içinde örnek yüzen tank, sunucu dolapları, robot kol ve reaktör halkası. Bu yapılar sisle soluklaşır ve hafif paralaksla kayar.
 - Zorluk; düşman sayısı, tür çeşitliliği, enerji tüketimi ve boss gücüyle artar.
-- **Yükseltmeler:** 1-4. bölümlerin sonunda, bölüm sonu sahnesinden sonra Lora sistemleri günceller. Oyuncu üç rastgele karttan birini seçer (fare ya da 1/2/3). Havuzda 20 yükseltme var: kablo menzili, çekiş, kombo hasarı, kan sifonu, sırttan kritik, ark mermisi, faz atılımı, topaç, Lora'nın reaktörü, haznesi ve zırhı, Liam'ın şasi zırhı, çift zıplama ve kapasitör. Yalnızca açılmış yeteneklerin yükseltmeleri çıkar. Seçilen yükseltme kontrol noktasına kaydedilir, ölünce kaybolmaz.
+- **Yükseltmeler:** 1-4. bölümlerin sonunda, bölüm sonu sahnesinden sonra Lora sistemleri günceller. Oyuncu üç rastgele karttan birini seçer (fare ya da 1/2/3). Havuzda 20 yükseltme tanımlı; Delici Ark (W) seçimden çıkarıldığı için kartlarda en çok 19 yükseltme çıkar (G-081): kablo menzili, çekiş, kombo hasarı, kan sifonu, sırttan kritik, ark mermisi, faz atılımı, topaç, Lora'nın reaktörü, haznesi ve zırhı, Liam'ın şasi zırhı, çift zıplama ve kapasitör. Yalnızca açılmış yeteneklerin yükseltmeleri çıkar. Seçilen yükseltme kontrol noktasına kaydedilir, ölünce kaybolmaz.
 
 ### Denendi, yapılmadı
 
@@ -319,6 +326,7 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 - **Yoğun çatışma:** Parçacıklar renk ve saydamlığa göre gruplanıp toplu çizilir, ekran dışındakiler atlanır; ekranda çok parçacık varken yeni kan/kıvılcım sayısı kendiliğinden azalır (en fazla 1100). Yere düşen kan lekeleri biriktirilip saniyede ~8 kez topluca zemine işlenir. Aynı düşmana kısa sürede yapılan vuruşların hasar sayıları tek sayıda toplanır. Art arda öldürmelerde vuruş donması (hitstop) 0,4 saniyede en fazla ~0,14 saniyeyle sınırlıdır. Ölçüm (14 zombi, üçlü delici mermi): ortalama kare 20,8 ms → 7 ms.
 - **Karakter çizimi:** Gölge hacmi ve renk tonları doğrudan karakterin kendi tamponuna işlenir; ara tuvale gidip gelme sayısı azaldı. Kılıç hilalleri piksel piksel değil, tek bir yol olarak çizilir. Aynı anda en fazla 72 ışık çizilir; kalabalıkta sönük ve küçük ışıklar elenir. Ölçüm (14 zombiye art arda sol tık): ortalama kare 20,8 ms → 13,8 ms, uzun kareler 15 → 2–5.
 - **Otomatik kalite:** Çizim yavaşsa ya da ekran kartı yetişemiyorsa (oyun sırasında ortalama kare aralığı 30 ms'yi geçerse) çıkış çözünürlüğü düşürülür ve ikinci parlama katmanı kapanır.
+- **Üst HUD (G-085):** Sol üstteki panel (Liam'ın enerji halkası, Lora'nın can ve kan çubukları) ile sağ üstteki panel (bölüm, kan, süre) %85 ölçekte, köşelerine sabit çizilir. Boss varken "VURUŞ" sayacı 36. pikselden 54. piksele iner. Boss can çubuğu ekranın üst ortasında kalır; `araclar/test/hud.mjs` 1280×720 ve 1024×768 çerçevelerinde kesişme olmadığını ölçer.
 - **Giriş ekranı:** Başlık ekranında başlık ve alt başlık ("Bir kablo seni hayatta tutuyor.") aynen durur. Başlığın altında ince bir kablo çizgisi ve kayan bir ışık vardır; düğmeler odak alındığında ve üzerine gelindiğinde vurgulanır. Altta tuş adlarından oluşan bir kontrol satırı (seçili şemaya göre değişir) ve ekip adlarının yer aldığı bir satır bulunur.
 
 ### Ses
@@ -362,6 +370,6 @@ Varsayılan şema **Fare + WASD**'dir. Başlık ekranındaki **Kontroller** dü�
 
 **Ortak:** Enter ilerle (ara sahne ve eğitimde; ara sahnede Boşluk ve Q de), ölüm ekranında yeniden başlatır · 1 / 2 / 3 yükseltme ve son seçimi · Esc / P duraklat (ara sahnede Esc atlar) · M ses · - / + müzik seviyesi · F tam ekran.
 
-**Esc menüsü:** Esc ya da P ile açılan duraklatma ekranında Devam et, Ana ses / Müzik / Efektler kaydırıcıları (değerler bu tarayıcıda saklanır), Kontroller düğmesi (şemayı değiştirir) ve Ana menüye dön bulunur. Ana menüye dönüş "İlerleme kaybolur. Emin misin?" diye sorar; Evet başlık ekranına döner, Hayır menüye geri götürür.
+**Esc menüsü:** Esc ya da P ile açılan duraklatma ekranında Devam et, Ana ses / Müzik / Efektler kaydırıcıları (değerler bu tarayıcıda saklanır), Kontroller düğmesi (şemayı değiştirir) ve Ana menüye dön bulunur. Duraklatma ekranında ayrıca "Güçlendirmeler" listesi var: alınan kalıntılar ve yükseltmeler, düzeyleriyle (en çok 10 satır); hiç yoksa "Henüz yok" yazar (G-082). Ana menüye dönüş "İlerleme kaybolur. Emin misin?" diye sorar; Evet başlık ekranına döner, Hayır menüye geri götürür.
 
 Fare düğmeleri yalnız oynanış sırasında çalışır. Bu belgedeki tuş adları yeni şemaya göredir. Klasik karşılıkları: sol tık Q, sağ tık W, Shift E, C R, V A, Q Boşluk, E S; A / D ← →, W ve Boşluk ↑, S ↓.

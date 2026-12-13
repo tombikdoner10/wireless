@@ -26,7 +26,7 @@ Varsayılan şema **Fare + WASD**'dir. Başlık ekranındaki **Kontroller** dü�
 | C | Lora Topacı (3. bölüm sonunda açılır) |
 | V | Kan Hasadı (4. bölüm sonunda açılır) |
 | Q | Lora'yı kendine çek (tek basış). Lora bir kancaya tutunmuşken bunun yerine Liam kancaya çekilir |
-| E | Lora'nın yanındayken onu sırtına al; tekrar basınca fırlat (fırlattıktan sonra 2 sn yeniden alınamaz). 2. bölümdeki işaretli kancaya fırlatılan Lora tutunur; Lora kancadayken E onu bırakır. 2. bölümde kanal ağzında E kontrolü Lora'ya verir: A / D ile sürünür, Q vazgeçer; bu sırada Liam savunmasızdır |
+| E | Lora'nın yanındayken onu sırtına al; tekrar basınca fırlat (fırlattıktan sonra 2 sn yeniden alınamaz). 2. bölümdeki işaretli kancaya fırlatılan Lora tutunur; Lora kancadayken E onu bırakır. 2. bölümde kanal ağzında E kontrolü Lora'ya verir: A / D ile sürünür, Q vazgeçer; bu sırada Liam savunmasızdır: yerinden kıpırdamaz, ama sol ve sağ tıkla saldırabilir |
 | Enter | Ara sahnelerde ve eğitimde ilerle |
 | Esc / P | Duraklat (menü: ses, kontroller, ana menü; ara sahnede: atla) |
 | M | Sesi aç/kapat |

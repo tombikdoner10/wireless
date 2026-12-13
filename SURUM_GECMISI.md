@@ -41,6 +41,12 @@ Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrınt�
 - **kararli-41 (G-050):** Alfa Şişkin'in imza saldırısı: gaz halkası. Alfa şişer, yerden iki yana genişleyen alçak bir halka çıkarır; üstünden zıplanarak geçilir.
 - **kararli-42 (G-049):** Alfa Kalkanlı'nın imza saldırısı: hücum. Zeminde hücum hattı ve bitiş direği işaretlenir; duvara çarparsa sersemler. Üstünden zıplanır ya da atılmayla geçilir.
 - **kararli-43 (G-073):** Sesler. Ateş sesi kısa ve tok oldu. Adım sesi eklendi. Gök gürültüsü ve şimşek seyrekleşti (ortalama ~29 sn). Arka plandaki metalik inleme ve uğultu yumuşadı. Ekip isteği.
+- **kararli-44 (G-077, G-078):** Boss saldırılarının hazırlığında uyarı çizilir (ünlem, yer hattı, düşüş yeri). Kuluçka birikintileri belirgin; Kuluçka pençe pozu faz hızına uydu. Ekip isteği.
+- **kararli-45 (G-080..G-083):** Tükürücüde sarımsı yeşil bir işaret. Delici Ark yükseltme seçiminden çıktı. Esc (duraklatma) ekranında "Güçlendirmeler" listesi. Müzik döngüsü başı ve sonu mekanizması; parçaların dosyalarında boşluk ölçülmedi, dosyalara dokunulmadı. Ekip isteği.
+- **kararli-46 (G-079):** Sıradan düşmanlar Lora sırtta değilse ve Liam'dan daha yakınsa Lora'yı hedefler; hedef en erken 0,6 sn'de değişir. Boss dövüşü, alfalar ve kanal modu eski kuralda. Ekip isteği.
+- **kararli-47 (G-076):** 2. bölümün vitrin kanca odasında kanca zorunlu: kancanın altında asit havuzu. Havuza düşen Liam yakaya itilir. Ekip isteği.
+- **kararli-48 (G-074, G-075):** 2-4. bölümlere birer dövüş odası eklendi (2. bölümde kanal odasından sonra). 3. bölümden itibaren arena dalgalarında birer zombi fazla (6 ve 7). Çıkıntıda doğan tükürücü ve kalkanlı payı arttı. Ekip isteği.
+- **kararli-49 (G-084, G-085):** Kanal modunda Liam yerinde durur ama saldırabilir: yeni şemada sol ve sağ tık fareye doğru, Klasik şemada Q ve W. Üst HUD panelleri %85 ölçeğe küçüldü; boss can çubuğuyla çakışmıyor. Ekip isteği.
 
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.
