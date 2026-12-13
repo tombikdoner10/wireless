@@ -9,7 +9,7 @@ const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i 
 const SANIYE = +arg('saniye', 40), TOHUMLAR = String(arg('tohum', '1,2')).split(',').map(Number), DOSYA = arg('dosya', undefined);
 // Bölüm 1-5 tabanları (indeks = bölüm-1). Ölçü: tohum 1,2, bölüm başına 40 sn, en düşük değerin yarısı.
 // Öldürme en düşükleri 3,5,7,11,15; verilen hasar en düşükleri 148,248,448,758,1286 (main 291b161).
-const TABAN_OLDURME = [1, 2, 3, 5, 7], TABAN_HASAR = [74, 124, 224, 379, 643];
+const TABAN_OLDURME = [1, 2, 3, 5, 7], TABAN_HASAR = [65, 124, 224, 379, 643]; /* G-079: düşman Lora'ya yöneldiği için bot daha az vuruyor; 74→65 (lider kararı) */
 const TUS = { preventDefault() {}, repeat: false };
 const sorunlar = [];
 const kaydet = (nerede, e) => sorunlar.push(`[${nerede}] ${(e && e.stack) ? e.stack.split('\n').slice(0, 4).join(' | ') : e}`);
