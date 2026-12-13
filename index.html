@@ -625,24 +625,24 @@ fork:{w:44,show:1,hint:'Yukarısı sessiz ama kan yok. Aşağısı kalabalık.',
 '............................................',
 '...L.....................w.rw.w.rw.w.wr.L...',
 F,F,F,F,F]},
-duct:{w:40,show:1,m3:{gc:22,mc:16,vc:28},hint:'Sen sığmazsın. Beni kanala bırak ({KeyS}); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın.',l:[
-'......................#.................',
-'......................#.................',
-'......................#.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'......................|.................',
-'................++++++++++++++#.........',
-'....L...........++++++++++++++#.....L...',
+duct:{w:46,show:1,m3:{gc:22,mc:16,vc:34,st:[21,28]},hint:'Sen sığmazsın. Beni kanala bırak ({KeyS}); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın.',l:[
+'......................#.......................',
+'......................#.......................',
+'......................#.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'......................|.......................',
+'................++++++++++++++++++++#.........',
+'....L...........++++++++++++++++++++#.....L...',
 F,F,F,F,F]},
 den:{w:36,boss:true,l:[
 '....====......................====..',
@@ -688,7 +688,7 @@ if(rm.hint)hints.push({x:x0*TS,id:'show'+k,msg:kt(rm.hint),ban:kt(rm.ban)});if(r
 if(rm.arena)arenas.push({x0:x0*TS,x1:(x0+w)*TS,gx0:x0,gx1:x0+w-1,y:17*TS,started:false,done:false,wave:0,waves:null,wt:0,g0:[],g1:[]});
 if(rm.boss)bossA={x0:x0*TS,x1:(x0+w)*TS,gx0:x0,gx1:x0+w-1,y:17*TS,started:false,dead:false,g0:[],g1:[]};
 if(rm.end)station={x:(x0+15)*TS,y:17*TS};
-if(rm.m3)m3={gc:x0+rm.m3.gc,mx:(x0+rm.m3.mc)*TS,vx:(x0+rm.m3.vc)*TS+8,open:false};
+if(rm.m3)m3={gc:x0+rm.m3.gc,mx:(x0+rm.m3.mc)*TS,vx:(x0+rm.m3.vc)*TS+8,st:(rm.m3.st||[]).map(c=>(x0+c)*TS+8),open:false};
 if(rm.cg)cg={x0:x0*TS,gc:x0+rm.cg.gc,hk:hooks[hooks.length-1],open:false};
 x0+=w}
 if(bi.ceil)for(let i=0;i<cols;i++){const h=hash(i>>2,stage)<.3?3:2;for(let r=0;r<h;r++)if(!t[r*cols+i])t[r*cols+i]=1}
@@ -1091,9 +1091,15 @@ function lcEnd(ok){if(!S.lc)return;S.lc=null;const m=L.m3;sparks(Kr.x+Kr.w/2,Kr.
 function m3Open(q){const m=L.m3;m.open=true;for(let y=0;y<17;y++){const i=y*L.cols+m.gc;if(L.t[i]===4)L.t[i]=0}if(S.ck&&S.ck.stage===S.stage)S.ck.m3=1;if(!q){sfx.gate();S.shake=Math.max(S.shake,5);const gx=m.gc*TS+TS/2;for(let i=0;i<16;i++){const o={x:m.vx+R(-3,3),y:15*TS-8+R(-3,3),vx:R(-60,60),vy:R(-90,-20),k:'suck',tx:gx,ty:R(10,16.5)*TS};part({...o,life:2,s:3,c:'#5ff6ff',vt:1});part({...o,life:2,s:2,c:'#ffffff'})}}}
 // modda Liam'ın tuşları işlemez (updPlayer tuşsuz koşar); Boşluk vazgeçer ve o kare Liam'a normal gider
 function lcPl(h){if(pressed.Space){lcEnd(0);if(Math.hypot(Kr.x-P.x,Kr.y-P.y)<=30)delete pressed.Space;updPlayer(h);return}const kk=Object.assign({},keys);for(const k in keys)keys[k]=false;for(const k in pressed)delete pressed[k];try{updPlayer(h)}finally{Object.assign(keys,kk)}}
-function lcLora(k,h){const c=S.lc,ix=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);c.t+=h;k.vx=ix*LC.sp;if(ix)k.face=ix;k.vy=Math.min(k.vy+G*h,620);KRG=1;try{moveBody(k,h)}finally{KRG=0}
+function lcLora(k,h){const c=S.lc,ix=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);c.t+=h;k.vx=ix*LC.sp;if(ix)k.face=ix;lcSteam(k);k.vy=Math.min(k.vy+G*h,620);KRG=1;try{moveBody(k,h)}finally{KRG=0}
 const x0=L.m3.mx-k.w-.5;if(k.x<x0){k.x=x0;k.vx=0}
 if(!c.sp&&c.t>=LC.dl){c.sp=1;lcSpawn()}if(k.x+k.w/2>=L.m3.vx)lcEnd(1)}
+// G-053 (K-020 L3): kanalda iki zamanlamalı buhar püskürtücü (L.m3.st); açık buhara giren Lora hasar almaz, püskürtücünün gerisine (ağız yönüne) itilir. Liam'ı etkilemez (yalnız modda).
+// T döngü (sn), o açık kalma (sn), w açılmadan önceki uyarı (sn), f püskürtücü başına faz (sn), z buhar genişliği (px), pv itme hızı (px/sn), g itme bitince Lora ile buhar arasındaki boşluk (px)
+const LCB={T:3,o:.8,w:.7,f:[1.5,0],z:16,pv:200,g:24};
+function lcPh(i){return S.lc?(S.lc.t+LCB.f[i])%LCB.T:-1} // <o açık, >=T-w uyarı; mod dışında -1 (kapalı)
+function lcSteam(k){const c=S.lc,st=L.m3.st||[];c.so=c.so||[];for(let i=0;i<st.length;i++){const op=lcPh(i)<LCB.o,z0=st[i]-LCB.z/2;if(op&&!c.so[i]){sfx.steam();smoke(st[i],15*TS+6,5,'rgba(225,230,240,')}c.so[i]=op;if(op&&c.kb==null&&k.x+k.w>z0&&k.x<z0+LCB.z)c.kb=Math.max(z0-k.w-LCB.g,L.m3.mx-k.w-.5)}
+if(c.kb!=null){if(k.x>c.kb+.01)k.vx=-LCB.pv;else c.kb=null}}
 // düşmanlar ağzın solundan Liam'a doğru gelir; önceki denemeden canlı kalanlar sayılır (birikmez)
 function lcSpawn(){const m=L.m3,al=E.filter(e=>e.alive&&e.m3).length;for(let i=al;i<LC.n;i++){const k=LC.k[i%LC.k.length],x=m.mx-LC.dx-i*28,e=mkEnemy(zAllowed(k)?k:'walker',x,17*TS,false);e.awake=true;e.state='walk';e.face=1;e.m3=1;E.push(e);dust(x,17*TS,6)}}
 
@@ -1989,6 +1995,10 @@ function drawHooks(cx){const T=S.time,kc=cen(Kr);for(const hk of L.hooks){if(hk.
 if(y-6>top){fr(x-2,top,4,y-6-top,'#14181a');fr(x-1,top,1,y-6-top,'#3a4448');fr(x-3,top,6,2,'#22282a')}fr(x-2,y-7,4,2,'#22282a');X.strokeStyle='#0a0709';X.lineWidth=3;X.beginPath();X.arc(x,y,4,0,6.2832);X.stroke();X.strokeStyle=near?'#ffd27a':'#9a8a62';X.lineWidth=1.5;X.beginPath();X.arc(x,y,4,0,6.2832);X.stroke();fr(x-1,y-5,1,1,'#fff4d0');
 light(x,y,near?44:22,'#ffd27a',near?.4+.12*Math.sin(T*5):.22,.6)}}
 // M3 vanası: kanalın sonunda borunun üstünde; kapalıyken kırmızı, açılınca camgöbeği
+// G-053: püskürtücü ağzı borunun tavanında; uyarıda ızgara titrer, turuncu ışık ve damla; açıkken buhar sütunu (metin yok)
+function drawSteam(){const m=L.m3;if(!m||!m.st)return;const y0=15*TS,y1=17*TS;for(let i=0;i<m.st.length;i++){const x=m.st[i],ph=lcPh(i),op=ph>=0&&ph<LCB.o,wn=ph>=LCB.T-LCB.w,j=wn?(Math.sin(S.time*70+i*3)>0?1:-1):0;fr(x-6+j,y0,12,3,'#2a3236');for(let q=0;q<3;q++)fr(x-5+j+q*4,y0+1,2,2,'#0e1316');
+if(wn){const a=(ph-LCB.T+LCB.w)/LCB.w;light(x,y0+3,16+12*a,'#ffb34a',.35+.4*a*(.6+.4*Math.sin(S.time*30)),.6);pc(x+j,y0+4+(S.time*36+i*9)%(y1-y0-6),1,'rgba(220,232,245,.85)')}
+if(op){const a=1-ph/LCB.o;X.fillStyle=`rgba(225,232,242,${(.22+.38*a).toFixed(3)})`;X.fillRect(x-LCB.z/2,y0+3,LCB.z,y1-y0-3);for(let q=0;q<4;q++)pc(x+Math.sin(S.time*9+q*1.7+i)*4,y0+6+q*7,2.5+a*1.5,'rgba(255,255,255,.3)');light(x,y0+16,26,'#dfe8ff',.25+.4*a,.6)}}}
 function drawValve(){const m=L.m3;if(!m)return;const x=m.vx,y=15*TS-8,c=m.open?'#5ff6ff':'#ff3a4a',a=m.open?.8:S.time*.6;fr(x-1,y,2,8,'#22282a');X.strokeStyle='#3a4448';X.lineWidth=2;X.beginPath();X.arc(x,y,5,0,6.2832);X.stroke();for(let i=0;i<3;i++){const an=a+i*2.094;pl(x,y,x+Math.cos(an)*5,y+Math.sin(an)*5,'#3a4448',1.2)}pc(x,y,1.6,c);light(x,y,30,c,.5+.15*Math.sin(S.time*4),.6);if(m.open){let n=0;for(const p of parts)if(p.vt&&n++<10)light(p.x,p.y,14,'#5ff6ff',.6,.6)}}
 // L2: kancadan tırmanış kapısına giden hat (K-027); kapalıyken kırmızı, Lora tutunup kapı açılınca camgöbeği ve kapıya akan ışık; kanca ve kapı ışıması
 function drawCgLink(){const g=L.cg;if(!g||!g.hk)return;const hk=g.hk,gx=g.gc*TS+8,T=S.time,pu=.5+.5*Math.sin(T*4);let fy=3;while(fy<17&&tAt(g.gc,fy)!==1)fy++;const x0=hk.x+5,y0=hk.y,x1=gx-5,y1=fy*TS-3,c=g.open?'#5ff6ff':'#ff3a4a';pl(x0,y0,x1,y1,'#14181a',4);pl(x0,y0,x1,y1,c,2);const n=6;for(let i=0;i<n;i++){const t=g.open?(T*.8+i/n)%1:i/n,on=g.open||Math.floor(T*3)%n===i;if(on){const px=x0+(x1-x0)*t,py=y0+(y1-y0)*t;pc(px,py,1.8,'#ffffff');light(px,py,18,c,.45,.6)}}light((x0+x1)/2,(y0+y1)/2,70,c,.2,.5);light(hk.x,hk.y,56,c,.35+.15*pu,.6);for(let y=3;y<fy;y+=3)light(gx,y*TS+8,40,c,g.open?.25:.3+.15*pu,.5)}
@@ -2505,7 +2515,7 @@ lights.length=0;VIEW.x0=cx-24;VIEW.x1=cx+LW+24;VIEW.y0=cy-40;VIEW.y1=cy+LH+40;
 {const oX=X;BGX.setTransform(1,0,0,1,0,0);BGX.imageSmoothingEnabled=true;X=BGX;try{drawBG(cx,cy);drawFog(cx,cy)}finally{X=oX}LO.drawImage(bgc,0,0,LW,LH)}
 if(S.lgt>0){const l=S.lgt,fl=(l>.82?1:l>.7?.15:l>.55?.85:l>.45?.1:l*.9)*(S.lgtA||1);if(fl>.02){X.globalCompositeOperation='lighter';const g=X.createLinearGradient(0,0,0,LH);g.addColorStop(0,`rgba(170,190,255,${.34*fl})`);g.addColorStop(.6,`rgba(120,140,200,${.12*fl})`);g.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=g;X.fillRect(0,0,LW,LH);if(l>.55){let x=S.lgtX*LW,y=0;X.globalAlpha=Math.min(1,fl);for(let k=0;k<9;k++){const nx=x+R(-10,10),ny=y+R(6,11);pl(x,y,nx,ny,'#eef3ff',1.2);if(k%3===1)pl(nx,ny,nx+R(-16,16),ny+R(6,14),'#aab8ff',.8);x=nx;y=ny}X.globalAlpha=1}X.globalCompositeOperation='source-over'}}
 LO.save();LO.translate(-cx,-cy);
-drawProps(cx,cy);drawLamps(cx);drawDepth(cx,cy);drawTiles(cx,cy);drawDeco(cx);drawHooks(cx);drawValve();drawCgLink();drawStation();drawRelic();drawItems();
+drawProps(cx,cy);drawLamps(cx);drawDepth(cx,cy);drawTiles(cx,cy);drawDeco(cx);drawHooks(cx);drawValve();drawSteam();drawCgLink();drawStation();drawRelic();drawItems();
 drawShadows(cx);drawLora();drawCable();
 for(const e of E)if(e.x>cx-80&&e.x<cx+LW+80)drawZombie(e);drawMarks();
 drawGhosts();drawPlayer();drawProj();drawFx();drawOrbs();drawParts();drawAcid(cx,cy);
