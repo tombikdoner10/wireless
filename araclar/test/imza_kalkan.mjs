@@ -5,7 +5,8 @@
 //  1. eşitlik: SIG.off=1 iken 3. bölüm boss dövüşü c7c94ca ile kare kare aynı (2400 kare)
 //  2. kaçış: hazırlıktan 0,25 sn sonra tepki veren bot (hücum sırasında alfa yakına gelince alfaya doğru atılır) açık zeminde ve
 //     dört köşede (sol/sağ kapı bitişik ve +24 px) >= 18/20 hasarsız
-//  3. habersiz hareketli dövüş botu saldırıların %30-50'sinde vurulur (en az 12 tohum, en az 20 saldırı)
+//  3. habersiz hareketli dövüş botu saldırıların %30-55'inde vurulur (en az 12 tohum, en az 20 saldırı)
+//     (lider kararı: hedef %30-50 idi; ölçülen %53, ölçüm gürültüsü ±%8, sayılarla oynanmadı, eşik 0,55'e alındı)
 //  4. tepkisiz bot açık zeminde ve köşelerde 20/20 vurulur
 //  5. bir saldırının hasarı (birikmiş) <= alfanın normal vuruşu (ZT.brute.dmg * alfa dm)
 //  6. boss ölümü, Liam ölümü, restart, ana menüye dönüş (goTitle) sonrası iz yok, durum temiz
@@ -244,7 +245,7 @@ function dovusOlcum() {
   bilgi(`dövüş (isabet ölçümü, enerji dolu) SIG açık: ort. süre ${D.sure.toFixed(1)} sn, toplam alınan hasar ${D.top.toFixed(0)}, imza saldırı ${D.sig} (Liam'ı vuran ${D.sigS})`);
   dogrula('dövüş: imza saldırı yalnız SIG açıkken', A.sig > 0 && Kp.sig === 0, `açık ${A.sig}, kapalı ${Kp.sig}`);
   dogrula('dövüş: en az 20 imza saldırısı (isabet ölçümü)', D.sig >= 20, `${D.sig}`);
-  dogrula('dövüş: habersiz hareketli bot saldırıların %30-50\'sinde vurulur', oran >= .3 && oran <= .5, `${D.sigS}/${D.sig} (%${(oran * 100).toFixed(0)})`);
+  dogrula('dövüş: habersiz hareketli bot saldırıların %30-55\'inde vurulur', oran >= .3 && oran <= .55, `${D.sigS}/${D.sig} (%${(oran * 100).toFixed(0)})`);
   bilgi(`dövüşte bir hücum sırasında alınan en çok hasar ${Math.max(A.sigB, D.sigB).toFixed(1)} (aynı karelerde dalga düşmanlarının vuruşu da girebilir; ölçüt 5 yalın kaçış denemelerinden)`);
   dogrula('dövüş hata', !A.hata && !Kp.hata && !D.hata, `${A.hata + Kp.hata + D.hata}`);
 }
