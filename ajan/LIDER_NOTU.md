@@ -12,12 +12,13 @@ Lider oturumunun belleği özetlendiğinde önce bu dosyayı oku. Son güncellem
 
 ## Açık işler
 
-09:30 itibarıyla ekibin sabah istekleri `main`'de (`kararli-36` – `kararli-39`): G-066 (Koşucu pad 50, rec 1.2; Tükürücü aynı), G-071a, G-067 (uyarı sütunu, vana izi; püskürtücü taşınmadı), G-068 (kamera, ×N; fırlatış bölgesi ve blok YAPILMADI: fizik ve testler izin vermedi), G-069 Esc menüsü, G-070 giriş ekranı, G-071b. Sıradaki etiket `kararli-40`.
+12:10 itibarıyla ekibin 13 Aralık isteklerinin hepsi `main`'de; son etiket `kararli-43`, 30 kapı geçiyor, belgeler eşit. Sıradaki etiket `kararli-44`. Çalışan ajan yok.
 
-- Sürüyor: tek belge turu (haiku): kararli-36..39, GDD, beyan, README/ITCH.
-- Sonra yeni iş başlatma; ekibin oynayıp yazacağı düzeltmeleri bekle.
+- `kararli-40` G-072 kalkan 4. önden vuruşta kırılır (`SHB`); `-41` G-050 Şişkin gaz halkası; `-42` G-049 Kalkanlı hücum (isabet eşiği %55'e alındı, gerekçe testte); `-43` G-073 sesler (ateş yeniden, adım sesi eklendi, gök gürültüsü ~29 sn, "demir sesi" TAHMİN: creak + müziksiz drone).
+- Paket: `python araclar/paketle.py` → `dagitim/wireless.zip` (11:41'de `kararli-43`'ten üretildi; kod değişirse yeniden üret). Ekip arkadaşlarına oynatacak; `test.html` müziksizdir, gönderilmez.
+- Yeni iş başlatma; ekibin ve arkadaşlarının oynayış notlarını bekle. Donma 13:30'dan sonra yalnız kritik hata ve belge.
+- Ekipten yanıt bekleyenler: sesler oldu mu (özellikle demir sesi, adım sesi sıklığı); buhar hasarı %10; kalkan sayısı 4; yapay zekânın yazdığı yeni metinlerin onayı (tırmanış cümlesi, Esc menüsü, "Kontrol noktasından devam et", giriş ekranı satırları).
 - Ekran görüntüleri: `ajan/goruntu/`.
-- Ekipten onay bekleyen yeni metinler: Esc menüsü (Devam et, Ana ses, Müzik, Efektler, Ana menüye dön, "İlerleme kaybolur. Emin misin?"), "Kontrol noktasından devam et", giriş ekranı kontrol ve ekip satırı.
 
 ## Birleştirme kalıbı
 
