@@ -331,6 +331,12 @@ function kos(dosya, { dokumYaz = false } = {}) {
     const i = kA.findIndex((_, j) => blok.every((l, k) => kA[j + k] === l) && (j + blok.length === kA.length || kA[j + blok.length].startsWith('## ')));
     if (i < 0) o.push(`beklenen ek dizgi Klasik dökümde yok ya da farklı: ${blok.join(' | ')}`); else kA.splice(i, blok.length);
   }
+  // değişen satırlar (DEGISEN): yalnız listedeki bölümde, yalnız tam yeni hâli bulunursa taban hâline geri çevrilir; başka fark yine kalır
+  for (const [bas, eski, yeni] of DEGISEN) {
+    const b = kA.indexOf(bas); let i = -1;
+    if (b >= 0) for (let j = b + 1; j < kA.length && !kA[j].startsWith('## '); j++) if (kA[j] === yeni) { i = j; break; }
+    if (i < 0) o.push(`beklenen değişen satır Klasik dökümde yok ya da farklı: ${bas} | ${yeni}`); else kA[i] = eski;
+  }
   for (let i; (i = kA.indexOf('  Güçlendirmeler')) >= 0;) { let j = i; while (j < kA.length && !kA[j].startsWith('## ')) j++; kA.splice(i, j - i); } // G-082: duraklatma ekranı listesi (taban sonrası ek); bölüm sonuna kadar
   const mKt = kA.join('\n');
   if (!Buffer.from(mKt).equals(Buffer.from(mT))) {
@@ -357,6 +363,12 @@ const YENI_KATLAMA = [
 const EK_DIZGI = [
   ['## ipucu showclimb', '  Kapı kilitli. Beni şu kancaya fırlat (S); kapıyı ben açarım.'], // G-063
   ["## etiket (Lora'yı al)", "  S Lora'yı al"], // G-063
+];
+// Tabandan sonra ekip isteğiyle metni değişen satırlar: [bölüm başlığı, taban satırı, yeni satır] (Klasik döküm biçiminde).
+// Yalnız bu satırlar, yalnız tam yeni hâlleriyle tabana eşlenir; başka satırda ya da başka biçimde değişiklik kapıda kalır.
+const DEGISEN = [
+  // G-086 (ekip isteği): vitrin kanca ipucuna kancadan sonra havada zıplama eklendi
+  ['## ipucu showhook', '  Kancayı görüyor musun? Beni ona fırlat (S), sonra Boşluk ile kendini bana çek.', '  Kancayı görüyor musun? Beni ona fırlat (S), sonra Boşluk ile kendini bana çek ve havada zıpla.'],
 ];
 
 const ana = kos(DOSYA, { dokumYaz: DOKUM });
@@ -386,6 +398,9 @@ if (MUTASYON && !sorunlar.length) {
     ['G-068 ×N önünde normal boşluk', "'}\\u00a0×'+m.split", "'} ×'+m.split"],
     ['G-068 sayı yanlış', "'}\\u00a0×'+m.split(' ').length", "'}\\u00a0×'+(m.split(' ').length+1)"],
     ['liste dışı metin farkı (vitrin kanca ipucu)', 'Kancayı görüyor musun?', 'Kancayı görüyor musun!'],
+    ['G-086 değişen satır listedekinden farklı', 'kendini bana çek ve havada zıpla.', 'kendini bana çek ve havada zıpla!'],
+    ['G-086 değişen satır eski hâline döndü', 'kendini bana çek ve havada zıpla.', 'kendini bana çek.'],
+    ['G-086 istisna başka satıra izin vermez (çatal ipucu)', 'Yukarısı sessiz ama kan yok.', 'Yukarısı sessiz ama kan yok!'],
   ];
   const sonuc = [];
   for (const [ad, a, b] of MUT) {
