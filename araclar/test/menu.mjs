@@ -260,45 +260,57 @@ function donuslar(src, tam) {
 }
 
 // G-082: Esc menüsünde "Güçlendirmeler" listesi (alınan kalıntılar ve yükseltmeler; boşken "Henüz yok"); en kötü dolulukta 1024x768 ve 1280x720'de taşma.
-// Metin ölçüsü Node'da yok: sahte measureText yerine harf başına 4,2 px (7 px yazı için dikey/yatay üst sınır) varsayılır. Esc panelinin yüksekliği CSS'ten kestirilir (~7,6 em).
+// G-086: en kötü doluluk = 19 yükseltmenin hepsi en üst düzeyde + 4 kalıntı (23 girdi); hepsi görünmeli (kesilme yok).
+// Metin ölçüsü Node'da yok: harf başına 4,8 px (8 px yazı için üst sınır) varsayılır. Esc panelinin yüksekliği CSS'ten kestirilir (~7,6 em).
+// Sınır: liste başlığı son kombo satırının altında; liste altı Esc paneli üstünün ve yetenek çubuğunun (y = LH-36) üstünde; hücreler komşuya ve kenara taşmaz.
 function guclendirmeler(src) {
   const o = [], f = path.join(GECICI, 'g' + (guclendirmeler.n = (guclendirmeler.n || 0) + 1) + '.html'); fs.writeFileSync(f, src);
   const cek = (W, kur) => {
     const t = []; let acik = false;
     const y = oyunuYukle({ dosya: f, tohum: 5, cizim: (p, a) => { if (acik && p === 'fillText') t.push([String(a[0]), a[1], a[2]]); } });
     const W2 = y.W; bolumBaslat(W2, W); kur(W2); W2.S.paused = true; acik = true; W2.draw();
-    return t;
+    // ht gölgeyi (+0,6 px) yazıdan hemen önce yazar: gölge kayıtlarını at
+    return t.filter((q, i) => !(t[i + 1] && t[i + 1][0] === q[0] && Math.abs(q[1] - .6 - t[i + 1][1]) < 1e-6 && Math.abs(q[2] - .6 - t[i + 1][2]) < 1e-6));
   };
+  const HARF = 4.8, ilk = (l, s) => l.find(q => q[0] === s);
   const bos = cek(1, () => {});
   if (!bos.some(q => q[0] === 'Güçlendirmeler')) o.push('boş: başlık yok');
   if (!bos.some(q => q[0] === 'Henüz yok')) o.push('boş: "Henüz yok" yok');
   if (!bos.some(q => q[0] === 'KOMBOLAR')) o.push('boş: kombo listesi bozuldu');
   const ad = [];
   const dolu = cek(5, W => {
-    const en = [...W.UPS].sort((a, b) => b.n.length - a.n.length).filter(u => u.id !== 'w_pierce').slice(0, 5);
-    for (const u of en) { W.ups[u.id] = u.max; ad.push([u.n, u.max + '/' + u.max]); }
+    for (const u of W.UPS) if (u.id !== 'w_pierce') { W.ups[u.id] = u.max; ad.push([u.n, u.max + '/' + u.max]); }
     for (const r of W.RELIC) if (r && W.P.unl[r.sk]) ad.push([r.n, '1/1']);
   });
-  if (ad.length !== 9) o.push(`dolu: kurulum ${ad.length} girdi (beklenen 9: 5 yükseltme + 4 kalıntı)`);
+  if (ad.length !== 23) o.push(`dolu: kurulum ${ad.length} girdi (beklenen 23: 19 yükseltme + 4 kalıntı)`);
   if (dolu.some(q => q[0] === 'Henüz yok')) o.push('dolu: "Henüz yok" görünüyor');
-  const satir = new Map();
-  for (const [m, x, y] of dolu) if (y >= 205 && y <= 222 && Number.isInteger(Math.round(y - 209)) && !satir.has(m + '|' + Math.round(y))) satir.set(m + '|' + Math.round(y), [m, x, y]);
-  const ucmu = [...satir.values()];
+  const bas = ilk(dolu, 'Güçlendirmeler');
+  if (!bas) { o.push('dolu: başlık yok'); return o; }
+  // aynı ad iki kez geçebilir (Uzun Kablo: yükseltme ve kalıntı): ad + hemen ardından düzey çifti olarak eşle, kullanılanı düş
+  const hucre = [], kullan = new Set();
   for (const [n, v] of ad) {
-    const q = ucmu.find(z => z[0] === n); if (!q) { o.push(`dolu: "${n}" listede yok`); continue; }
-    if (q[1] + n.length * 4.2 > 476) o.push(`dolu: "${n}" sağdan taşıyor (x ${q[1]})`);
-    if (q[1] < 2) o.push(`dolu: "${n}" soldan taşıyor`);
-    if (!dolu.some(z => z[0] === v)) o.push(`dolu: "${n}" düzeyi "${v}" yok`);
+    const k = dolu.findIndex((z, i) => !kullan.has(i) && z[0] === n && z[2] > bas[2] && dolu[i + 1] && dolu[i + 1][0] === v && dolu[i + 1][2] === z[2] && dolu[i + 1][1] > z[1]);
+    if (k < 0) { o.push(`dolu: "${n} ${v}" listede yok`); continue; }
+    kullan.add(k); const q = dolu[k];
+    hucre.push({ n, x: q[1], y: q[2], w: (n.length + v.length) * HARF + 4 });
   }
-  // sütun çakışması: aynı satırdaki iki hücre (sütun genişliği 95): ad (4,2 px/harf) + boşluk + değer sığmalı
-  for (const [n, v] of ad) { const q = ucmu.find(z => z[0] === n); if (q) { const kal = 95 - ((q[1] - 6) % 95); if (n.length * 4.2 + 4 + v.length * 4.2 > kal + (q[1] > 380 ? 100 : 0) - 1) o.push(`dolu: "${n}" hücresi komşuya taşıyor`); } }
-  const alt = Math.max(...ucmu.filter(z => ad.some(a => a[0] === z[0])).map(z => z[2]));
+  for (const h of hucre) {
+    if (h.x < 2) o.push(`dolu: "${h.n}" soldan taşıyor (x ${h.x})`);
+    const kom = Math.min(478, ...hucre.filter(z => Math.abs(z.y - h.y) < 1 && z.x > h.x).map(z => z.x));
+    if (h.x + h.w > kom - 2) o.push(`dolu: "${h.n}" hücresi ${kom === 478 ? 'sağdan' : 'komşuya'} taşıyor (x ${h.x}, genişlik ~${h.w.toFixed(0)}, sınır ${kom})`);
+    if (hucre.some(z => z !== h && Math.abs(z.x - h.x) < 1 && Math.abs(z.y - h.y) < 9)) o.push(`dolu: "${h.n}" satırı üstteki/alttakine değiyor (satır aralığı < 9)`);
+  }
+  const kombo = dolu.filter(q => q[2] > (ilk(dolu, 'KOMBOLAR') || [0, 0, 1e9])[2] && q[2] < bas[2]);
+  if (!kombo.length) o.push('dolu: kombo listesi çizilmedi');
+  else { const sk = Math.max(...kombo.map(q => q[2])); if (bas[2] - 7 < sk + 3) o.push(`dolu: başlık (y ${bas[2]}) son kombo satırına (y ${sk}) değiyor`); }
+  if (!hucre.length) return o;
+  const alt = Math.max(...hucre.map(z => z.y));
+  if (Math.min(...hucre.map(z => z.y)) - 7 < bas[2] + 2) o.push('dolu: liste başlığa değiyor');
+  if (alt + 2 > 270 - 36 - 2) o.push(`dolu: liste alt ${alt} yetenek çubuğuna (y ${270 - 36}) değiyor`);
   for (const [vw, vh] of [[1024, 768], [1280, 720]]) {
     const em = Math.min(.013 * vw, .023 * vh), fw = Math.min(vw, vh * 16 / 9), fh = fw * 9 / 16, ust = 270 * (1 - 7.6 * em / fh);
     if (alt + 2 > ust - 2) o.push(`${vw}x${vh}: liste alt ${alt}+2 > Esc paneli üstü ${ust.toFixed(1)}`);
   }
-  const kombo = dolu.filter(q => q[2] >= 124 && q[2] <= 189 && q[0] !== 'Henüz yok').length;
-  if (!kombo) o.push('dolu: kombo listesi çizilmedi');
   return o;
 }
 
@@ -325,7 +337,12 @@ const MUT = [
   ['Esc menüyü kapatmıyor', 'if(!sl)pmAct();return true}return false}', 'if(!sl)pmAct();return true}return true}', ['aç/kapa']],
   ['menü açılmıyor', 'if(v!==PM.on)pmShow(v)}', 'if(v!==PM.on&&!v)pmShow(v)}', ['aç/kapa']],
   ['başlık satırı şemayla güncellenmiyor', "'Kontroller: '+(KS?'Fare + WASD':'Klasik');ttlHint()}", "'Kontroller: '+(KS?'Fare + WASD':'Klasik')}", ['aç/kapa']],
-  ['güçlendirmeler listesi çizilmiyor', "ht('Güçlendirmeler',LW/2,199,8,'#5ff6ff','center');", "", ['güçlendirmeler']],
+  ['güçlendirmeler listesi çizilmiyor', "ht('Güçlendirmeler',LW/2,155,8,'#5ff6ff','center');", "", ['güçlendirmeler']],
+  ['G-086 liste 10 girdiyle kesiliyor', 'PU.slice(0,24).forEach', 'PU.slice(0,10).forEach', ['güçlendirmeler']],
+  ['G-086 liste Esc panelinin altına iniyor', 'y=167+(i%pr)*10;', 'y=187+(i%pr)*10;', ['güçlendirmeler']],
+  ['G-086 satırlar sıkışık', 'y=167+(i%pr)*10;', 'y=167+(i%pr)*7;', ['güçlendirmeler']],
+  ['G-086 sütunlar dar', 'x=px+Math.floor(i/pr)*116', 'x=px+Math.floor(i/pr)*80', ['güçlendirmeler']],
+  ['G-086 başlık kombolara değiyor', "ht('Güçlendirmeler',LW/2,155,8,", "ht('Güçlendirmeler',LW/2,148,8,", ['güçlendirmeler']],
   ['başlık katmanı açılmıyor', "$('#title').classList.add('on');$('#startBtn').focus()}", "$('#startBtn').focus()}", ['dönüş']],
 ];
 if (!MUTASYONSUZ) {
