@@ -1,21 +1,24 @@
 // Buhar kapısı: G-053 (K-020 M5 L3, ajan/TASARIM_YENI_MEKANIK.md). 2. bölüm kanalı ~1,5 kat uzun; içinde iki zamanlamalı
 // buhar püskürtücü (L.m3.st, LCB). Döngü: sessiz → uyarı (ızgara titrer, ışık, damla) → açık (sfx.steam). Açık buhara giren
-// yönetilen Lora hasar almaz, püskürtücünün gerisine (ağız yönüne) itilir; Liam etkilenmez (yalnız kanal modu).
+// yönetilen Lora püskürtücünün gerisine (ağız yönüne) itilir ve (G-065) azami canının LCB.dmg oranında hasar alır; vuruşlar
+// arası LCB.iv sn dokunulmazlık (bir açık pencerede en çok bir vuruş). Liam etkilenmez (yalnız kanal modu).
 // Sınananlar:
 //  1. Yapı: kanal uzunluğu eskinin (200 px) 1,4-1,6 katı; iki püskürtücü ağız ile vana arasında, aralarında Lora sığar;
 //     fazlar farklı; uyarı tam hızda bir geçiş süresinden uzun (uyarı görülünce girmeyen hiç itilmez); geçiş penceresi var.
-//  2. Her püskürtücüde itme: buhar açılınca Lora (sağ basılı da olsa) gerisine itilir, zeminde kalır, hasar almaz, katı karoya
+//  2. Her püskürtücüde itme: buhar açılınca Lora (sağ basılı da olsa) gerisine itilir, zeminde kalır, tam bir vuruş alır, katı karoya
 //     girmez, ağzın soluna geçmez (G-041); her açılışta sfx.steam; her açılıştan önce uyarı en az LCB.w sürer.
-//  3. Liam etkilenmez: modda buhar açılırken yerinden oynamaz; mod dışında püskürtücüler çalışmaz (faz -1, ses yok).
+//  2b. Dokunulmazlık (G-065): LCB.iv içinde ikinci temas iter ama hasar vermez; LCB.iv sonra yeni pencerede yine vurur.
+//  3. Liam etkilenmez: modda buhar açılırken yerinden oynamaz, hasar almaz; mod dışında püskürtücüler çalışmaz (faz -1, ses yok).
 //  4. Kilit yok: ağızda 0..T sn bekleyip sağa basan oyuncu (tam, yarı, üçte iki hız) her zaman vanaya varır; en çok 3 itme;
 //     uyarıyı gözeten dikkatli bot hiç itilmez. Her iki püskürtücü de en az bir kez iter.
 //  5. Vazgeç her an: sürünmenin her evresinde (itilirken dahil) Boşluk (Klasik) ve Q (Fare + WASD) modu o kare bitirir,
 //     Lora ağızda, katı karoda değil, kapı kapalı; yeniden girişte buhar durumu sıfırdan.
 //  6. Ölüm: kanal ortasında (itilirken) ölüm → kontrol noktası (arena çıkışı) ve bölüm başı dönüşü: S.lc yok, kapı kapalı,
-//     püskürtücü fazı -1; yeniden girilince kanal geçilir.
+//     püskürtücü fazı -1; yeniden girilince kanal geçilir. G-065: Lora buhar vuruşuyla ölür → kontrol noktası, Lora tam can, geçilir.
 //  7. Enerji (K-018 yeniden, LİDER EKİ): gerçekçi akış (oda başından Lora sırtta yürü, ağızda S). Kalma koşulu: 80 enerjiyle
 //     aceleci ve dikkatli, 70 enerjiyle dikkatli ölmez (8 tohum); kontrol noktası dönüşünden (enerji max(kayıt,70)) dikkatli ve
 //     aceleci kanalı geçer, ölmez. Vanaya varış enerjisi dağılımı bilgi satırı (yavaş botlar dahil; 50 + %50 yavaş kanal.mjs'te).
+//     G-065: yarı canla (K-018 kurulumu) giren Lora hiçbir botla buhardan ölmez; dikkatli botlar 0 vuruş alır.
 // Çalıştırma: node araclar/test/buhar.mjs [--dosya yol]
 import { oyunuYukle, adim, bolumBaslat, durumDenetle } from './kosum.mjs';
 
@@ -91,16 +94,16 @@ function dikkatli(y, v) {
 }
 // sürünme; kip(n) sağ basılı mı; dönüş: kare sayısı (vanaya varılmadıysa -1), itme sayısı, itme yapan püskürtücüler
 function surun(y, kip, sinir = 40 * 60, her) {
-  const W = y.W; let n = 0, it = 0, kb = false; const kim = new Set();
+  const W = y.W; let n = 0, it = 0, kb = false, vur = 0; const kim = new Set();
   for (; n < sinir && W.S.lc && W.S.mode === 'play'; n++) {
     if (her) her(n);
-    W.keys.ArrowRight = kip(n); adim(W);
+    const hp0 = W.Kr.hp; W.keys.ArrowRight = kip(n); adim(W); if (W.Kr.hp < hp0 - 1e-9) vur++;
     const b = !!(W.S.lc && W.S.lc.kb != null);
     if (b && !kb) { it++; for (let i = 0; i < y.m.st.length; i++) if (W.Kr.x + W.Kr.w > zon(y, i)[0] - 40 && W.Kr.x < zon(y, i)[1]) kim.add(i); }
     kb = b;
   }
   W.keys.ArrowRight = false;
-  return { n: W.S.lc || W.S.mode !== 'play' ? -1 : n, it, kim };
+  return { n: W.S.lc || W.S.mode !== 'play' ? -1 : n, it, kim, vur };
 }
 
 // ---------- 1. yapı ----------
@@ -126,7 +129,7 @@ senaryo('yapı: kanal ~1,5 kat; iki püskürtücü ağız ile vana arasında; fa
 });
 
 // ---------- 2. itme, uyarı, ses ----------
-for (const sag of [false, true]) senaryo(`itme: her iki püskürtücü Lora'yı gerisine iter${sag ? ' (sağ basılıyken)' : ''}; hasar yok, zeminde, gömülme yok; uyarı ve ses`, () => {
+for (const sag of [false, true]) senaryo(`itme: her iki püskürtücü Lora'yı gerisine iter${sag ? ' (sağ basılıyken)' : ''}; tam bir vuruş (LCB.dmg × azami can), zeminde, gömülme yok; uyarı ve ses`, () => {
   const o = [], hat = [];
   for (let i = 0; i < 2; i++) {
     const y = yeni(1, true), W = moda(y), K = W.Kr, B = y.B, m = y.m, ses = y.ses.sfxSay;
@@ -151,7 +154,9 @@ for (const sag of [false, true]) senaryo(`itme: her iki püskürtücü Lora'yı 
     if (acildi < 0) { o.push(`püskürtücü ${i}: 6 sn içinde açılmadı`); continue; }
     if (!(sol <= hedef + 1 && sol >= hedef - 6)) o.push(`püskürtücü ${i}: Lora gerisine itilmedi (en sol x ${sol.toFixed(1)}, beklenen ~${hedef.toFixed(1)}; buhar ${a}-${b})`);
     if (!sag && icinde(y, i)) o.push(`püskürtücü ${i}: itmeden sonra Lora hâlâ buharda`);
-    if (K.hp !== hp0) o.push(`püskürtücü ${i}: Lora ${(hp0 - K.hp).toFixed(1)} hasar aldı`);
+    const vb = B.dmg * K.maxHp * K.armor;
+    if (!(vb > 0)) o.push(`püskürtücü ${i}: beklenen vuruş ${vb} (LCB.dmg ${B.dmg})`);
+    if (Math.abs(hp0 - K.hp - vb) > 1e-6) o.push(`püskürtücü ${i}: Lora ${(hp0 - K.hp).toFixed(2)} hasar aldı (tam bir vuruş, ${vb.toFixed(2)} bekleniyordu)`);
     if (yer.length) o.push(`püskürtücü ${i}: itilirken Lora zeminden ayrıldı (${yer.length} kare, y ${yer[0]})`);
     if (gom) o.push(`püskürtücü ${i}: mod dışında Lora katı karoda (${gom} kare)`);
     if (sol < agizX(W, m) - .01) o.push(`püskürtücü ${i}: Lora ağzın soluna geçti (G-041)`);
@@ -160,17 +165,45 @@ for (const sag of [false, true]) senaryo(`itme: her iki püskürtücü Lora'yı 
     if (!W.S.lc) o.push(`püskürtücü ${i}: mod kapandı`);
     // çizim her evrede hatasız
     for (let n = 0; n < Math.ceil(B.T * 60) && W.S.lc; n += 7) { adim(W, 7); W.draw(); }
-    if (!sag) bilgi.push(`itme, püskürtücü ${i}: uyarı ${(uyEn / 60).toFixed(2)} sn, Lora buharın ortasından ${(m.st[i] - K.w / 2 - sol).toFixed(0)} px geri itildi, hasar 0`);
+    if (!sag) bilgi.push(`itme, püskürtücü ${i}: uyarı ${(uyEn / 60).toFixed(2)} sn, Lora buharın ortasından ${(m.st[i] - K.w / 2 - sol).toFixed(0)} px geri itildi, hasar ${(hp0 - K.hp).toFixed(1)} (azami can ${K.maxHp})`);
     hat.push(...y.hatalar);
   }
   return { hatalar: hat, sorun: o };
 });
 
+// ---------- 2b. dokunulmazlık (G-065) ----------
+senaryo('dokunulmazlık (G-065): LCB.iv içinde ikinci temas iter, hasar vermez; LCB.iv sonra yeni pencerede yine vurur', () => {
+  const y = yeni(1, true), W = moda(y), K = W.Kr, B = y.B, m = y.m, o = [], i = 0;
+  if (!(B.iv > 0)) o.push(`LCB.iv ${B.iv} (0'dan büyük bekleniyordu)`);
+  const vb = B.dmg * K.maxHp * K.armor, ort = () => { K.x = m.st[i] - K.w / 2; K.vx = 0; };
+  bekle(W, () => !acik(y, i) && !uyari(y, i), 400); ort();
+  if (bekle(W, () => W.S.lc.kb != null, 400) < 0) return { hatalar: y.hatalar, sorun: ['kurulum: ilk itme olmadı'] };
+  const hp1 = K.hp, t1 = W.S.lc.t;
+  // itme biter bitmez (buhar hâlâ açıkken, iv dolmadan) Lora'yı yine buharın ortasına koy
+  bekle(W, () => W.S.lc.kb == null, 120);
+  if (!acik(y, i)) o.push('kurulum: ikinci temas için buhar kapandı');
+  K.inv = 0; ort(); adim(W);
+  const t2 = W.S.lc.t;
+  if (W.S.lc.kb == null && !(K.x < m.st[i] - K.w / 2 - 1)) o.push('ikinci temasta itme olmadı');
+  if (t2 - t1 >= B.iv) o.push(`kurulum: ikinci temas iv içinde değil (${(t2 - t1).toFixed(2)} sn)`);
+  if (K.hp < hp1 - 1e-9) o.push(`iv içinde ikinci vuruş (${(hp1 - K.hp).toFixed(2)} hasar, ${(t2 - t1).toFixed(2)} sn sonra)`);
+  // sonraki açık pencere: yine tam bir vuruş
+  bekle(W, () => W.S.lc.kb == null, 120); bekle(W, () => !acik(y, i) && !uyari(y, i), 400); ort();
+  const hp2 = K.hp;
+  if (bekle(W, () => W.S.lc.kb != null, 400) < 0) o.push('kurulum: sonraki pencerede itme olmadı');
+  else if (Math.abs(hp2 - K.hp - vb) > 1e-6) o.push(`sonraki pencerede vuruş ${(hp2 - K.hp).toFixed(2)} (${vb.toFixed(2)} bekleniyordu)`);
+  bilgi.push(`dokunulmazlık: ilk vuruş ${vb.toFixed(1)}, ${(t2 - t1).toFixed(2)} sn sonra ikinci temas hasar ${(hp1 - Math.min(hp1, hp2)).toFixed(1)}; sonraki pencerede ${(hp2 - K.hp).toFixed(1)}`);
+  return { hatalar: y.hatalar, sorun: o };
+});
+
 // ---------- 3. Liam etkilenmez ----------
-senaryo('Liam etkilenmez: modda buhar açılırken yerinde; mod dışında püskürtücüler çalışmaz (faz -1, ses yok)', () => {
+senaryo('Liam etkilenmez: modda buhar açılırken yerinde, hasar almaz (Lora vurulur); mod dışında püskürtücüler çalışmaz (faz -1, ses yok)', () => {
   const y = yeni(1, true), W = moda(y), P = W.P, o = [], ses = y.ses.sfxSay;
-  const x0 = P.x, y0 = P.y; let ac = 0;
-  const r = surun(y, () => true, 30 * 60, () => { for (let i = 0; i < 2; i++) if (acik(y, i)) ac++; });
+  const x0 = P.x, y0 = P.y; let ac = 0, ph = 0;
+  const r = surun(y, () => true, 30 * 60, () => { if (P.hurtT > 0) ph++; for (let i = 0; i < 2; i++) if (acik(y, i)) ac++; });
+  if (P.hurtT > 0) ph++;
+  if (!r.vur) o.push('kurulum: Lora hiç vurulmadı');
+  if (ph) o.push(`modda Liam hasar aldı (${ph} kare hurtT > 0)`);
   if (r.n < 0) o.push('kurulum: vanaya varılmadı');
   if (!ac) o.push('kurulum: modda buhar hiç açılmadı');
   if (Math.abs(P.x - x0) > .01 || Math.abs(P.y - y0) > .01) o.push(`modda Liam oynadı (${(P.x - x0).toFixed(2)}, ${(P.y - y0).toFixed(2)})`);
@@ -247,20 +280,22 @@ senaryo('kilit yok: ağızda 0..T sn bekleyip sağa basan (tam / yarı / üçte 
   const o = [], kim = new Set(), hat = [];
   const y = yeni(1, true), W = y.W, m = y.m, B = y.B;
   for (const [ad, kip, v] of [['tam', () => true, 1], ['yarı', n => n % 2 === 0, .5], ['üçte iki', n => n % 3 !== 0, 2 / 3], ['dikkatli', null, 1], ['dikkatli yarı', null, .5]]) {
-    let enCok = 0, enUzun = 0, kilit = 0, top = 0, say = 0;
+    let enCok = 0, enUzun = 0, kilit = 0, top = 0, say = 0, vTop = 0, vEn = 0;
     for (let bk = 0; bk < Math.ceil(B.T * 60); bk += 3) {
       kapiSifirla(W, m);
       moda(y);
       for (let i = 0; i < bk; i++) { doldur(W); adim(W); }
       const k = kip || (n => (v === 1 || n % 2 === 0) && dikkatli(y, y.LC.sp * v));
       const r = surun(y, k, 40 * 60, () => doldur(W));
-      say++; top += r.it; enCok = Math.max(enCok, r.it); for (const i of r.kim) kim.add(i);
+      say++; top += r.it; enCok = Math.max(enCok, r.it); vTop += r.vur; vEn = Math.max(vEn, r.vur); for (const i of r.kim) kim.add(i);
       if (r.n < 0) { kilit++; if (W.S.lc) { W.pressed.Space = true; adim(W); } } else enUzun = Math.max(enUzun, r.n);
     }
     if (kilit) o.push(`${ad}: ${kilit}/${say} bekleme süresinde 40 sn içinde vanaya varılmadı (kilit)`);
     if (!kip && enCok) o.push(`${ad}: dikkatli bot ${enCok} kez itildi`);
+    if (!kip && vEn) o.push(`${ad}: dikkatli bot ${vEn} buhar vuruşu aldı`);
+    if (vEn > enCok) o.push(`${ad}: vuruş (${vEn}) itmeden (${enCok}) çok`);
     if (kip && enCok > 3) o.push(`${ad}: bir geçişte ${enCok} itme (en çok 3 bekleniyordu)`);
-    bilgi.push(`kilit yok, ${ad}: ${say} bekleme süresi, kilit ${kilit}, itme ort ${(top / say).toFixed(2)} en çok ${enCok}, en uzun geçiş ${(enUzun / 60).toFixed(2)} sn`);
+    bilgi.push(`kilit yok, ${ad}: ${say} bekleme süresi, kilit ${kilit}, itme ort ${(top / say).toFixed(2)} en çok ${enCok}, buhar vuruşu ort ${(vTop / say).toFixed(2)} en çok ${vEn}, en uzun geçiş ${(enUzun / 60).toFixed(2)} sn`);
   }
   for (let i = 0; i < 2; i++) if (!kim.has(i)) o.push(`püskürtücü ${i} hiçbir zamanlamada itmedi`);
   hat.push(...y.hatalar);
@@ -350,6 +385,31 @@ senaryo('ölüm itilirken → bölüm başı (kontrol noktası yok): yeni bölü
   return { hatalar: y.hatalar, sorun: o };
 });
 
+senaryo('Lora buhar vuruşuyla ölür (G-065) → kontrol noktası: Lora tam can, kanal sıfır, yeniden girilince geçilir', () => {
+  const y = yeni(3, true, true), W = y.W, o = [], a = W.L.arenas[0];
+  arenaBitir(W, a);
+  if (!(W.S.bck && W.S.bck.mid)) return { hatalar: y.hatalar, sorun: ['kurulum: kontrol noktası yazılmadı'] };
+  const L0 = W.L; W.E.length = 0; y.m = W.L.m3; moda(y);
+  W.Kr.hp = 1; W.Kr.inv = 0;
+  const r = bekle(W, () => W.S.mode !== 'play', 30 * 60, () => { W.P.en = W.P.maxEn; W.keys.ArrowRight = true; });
+  W.keys.ArrowRight = false;
+  if (r < 0) return { hatalar: y.hatalar, sorun: ['1 canlı Lora buharda ölmedi'] };
+  if (W.S.mode !== 'dead') o.push(`ölümde mod ${W.S.mode}`);
+  if (W.S.lc) o.push('ölünce mod kapanmadı');
+  if (kutuKati(W, W.Kr)) o.push('ölünce Lora katı karoda');
+  adim(W, 10); W.restart(); adim(W, 1);
+  if (W.S.mode !== 'play') o.push(`dönüşte mod ${W.S.mode}`);
+  if (W.L !== L0) o.push('dönüş kontrol noktasından değil');
+  if (W.S.lc) o.push('dönüşte S.lc kaldı');
+  if (W.Kr.hp !== W.Kr.maxHp) o.push(`dönüşte Lora canı ${W.Kr.hp} (azami ${W.Kr.maxHp})`);
+  for (let i = 0; i < 2; i++) if (y.ph(i) !== -1) o.push(`dönüşte püskürtücü ${i} fazı -1 değil`);
+  W.E.length = 0; y.m = W.L.m3; moda(y);
+  const s = surun(y, () => true, 40 * 60, () => { W.P.en = W.P.maxEn; });
+  if (s.n < 0 || !W.L.m3.open) o.push(`dönüşten sonra aceleci kanalı geçemedi (mod ${W.S.mode})`);
+  bilgi.push(`Lora buharda ölümü: kontrol noktası dönüşü, Lora ${W.Kr.hp.toFixed(0)}/${W.Kr.maxHp}; aceleci yeniden geçişte ${s.vur} vuruş`);
+  return { hatalar: y.hatalar, sorun: o };
+});
+
 // ---------- 7. enerji (K-018 yeniden) ----------
 const BOT = {
   dikkatli: y => n => dikkatli(y, y.LC.sp),
@@ -366,7 +426,7 @@ function akis(t, en0, bot) {
   const enG = P.en; W.pressed.KeyS = true; adim(W);
   if (!W.S.lc) throw new Error(`kurulum: mod açılmadı (tohum ${t})`);
   const r = surun(y, BOT[bot](y));
-  return { ol: W.S.mode === 'dead', en: P.en, enG, sn: r.n / 60, it: r.it, hatalar: y.hatalar, d: durumDenetle(W) };
+  return { ol: W.S.mode === 'dead', en: P.en, enG, sn: r.n / 60, it: r.it, vur: r.vur, kh: K.hp, km: K.maxHp, kol: K.hp <= 0, hatalar: y.hatalar, d: durumDenetle(W) };
 }
 senaryo('enerji (K-018 yeniden): 80 aceleci/dikkatli ve 70 dikkatli ölmez (8 tohum); vanaya varış dağılımı (bilgi)', () => {
   const o = [], hat = [];
@@ -375,8 +435,11 @@ senaryo('enerji (K-018 yeniden): 80 aceleci/dikkatli ve 70 dikkatli ölmez (8 to
     const ol = r.filter(x => x.ol).length, ys = r.filter(x => !x.ol).map(x => x.en).sort((a, b) => a - b);
     const kosul = (en0 === 80 && (bot === 'aceleci' || bot === 'dikkatli')) || (en0 === 70 && bot === 'dikkatli');
     if (kosul && ol) o.push(`giriş ${en0}, ${bot}: ${ol}/8 ölüm`);
+    const kol = r.filter(x => x.kol).length, vEn = Math.max(...r.map(x => x.vur)), khEn = Math.min(...r.map(x => x.kh));
+    if (kol) o.push(`giriş ${en0}, ${bot}: yarı canlı Lora ${kol}/8 buharda öldü`);
+    if (bot.startsWith('dikkatli') && vEn) o.push(`giriş ${en0}, ${bot}: dikkatli bot ${vEn} buhar vuruşu aldı`);
     for (const x of r) { hat.push(...x.hatalar); if (x.d.length) o.push(x.d.join('; ')); }
-    bilgi.push(`enerji, giriş ${en0}, ${bot}: ölüm ${ol}/8; vanada enerji ${ys.length ? `en az ${ys[0].toFixed(0)}, ortanca ${ys[ys.length >> 1].toFixed(0)}, en çok ${ys[ys.length - 1].toFixed(0)}` : '-'}; ağızda ${(r.reduce((s, x) => s + x.enG, 0) / r.length).toFixed(0)}; süre ${ys.length ? Math.min(...r.filter(x => !x.ol).map(x => x.sn)).toFixed(2) + '-' + Math.max(...r.filter(x => !x.ol).map(x => x.sn)).toFixed(2) + ' sn' : '-'}; itme ort ${(r.reduce((s, x) => s + x.it, 0) / r.length).toFixed(1)}${kosul ? ' [kalma koşulu]' : ''}`);
+    bilgi.push(`enerji, giriş ${en0}, ${bot}: ölüm ${ol}/8; vanada enerji ${ys.length ? `en az ${ys[0].toFixed(0)}, ortanca ${ys[ys.length >> 1].toFixed(0)}, en çok ${ys[ys.length - 1].toFixed(0)}` : '-'}; ağızda ${(r.reduce((s, x) => s + x.enG, 0) / r.length).toFixed(0)}; süre ${ys.length ? Math.min(...r.filter(x => !x.ol).map(x => x.sn)).toFixed(2) + '-' + Math.max(...r.filter(x => !x.ol).map(x => x.sn)).toFixed(2) + ' sn' : '-'}; itme ort ${(r.reduce((s, x) => s + x.it, 0) / r.length).toFixed(1)}; buhar vuruşu en çok ${vEn}, Lora canı ${(r[0].km / 2).toFixed(0)} → en az ${khEn.toFixed(0)}${kosul ? ' [kalma koşulu]' : ''}`);
   }
   return { hatalar: hat, sorun: o };
 });
@@ -407,7 +470,7 @@ senaryo('kontrol noktası dönüşünden kanal: kayıt enerjisi 20 → dönüş 
       const ol = W.S.mode === 'dead';
       if (ol) o.push(`${bot}, tohum ${t}: kontrol noktasından giren oyuncu kanalda öldü`);
       else if (r.n < 0) o.push(`${bot}, tohum ${t}: vanaya varılmadı`);
-      satir.push(`t${t} ağızda ${enG.toFixed(0)} → ${ol ? 'ÖLDÜ' : P.en.toFixed(0)}`);
+      satir.push(`t${t} ağızda ${enG.toFixed(0)} → ${ol ? 'ÖLDÜ' : P.en.toFixed(0)} (Lora ${W.Kr.hp.toFixed(0)}/${W.Kr.maxHp}, ${r.vur} vuruş)`);
       hat.push(...y.hatalar);
     }
     bilgi.push(`kontrol noktası dönüşü, ${bot}: ${satir.join(', ')}`);
