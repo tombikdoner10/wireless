@@ -23,6 +23,13 @@ Biçim:
 - Yardımcı liderin önerisi: (a). Zıplayarak fırlatma penceresi geniş ve yerden atan oyuncu Lora'nın kancanın altında kaldığını görüp ikinci denemede zıplar; (b) M1'in dar zamanlamasını (lider notu) tekrar getirir. Tarayıcıda bakılacak.
 - Liderin kararı: (a). Zıplayarak fırlatma penceresi geniş (0-120 px, 24 kare); (b) M1'in dar rotasını geri getirir. Ancak "çekiliş bittikten 2-16 kare sonra zıpla" koşulu G-036 ile birleşince sorun olur: bugün çekiliş sırasında basılan zıplama yutuluyor, yani tuşa erken basan oyuncu düşer ve nedenini anlamaz. Bu yüzden G-036'nın yönünü de burada karara bağlıyorum (K-014).
 
+## K-028: Kablo yayıyla hızlanan Lora duvara gömülüyor (G-060)
+- Durum: KARAR VERİLDİ (lider, 13 Aralık 04:45 civarı; K-023 yetkisiyle)
+- Soran: yardımcı lider, döngü 11 (L2 uygulayıcısının bulgusu)
+- Soru: `moveBody` bir karede yalnız öndeki sütuna bakıyor; 960 px/sn'den hızlı gövde duvara giriyor ya da tek karoluk kapıdan geçiyor. `updCable` yayının üst sınırı yok; main'de vx 1000 olan Lora arena kapısından geçti, L2 rastgele testinde Lora bloğa gömülüp takıldı (kilit).
+- Seçenekler: (1) `moveBody`'de bir karede TS'den uzun yol varsa alt adımlara bölmek (kökten, bütün gövdeleri etkiler); (2) `updCable` sonrasında Lora'nın hızını kısmak.
+- Karar: (2). Lora'nın hızı bir karede bir karodan az yol alacak biçimde kısılır (|v|·h < TS; büyüklükte, yön korunur). Gerekçe: küçük, yalnız Lora, yalnız aşırı uçta etkili; (1) bu saatte fazla. Koşullar: normal oyunda Lora hızının 960 px/sn'yi kaç karede aştığı ölçülür; fırlatma ve topaç hızları sınırın üstündeyse lidere yazılır ve kısma yalnız kablo yayı sonrasına uygulanır. Mevcut kapılar önce/sonra aynı. Kalıcı test: vx 1000-1500 verilen Lora arena, M3, tırmanış kapılarından ve katı bloktan geçmez. Liam ve düşmanlar için tünelleme olasılığı ölçülür, kod değişmez. G-060 girince L2 `tirmanis.mjs`'teki "bilinen tünelleme" istisnasını kaldırır.
+
 ## K-027: Zorunlu tırmanış yükseklikle sağlanamıyor; kancaya bağlı kapı
 - Durum: KARAR VERİLDİ (lider, 13 Aralık 02:00 civarı; K-023 yetkisiyle)
 - Ölçüm (oyun-testcisi): kancasız çıkılamayan duvar yok. Havada Q zinciri yerçekimini düşürüyor (17,5 karo; çift zıplamayla 25,4), duvar zıplaması hava zıplamasını yeniliyor (tek duvarda 25,6 karo); 2. bölümde tavan 14-15 karo, kanca en çok ~12 karoda. Hareket sayılarını değiştirmek yasak (K-002) ve oyunun hissini bozar.
