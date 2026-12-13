@@ -11,6 +11,10 @@ Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrınt�
 - **Bayat tuş düzeltmesi:** Kanca çekilişinden önce basılmış zıplama tuşu artık çekiliş bitince kendiliğinden zıplatmıyor (çekiliş başlarken silinir). Hata düzeltmesi.
 - **Giriş ekranı:** Başlık ortalandı; alt başlık eklendi: "Bir kablo seni hayatta tutuyor." Ekip isteği. Metin, ekibin itch açıklamasındaki ilk cümle; ekip seçti.
 - **Oda ipuçları (G-039):** M2 çatal, M3 kanal ve öbür oda ipuçları, Lora'nın araya giren replikleriyle artık kesilmiyor; replik ipucundan sonra gösteriliyor. Hata düzeltmesi.
+- **kararli-19 (G-054c):** Düşük enerji uyarısı bip yerine iki kısa, boğuk vuruşlu kalp atışı sesi. Ekip isteği.
+- **kararli-20 (G-040, G-028):** Lora çekişi, hedef Lora'dan 8 pikselden fazla aşağıdaysa tek yönlü platformdan aşağı iner. Liam yerdeyken önünde asit ya da boşluk varsa Lora çekişle Liam'ın yanına çıkar; varış yalnız Liam'a yaklaşınca sayılır, Lora çukurda kalmaz.
+- **kararli-21 (G-026):** Kuluçka giriş animasyonu sürerken can eşiğinin altına inilirse faz geçişi ertelenir. Giriş bozulmaz, boss zemine gömülü kalmaz.
+- **kararli-22 (G-051, G-044):** M5 L1. Mekanik o an çalışacaksa tuş etiketleri çıkar: "S fırlat", "Boşluk çekil", "S Lora'yı gönder", "← → sürün · Boşluk vazgeç". Kanca, çatal ve kanal ipuçları ölümden sonra odaya yeniden girilince tekrar gösterilir. Vana açılınca vanadan kapıya ışık izi çıkar. G-044: hiçbir vuruşu isabet etmeyen Q zinciri kombo efekti oynatmaz; zincirde önceki bir vuruş isabet ettiyse kombo efektleri ve 4. vuruşun slam efektleri oynar. Ekip isteği.
 
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.
