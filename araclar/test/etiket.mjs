@@ -52,6 +52,7 @@ const CIZILEN = new Set();
 // HUD tuvaline yazılan metinler; etiket(W) bir kare çizer, çizilen etiketleri döndürür
 function yukle(t, ses = false) {
   const y = oyunuYukle({ dosya: DOSYA, tohum: t, ses }), log = [];
+  if (y.W.K1) y.W.K1.ctlSet(0); // M5 metinleri Klasik şemanın metinleri (K-025); yeni şemadaki hâlleri sema.mjs sınar
   const ctx = y.sb.document.querySelector('#c').getContext('2d');
   ctx.fillText = s => { log.push(String(s)); };
   // etiket parçalı yazılabilir (ok tuşları ayrı puntoyla): ardışık yinelenmeyen iki dizginin birleşimi de sayılır

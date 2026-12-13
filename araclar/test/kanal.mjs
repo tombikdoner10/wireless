@@ -53,6 +53,7 @@ function bekle(W, kosul, sinir, her) { for (let n = 0; n < sinir; n++) { if (kos
 function yeni(tohum = 1) {
   const y = oyunuYukle({ dosya: DOSYA, tohum });
   const W = y.W;
+  if (W.K1) W.K1.ctlSet(0); // belgedeki ipucu metni Klasik şemanın metni (K-025); yeni şemadaki hâlini sema.mjs sınar
   bolumBaslat(W, 2);
   const hn = W.L.hints.find(h => h.id === 'showduct');
   if (!hn) throw new Error('2. bölümde kanal odası yok (showduct ipucu kaydı yok)');

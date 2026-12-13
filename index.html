@@ -22,6 +22,7 @@ body{display:flex;align-items:center;justify-content:center;width:100vw;height:1
 .tbox .tsub{margin:-16px 0 32px;color:#cdbfbb;letter-spacing:.22em;padding-left:.22em;font-size:clamp(12px,1.5vw,17px);text-shadow:0 0 12px rgba(0,0,0,.9)}
 .tbox h2{font-size:clamp(48px,9vw,120px);font-weight:200;letter-spacing:.42em;margin-bottom:34px;padding-left:.42em;color:#e8e6e2;text-shadow:0 0 40px rgba(0,0,0,.8);animation:tflick 7s infinite}
 .tbox button{font-size:18px;padding:12px 56px}
+#ctlBtn{display:block;margin:18px auto 0;padding:6px 12px;min-height:0;font-size:12px;letter-spacing:.12em;text-transform:none;color:#a59390;background:none;border:0}#ctlBtn:hover{color:#e8e6e2}
 @keyframes tflick{0%,91%,93%,96%,100%{opacity:1}92%,95%{opacity:.35}}
 .box .sub{margin:-4px 0 14px;color:#ff9aa8;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(12px,1.4vw,16px)}
 .box h3{font:700 clamp(26px,3.6vw,40px)/1.1 'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 6px;text-shadow:3px 3px 0 #000}
@@ -56,6 +57,7 @@ button:hover{background:rgba(232,230,226,.12);border-color:#e8e6e2}button:active
 <h2>WIRELESS</h2>
 <p class="tsub">Bir kablo seni hayatta tutuyor.</p>
 <button id="startBtn">Uyan</button>
+<button id="ctlBtn">Kontroller: Fare + WASD</button>
 </div></div>
 <div class="ov" id="upg"><div class="box wide">
 <h3 id="upgT">Pilon bağlantısı kuruldu</h3>
@@ -143,13 +145,29 @@ function lerpPose(A,B,t){const L2=(a,b)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];r
 
 /* ---------- input ---------- */
 const keys={},pressed={};
-const mapKey=e=>{const k=(e.key||'').toLowerCase();if(k.length===1&&'qwersa'.includes(k))return'Key'+k.toUpperCase();if(k===' ')return'Space';return e.code;};
-addEventListener('keydown',e=>{const c=mapKey(e);if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(c)&&S.mode!=='title'&&document.activeElement!==$('#startBtn'))e.preventDefault();if(!keys[c])pressed[c]=true;keys[c]=true;onKey(c,e);});
-addEventListener('keyup',e=>{keys[mapKey(e)]=false;keys[e.code]=false;});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(S.mode==='play'&&!S.paused)S.paused=true});
+// kontrol şeması (K-025): KS=1 Fare + WASD (fiziksel e.code -> iç kod), KS=0 Klasik (eski eşleme aynen). Oyun içi kod hep iç kodla çalışır.
+let KS=1;const held={};
+const MAPN={KeyA:'ArrowLeft',KeyD:'ArrowRight',KeyW:'ArrowUp',Space:'ArrowUp',KeyS:'ArrowDown',ShiftLeft:'KeyE',ShiftRight:'KeyE',KeyC:'KeyR',KeyV:'KeyA',KeyE:'KeyS',KeyQ:'Space',KeyR:'',KeyB:'',M0:'KeyQ',M2:'KeyW'};
+// ekrandaki tuş adları: [klasik, yeni, klasik kısa, yeni kısa]; KNA yönelme ekli hâl (çok kelimeli adlarda bölünmez boşluk: wrapT satır sonunda bölmesin). Metinlerde {KeyS} ad, {KeyS^} büyük harf, {KeyS+} ekli, {KeyS.} kısa
+const KN={KeyQ:['Q','sol\u00a0tık',0,'Sol'],KeyW:['W','sağ\u00a0tık',0,'Sağ'],KeyE:['E','Shift'],KeyR:['R','C'],KeyA:['A','V'],KeyS:['S','E'],Space:['Boşluk','Q','␣'],ArrowLeft:['←','A'],ArrowRight:['→','D'],ArrowUp:['↑','W'],ArrowDown:['↓','S'],LR:['← →','A / D']},KNA={KeyQ:["Q'ya",'sol\u00a0tıka'],KeyS:["S'ye","E'ye"],Space:["Boşluk'a","Q'ya"]};
+function kn(c,v){const n=KN[c];if(v==='+')return KNA[c][KS];if(v==='.')return n[2+KS]||n[KS];const s=n[KS];return v==='^'?(s==='Shift'?'SHIFT':s.toLocaleUpperCase('tr')):s}
+const kt=s=>typeof s!=='string'||!s.includes('{')?s:s.replace(/\{(\w+)([\^+.]?)\}/g,(m,c,v,i)=>{const r=kn(c,v);return i===0||/[.!?] $/.test(s.slice(Math.max(0,i-2),i))?r[0].toLocaleUpperCase('tr')+r.slice(1):r});
+const knL=(s,v='')=>{const c=Object.keys(KN).find(k=>KN[k][0]===s);return c?kt('{'+c+v+'}'):s};
+function ctlSet(v){KS=v?1:0;for(const k in keys)keys[k]=false;for(const k in held)delete held[k];$('#ctlBtn').textContent='Kontroller: '+(KS?'Fare + WASD':'Klasik')}
+function ctlClick(e){ctlSet(!KS);if(e.detail)e.currentTarget.blur()} // fareyle tıklanınca odak bırakılır: sonraki Enter oyunu başlatır, şemayı geri çevirmez
+$('#ctlBtn').addEventListener('click',ctlClick);
+const mapOld=e=>{const k=(e.key||'').toLowerCase();if(k.length===1&&'qwersa'.includes(k))return'Key'+k.toUpperCase();if(k===' ')return'Space';return e.code;};
+const mapKey=e=>KS?(e.code in MAPN?MAPN[e.code]:e.code):mapOld(e);
+addEventListener('keydown',e=>{const c=mapKey(e);if(c==='')return;if(KS)held[e.code]=c;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(c)&&S.mode!=='title'&&document.activeElement!==$('#startBtn'))e.preventDefault();if(!keys[c])pressed[c]=true;keys[c]=true;onKey(c,e);});
+addEventListener('keyup',e=>{if(KS){const c=mapKey(e);delete held[e.code];keys[c]=Object.values(held).includes(c);return}keys[mapKey(e)]=false;keys[e.code]=false;});
+// fare (yalnız yeni şema, oynanışta): sol tık KeyQ, sağ tık KeyW; mousedown her düğme için ayrı gelir (pointerdown basılıyken ikinci düğmede gelmez)
+addEventListener('mousedown',e=>{const s='M'+e.button,c=MAPN[s];if(!KS||e.target!==cv||S.mode!=='play'||S.paused||!c)return;held[s]=c;if(!keys[c])pressed[c]=true;keys[c]=true});
+addEventListener('mouseup',e=>{const s='M'+e.button,c=held[s];if(c===undefined)return;delete held[s];keys[c]=Object.values(held).includes(c)});
+addEventListener('contextmenu',e=>{if(KS&&e.target===cv)e.preventDefault()});
+addEventListener('blur',()=>{for(const k in held)delete held[k];for(const k in keys)keys[k]=false;if(S.mode==='play'&&!S.paused)S.paused=true});
 function goFull(){try{const d=document;if(d.fullscreenElement){d.exitFullscreen&&d.exitFullscreen().catch(()=>{})}else{const el=d.documentElement,r=el.requestFullscreen||el.webkitRequestFullscreen;if(r){const q=r.call(el);q&&q.catch&&q.catch(()=>{})}}}catch(_){}}
 addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat){e.preventDefault();goFull()}});
-addEventListener('dblclick',e=>{if(e.target===cv)goFull()});
+addEventListener('dblclick',e=>{if(e.target===cv&&!(KS&&S.mode==='play'&&!S.paused))goFull()});
 
 /* ---------- audio ---------- */
 let AC=null,master=null,muted=false,drone=null,REV=null,COMP=null;const lastS={};let nbuf=null,bbuf=null,DIST=null;
@@ -339,7 +357,7 @@ const SK=[
 ];
 const LINES={
 combo:['İşte bu! Kabloyla dans ediyoruz.','Bunu nereden öğrendin? Bir daha yap!','Aynı ritimdeyiz Liam.','Kan aktı, enerji aktı. Güzel!'],
-intro:['Sistemlerin benim akımımla çalışıyor, Liam. Kablodan ayrılma.','Zombileri öldür. Kanları bana akarsa sana enerji veririm.','Takılırsam Boşluk\'a bas, beni kendine çekersin. Aradakileri ben parçalarım.','Yanıma gelip S\'ye bas, beni sırtında taşı.'],
+intro:['Sistemlerin benim akımımla çalışıyor, Liam. Kablodan ayrılma.','Zombileri öldür. Kanları bana akarsa sana enerji veririm.','Takılırsam {Space+} bas, beni kendine çekersin. Aradakileri ben parçalarım.','Yanıma gelip {KeyS+} bas, beni sırtında taşı.'],
 kill:'Evet... hissediyorum. Akıyor.',
 pull:'Beni çekerken önüme çıkan her şey param parça olur!',
 hunt:['Kan, Liam! Daha fazla kan!','Ne kadar çok öldürürsen, sona o kadar yaklaşırız. Benim sonuma.','Acıma onlara. Onlar zaten benim... yani, zaten ölüler.','Öldür onları. Reaktörüm açlıktan sönüyor!','Durma! Kanlarını bana getir!','Akım düşüyor... bir tane daha, çabuk!','Her ölüm sana bir nefes. Avla!','Orada et var, Liam. Git ve al.'],
@@ -505,7 +523,7 @@ boss:{w:62,boss:true,l:[
 '..............................................................',
 '..............................................................',
 '..L.......................L.........................L.........',F,F,F,F,F]},
-gallery:{w:36,show:1,acidHint:true,ban:'YENİ: W · ARK MERMİSİ',hint:'Karşıdaki zombileri W ile buradan vur!',l:[
+gallery:{w:36,show:1,acidHint:true,ban:'YENİ: {KeyW^} · ARK MERMİSİ',hint:'Karşıdaki zombileri {KeyW} ile buradan vur!',l:[
 '....................................',
 '....................................',
 '....................................',
@@ -518,7 +536,7 @@ gallery:{w:36,show:1,acidHint:true,ban:'YENİ: W · ARK MERMİSİ',hint:'Karşı
 '##########..........################',
 '##########~~~~~~~~~~################',
 F,F]},
-gauntlet:{w:36,show:1,ban:'YENİ: E · FAZ ATILIMI',hint:'Dar tünel! E ile içlerinden geç, arkadan vur!',l:[
+gauntlet:{w:36,show:1,ban:'YENİ: {KeyE^} · FAZ ATILIMI',hint:'Dar tünel! {KeyE} ile içlerinden geç, arkadan vur!',l:[
 '......######################........',
 '......######################........',
 '......######################........',
@@ -538,7 +556,7 @@ gauntlet:{w:36,show:1,ban:'YENİ: E · FAZ ATILIMI',hint:'Dar tünel! E ile içl
 '..w........r..s....r..s...w.....r...',
 '####################################',
 F,F,F,F]},
-horde:{w:36,show:1,ban:'YENİ: R · LORA TOPACI',hint:'Sürü geliyor! R ile Lora\'yı savur, hepsini biç!',l:[
+horde:{w:36,show:1,ban:'YENİ: {KeyR^} · LORA TOPACI',hint:'Sürü geliyor! {KeyR} ile Lora\'yı savur, hepsini biç!',l:[
 '....................................',
 '....................................',
 '....................................',
@@ -549,7 +567,7 @@ horde:{w:36,show:1,ban:'YENİ: R · LORA TOPACI',hint:'Sürü geliyor! R ile Lor
 '..................wwrwbrwwsw........',
 '####################################',
 F,F,F,F]},
-swarm:{w:36,show:1,ban:'YENİ: A · KAN HASADI',hint:'Kalabalığın ortasına dal, A ile kanlarını çek!',l:[
+swarm:{w:36,show:1,ban:'YENİ: {KeyA^} · KAN HASADI',hint:'Kalabalığın ortasına dal, {KeyA} ile kanlarını çek!',l:[
 '....................................',
 '....................................',
 '....................................',
@@ -560,7 +578,7 @@ swarm:{w:36,show:1,ban:'YENİ: A · KAN HASADI',hint:'Kalabalığın ortasına d
 '..........w.w.ww.r.ww.w.w.s.........',
 '####################################',
 F,F,F,F]},
-hook:{w:36,show:1,hint:'Kancayı görüyor musun? Beni ona fırlat (S), sonra Boşluk ile kendini bana çek.',l:[
+hook:{w:36,show:1,hint:'Kancayı görüyor musun? Beni ona fırlat ({KeyS}), sonra {Space} ile kendini bana çek.',l:[
 '..................========..........',
 '....................................',
 '....................................',
@@ -588,7 +606,7 @@ fork:{w:44,show:1,hint:'Yukarısı sessiz ama kan yok. Aşağısı kalabalık.',
 '............................................',
 '...L.....................w.rw.w.rw.w.wr.L...',
 F,F,F,F,F]},
-duct:{w:40,show:1,m3:{gc:22,mc:16,vc:28},hint:'Sen sığmazsın. Beni kanala bırak (S); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın.',l:[
+duct:{w:40,show:1,m3:{gc:22,mc:16,vc:28},hint:'Sen sığmazsın. Beni kanala bırak ({KeyS}); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın.',l:[
 '......................#.................',
 '......................#.................',
 '......................#.................',
@@ -647,7 +665,7 @@ else if(ch==='R')spawns.push({x:(x0+i)*TS+8,y:(r+1)*TS,k:stagePick(rr,cnt)});
 else if(ch==='B')its.push({x:(x0+i)*TS+8,y:(r+1)*TS-10,k:'bat'});
 else if(ch==='L')lamps.push({x:(x0+i)*TS+8,y:(r+1)*TS});else if(ch==='H')hooks.push({x:(x0+i)*TS+8,y:r*TS+8,cd:0});}}
 if(POOL.includes(k)){const extra=2+Math.floor(rr()*(stage*.8+1.6));for(let e=0;e<extra;e++){const i=4+Math.floor(rr()*(w-8)),cx=x0+i;for(let r=3;r<rows-1;r++){const v=t[r*cols+cx],a=t[(r-1)*cols+cx];if((v===1||v===2||v===5)&&a===0){spawns.push({x:cx*TS+8,y:r*TS,k:stagePick(rr,cnt)});break}if(v===3)break}}}
-if(rm.hint)hints.push({x:x0*TS,id:'show'+k,msg:rm.hint,ban:rm.ban});if(rm.acidHint)hints.push({x:x0*TS+(rm.hint?140:0),id:'acid'+x0,msg:LINES.acid});
+if(rm.hint)hints.push({x:x0*TS,id:'show'+k,msg:kt(rm.hint),ban:kt(rm.ban)});if(rm.acidHint)hints.push({x:x0*TS+(rm.hint?140:0),id:'acid'+x0,msg:LINES.acid});
 if(rm.arena)arenas.push({x0:x0*TS,x1:(x0+w)*TS,gx0:x0,gx1:x0+w-1,y:17*TS,started:false,done:false,wave:0,waves:null,wt:0,g0:[],g1:[]});
 if(rm.boss)bossA={x0:x0*TS,x1:(x0+w)*TS,gx0:x0,gx1:x0+w-1,y:17*TS,started:false,dead:false,g0:[],g1:[]};
 if(rm.end)station={x:(x0+15)*TS,y:17*TS};
@@ -797,7 +815,7 @@ const kPort=()=>({x:Kr.x+Kr.w/2+Kr.face*3,y:Kr.y+Kr.h-(Kr.pull?8:11)});
 const kIntake=()=>({x:Kr.x+Kr.w/2-Kr.face*7,y:Kr.y+2});
 
 /* ---------- dialogue ---------- */
-function queueSay(a){(Array.isArray(a)?a:[a]).forEach(s=>S.sayQ.push(s))}
+function queueSay(a){(Array.isArray(a)?a:[a]).forEach(s=>S.sayQ.push(kt(s)))}
 function sayOnce(key,text){if(S.said[key])return;S.said[key]=1;queueSay(text)}
 // h: oda ipucu. sayNow ipucunu kesmez, sıradan silmez: ipucu ekrandaysa ya da sıranın başında bekliyorsa replik ipucunun ardına girer (bekleyen ipucu hemen başlar)
 function sayNow(text,h){const k=S.sayQ.filter(q=>typeof q!=='string'),hs=S.say&&S.say.h;if(!hs&&!(k[0]&&k[0].h)){S.sayQ=k;S.say={text,t:0,dur:2.2+text.length*.045,h};return}S.sayQ=k.concat({text,h});if(!hs){S.say=null;updSay(0)}}
@@ -913,7 +931,7 @@ function atkPose(a){const K=QP[a.c];if(a.wait)return lerpPose(K[0],K[1],.2);if(a
 function trySkill(i){
 if(S.mode!=='play'||P.beamT>0||P.pull||P.hpull||P.harvT>0||P.spinT>0)return;
 if(!P.unl[i]){if(i!==6){sfx.err();P.noEn[i]=.3;if(lim('lock',500))txt(P.x+P.w/2,P.y-12,'KİLİTLİ · '+(i+1)+'. BÖLÜMDE AÇILIR','#9aa2b4')}return}
-if(P.carry&&i!==1&&i!==2){sfx.err();P.noEn[i]=.3;txt(P.x+P.w/2,P.y-12,'LORA SIRTTA · SADECE W / E','#ffb34a');return}
+if(P.carry&&i!==1&&i!==2){sfx.err();P.noEn[i]=.3;txt(P.x+P.w/2,P.y-12,kt('LORA SIRTTA · SADECE {KeyW^} / {KeyE^}'),'#ffb34a');return}
 if(i===1)return fireW();
 if(P.cd[i]>0){sfx.err();P.noEn[i]=.25;return}
 if(P.dashT>0&&i!==2)return;
@@ -995,7 +1013,7 @@ if(Kr.pull||Kr.thrown||P.pull||(P.atk&&P.atk.c===4))return;
 const d=Math.hypot(cen(Kr).x-cen(P).x,cen(Kr).y-cen(P).y);
 if(d>34){sfx.err();if(lim('ctxt',500))txt(P.x+P.w/2,P.y-12,"LORA'NIN YANINA GİT",'#ffb34a');return}
 P.atk=null;P.pickFrom={x:Kr.x+Kr.w/2,y:Kr.y+Kr.h,t0:S.time,d};
-P.carry=true;Kr.carried=true;P.pickT=.2;sfx.grab();dust(P.x+P.w/2,P.y+P.h,5);sayOnce('carry',"Sırtındayım. S ile beni fırlatabilirsin, düştüğüm yer sarsılır!");
+P.carry=true;Kr.carried=true;P.pickT=.2;sfx.grab();dust(P.x+P.w/2,P.y+P.h,5);sayOnce('carry',"Sırtındayım. {KeyS} ile beni fırlatabilirsin, düştüğüm yer sarsılır!");
 }
 function loraLand(){const k=Kr,c=cen(k),bo=(k.thrown&&k.thrown.boost)||1;k.thrown=null;if(bo>1){ring(c.x,k.y+k.h-4,70,'#ffd27a',.4);S.flash=Math.max(S.flash,.1)}k.vx*=.3;sfx.thud();sfx.boom();S.shake=Math.max(S.shake,8);dust(c.x,k.y+k.h,16);ring(c.x,k.y+k.h-4,46,'#ffd27a',.35);kick(0,1,4);S.hitstop=Math.max(S.hitstop,.06);
 for(let i=0;i<10;i++)part({x:c.x+R(-16,16),y:k.y+k.h,vx:R(-120,120),vy:R(-240,-80),life:R(.5,.9),s:RI(1,2),c:L.bi.top,g:800,k:'gib'});
@@ -1061,11 +1079,11 @@ function onKey(c,e){
 if(e&&e.repeat&&(c==='Escape'||c==='KeyP'||c==='KeyM'))return;
 if(c==='KeyM'){muted=!muted}
 if(c==='Minus'||c==='NumpadSubtract')musVol(-.1);if(c==='Equal'||c==='NumpadAdd')musVol(.1);
-if(S.mode==='cine'){if(c==='Escape')endCine();else if(c==='Enter'||c==='NumpadEnter'||c==='Space'||c==='KeyQ'){e.preventDefault();if(!e.repeat)advCine(false)}}
+if(S.mode==='cine'){if(c==='Escape')endCine();else if(c==='Enter'||c==='NumpadEnter'||c==='Space'||c==='KeyQ'||KS&&e&&e.code==='Space'){e.preventDefault();if(!e.repeat)advCine(false)}}
 else if(S.mode==='choice'){if(c==='Digit1'||c==='Numpad1')pickEnd('A');else if(c==='Digit2'||c==='Numpad2')pickEnd('B')}
-else if(S.mode==='title'&&(c==='Enter'||c==='NumpadEnter')){e.preventDefault();start()}
+else if(S.mode==='title'&&(c==='Enter'||c==='NumpadEnter')&&document.activeElement!==$('#ctlBtn')){e.preventDefault();start()}
 else if((S.mode==='dead'||S.mode==='won')&&(c==='Enter'||c==='NumpadEnter')&&$('#dead').classList.contains('on')){e.preventDefault();restart()}
-else if(S.mode==='pickup'&&S.pk&&S.pk.applied&&S.pk.t>2.8&&!e.repeat&&(c==='Enter'||c==='Space'||c==='KeyQ')){S.pk.t=5.6}
+else if(S.mode==='pickup'&&S.pk&&S.pk.applied&&S.pk.t>2.8&&!e.repeat&&(c==='Enter'||c==='Space'||c==='KeyQ'||KS&&e.code==='Space')){S.pk.t=5.6}
 else if(S.mode==='upgrade'){const m={Digit1:0,Digit2:1,Digit3:2,Numpad1:0,Numpad2:1,Numpad3:2}[c];if(m!==undefined&&S.offer[m])chooseUp(m)}
 else if((S.mode==='play'||S.paused)&&(c==='Escape'||c==='KeyP')){S.paused=!S.paused}
 }
@@ -1075,7 +1093,7 @@ p.inv-=h;p.comboT-=h;p.wallLock-=h;p.dropT-=h;p.shootT-=h;p.hurtT-=h;p.land-=h;p
 for(let i=0;i<7;i++){const was=p.cd[i]>0;p.cd[i]=Math.max(0,p.cd[i]-h);p.noEn[i]-=h;if(was&&p.cd[i]===0&&i>1){p.ready[i]=.35;if(i>=3)sfx.ready()}p.ready[i]-=h}
 p.throwT-=h;p.pickT-=h;p.wBuf-=h;p.heatT-=h;p.whipT=(p.whipT||0)-h;p.phaseT=(p.phaseT||0)-h;
 if(p.overheat>0){p.overheat-=h;p.heat=Math.max(.3,p.overheat/2.4);if(p.overheat<=0){p.overheat=0;p.heat=.3;sfx.ready()}}else if(p.heatT<=0)p.heat=Math.max(0,p.heat-.5*h);
-if(pressed.KeyQ){if(p.carry){sfx.err();if(lim('ctxt',500))txt(p.x+p.w/2,p.y-12,'LORA SIRTTA · SADECE W / E','#ffb34a')}else{p.qBuf=.2;p.qPrev=p.qLast===undefined?-9:p.qLast;p.qLast=S.time;p.qRel=p.atk&&!p.atk.wait?p.atk.t-p.atk.hit:null}}
+if(pressed.KeyQ){if(p.carry){sfx.err();if(lim('ctxt',500))txt(p.x+p.w/2,p.y-12,kt('LORA SIRTTA · SADECE {KeyW^} / {KeyE^}'),'#ffb34a')}else{p.qBuf=.2;p.qPrev=p.qLast===undefined?-9:p.qLast;p.qLast=S.time;p.qRel=p.atk&&!p.atk.wait?p.atk.t-p.atk.hit:null}}
 if(pressed.KeyS)carryKey();
 if(pressed.KeyW)trySkill(1);else if(p.wBuf>0&&p.cd[1]<=0){p.wBuf=0;trySkill(1)}if(pressed.KeyE)trySkill(2);if(pressed.KeyR)trySkill(3);if(pressed.KeyA)trySkill(6);
 if(p.qBuf>0&&canAttack()){p.qBuf=0;startQ()}
@@ -1094,7 +1112,7 @@ if(pu.ph==='brace'){if(pu.t>=.2)startReel()}
 else if(!Kr.pull||pu.t>2.6)endPull(false)}
 else if(p.hpull||Kr.anchor){if(p.hpull)p.pullBuf=0;else if(p.pullBuf>0&&hpOk()){p.pullBuf=0;hookPull()}else if(pressed.Space&&p.cd[4]>0){p.pullBuf=0;sfx.err();p.noEn[4]=.25}}
 else if(p.pullBuf>0&&!p.carry&&!Kr.thrown&&!Kr.carried&&!Kr.spin&&p.cd[4]<=0&&p.onGround&&!p.atk&&p.dashT<=0&&p.beamT<=0&&p.harvT<=0&&!(p.spinT>0)&&p.hurtT<=0){if(kd>30){p.pullBuf=0;const wh=p.whipT>0;p.pull={ph:'brace',t:wh?.2:0,whip:wh};if(wh){p.whipT=0;comboFx('KABLO KIRBACI','#ffd27a')}p.face=Math.sign(Kr.x-p.x)||p.face;sfx.grab()}else if(pressed.Space){p.pullBuf=0;sfx.err();p.noEn[4]=.25}}
-else if(pressed.Space&&p.carry){p.pullBuf=0;sfx.err();if(lim('ctxt',500))txt(p.x+p.w/2,p.y-12,'LORA SIRTTA · SADECE W / E','#ffb34a')}
+else if(pressed.Space&&p.carry){p.pullBuf=0;sfx.err();if(lim('ctxt',500))txt(p.x+p.w/2,p.y-12,kt('LORA SIRTTA · SADECE {KeyW^} / {KeyE^}'),'#ffb34a')}
 else if(pressed.Space&&p.cd[4]>0){p.pullBuf=0;sfx.err();p.noEn[4]=.25}
 let ix=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);
 if(p.beamT>0){p.beamT-=h;ix=0;p.vx*=Math.exp(-10*h);p.vy=Math.min(p.vy,60)}
@@ -1393,10 +1411,10 @@ else{a.wtime=(a.wtime||0)+h;for(const e of E){if(!e.arena||!e.alive)continue;con
 }
 }
 const RELIC=[null,
-{n:'Hasar Çekirdeği',d:'Tüm saldırıların %35 daha fazla hasar verir.',sk:1,skN:'W · Ark Mermisi',skD:'Seri atış: 5 atış, sonra silah ısınır.',c:'#ff6a3a',ap:()=>{P.dmgM*=1.35}},
-{n:'Uzun Kablo',d:'Kablo 40 birim uzar. Lora\'dan çok daha uzağa gidebilirsin.',sk:2,skN:'E · Faz Atılımı',skD:'Düşmanların içinden geçip hasar ver.',c:'#ffd27a',ap:()=>{P.cableLen+=40}},
-{n:'Soğutucu Çekirdek',d:'Tüm bekleme süreleri %30 kısalır, silah daha yavaş ısınır.',sk:3,skN:'R · Lora Topacı',skD:'Lora\'yı tutup savur: 1 saniye ağır hasar.',c:'#5ff6ff',ap:()=>{P.qCd*=.7;P.eCd*=.7;P.rCd*=.7;P.pullCd*=.7;P.aCd*=.7;P.heatGain*=.75}},
-{n:'Kan Hasadı',d:'Lora\'nın reaktöründen sana akan karanlık bir güç.',sk:6,skN:'A · Kan Hasadı',skD:'Zombileri dondurur, kanlarını sana çeker.',c:'#ff2a40',ap:()=>{}}];
+{n:'Hasar Çekirdeği',d:'Tüm saldırıların %35 daha fazla hasar verir.',sk:1,skN:'{KeyW} · Ark Mermisi',skD:'Seri atış: 5 atış, sonra silah ısınır.',c:'#ff6a3a',ap:()=>{P.dmgM*=1.35}},
+{n:'Uzun Kablo',d:'Kablo 40 birim uzar. Lora\'dan çok daha uzağa gidebilirsin.',sk:2,skN:'{KeyE} · Faz Atılımı',skD:'Düşmanların içinden geçip hasar ver.',c:'#ffd27a',ap:()=>{P.cableLen+=40}},
+{n:'Soğutucu Çekirdek',d:'Tüm bekleme süreleri %30 kısalır, silah daha yavaş ısınır.',sk:3,skN:'{KeyR} · Lora Topacı',skD:'Lora\'yı tutup savur: 1 saniye ağır hasar.',c:'#5ff6ff',ap:()=>{P.qCd*=.7;P.eCd*=.7;P.rCd*=.7;P.pullCd*=.7;P.aCd*=.7;P.heatGain*=.75}},
+{n:'Kan Hasadı',d:'Lora\'nın reaktöründen sana akan karanlık bir güç.',sk:6,skN:'{KeyA} · Kan Hasadı',skD:'Zombileri dondurur, kanlarını sana çeker.',c:'#ff2a40',ap:()=>{}}];
 function startPickup(){S.mode='pickup';S.say=null;S.sayQ=[];S.pk={t:0,applied:false};P.vx=0;P.atk=null;P.x=S.relic.x-P.w/2;sfx.relic();S.shake=3}
 function updPickup(h){const k=S.pk,r=S.relic,c={x:P.x+P.w/2,y:P.y+12};k.t+=h;S.flash-=h;S.shake*=Math.exp(-10*h);if(S.banner){S.banner.t+=h;if(S.banner.t>2)S.banner=null}
 updParts(h);updFx(h);updOrbs(h);updLora(h);updRope(h);P.pickT=.1;
@@ -1673,19 +1691,19 @@ const TGY=206;
 function tutBG(t){fr(0,0,LW,LH,'#0a0710');for(let y=40;y<TGY;y+=12)fr(0,y,290,1,'rgba(95,246,255,.04)');for(let x=0;x<290;x+=24)fr(x,40,1,TGY-40,'rgba(95,246,255,.03)');fr(0,TGY,290,2,'#3a3040');fr(0,TGY+2,290,LH-TGY,'#141018');glow(145,TGY-40,160,'#5ff6ff',.06)}
 function tZ(x,hit,face=-1,o={}){const e=cZombies()[0];e.vx=0;e.t=1;e.anim=0;sprite(()=>hum(zSkel(e),zPose(e)),x,TGY,Object.assign({face,sc:2,flash:hit?'#ffffff':null},o));if(hit)for(let i=0;i<5;i++)fr(x+RI(-10,10),TGY-40+RI(-10,10),2,2,'#c0122c')}
 function drawTutPanel(sh,t){fr(292,38,180,LH-76,'rgba(14,9,16,.92)');fr(292,38,180,1,'#5ff6ff');fr(292,38,1,LH-76,'#2a2030')}
-function drawTutText(sh,t){const u=sh.tut;ht(u.n,LW-16,54,7,'#6a5a58','right');ht(u.title,302,56,12,'#ffffff','left');let x=302,y=74;for(const k of u.keys){X0.font=htF='700 8px "Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif';const w=Math.max(16,X0.measureText(k).width+10);if(x+w>466){x=302;y+=15}X0.fillStyle='#ffd27a';X0.fillRect(x,y-9,w,13);ht(k,x+w/2,y+1,8,'#10080a','center');x+=w+5}y+=18;
-for(const ln of u.body){const kc=ln.startsWith('KOMBO');for(const l of wrapT(ln,34)){ht(l,302,y,7,kc?'#ffd27a':'#e8dcd8','left');y+=10}y+=4}if(u.lock){y+=2;ht(u.lock,302,y,7,'#ff7a9a','left')}}
+function drawTutText(sh,t){const u=sh.tut;ht(u.n,LW-16,54,7,'#6a5a58','right');ht(kt(u.title),302,56,12,'#ffffff','left');let x=302,y=74;for(const k of u.keys.map(kt)){X0.font=htF='700 8px "Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif';const w=Math.max(16,X0.measureText(k).width+10);if(x+w>466){x=302;y+=15}X0.fillStyle='#ffd27a';X0.fillRect(x,y-9,w,13);ht(k,x+w/2,y+1,8,'#10080a','center');x+=w+5}y+=18;
+for(const ln of u.body.map(kt)){const kc=ln.startsWith('KOMBO');for(const l of wrapT(ln,34)){ht(l,302,y,7,kc?'#ffd27a':'#e8dcd8','left');y+=10}y+=4}if(u.lock){y+=2;ht(u.lock,302,y,7,'#ff7a9a','left')}}
 function fr0(x,y,w,h,c){X0.fillStyle=c;X0.fillRect(x,y,w,h)}
 const TUT=[
-{n:'1 / 9',title:'Hareket',keys:['←','→','↑','↓'],body:['← → ile yürü. ↑ zıplar; havadayken ↑ bir kez daha zıplar.','Duvara yaslanıp ↑ ile duvardan sekersin. ↓ ince platformdan aşağı indirir.'],v:t=>{tutBG(t);fr(180,160,70,4,'#3a3040');fr(180,160,70,1,'#5a4a60');const p=(t%3)/3;let x=40+p*200,y=TGY,po;const j=(t%1.5)/1.5;if(j<.45){po=cWalk(t,false)}else{const q=(j-.45)/.55;y=TGY-Math.round(Math.sin(q*Math.PI)*44);po=cP({onGround:false,vy:q<.5?-200:200})}const lx=x-62;if(lx>-10){cLora(lx,TGY,crawlPose(t*33/CRW),1,2);cCable(lx+12,TGY-14,x-4,y-40,'#ff9a5a',t*3,6)}cLiam(x,y,po,1,2)}},
+{n:'1 / 9',title:'Hareket',keys:['{ArrowLeft^}','{ArrowRight^}','{ArrowUp^}','{ArrowDown^}'],body:['{LR} ile yürü. {ArrowUp} zıplar; havadayken {ArrowUp} bir kez daha zıplar.','Duvara yaslanıp {ArrowUp} ile duvardan sekersin. {ArrowDown} ince platformdan aşağı indirir.'],v:t=>{tutBG(t);fr(180,160,70,4,'#3a3040');fr(180,160,70,1,'#5a4a60');const p=(t%3)/3;let x=40+p*200,y=TGY,po;const j=(t%1.5)/1.5;if(j<.45){po=cWalk(t,false)}else{const q=(j-.45)/.55;y=TGY-Math.round(Math.sin(q*Math.PI)*44);po=cP({onGround:false,vy:q<.5?-200:200})}const lx=x-62;if(lx>-10){cLora(lx,TGY,crawlPose(t*33/CRW),1,2);cCable(lx+12,TGY-14,x-4,y-40,'#ff9a5a',t*3,6)}cLiam(x,y,po,1,2)}},
 {n:'2 / 9',title:'Kablo ve Enerji',keys:['ENERJİ'],body:["Liam'ın kendi güç hücresi yok. Bütün enerjisi kablodan, Lora'dan gelir.",'Zombilere vurdukça enerji kazanırsın, ölmeseler bile. Darbe yedikçe kaybedersin.','Enerji sıfırlanırsa Liam söner.'],v:t=>{tutBG(t);cLora(50,TGY,LPZ.sit,1,2);const hit=(t%1)<.12;cLiam(150,TGY,hit?cP({atk:{c:1,t:.1,...QM[1],wait:false}}):CPZ.stand,1,2,{blade:hit?12:0});tZ(186,hit);cCable(62,TGY-26,146,TGY-40,'#ff9a5a',t*3,8,'#5ff6ff');const en=.4+.5*((t*.25)%1);fr(126,118,50,4,'#1a1014');fr(126,118,Math.round(50*en),4,'#5ff6ff');if(hit){fr(158,104,7,1,'#5ff6ff');fr(161,101,1,7,'#5ff6ff')}}},
-{n:'3 / 9',title:'Q · Dövüş Kombosu',keys:['Q','Q','Q','Q'],body:['Q dört vuruşluk bir kombo: kesik, ters kesik, tekme ve son vuruşta enerji toplayıp yere saplanan şimşek yarığı.','Zombiye arkasından vurursan kritik hasar verirsin.','KOMBO · Kusursuz Zincir: vuruş değdiği an tekrar Q. Vuruş güçlenir; 2-3-4 kusursuzsa son vuruş kritik olur.'],v:t=>{tutBG(t);const c=Math.floor(t/.6)%4+1,lt=(t%.6)*(QM[c].dur/.6),M=QM[c],hit=lt>M.hit&&lt<M.hit+.12;cLiam(120,TGY,cP({atk:{c,t:lt,...M,wait:false}}),1,2,{blade:M.blade||0});tZ(160,hit);if(c===4&&lt>M.hit)for(let i=0;i<6;i++){const xx=140+i*14,hh=Math.round((22-i*2)*Math.sin(Math.min(1,(lt-M.hit)*4)*Math.PI));pl(xx,TGY,xx+RI(-2,2),TGY-hh,i%2?'#5ff6ff':'#ffffff',1)}}},
-{n:'4 / 9',title:"Boşluk · Lora'yı Çek",keys:['BOŞLUK'],body:["Boşluk'a bir kez bas: Liam kabloyu asılır, Lora ona doğru savrulur.","Lora'nın yolundaki zombiler biçilir. Basılı tutmana gerek yok; tek basış çekişi sonuna kadar götürür.",'KOMBO · Kablo Kırbacı: Q Q Q tekmesinden hemen sonra Boşluk. Lora beklemeden, daha sert savrulur.'],v:t=>{tutBG(t);const p=Math.min(1,(t%2.2)/1.4);cLiam(240,TGY,cP({pull:{ph:p<.1?'brace':'reel',t:t}}),-1,2);const lx=lerp(30,214,p),ly=TGY-Math.round(Math.sin(p*Math.PI)*30);cLora(lx,ly,p<1?LPZ.drag:LPZ.sit,1,2);cCable(lx+10,ly-24,232,TGY-40,'#ffd27a',t*4,4*(1-p),'#ffffff');tZ(110,Math.abs(lx-110)<14,-1);tZ(160,Math.abs(lx-160)<14,-1)}},
-{n:'5 / 9',title:'S · Sırta Al / Fırlat',keys:['S'],body:["Lora'nın yanındayken S: onu sırtına alırsın (düşman yakında olsa da). Sırttayken sadece W ve E kullanılır.",'Tekrar S: Lora\'yı ileri fırlatırsın; düştüğü yer sarsılır ve zombilere hasar verir. Fırlattıktan sonra 2 saniye onu yeniden alamazsın.'],v:t=>{tutBG(t);const q=t%3.4;if(q<2){cCarry(110,TGY,t,2)}else{const k=Math.min(1,(q-2)/.8);cLiam(110,TGY,cP({throwT:.2}),1,2);const lx=lerp(100,240,k),ly=TGY-30-Math.round(Math.sin(k*Math.PI)*50)+Math.round(k*30);cLora(lx,ly,k<1?LPZ.drag:LPZ.sit,1,2);if(k>=1){pc(240,TGY-2,Math.round(4+(q-2.8)*40),'rgba(255,210,122,.25)');tZ(262,true)}else tZ(262,false)}}},
-{n:'6 / 9',title:'W · Ark Mermisi',keys:['W'],body:['Ark mermisini seri atar: her basış beşli bir patlama. Uzaktaki tükürücüler için ideal.','Silah ısınır; aşırı ısınırsa bir süre ateş edemezsin.','KOMBO · Kan Mührü: vurduğun zombi 3 sn işaretlenir. Q son vuruşu ya da Lora ile öldürürsen patlar.'],lock:'1. bölümün sonunda açılır.',v:t=>{tutBG(t);cLiam(70,TGY,cP({shootT:.2}),1,2);for(let i=0;i<5;i++){const bx=Math.round(90+((t*300+i*24)%170));fr(bx,TGY-38,8,2,'#5ff6ff');fr(bx-6,TGY-38,6,1,'rgba(95,246,255,.4)')}tZ(250,Math.sin(t*20)>.3);const h=(t*.3)%1;fr(40,TGY+10,60,3,'#1a1014');fr(40,TGY+10,Math.round(60*h),3,h>.7?'#ff3a2a':'#ffb34a')}},
-{n:'7 / 9',title:'E · Faz Atılımı',keys:['E'],body:['Önündeki düşmanların içinden ışık gibi geçip hepsine hasar verirsin.',"Atılım sırasında hasar almazsın; Lora sırtındayken de kullanılabilir.",'KOMBO · Faz Düşüşü: havada E, hemen ardından Q. Geniş bir şimşek yarığıyla yere çakılırsın.'],lock:'2. bölümün sonunda açılır.',v:t=>{tutBG(t);const p=(t%1.4)/1.4,x=lerp(30,260,Math.min(1,p*1.6));for(let g=1;g<5;g++)cLiam(x-g*16,TGY,cP({dashT:.1}),1,2,{alpha:.25-g*.04,flash:'#5ff6ff'});cLiam(x,TGY,cP({dashT:.1}),1,2);tZ(140,x>140&&x<170);tZ(190,x>190&&x<220)}},
-{n:'8 / 9',title:'R · Lora Topacı',keys:['R'],body:["Liam Lora'yı kablosundan tutup bir saniye boyunca etrafında topaç gibi döndürür.",'Yakındaki zombileri içe çeker ve tekrar tekrar vurur. Lora uzaktaysa çalışmaz.','KOMBO · Topaç Fırlatma: dönerken S. Lora ileri fırlar, düştüğü yer çok daha sert sarsılır.'],lock:'3. bölümün sonunda açılır.',v:t=>{tutBG(t);const a=t*18,cx=150,cy=TGY-36;cLiam(cx,TGY,cP({spinT:1}),Math.cos(a)>0?1:-1,2);for(let i=1;i<12;i++){const b=a-i*.16;fr(Math.round(cx+Math.cos(b)*44),Math.round(cy+Math.sin(b)*16),2,2,i<4?'#ffffff':'#ffd27a')}cLora(cx+Math.cos(a)*44,cy+Math.sin(a)*16+26,LPZ.drag,Math.cos(a)>0?1:-1,2);tZ(80,Math.cos(a)<-.8,1);tZ(220,Math.cos(a)>.8,-1)}},
-{n:'9 / 9',title:'A · Kan Hasadı',keys:['A'],body:['Yakındaki zombileri dondurur ve kanlarını doğrudan sana çeker. Kalabalıkta hayat kurtarır.','Bu güç Lora\'nın reaktöründen gelir. Ne kadar çok kan, o kadar çok güç.'],lock:'4. bölümün sonunda açılır.',v:t=>{tutBG(t);cLiam(145,TGY,CPZ.plug,1,2);glow(145,TGY-50,60,'#ff2a40',.4+.2*Math.sin(t*6));for(const zx of[60,230]){tZ(zx,false,zx<145?1:-1,{outline:'#ff2a40'});for(let i=0;i<4;i++){const k=((t*1.5+i*.25)%1);fr(Math.round(lerp(zx,145,k)),Math.round(TGY-40-Math.sin(k*Math.PI)*20),2,2,'#ff2a40')}}}}];
+{n:'3 / 9',title:'{KeyQ} · Dövüş Kombosu',keys:['{KeyQ^}','{KeyQ^}','{KeyQ^}','{KeyQ^}'],body:['{KeyQ} dört vuruşluk bir kombo: kesik, ters kesik, tekme ve son vuruşta enerji toplayıp yere saplanan şimşek yarığı.','Zombiye arkasından vurursan kritik hasar verirsin.','KOMBO · Kusursuz Zincir: vuruş değdiği an tekrar {KeyQ}. Vuruş güçlenir; 2-3-4 kusursuzsa son vuruş kritik olur.'],v:t=>{tutBG(t);const c=Math.floor(t/.6)%4+1,lt=(t%.6)*(QM[c].dur/.6),M=QM[c],hit=lt>M.hit&&lt<M.hit+.12;cLiam(120,TGY,cP({atk:{c,t:lt,...M,wait:false}}),1,2,{blade:M.blade||0});tZ(160,hit);if(c===4&&lt>M.hit)for(let i=0;i<6;i++){const xx=140+i*14,hh=Math.round((22-i*2)*Math.sin(Math.min(1,(lt-M.hit)*4)*Math.PI));pl(xx,TGY,xx+RI(-2,2),TGY-hh,i%2?'#5ff6ff':'#ffffff',1)}}},
+{n:'4 / 9',title:"{Space} · Lora'yı Çek",keys:['{Space^}'],body:["{Space+} bir kez bas: Liam kabloyu asılır, Lora ona doğru savrulur.","Lora'nın yolundaki zombiler biçilir. Basılı tutmana gerek yok; tek basış çekişi sonuna kadar götürür.",'KOMBO · Kablo Kırbacı: {KeyQ} {KeyQ} {KeyQ} tekmesinden hemen sonra {Space}. Lora beklemeden, daha sert savrulur.'],v:t=>{tutBG(t);const p=Math.min(1,(t%2.2)/1.4);cLiam(240,TGY,cP({pull:{ph:p<.1?'brace':'reel',t:t}}),-1,2);const lx=lerp(30,214,p),ly=TGY-Math.round(Math.sin(p*Math.PI)*30);cLora(lx,ly,p<1?LPZ.drag:LPZ.sit,1,2);cCable(lx+10,ly-24,232,TGY-40,'#ffd27a',t*4,4*(1-p),'#ffffff');tZ(110,Math.abs(lx-110)<14,-1);tZ(160,Math.abs(lx-160)<14,-1)}},
+{n:'5 / 9',title:'{KeyS} · Sırta Al / Fırlat',keys:['{KeyS^}'],body:["Lora'nın yanındayken {KeyS}: onu sırtına alırsın (düşman yakında olsa da). Sırttayken sadece {KeyW} ve {KeyE} kullanılır.",'Tekrar {KeyS}: Lora\'yı ileri fırlatırsın; düştüğü yer sarsılır ve zombilere hasar verir. Fırlattıktan sonra 2 saniye onu yeniden alamazsın.'],v:t=>{tutBG(t);const q=t%3.4;if(q<2){cCarry(110,TGY,t,2)}else{const k=Math.min(1,(q-2)/.8);cLiam(110,TGY,cP({throwT:.2}),1,2);const lx=lerp(100,240,k),ly=TGY-30-Math.round(Math.sin(k*Math.PI)*50)+Math.round(k*30);cLora(lx,ly,k<1?LPZ.drag:LPZ.sit,1,2);if(k>=1){pc(240,TGY-2,Math.round(4+(q-2.8)*40),'rgba(255,210,122,.25)');tZ(262,true)}else tZ(262,false)}}},
+{n:'6 / 9',title:'{KeyW} · Ark Mermisi',keys:['{KeyW^}'],body:['Ark mermisini seri atar: her basış beşli bir patlama. Uzaktaki tükürücüler için ideal.','Silah ısınır; aşırı ısınırsa bir süre ateş edemezsin.','KOMBO · Kan Mührü: vurduğun zombi 3 sn işaretlenir. {KeyQ} son vuruşu ya da Lora ile öldürürsen patlar.'],lock:'1. bölümün sonunda açılır.',v:t=>{tutBG(t);cLiam(70,TGY,cP({shootT:.2}),1,2);for(let i=0;i<5;i++){const bx=Math.round(90+((t*300+i*24)%170));fr(bx,TGY-38,8,2,'#5ff6ff');fr(bx-6,TGY-38,6,1,'rgba(95,246,255,.4)')}tZ(250,Math.sin(t*20)>.3);const h=(t*.3)%1;fr(40,TGY+10,60,3,'#1a1014');fr(40,TGY+10,Math.round(60*h),3,h>.7?'#ff3a2a':'#ffb34a')}},
+{n:'7 / 9',title:'{KeyE} · Faz Atılımı',keys:['{KeyE^}'],body:['Önündeki düşmanların içinden ışık gibi geçip hepsine hasar verirsin.',"Atılım sırasında hasar almazsın; Lora sırtındayken de kullanılabilir.",'KOMBO · Faz Düşüşü: havada {KeyE}, hemen ardından {KeyQ}. Geniş bir şimşek yarığıyla yere çakılırsın.'],lock:'2. bölümün sonunda açılır.',v:t=>{tutBG(t);const p=(t%1.4)/1.4,x=lerp(30,260,Math.min(1,p*1.6));for(let g=1;g<5;g++)cLiam(x-g*16,TGY,cP({dashT:.1}),1,2,{alpha:.25-g*.04,flash:'#5ff6ff'});cLiam(x,TGY,cP({dashT:.1}),1,2);tZ(140,x>140&&x<170);tZ(190,x>190&&x<220)}},
+{n:'8 / 9',title:'{KeyR} · Lora Topacı',keys:['{KeyR^}'],body:["Liam Lora'yı kablosundan tutup bir saniye boyunca etrafında topaç gibi döndürür.",'Yakındaki zombileri içe çeker ve tekrar tekrar vurur. Lora uzaktaysa çalışmaz.','KOMBO · Topaç Fırlatma: dönerken {KeyS}. Lora ileri fırlar, düştüğü yer çok daha sert sarsılır.'],lock:'3. bölümün sonunda açılır.',v:t=>{tutBG(t);const a=t*18,cx=150,cy=TGY-36;cLiam(cx,TGY,cP({spinT:1}),Math.cos(a)>0?1:-1,2);for(let i=1;i<12;i++){const b=a-i*.16;fr(Math.round(cx+Math.cos(b)*44),Math.round(cy+Math.sin(b)*16),2,2,i<4?'#ffffff':'#ffd27a')}cLora(cx+Math.cos(a)*44,cy+Math.sin(a)*16+26,LPZ.drag,Math.cos(a)>0?1:-1,2);tZ(80,Math.cos(a)<-.8,1);tZ(220,Math.cos(a)>.8,-1)}},
+{n:'9 / 9',title:'{KeyA} · Kan Hasadı',keys:['{KeyA^}'],body:['Yakındaki zombileri dondurur ve kanlarını doğrudan sana çeker. Kalabalıkta hayat kurtarır.','Bu güç Lora\'nın reaktöründen gelir. Ne kadar çok kan, o kadar çok güç.'],lock:'4. bölümün sonunda açılır.',v:t=>{tutBG(t);cLiam(145,TGY,CPZ.plug,1,2);glow(145,TGY-50,60,'#ff2a40',.4+.2*Math.sin(t*6));for(const zx of[60,230]){tZ(zx,false,zx<145?1:-1,{outline:'#ff2a40'});for(let i=0;i<4;i++){const k=((t*1.5+i*.25)%1);fr(Math.round(lerp(zx,145,k)),Math.round(TGY-40-Math.sin(k*Math.PI)*20),2,2,'#ff2a40')}}}}];
 TUT.forEach((u,i)=>{if(i<5)u.n=(i+1)+' / 5';else{u.n='YENİ YETENEK';u.lock='Pilondan aldığın modülle açıldı.'}});
 const CINE={
 tut:TUT.slice(0,5).map(u=>({tut:u,v:u.v})),
@@ -1805,7 +1823,7 @@ const need={W:1,E:2,R:3},av=UPS.filter(u=>(ups[u.id]||0)<u.max&&(!need[u.k]||P.u
 while(off.length<3&&av.length)off.push(av.splice(Math.floor(Math.random()*av.length),1)[0]);
 S.offer=off;
 $('#upgT').textContent='Bölüm '+S.stage+' tamamlandı';
-$('#cards').innerHTML=off.map((u,i)=>`<button class="card" data-i="${i}"><span class="k">${u.k}</span><span class="n">${i+1}. ${u.n}</span><span class="d">${u.d}</span><span class="lv">Seviye ${(ups[u.id]||0)+1} / ${u.max}</span></button>`).join('');
+$('#cards').innerHTML=off.map((u,i)=>`<button class="card" data-i="${i}"><span class="k">${knL(u.k)}</span><span class="n">${i+1}. ${u.n}</span><span class="d">${u.d}</span><span class="lv">Seviye ${(ups[u.id]||0)+1} / ${u.max}</span></button>`).join('');
 $('#upg').classList.add('on');setTimeout(()=>{const b=$('#cards .card');if(b)b.focus()},50);
 }
 function chooseUp(i){if(S.mode!=='upgrade'||performance.now()-(S.upT||0)<700)return;const u=S.offer[i];if(!u)return;ups[u.id]=(ups[u.id]||0)+1;u.ap();sfx.up();$('#upg').classList.remove('on');S.offer=[];nextStage()}
@@ -2358,7 +2376,7 @@ X0.strokeStyle='#bffaff';X0.lineWidth=1;X0.beginPath();X0.moveTo(ox,y+8);X0.line
 X0.fillStyle='rgba(127,248,255,.5)';for(let i=0;i<6;i++)X0.fillRect(ox+(side<0?14+i*4:-16-i*4),y+h+2,2,1);
 fn();X0.restore()}
 // M5 L1 tuş etiketleri (K-020): mekanik o an çalışacaksa nesnenin yanında; dünya etiketleri üst panellerin altında ve replik kutusunun üstünde tutulur; ok tuşları büyük ve beyaz yazılır
-const KEYN={s:'S',sp:'Boşluk',lr:'← →'}; // etiketlerdeki tuş adları (tek yer)
+const KEYN={get s(){return kn('KeyS')},get sp(){return kn('Space')},get lr(){return kn('LR')}}; // etiketlerdeki tuş adları (tek yer)
 function keyTag(s,x,y,al,fix){const big=s.startsWith(KEYN.lr)?KEYN.lr:'',r=s.slice(big.length),F=z=>`600 ${z}px "Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif`;X0.font=htF=F(10);const wb=big?Math.ceil(X0.measureText(big).width):0;X0.font=htF=F(7);const w=wb+Math.ceil(X0.measureText(r).width)+8,bx=Math.round(clamp(al==='right'?x-w:al==='center'?x-w/2:x,4,LW-4-w)),by=Math.round(fix?y:clamp(y,74,LH-76));box(bx,by-(big?9:8),w,big?12:11,'rgba(8,10,12,.6)','rgba(226,201,146,.35)');if(big)ht(big,bx+4,by,10,'#ffffff','left');ht(r,bx+4+wb,by,7,'#ffd27a','left')}
 function drawKeyTags(cx,cy,sy){if(S.mode!=='play'||S.paused)return;if(S.lc){keyTag(KEYN.lr+' sürün · '+KEYN.sp+' vazgeç',LW/2,sy-9,'center',1);return}
 const hk=hookAim();if(hk)keyTag(KEYN.s+' fırlat',hk.x+8-cx,hk.y+3-cy,'left');
@@ -2380,7 +2398,7 @@ hh('KAN',106,52,7,'#ff6a7a');segBar(122,47,18,5,Kr.blood/Kr.maxBlood,'#ff3a50',4
 const vis=[0,1,2,3];if(P.unl[6])vis.push(6);vis.push(4,5);
 const sw=24,gap=4,sx0=Math.round(LW/2-(sw*vis.length+gap*(vis.length-1))/2),sy=LH-36;
 for(let j=0;j<vis.length;j++){const i=vis[j],x=sx0+j*(sw+gap);
-if(!P.unl[i]){box(x,sy,sw,sw,'rgba(8,10,12,.35)','rgba(220,228,232,.08)');lockIcon(x+12,sy+13);ht(SK[i].h,x+3,sy+8,7,'#5a5e6a');ht('Bölüm '+(i+1),x+12,sy+sw+8,6,'#5a5e6a','center');continue}
+if(!P.unl[i]){box(x,sy,sw,sw,'rgba(8,10,12,.35)','rgba(220,228,232,.08)');lockIcon(x+12,sy+13);ht(knL(SK[i].k,'.'),x+3,sy+8,7,'#5a5e6a');ht('Bölüm '+(i+1),x+12,sy+sw+8,6,'#5a5e6a','center');continue}
 const s=SK[i],cd=P.cd[i],cost=s.cost(),can=!cost||P.en>cost,rdy=P.ready[i]>0,pul=i===4;
 box(x,sy,sw,sw,'rgba(8,10,12,.5)',P.noEn[i]>0?'#ff3a50':rdy?'#ffffff':cd>0?'rgba(220,228,232,.12)':pul?'rgba(226,201,146,.35)':can?'rgba(166,226,230,.35)':'rgba(222,119,132,.35)');
 skIcon(i,x+12,sy+13,cd>0&&i!==1?'#4a5a60':i===5?(P.carry?'#e2c992':'#ff9aa8'):pul?'#e2c992':i===1?heatCol():can?'#a6e2e6':'#7a4a50');
@@ -2388,12 +2406,12 @@ if(i===1){fr(x+2,sy+sw-6,sw-4,2,'#000');fr(x+2,sy+sw-6,Math.round((sw-4)*P.heat)
 else if(cd>0){const f=clamp(cd/Math.max(.01,P.cdMax[i]),0,1),hh=Math.round((sw-2)*f);fr(x+1,sy+1+(sw-2-hh),sw-2,hh,'rgba(0,0,0,.6)');fr(x+1,sy+1+(sw-2-hh),sw-2,1,pul?'#e2c992':'#a6e2e6');if(cd>.3)ht(cd<10?cd.toFixed(1):String(Math.ceil(cd)),x+12,sy+16,8,'#ffffff','center')}
 if(pul&&P.pull){const k=P.pull.ph==='brace'?P.pull.t/.2:1;fr(x+1,sy+sw-3,Math.round((sw-2)*k),2,'#e2c992')}
 if(rdy){X0.globalAlpha=clamp(P.ready[i]/.35,0,1);fr(x+1,sy+1,sw-2,sw-2,'rgba(255,255,255,.4)');X0.globalAlpha=1}
-ht(s.h,x+3,sy+8,7,'#ffffff');
+ht(knL(s.k,'.'),x+3,sy+8,7,'#ffffff');
 if(cost)ht(String(cost),x+sw-2,sy+sw-2,6,can?'#a6e2e6':'#ff6a7a','right');
 if(P.carry&&i!==1&&i!==2&&i!==5){fr(x+1,sy+1,sw-2,sw-2,'rgba(0,0,0,.65)');pl(x+5,sy+5,x+sw-6,sy+sw-6,'#ff3a50',1)}
 ht(i===5&&P.carry?'Fırlat':s.n,x+12,sy+sw+8,6,'#a59390','center')}
 drawKeyTags(cx,cy,sy);
-if(P.carry){X0.globalAlpha=.75+.25*Math.sin(T*6);ht('LORA SIRTINDA · sadece W ve E · S: fırlat',LW/2,sy-12,7,'#e2c992','center');X0.globalAlpha=1}
+if(P.carry){X0.globalAlpha=.75+.25*Math.sin(T*6);ht(kt('LORA SIRTINDA · sadece {KeyW} ve {KeyE} · {KeyS}: fırlat'),LW/2,sy-12,7,'#e2c992','center');X0.globalAlpha=1}
 if(P.combo>0&&(P.atk||P.comboT>0)){for(let k=0;k<4;k++)fr(sx0+2+k*5,sy-5,4,2,k<P.combo?'#a6e2e6':'#2a3a40')}
 holo(LW-132,8,124,38,1,()=>{const m=Math.floor(S.time/60),sc=Math.floor(S.time%60),rx=LW-118,ry=27;
 X0.strokeStyle='rgba(127,248,255,.4)';X0.lineWidth=.5;X0.beginPath();X0.arc(rx,ry,8,0,6.283);X0.stroke();X0.beginPath();X0.arc(rx,ry,4,0,6.283);X0.stroke();X0.strokeStyle='#7ff8ff';X0.lineWidth=1;X0.beginPath();X0.moveTo(rx,ry);X0.lineTo(rx+Math.cos(T2*2.4)*8,ry+Math.sin(T2*2.4)*8);X0.stroke();
@@ -2405,21 +2423,22 @@ for(const a of L.arenas)if(!a.done)fr(px0+pw*a.x0/tot,8,2,7,'#d9b07a');
 if(L.bossA&&!L.bossA.dead)fr(px0+pw*L.bossA.x0/tot,7,3,9,'#d0566e');
 fr(px0+pw*clamp(Kr.x/tot,0,1)-1,9,3,5,'#de7784');fr(px0+pw*clamp(P.x/tot,0,1)-1,9,3,5,'#ffffff');fr(px0+pw-1,6,2,11,'#a6e2e6');
 if(S.boss&&S.boss.alive){const b=S.boss;box(LW/2-110,20,220,18);ht(b.bossName||'KULUÇKA',LW/2,28,7,'#ff8aa8','center');const ang=b.enr||(b.type==='boss'&&b.hp<b.max*.6);if(b._hb===undefined)b._hb=b.hp/b.max;b._hb=Math.max(b.hp/b.max,b._hb-FDT*.35);fr(LW/2-104,30,Math.round(208*b._hb),5,'#f2e6d8');pbar(LW/2-104,30,208,5,b.hp/b.max,ang?(Math.floor(S.time*6)%2?'#ff3a4a':'#d0566e'):'#d0566e');for(const m of(b.type==='boss'?[.6,.3]:b.type==='runner'||b.type==='spitter'?[.5]:[]))fr(LW/2-104+Math.round(208*m),29,1,7,'#ffd27a');if(ang)ht('ÖFKE',LW/2+96,28,6,'#ff3a4a','right')}
-if(Kr.ten>25&&!Kr.pull&&!P.carry){X0.globalAlpha=.6+.4*Math.sin(T*12);ht('KABLO GERİLDİ · BOŞLUK: LORA\'YI ÇEK',LW/2,sy-10,7,'#d9b07a','center');X0.globalAlpha=1}
+if(Kr.ten>25&&!Kr.pull&&!P.carry){X0.globalAlpha=.6+.4*Math.sin(T*12);ht(kt('KABLO GERİLDİ · {Space^}: LORA\'YI ÇEK'),LW/2,sy-10,7,'#d9b07a','center');X0.globalAlpha=1}
 if(S.say){const s=S.say,n=Math.min(s.text.length,Math.floor(s.t*48)),a=clamp(Math.min(s.t*4,(s.dur-s.t)*3),0,1);X0.globalAlpha=a;X0.font=htF='600 8px "Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif';const tw=Math.round(Math.min(400,X0.measureText(s.text).width+44)),bx=Math.round(LW/2-tw/2),by=LH-72;box(bx,by,tw,16,'rgba(14,5,8,.9)','#5a2230');fr(bx,by,2,16,'#de7784');ht('LORA',bx+6,by+11,7,'#de7784');ht(s.text.slice(0,n),bx+32,by+11,8,'#f3e8e4');X0.globalAlpha=1}
 if(S.cardT>0&&S.mode==='play'){const a=clamp(Math.min(S.cardT,(3.6-S.cardT)*3),0,1);X0.globalAlpha=a;ht(L.bi.name,LW/2,LH*.36,22,'#ffffff','center');ht('Bölüm '+S.stage+(L.boss?' · Kuluçka burada':''),LW/2,LH*.36+14,9,'#de7784','center');X0.globalAlpha=1}
 if(S.banner){const a=clamp(Math.min(S.banner.t*4,(2-S.banner.t)*3),0,1);X0.globalAlpha=a;ht(S.banner.s,LW/2,LH*.3,16,S.banner.c,'center');X0.globalAlpha=1}
 
 if(S.paused){fr(0,0,LW,LH,'rgba(0,0,0,.66)');ht('Duraklatıldı',LW/2,62,20,'#fff','center');ht('Esc: devam  ·  M: ses  ·  - / +: müzik  ·  F: tam ekran',LW/2,76,8,'#d0c2be','center');
-ht('KOMBOLAR',LW/2,106,9,'#5ff6ff','center');const CL=[['Kusursuz Zincir','Vuruş değdiği an tekrar Q',1],['Kablo Kırbacı','Q Q Q (tekme) → hemen Boşluk',1],['Kan Mührü','W ile işaretle → Q son vuruşu / Lora ile öldür',P.unl[1]],['Faz Düşüşü','Havada E → hemen Q',P.unl[2]],['Topaç Fırlatma','R ile dönerken S',P.unl[3]]];
-CL.forEach((c,i)=>{const y=124+i*16;if(c[2]){ht(c[0],LW/2-8,y,8,'#ffd27a','right');ht(c[1],LW/2+8,y,8,'#e8dcd8','left')}else{ht('???',LW/2-8,y,8,'#5a4a4a','right');ht('Yeni yetenekle açılır',LW/2+8,y,8,'#5a4a4a','left')}})}
+ht('KOMBOLAR',LW/2,106,9,'#5ff6ff','center');const CL=[['Kusursuz Zincir','Vuruş değdiği an tekrar {KeyQ}',1],['Kablo Kırbacı','{KeyQ} {KeyQ} {KeyQ} (tekme) → hemen {Space}',1],['Kan Mührü','{KeyW} ile işaretle → {KeyQ} son vuruşu / Lora ile öldür',P.unl[1]],['Faz Düşüşü','Havada {KeyE} → hemen {KeyQ}',P.unl[2]],['Topaç Fırlatma','{KeyR} ile dönerken {KeyS}',P.unl[3]]];
+X0.font=htF='600 8px "Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif';const mx=Math.min(LW/2,LW-20-Math.max(...CL.map(c=>X0.measureText(kt(c[1])).width))); // uzun tuş adı ekrandan taşmasın: sütunlar gerekirse sola kayar
+CL.forEach((c,i)=>{const y=124+i*16;if(c[2]){ht(c[0],mx-8,y,8,'#ffd27a','right');ht(kt(c[1]),mx+8,y,8,'#e8dcd8','left')}else{ht('???',mx-8,y,8,'#5a4a4a','right');ht('Yeni yetenekle açılır',mx+8,y,8,'#5a4a4a','left')}})}
 if(S.mode==='boot'){const t=S.bootT,lines=['LIAM // çekirdek yeniden başlatılıyor','motor sistemleri .......... tamam','iç güç hücresi ............ YOK','harici güç: kablo bağlantısı algılandı','bağlı ünite: LORA · felçli · zihin aktif'];
 lines.forEach((l,i)=>{const lt=t-i*.42;if(lt<0)return;const n=Math.min(l.length,Math.floor(lt*60));X0.globalAlpha=clamp(3.2-t,0,1);ht(l.slice(0,n)+(n<l.length&&Math.floor(T2*8)%2?'_':''),30,86+i*14,8,i===2?'#ff5a6a':i===4?'#ff9aa8':'#a6e2e6')});X0.globalAlpha=1}
 if(S.mode==='clear')ht(S.win?'KULUÇKA YOK EDİLDİ':'Sonraki bölüme geçiliyor',LW/2,LH/2,S.win?20:14,S.win?'#de7784':'#a6e2e6','center');
 if(S.mode==='pickup'&&S.pk&&S.pk.applied){const k=S.pk.t-1.9,a=clamp(Math.min(k*3,(3.7-k)*3),0,1),RL=RELIC[S.stage],yc=Math.round(LH*.46);X0.globalAlpha=a;
 fr(0,yc-48,LW,96,'rgba(6,2,4,.86)');fr(0,yc-48,LW,1,RL.c);fr(0,yc+47,LW,1,RL.c);
 ht('GELİŞTİRME '+S.stage+' / 4',LW/2,yc-34,7,'#a59390','center');ht(RL.n,LW/2,yc-18,16,RL.c,'center');ht(RL.d,LW/2,yc-4,8,'#f3e8e4','center');
-fr(LW/2-60,yc+5,120,1,'rgba(220,228,232,.12)');ht('YENİ YETENEK AÇILDI',LW/2,yc+15,7,'#e2c992','center');ht(RL.skN,LW/2,yc+28,12,'#ffffff','center');ht(RL.skD,LW/2,yc+40,7,'#d0c2be','center');
+fr(LW/2-60,yc+5,120,1,'rgba(220,228,232,.12)');ht('YENİ YETENEK AÇILDI',LW/2,yc+15,7,'#e2c992','center');ht(kt(RL.skN),LW/2,yc+28,12,'#ffffff','center');ht(RL.skD,LW/2,yc+40,7,'#d0c2be','center');
 if(k>.9){X0.globalAlpha=a*(.5+.5*Math.sin(T2*5));ht('Enter: devam',LW-12,yc+40,6,'#a59390','right')}X0.globalAlpha=1}
 }
 let T2=0,FDT=0;
