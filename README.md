@@ -33,6 +33,8 @@ Varsayılan şema **Fare + WASD**'dir. Başlık ekranındaki **Kontroller** dü�
 | - / + | Müzik seviyesi |
 | F | Tam ekran (oyunu başlatınca kendiliğinden tam ekrana geçer) |
 
+Windows'ta Shift tuşuna art arda beş kez basmak Yapışkan Tuşlar penceresini açabilir; bu tarayıcıdan engellenemez. Pencere çıkarsa "Hayır" seçin ya da Ayarlar > Erişilebilirlik > Klavye'den Yapışkan Tuşlar kısayolunu kapatın.
+
 Klasik şemada: ← → yürü, ↑ zıpla, ↓ in, Q dövüş, W Ark Mermisi, E Faz Atılımı, R Lora Topacı, A Kan Hasadı, Boşluk Lora'yı kendine çek, S Lora'yı sırtına al / fırlat. Diğer tuşlar aynıdır.
 
 Fare + WASD şemasında nişan fareyle alınır. Sol tık vuruşu ve sağ tık Ark Mermisi başlarken Liam farenin tarafına döner, Ark Mermisi fareye doğru çıkar, silah kolu fareyi izler. Kamera fareye doğru en çok 60 piksel yatay, 35 piksel dikey kayar; kanal odasında, oynanış dışında ve duraklatmada kayma kapalıdır. Oynanışta fare yerinde küçük bir artı imleci gösterilir. Klasik şemada nişan, imleç ve kamera kayması yoktur.

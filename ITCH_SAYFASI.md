@@ -65,6 +65,8 @@ Varsayılan şema Fare + WASD'dir. Başlık ekranındaki **Kontroller** düğmes
 
 Klasik şema: ← → yürü, ↑ zıpla, ↓ in, Q dövüş, W Ark Mermisi, E Faz Atılımı, R Lora Topacı, A Kan Hasadı, Boşluk Lora'yı kendine çek, S Lora'yı sırtına al / fırlat. Enter, Esc / P, M, - / +, F ve 1 · 2 · 3 aynıdır.
 
+Windows'ta Shift tuşuna art arda beş kez basmak Yapışkan Tuşlar penceresini açabilir; bu tarayıcıdan engellenemez. Pencere çıkarsa "Hayır" seçin ya da Ayarlar > Erişilebilirlik > Klavye'den Yapışkan Tuşlar kısayolunu kapatın.
+
 ## Etiketler
 
 action, platformer, atmospheric, story-rich, zombies, robots, multiple-endings, 2d
