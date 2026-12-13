@@ -708,7 +708,7 @@ const DECO={city:['car','barrel','crates','bags','sign','cone','skel','car','gor
 function genLevel(stage){
 const bi=BIOMES[[0,1,1,2,2][Math.min(4,stage-1)]],boss=stage===5,rr=mulberry((Math.random()*1e9|0)^stage*7919);
 const list=['start'],SHOW=[null,null,'gallery','gauntlet','horde','swarm'][stage],n=stage===1?2:1,bag=POOL.slice().sort(()=>rr()-.5);
-if(SHOW)list.push(SHOW);if(stage===2)list.push('hook','climb','fork');else if(stage===3||stage===4)list.push('hook','climb');if(stage!==2)list.push(bag.pop()); /* G-074: 2-4. bölümde bir dövüş odası daha (2. bölümde kanaldan sonra), 3-4. bölümde kanca odası; 1. bölüm aynı */if(!boss)list.push('arena');if(stage===2)list.push('duct',bag.pop());
+if(SHOW)list.push(SHOW);if(stage===2)list.push('hook','climb','fork');else if(stage===3||stage===4)list.push('climb');if(stage!==2)list.push(bag.pop()); /* G-074: 2-4. bölümde bir dövüş odası daha (2. bölümde kanaldan sonra); 1. bölüm aynı */if(!boss)list.push('arena');if(stage===2)list.push('duct',bag.pop());
 list.push(boss?'boss':'den');list.push('end');
 const rows=22;let cols=0;for(const k of list)cols+=RM[k].w;
 const t=new Uint8Array(cols*rows),spawns=[],its=[],lamps=[],arenas=[],hints=[],hooks=[],pools=[];let station=null,bossA=null,x0=0,m3=null,cg=null,vh=null;

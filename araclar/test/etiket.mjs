@@ -327,7 +327,7 @@ senaryo("G-063: Lora'yı al etiketi alma uzaklığında, çağrı işareti fırl
     const y = yukleY(1, sema), W = y.W; bolumBaslat(W, st); W.E.length = 0; ortaDurum(W); for (const h of W.L.hints) W.S.said[h.id] = 1;
     const ip = W.L.hints.find(h => h.id === 'showclimb');
     if (!ip || ip.msg !== IPUCU_CLIMB[sema]) o.push(`şema ${sema} bölüm ${st}: tırmanış ipucu "${ip && ip.msg}"`);
-    const rs = odalar(W); if (rs.length !== 2) o.push(`şema ${sema} bölüm ${st}: oda sayısı ${rs.length}`); /* G-074: kanca odası 2-4. bölümün hepsinde */
+    const rs = odalar(W); if (!rs.length || (st === 2) !== (rs.length === 2)) o.push(`şema ${sema} bölüm ${st}: oda sayısı ${rs.length}`);
     for (const [ad, x0, hk] of rs) {
       const p = `şema ${sema} bölüm ${st} ${ad}`;
       // alma etiketi: Lora yerde, Liam'a göre -80..80 px; etiket ⇔ S ile sırta alma
