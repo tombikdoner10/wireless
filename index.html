@@ -924,8 +924,8 @@ P.en-=c;P.atk=null;[null,doW,doE,doR,null,null,doA][i]();P.cd[i]=P.cdMax[i]=SK[i
 }
 function canAttack(){if(P.carry||P.harvT>0||P.spinT>0)return false;if(P.dashT>0||P.beamT>0||P.hurtT>0||P.cd[0]>0||P.pull||P.hpull)return false;if(!P.atk)return true;if(P.atk.c===4)return false;return!P.atk.wait&&P.atk.t>=P.atk.hit+.05}
 function startQ(){
-let c=(P.atk||P.comboT>0)?P.combo%4+1:1,phase=false;if(P.phaseT>0&&!P.onGround&&P.unl[2]){c=4;phase=true;P.phaseT=0}P.combo=c;
-const perf=!phase&&c>1&&P.qRel!=null&&P.qRel>=.02&&P.qRel<=.16&&(P.qLast-P.qPrev)>.11;P.qRel=null;if(c===1){P.perfN=0;P.qHitN=0}if(perf)P.perfN=(P.perfN||0)+1;const chain=perf&&c===4&&P.perfN>=3,hq=phase||P.qHitN>0;
+let c=(P.atk||P.comboT>0)?P.combo%4+1:1,phase=false,c0=c;if(P.phaseT>0&&!P.onGround&&P.unl[2]){c=4;phase=true;P.phaseT=0}P.combo=c;
+const perf=!phase&&c>1&&P.qRel!=null&&P.qRel>=.02&&P.qRel<=.16&&(P.qLast-P.qPrev)>.11;P.qRel=null;if(c===1)P.perfN=0;if(c0===1)P.qHitN=0;if(perf)P.perfN=(P.perfN||0)+1;const chain=perf&&c===4&&P.perfN>=3,hq=phase||P.qHitN>0;
 const ix=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);if(ix)P.face=ix;
 P.atk={c,t:0,...QM[c],done:false,wait:false,perf,chain,phase};P.trail=[];P.ftrail=[];
 if(phase)comboFx('FAZ DÜŞÜŞÜ','#5ff6ff');else if(chain&&hq)comboFx('KUSURSUZ ZİNCİR','#ffffff');else if(perf&&hq){txt(P.x+P.w/2,P.y-14,'KUSURSUZ','#e8ffff');ring(P.x+P.w/2,P.y+P.h-16,16,'#ffffff',.14);0}
@@ -950,7 +950,7 @@ if(!M.slam){if(P.onGround)P.vx=f*M.lunge;else P.vy=Math.min(P.vy,30)}
 const qm=(a.perf?1.3:1)*(a.chain?1.5:1)*(a.phase?1.4:1);let hit=0;for(const e of E)if(e.alive&&ov(box,e)){hurtEnemy(e,P.qDmg*M.m*qm,{x:cx,dir:a.phase?(Math.sign(cen(e).x-cx)||f):f,kb:M.kb*(a.phase?1.2:1),type:'q',big:M.slam?1:0,c:a.c});hit++}sf.hit=hit;if(hit)P.qHitN=(P.qHitN||0)+1;
 if(a.c===3)P.whipT=.6;if(a.phase){ring(cx,P.y+P.h-6,70,'#5ff6ff',.35);ring(cx,P.y+P.h-6,40,'#ffffff',.22);for(const d of[-1,1])fx.push({k:'rift',x:cx,y:P.y+P.h,f:d,t:0,dur:.5})}
 for(const p of proj)if(p.en&&p.k==='glob'&&ov(box,{x:p.x-4,y:p.y-4,w:8,h:8})){p.dead=true;sparks(p.x,p.y,10,'#c8ff6a');txt(p.x,p.y-6,'KESİLDİ','#c8ff6a')}
-if(M.slam){if(hit){slamFx(cx,P.y+P.h,f,hit);fx.push({k:'rift',x:cx,y:P.y+P.h,f,t:0,dur:.5});S.flash=Math.max(S.flash,.12);sfx.slam();S.shake=Math.max(S.shake,9);dust(cx,P.y+P.h,12);fx.push({k:'quakeR',x:cx,y:P.y+P.h,t:0,dur:.35});for(let i=0;i<10;i++)part({x:cx+R(-20,20),y:P.y+P.h,vx:R(-90,90),vy:R(-220,-80),life:R(.5,.9),s:RI(1,2),c:L.bi.top,g:800,k:'gib'});kick(0,1,4)}
+if(M.slam){if(hit||P.qHitN>0){slamFx(cx,P.y+P.h,f,hit);fx.push({k:'rift',x:cx,y:P.y+P.h,f,t:0,dur:.5});S.flash=Math.max(S.flash,.12);sfx.slam();S.shake=Math.max(S.shake,9);dust(cx,P.y+P.h,12);fx.push({k:'quakeR',x:cx,y:P.y+P.h,t:0,dur:.35});for(let i=0;i<10;i++)part({x:cx+R(-20,20),y:P.y+P.h,vx:R(-90,90),vy:R(-220,-80),life:R(.5,.9),s:RI(1,2),c:L.bi.top,g:800,k:'gib'});kick(0,1,4)}
 if(P.qWave)for(const d of[-1,1])proj.push({k:'wave',x:cx+d*12,y:P.y+P.h-12,vx:d*330,vy:0,life:.6,dmg:P.qDmg*1.2,hit:new Set(),f:d})}
 if(hit){if(M.slam||M.kick)S.slow=Math.max(S.slow||0,M.slam?.14:.06);S.zk=Math.max(S.zk||0,M.slam?.045:M.kick?.022:.01);S.hitstop=Math.max(S.hitstop,M.stop);S.shake=Math.max(S.shake,M.slam?7:M.kick?4:2.5);sfx.hit(M.slam||M.kick);kick(f,0,M.slam?3:M.kick?4:2)}
 }

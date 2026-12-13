@@ -6,6 +6,7 @@
 //  2. İlk vuruşu isabetli zincir (önde dayanıklı bir düşman), iki zamanlama, 4 tohum: eski yol (K-021 öncesi; yüklenen
 //     index.html'deki değişiklikler geri çevrilerek ya da --ref ile) ile yeni yol kare kare aynı (konum, hız, efekt durumları,
 //     parçacık/efekt sayısı, düşman canı, sfx sayaçları, ekrana yazılan metinler).
+//  3. İlk üç vuruşu isabetli, 4. vuruşu boşa zincir (K-021 eki): slam efektleri eski yolla kare kare aynı.
 // Çalıştırma: node araclar/test/kombo.mjs [--dosya yol] [--ref eski_index.html]
 import fs from 'node:fs';
 import os from 'node:os';
@@ -79,13 +80,14 @@ for (const kip of ['kusursuz', 'ezme']) {
 
 // ---------- 2. isabetli zincir: eski yol ile kare kare ----------
 const ESKI = [
-  ['if(c===1)P.perfN=0;if(perf)', 'if(c===1){P.perfN=0;P.qHitN=0}if(perf)'],
+  ['let c=(P.atk||P.comboT>0)?P.combo%4+1:1,phase=false;', 'let c=(P.atk||P.comboT>0)?P.combo%4+1:1,phase=false,c0=c;'],
+  ['if(c===1)P.perfN=0;if(perf)', 'if(c===1)P.perfN=0;if(c0===1)P.qHitN=0;if(perf)'],
   ['const chain=perf&&c===4&&P.perfN>=3;', 'const chain=perf&&c===4&&P.perfN>=3,hq=phase||P.qHitN>0;'],
   ["else if(chain)comboFx('KUSURSUZ ZİNCİR','#ffffff');else if(perf){", "else if(chain&&hq)comboFx('KUSURSUZ ZİNCİR','#ffffff');else if(perf&&hq){"],
   ['if(c===4){P.vx=0;const hx=', 'if(c===4){P.vx=0;if(hq){const hx='],
   ['S.slow=Math.max(S.slow||0,.12)}\n}', 'S.slow=Math.max(S.slow||0,.12)}}\n}'],
   ['hit++}sf.hit=hit;', 'hit++}sf.hit=hit;if(hit)P.qHitN=(P.qHitN||0)+1;'],
-  ['if(M.slam){slamFx(cx,P.y+P.h,f,hit);', 'if(M.slam){if(hit){slamFx(cx,P.y+P.h,f,hit);'],
+  ['if(M.slam){slamFx(cx,P.y+P.h,f,hit);', 'if(M.slam){if(hit||P.qHitN>0){slamFx(cx,P.y+P.h,f,hit);'],
   ["g:800,k:'gib'});kick(0,1,4);\nif(P.qWave)", "g:800,k:'gib'});kick(0,1,4)}\nif(P.qWave)"],
 ];
 function eskiYol() {
@@ -94,10 +96,13 @@ function eskiYol() {
   for (const [eski, yeni] of ESKI) { if (!html.includes(yeni)) throw new Error(`eski yol kurulamadı: yeni parça yok: ${yeni.slice(0, 50)}`); html = html.replace(yeni, () => eski); }
   const f = path.join(os.tmpdir(), `wireless_kombo_eski_${process.pid}.html`); fs.writeFileSync(f, html); return f;
 }
-function iz(dosya, t, kip) {
+function iz(dosya, t, kip, kaldir) {
   const y = kur(dosya, t, true), kare = [];
   const r = zincir(y, kip, (W, ys) => {
-    const P = W.P, S = W.S, e = W.E[0];
+    const P = W.P, S = W.S;
+    // kaldir: 3. vuruş isabet ettikten sonra düşman kaldırılır, 4. vuruş boşa gider
+    if (kaldir && P.atk && P.atk.c === 3 && P.atk.done) W.E.length = 0;
+    const e = W.E[0];
     kare.push(JSON.stringify([P.x, P.y, P.vx, P.vy, P.combo, P.atk && P.atk.c, S.shake, S.flash, S.slow, S.combos, S.hitstop, W.parts.length, W.fx.length, e ? e.hp : null, e ? e.x : null, Object.values(y.ses.sfxSay).join(','), ys.join('|')]));
   });
   return { kare, r, hatalar: y.hatalar, W: y.W };
@@ -121,6 +126,22 @@ try {
     }
     bilgi.push(`isabetli zincir (${kip}): ${ayni}/${TOHUMLAR.length} tohumda eski yolla kare kare aynı; efekt oynadı ${efekt}/${TOHUMLAR.length}`);
     if (efekt < TOHUMLAR.length) sorunlar.push(`[isabetli zincir, ${kip}] efektler beklenen kadar oynamadı (${efekt}/${TOHUMLAR.length}); kurulum isabet etmiyor olabilir`);
+  }
+  // ilk üç vuruş isabetli, 4. vuruş boşa (düşman 3. vuruştan sonra kaldırılır): slam efektleri eski yolla (a12ca4c) kare kare aynı
+  for (const kip of ['kusursuz', 'ezme']) {
+    let ayni = 0, slam = 0;
+    for (const t of TOHUMLAR) {
+      try {
+        const a = iz(ref, t, kip, true), b = iz(DOSYA, t, kip, true);
+        if (b.r.vurus < 4) { sorunlar.push(`[3 isabet + boşa 4., ${kip}, tohum ${t}] zincir ${b.r.vurus} vuruşta kaldı (kurulum)`); continue; }
+        const n = Math.max(a.kare.length, b.kare.length); let f = -1;
+        for (let i = 0; i < n; i++) if (a.kare[i] !== b.kare[i]) { f = i; break; }
+        if (f >= 0) sorunlar.push(`[3 isabet + boşa 4., ${kip}, tohum ${t}] kare ${f}'de farklı\n   eski: ${a.kare[f]}\n   yeni: ${b.kare[f]}`); else ayni++;
+        if (b.W.__ses.sfxSay.slam > 0 && b.r.enCok.shake >= 9) slam++;
+      } catch (e) { sorunlar.push(`[3 isabet + boşa 4., ${kip}, tohum ${t}] hata: ${e.stack.split('\n').slice(0, 3).join(' | ')}`); }
+    }
+    bilgi.push(`3 isabet + boşa 4. vuruş (${kip}): ${ayni}/${TOHUMLAR.length} tohumda eski yolla kare kare aynı; slam efekti oynadı ${slam}/${TOHUMLAR.length}`);
+    if (slam < TOHUMLAR.length) sorunlar.push(`[3 isabet + boşa 4., ${kip}] slam efekti beklenen kadar oynamadı (${slam}/${TOHUMLAR.length})`);
   }
 } catch (e) { sorunlar.push(`[isabetli zincir] hata: ${e.stack.split('\n').slice(0, 3).join(' | ')}`); }
 finally { if (ref && !REF) try { fs.unlinkSync(ref); } catch {} }
