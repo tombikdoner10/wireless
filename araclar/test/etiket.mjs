@@ -226,7 +226,8 @@ senaryo('ipuçları: M1/M2/M3 aynı canda bir kez, ölümden sonra yeniden; öb�
       for (const h of W.L.hints) if (h.id !== id) W.S.said[h.id] = 1;
       const a = odayaGir(W, id), b = odayaGir(W, id);
       olYenidenBasla(W); for (const h of W.L.hints) if (h.id !== id && !UC.includes(h.id)) W.S.said[h.id] = 1; else if (h.id !== id) W.S.said[h.id] = 1;
-      const c = odayaGir(W, id), d = odayaGir(W, id);
+      const yok = UC.includes(id) ? null : 0; /* G-074: arenadan önce ölünce bölüm yeniden üretilir; rastgele dövüş odasının asit ipucu yeni bölümde olmayabilir (gösterilmedi = 0) */
+      const c = odayaGir(W, id) ?? yok, d = odayaGir(W, id) ?? yok;
       const yin = UC.includes(id), bek = [1, 0, yin ? 1 : 0, 0], got = [a, b, c, d];
       // öbür ipuçlarında ilk girişte metin başka yoldan da söylenebilir (ör. asit uyarısı); orada yalnız 'en az bir' aranır
       if (got.some((v, i) => (!yin && i === 0) ? v < 1 : v !== bek[i])) o.push(`tohum ${t} bölüm ${st} ${id}: gösterim (ilk giriş, aynı canda tekrar, ölümden sonra, yine aynı canda) ${got.join('/')}, beklenen ${bek.join('/')}`);
@@ -326,7 +327,7 @@ senaryo("G-063: Lora'yı al etiketi alma uzaklığında, çağrı işareti fırl
     const y = yukleY(1, sema), W = y.W; bolumBaslat(W, st); W.E.length = 0; ortaDurum(W); for (const h of W.L.hints) W.S.said[h.id] = 1;
     const ip = W.L.hints.find(h => h.id === 'showclimb');
     if (!ip || ip.msg !== IPUCU_CLIMB[sema]) o.push(`şema ${sema} bölüm ${st}: tırmanış ipucu "${ip && ip.msg}"`);
-    const rs = odalar(W); if (!rs.length || (st === 2) !== (rs.length === 2)) o.push(`şema ${sema} bölüm ${st}: oda sayısı ${rs.length}`);
+    const rs = odalar(W); if (rs.length !== 2) o.push(`şema ${sema} bölüm ${st}: oda sayısı ${rs.length}`); /* G-074: kanca odası 2-4. bölümün hepsinde */
     for (const [ad, x0, hk] of rs) {
       const p = `şema ${sema} bölüm ${st} ${ad}`;
       // alma etiketi: Lora yerde, Liam'a göre -80..80 px; etiket ⇔ S ile sırta alma
