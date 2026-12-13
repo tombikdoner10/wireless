@@ -23,6 +23,44 @@ Biçim:
 - Yardımcı liderin önerisi: (a). Zıplayarak fırlatma penceresi geniş ve yerden atan oyuncu Lora'nın kancanın altında kaldığını görüp ikinci denemede zıplar; (b) M1'in dar zamanlamasını (lider notu) tekrar getirir. Tarayıcıda bakılacak.
 - Liderin kararı: (a). Zıplayarak fırlatma penceresi geniş (0-120 px, 24 kare); (b) M1'in dar rotasını geri getirir. Ancak "çekiliş bittikten 2-16 kare sonra zıpla" koşulu G-036 ile birleşince sorun olur: bugün çekiliş sırasında basılan zıplama yutuluyor, yani tuşa erken basan oyuncu düşer ve nedenini anlamaz. Bu yüzden G-036'nın yönünü de burada karara bağlıyorum (K-014).
 
+## K-027: Zorunlu tırmanış yükseklikle sağlanamıyor; kancaya bağlı kapı
+- Durum: KARAR VERİLDİ (lider, 13 Aralık 02:00 civarı; K-023 yetkisiyle)
+- Ölçüm (oyun-testcisi): kancasız çıkılamayan duvar yok. Havada Q zinciri yerçekimini düşürüyor (17,5 karo; çift zıplamayla 25,4), duvar zıplaması hava zıplamasını yeniliyor (tek duvarda 25,6 karo); 2. bölümde tavan 14-15 karo, kanca en çok ~12 karoda. Hareket sayılarını değiştirmek yasak (K-002) ve oyunun hissini bozar.
+- Seçenekler: (a) ölçütü gevşet, kanca yalnız "kolay yol" olsun; (b) geniş asit çukuru + alçak tavan (yatay süzülme ölçülmeden genişlik belirlenemiyor; ölçüm ve yeni oda riski); (c) kapıyı kancaya bağla.
+- Karar: (c). Lora kancaya tutununca üst zemindeki kapı kalıcı açılır. Gerekçe: zorunluluk geometriye değil mantığa bağlı olduğu için kesin ölçülebilir; M3'ün denenmiş kapı kodunu kullanır; hareket sayılarına dokunmaz; ekibin şikâyetini ("yapmadan da devam edilebiliyor") doğrudan karşılar. Zayıflığı: usta oyuncu için kanca "tırmanış aracı" değil "anahtar" olur; çekilme yine en kolay yol olarak kalır. (b) reddedildi: ek ölçüm turu ve asit çukurunda haksız ölüm riski, bu saatte fazla.
+- Ekibe not: sabah oynayınca "kancaya asınca kapı açılıyor" fikrinin oyunun diline uyup uymadığına bakın.
+
+## K-026: Tek yazar kuralı gevşetildi (en çok iki yazar)
+- Durum: KARAR VERİLDİ (liderin önerisi, ekip onayladı: "önerilerine katılıyorum"; 13 Aralık 01:40 civarı)
+- Ekip işlerin uzun sürdüğünü söyledi. Ölçüm: kayıp yazımda değil, sıra beklemede ve doğrulamada.
+- Karar: kodun farklı bölümlerine dokunan en çok iki uygulayıcı aynı anda çalışabilir; ikinci biten teslimden önce `main`'i kendi dalına alıp kapıları yeniden koşar. Aynı bölüme dokunan işler art arda kalır. Yalnız görsel işlerde büyük kalıcı test yazılmaz; kilit, haksız ölüm ve yeniden başlatma içeren işlerde tam test ve bağımsız inceleme sürer.
+- Risk (ekibe söylendi): iki dal aynı satıra dokunursa birleştirme durur (görünür gecikme, sessiz bozulma değil). Her birleştirmeden sonra kapılar koşulur.
+- Ekip uyudu ("proje sana emanet"); sabah durum raporu istedi.
+
+## K-025: Kontrol şeması ve fare (M6)
+- Durum: KARAR VERİLDİ (ekip isteği 13 Aralık 01:50 civarı; değerlendirme ve ayrıntılar liderin, K-023 yetkisiyle)
+- Ekip WASD, Shift atılma, C/V/B yetenekler, sol/sağ tık hafif/ağır saldırı ve rastgele kombolar, fareyi izleyen kılıç ve kamera istedi; "değerlendirme yap ve plan yap" dedi.
+- Liderin değerlendirmesi: tuş değişimi ucuz ve güvenli yapılabilir (tuş kullanımı kodda 17 yerde; eşleme katmanı, testler değişmez, eski şema geri dönüş olarak kalır). Kamera ve kol nişanı ucuz. Ağır saldırı ve rastgele kombolar yeni dövüş tasarımı; donmaya 12 saat kala en riskli kısım, en sona ve en yalın haliyle.
+- Liderin seçtiği ayrıntılar (ekip belirtmedi): zıplama W ve Boşluk; Lora'yı al/fırlat E; Lora'yı çek Q (Boşluk zıplamaya gittiği için); başlık ekranında şema seçimi ve "Klasik" şemanın korunması; sol tıkta fareye dönme.
+- Değişiklik (ekip, 13 Aralık 02:00 civarı): "ağır saldırı sistemini iptal et, sadece sol tık olsun, sağ tık da ateş olsun farenin olduğu yere." K3 iptal; sağ tık Ark Mermisi, yeni şemada fareye doğru (K2). Yetenekler C = Topaç, V = Hasat (liderin seçimi).
+- Sıra: L1 → G-055 → K1 → L2 → K2 → L3 → küçük düzeltmeler → K4 / M4.
+- K1 ayrıntı kararları (lider, 13 Aralık 01:50 civarı; keşif raporuna göre): (1) çift tıkla tam ekran yeni şemada yalnız oynanış dışında; F tuşu kalır. (2) Ara sahne ve eşya ekranında fiziksel Boşluk da ilerletir. (3) W ve Boşluk için kaynak başına basılı sayacı (birini bırakmak zıplamayı kesmesin). (4) Ok tuşları yeni şemada da çalışır; fiziksel R ve B boşa eşlenir. (5) Ek almış tuş adları ("S'ye" → "E'ye", "Boşluk'a" → "Q'ya", "sol tıka") elle yazılmış ek tablosuyla değişir; bu "yalnız tuş adı değişir" sayılır, cümleler aynı kalır; Klasik şemada metinler bayt düzeyinde eskisiyle aynı üretilmeli. (6) Klasik şema `e.key`, yeni şema `e.code`. (7) Shift'e art arda basınca Windows Yapışkan Tuşlar penceresi açılabilir; kodla engellenemez, ekibe bildirilecek. K2: oynanışta nişan imleci çizilir; mermi tek yönlü platformdan bugünkü gibi geçer.
+- Beyan: istek ekibin; eşleme tablosu, ayrıntılar, uygulama ve yeni sayılar yapay zekânın; ekip henüz gözden geçirmedi.
+
+## K-024: Bölüm ortası kontrol noktası (G-055), Plan A
+- Durum: KARAR VERİLDİ (lider, 13 Aralık 01:40 civarı; K-023 yetkisiyle)
+- Fizibilite (oyun-testcisi): boss yolundaki `S.bck` kalıbı genelleştirilebilir; arena bitince kontrol noktası, ölünce canlı dünya korunarak arenanın çıkışından devam. Tahmini 3 satır; prototip 1-4. bölümde hatasız.
+- Karar: Plan A. Lora canı tam; Liam enerjisi kaydedilen değer, en az 70 (bölüm başıyla aynı). Kanal düşmanları (`e.m3`), mermiler ve `S.lc` temizlenir. Boss yolu (`S.bck` boss) değişmez.
+- Kabul edilen sonuçlar: kontrol noktasından sonra toplanan eşya ölünce geri gelmez (canlı dünya); kontrol noktasından önce atlanmış canlı düşmanlar yerinde kalır. 5. bölümde arena olmadığı için kontrol noktası yok.
+- Sıra: L1'den hemen sonra, küçük düzeltmelerden ve L2'den önce (küçük, bağımsız ve L2/L3'ün ölüm bedelini düşürüyor). Tam bağımsız inceleme var (`restart` hassas).
+
+## K-023: Ekip uyurken karar yetkisi liderde
+- Durum: KARAR VERİLDİ (ekip, 13 Aralık 01:30 civarı)
+- Ekip (Egemen): "ben uyuyacağım, projeyi sabaha kadar kendin geliştirebilir misin? karar verme yetkisi sende."
+- Kapsam (liderin yorumu, ekibe söylendi): sıradaki işlerin (K-020 M5, K-022 zayıflıklar, zaman kalırsa K-019 M4) tasarım ayrıntıları, yeni sayıları, sırası ve `main`'e birleştirme kararı liderde; her karar buraya yazılır. Yeni mekaniklerin kendi sayıları ayarlanabilir.
+- Yetki DIŞI (ekip dönene kadar yapılmaz): hikâye ve diyalog metinlerinin değiştirilmesi; mevcut düşman/boss/Liam denge sayıları (K-002), bir düzeltme bunu zorunlu kılmadıkça; müzik dosyaları; depo görünürlüğü, itch.io, formlar; commit geçmişinin yeniden yazılması; M5/M4/K-022 dışında yeni mekanik.
+- Beyan: bu saatten ekip dönene kadar verilen bütün tasarım ve uygulama kararları yapay zekânındır; ekip sabah gözden geçirecek.
+
 ## K-022: Ekip bilinen zayıflıkların da düzeltilmesini istedi
 - Durum: KARAR VERİLDİ (ekip isteği 13 Aralık 01:15 civarı; kapsam ve sıra liderin)
 - Ekip (Egemen): "bütün zayıf noktaları ve bulduğun zayıflık, yanlışları sıraya ekle onları da düzelt."

@@ -105,12 +105,57 @@ Sıra ve işler (her biri ayrı dal, biri `main`'e girmeden öbürü başlamaz):
 - Aynı oda 3. ve 4. bölümde de birer kez üretilir (mekanik bir kez görülüp unutulmasın). 3-4. bölümde odanın dibinde o bölümün tehlikesi olabilir (ör. asit); bu ikinci adım, ilk dalda şart değil.
 - Vitrin odası ve çatal odası olduğu gibi kalır.
 
+**L2 DEĞİŞİKLİĞİ (K-027, 13 Aralık 02:00 civarı): zorunluluk yükseklikle değil, kancaya bağlı kapıyla sağlanır.** Ölçüm: oyunda kancasız çıkılamayan yükseklik yok (havada Q zinciri ve duvar zıplaması tavana kadar çıkarıyor; mevcut hareket sayıları değişmez). Yeni kural:
+- Tırmanış odasında üst zeminde kapalı bir kapı vardır; kapı yalnızca **Lora odanın kancasına tutunduğunda** kalıcı açılır (kanca kapıya bağlı bir kol gibi; M3 kapısıyla aynı kapı mantığı). Kancadan kapıya giden görünür bir hat/ışık izi bağı gösterir (L1'deki vana izi gibi; metin yok).
+- Oda yine tırmanış olarak kurulur: yüksek bir çıkıntı, tepesinde kanca; doğal yol Lora'yı kancaya fırlatıp çekilmek. Ustaca kancasız tırmanan oyuncu da kapıyı açmak için Lora'yı kancaya asmak zorundadır.
+- Ölçüt: Lora kancaya tutunmadan kapıdan geçmenin hiçbir yolu yok (M3 kapı ölçümleri gibi); Lora tutununca kapı açık kalır (Lora bırakılsa da); kilit yok: Lora üstte/altta, Liam üstte/altta bütün birleşimlerde ikisi de kapının ötesine geçebiliyor; özensiz botla fırlatma en geç 3 denemede tutunuyor; çekiliş sonunda Liam ek tuşsuz üst zemine konuyor (20'de en az 19).
+- Kontrol noktası/yeniden başlatma: kapı durumu M3 kapısıyla aynı kurala uyar.
+- "Kancasız 5.000 denemede 0 çıkış" ölçütü kaldırıldı.
+
 **L3. Tünel zenginleşsin.**
 - Kanal uzar (yaklaşık 1,5 katı) ve içine iki buhar püskürtücü konur: düzenli aralıkla açılıp kapanır (açılmadan önce görünür uyarı, mevcut `sfx.steam`). Açık buhara giren Lora hasar almaz, püskürtücünün gerisine itilir (zaman kaybı; Liam'ın enerjisi tükenirken). Oyuncu geçişi zamanlar: bulmaca artık "sağa bas" değil.
 - K-018 ölçümleri yeni uzunlukla yinelenir: gerçekçi akışta (ağza ~80 enerjiyle gelen) ortalama oyuncu ölmemeli; 50 enerjide %50 yavaş oyuncu ölmemeli. Gerekirse `LC` sayıları (düşman gecikmesi/uzaklığı) ayarlanır.
 - G-041 (Lora ağzın soluna geçemez) korunur.
 
 Ortak: mevcut denge sayıları ve hikâye/diyalog metinleri değişmez; yeni sayılar `ONERILER.md`'ye; her iş için kalıcı test, bağımsız inceleme, tarayıcı denetimi.
+
+## M6: Kontrol şeması ve fare (ekip isteği, 13 Aralık 01:50 civarı)
+
+Ekip: "ok tuşları yerine WASD, dash Shift, skiller C V B; sol tık hafif saldırı (3-4 adımlı, rastgele gelen 2-3 kombo), sağ tık ağır saldırı (1-2 kombo); kılıç ve kol fareyi takip etsin; fare hareket ettikçe kamera yumuşakça onunla kaysın." Değerlendirme, sıra ve ayrıntılar liderin (K-025); ekip sabah gözden geçirecek.
+
+İlke: oyunun iç eylemleri ve mevcut testler değişmez. Yeni şema bir **eşleme katmanı**dır: fiziksel tuş/fare → mevcut iç kod. Eski şema ("Klasik") tek sabitle geri gelir ve başlık ekranından seçilebilir.
+
+**K1. Tuş eşlemesi ve fare düğmeleri (önce bu).**
+| Yeni | İç eylem (eski tuş) |
+|---|---|
+| A / D | yürü (← →) |
+| W ya da Boşluk | zıpla (↑) |
+| S | ince platformdan in (↓) |
+| Sol tık | dövüş kombosu (Q) |
+| Shift | Faz Atılımı (E) |
+| Sağ tık | Ark Mermisi (W); K2'den sonra fareye doğru |
+| C / V | Lora Topacı (R) / Kan Hasadı (A) |
+| E | Lora'yı al / fırlat / kanala gönder (S) |
+| Q | Lora'yı çek / kancaya çekil / kanalda vazgeç (Boşluk) |
+| Enter | değişmez |
+- Kanalda Lora A / D ile sürünür. Tarayıcının sağ tık menüsü oyun alanında kapatılır.
+- Ekranda tuş adı geçen bütün metinler (ipuçları, eğitim, yükseltme kartları, L1 etiketleri, ölüm/duraklatma ekranı) tuş adını şemadan alır; cümlelerin kendisi değişmez, yalnız tuş adı değişir. Kalıcı test: iki şemada da hiçbir metinde yanlış tuş adı yok.
+- Başlık ekranında şema seçimi: `Kontroller: Fare + WASD` / `Klasik`; varsayılan yeni şema. Seçim oturum boyunca kalır.
+- Testler iç kodlarla çalışmaya devam eder; ek test: yeni şemada her fiziksel girdi doğru iç eylemi tetikliyor, Klasik şema eskisiyle birebir.
+
+**K2. Fare nişanı (görsel) ve kamera.**
+- Kamera: fare ekran merkezinden uzaklaştıkça görüş o yöne yumuşakça kayar (en çok ~60 px yatay, ~35 px dikey; sabitler ayarlanabilir). Kanal modu ve ara sahnelerde kapalı. Fare oyun alanı dışındaysa etki sıfıra döner.
+- Kol ve kılıç: Liam'ın silah kolu boştayken ve yürürken fareye doğru döner (yalnız çizim). Saldırı animasyonları kendi hareketini korur.
+- Yön: sol tıkla saldırırken Liam farenin olduğu tarafa döner (yalnız yeni şemada). Hasar, menzil ve süreler değişmez.
+
+**K3. İPTAL (ekip, 13 Aralık 02:00 civarı): ağır saldırı yapılmaz.** Onun yerine: **sağ tık = ateş (Ark Mermisi), farenin olduğu yere doğru.**
+- K1'de: sağ tık Ark Mermisi'ni tetikler (iç eylem eski W); yetenek açılmadan önce bir şey yapmaz. Yetenek tuşları buna göre: C = Lora Topacı (R), V = Kan Hasadı (A); B boş.
+- K2'de: yeni şemada mermi Liam'dan fareye doğru çıkar (serbest açı). Hasar, hız, bekleme süresi, enerji kazancı kuralı ve delme/çarpma davranışı değişmez; yalnız yön. Liam atış anında farenin tarafına döner. Klasik şemada mermi eskisi gibi yatay gider.
+- Ölçülecek: yukarı/aşağı atış duvar ve zeminde doğru sönüyor; arena kapısı/duvar ardındaki düşmana vurmuyor; boss dövüşlerinde önce/sonra (nişanlı atış uçan/yüksekteki hedefleri kolaylaştırır; belirgin kolaylaşma varsa raporlanır, sayıya dokunulmaz).
+
+**K4. Hafif kombo çeşitleri.** Mevcut dört vuruşluk zincirin 2-3 görsel çeşidi (kesik yönleri/sırası); zincir başında rastgele seçilir. Hasar, süre ve "kusursuz" zamanlaması her çeşitte aynı. En son yapılır; yetişmezse bırakılır.
+
+Yetişmeyen adım dalında kalır. K1 ve K2 girmeden K3/K4'e başlanmaz.
 
 ## Metinler (ekip onayladı, 12 Aralık)
 
