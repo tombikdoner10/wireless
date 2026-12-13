@@ -33,7 +33,7 @@ Sonunda tek bir soru kalacak: seni hayatta tutan bağı koparacak mısın, yoksa
 ## Oynanış
 
 - **Kablo ve enerji:** Can barın yok, sadece enerjin var. Zombilere vurdukça enerji kazanırsın, darbe yedikçe kaybedersin.
-- **Lora'yı taşı:** Lora yürüyemez. Onu kablonla sürükle, Boşluk ile kendine çekip yolundaki zombileri biç, S ile sırtına al ya da düşmanların üstüne fırlat. 2. bölümde Lora'yı işaretli bir kancaya fırlatırsan tutunur; Boşluk'a basınca bu kez sen ona çekilirsin. Aynı bölümde dar bir kanalın ağzında S'ye basarsan kontrol Lora'ya geçer: ← → ile sürünür, Boşluk vazgeçer. Bu sırada Liam savunmasızdır.
+- **Lora'yı taşı:** Lora yürüyemez. Onu kablonla sürükle, Q ile kendine çekip yolundaki zombileri biç, E ile sırtına al ya da düşmanların üstüne fırlat. 2. bölümde Lora'yı işaretli bir kancaya fırlatırsan tutunur; Q'ya basınca bu kez sen ona çekilirsin. Aynı bölümde dar bir kanalın ağzında E'ye basarsan kontrol Lora'ya geçer: A / D ile sürünür, Q vazgeçer. Bu sırada Liam savunmasızdır.
 - **Akıcı dövüş:** Dört vuruşluk kombonun son vuruşu yere saplanan bir şimşek yarığı. Her bölüm sonunda yeni bir yetenek açılır: Ark Mermisi, Faz Atılımı, Lora Topacı, Kan Hasadı.
 - **Her bölümde yeni bir zombi türü** çıkar; bölüm sonunda onun dev "alfa" haliyle boss olarak savaşırsın. Alfalar canları yarıya inince öfkelenir.
 - **5 bölüm, sinematik ara sahneler ve iki son.** Liam ile Lora'nın arasındaki bağ her bölümde güçlenir. Ama ara sahnelerde dikkatli bak: Lora'nın gizli kayıtları bir şeyler saklıyor.
@@ -41,15 +41,20 @@ Sonunda tek bir soru kalacak: seni hayatta tutan bağı koparacak mısın, yoksa
 
 ## Kontroller
 
+Varsayılan şema Fare + WASD'dir. Başlık ekranındaki **Kontroller** düğmesiyle Klasik şema seçilebilir.
+
 | Tuş | İşlev |
 |---|---|
-| ← → | Yürü |
-| ↑ | Zıpla / çift zıpla / duvardan sek |
-| ↓ | İnce platformdan in |
-| Q | Dövüş kombosu |
-| Boşluk | Lora'yı kendine çek (Lora kancadaysa kancaya çekil) |
-| S | Yanındaki Lora'yı sırtına al / fırlat (kancadaki Lora'yı bırakır; 2. bölümde kanal ağzında kontrolü Lora'ya verir) |
-| W · E · R · A | Bölüm sonlarında açılan yetenekler |
+| A / D | Yürü |
+| W ya da Boşluk | Zıpla / çift zıpla / duvardan sek |
+| S | İnce platformdan in |
+| Sol tık | Dövüş kombosu |
+| Sağ tık | Ark Mermisi |
+| Shift | Faz Atılımı |
+| C | Lora Topacı |
+| V | Kan Hasadı |
+| Q | Lora'yı kendine çek (Lora kancadaysa kancaya çekil) |
+| E | Yanındaki Lora'yı sırtına al / fırlat (kancadaki Lora'yı bırakır; 2. bölümde kanal ağzında kontrolü Lora'ya verir) |
 | Enter / Boşluk / Q | Ara sahnede ilerle |
 | Enter | Ölüm ekranında yeniden başla |
 | 1 · 2 · 3 | Yükseltme kartını seç (son seçimde 1 · 2) |
@@ -57,6 +62,8 @@ Sonunda tek bir soru kalacak: seni hayatta tutan bağı koparacak mısın, yoksa
 | M | Ses |
 | - / + | Müzik seviyesi |
 | F | Tam ekran |
+
+Klasik şema: ← → yürü, ↑ zıpla, ↓ in, Q dövüş, W Ark Mermisi, E Faz Atılımı, R Lora Topacı, A Kan Hasadı, Boşluk Lora'yı kendine çek, S Lora'yı sırtına al / fırlat. Enter, Esc / P, M, - / +, F ve 1 · 2 · 3 aynıdır.
 
 ## Etiketler
 

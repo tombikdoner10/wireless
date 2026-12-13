@@ -30,6 +30,10 @@ for (const [ti, tohum] of TOHUMLAR.entries()) {
     const ad = `bölüm ${bolum} tohum=${tohum}`;
     if (dene(ad + ' başlatma', () => { bolumBaslat(W, bolum); return 1; }) === undefined) continue;
     if (!W.L || !W.L.station) { kaydet(ad, 'bölüm üretilemedi (L ya da pilon yok)'); continue; }
+    // L2 tırmanış kapısı (K-027) Lora'nın kancaya tutunmasını ister; bot bunu yapamaz. Kapıyı yalnız bu botta test kısayoluyla aç
+    // (oyunun kendi cgOpen'ı, __W üzerinden); kapının mantığı tirmanis.mjs'de sınanır.
+    let kisayol = '';
+    if (W.L.cg && dene(ad + ' tırmanış kapısı kısayolu', () => { W.cgOpen(1); return 1; })) kisayol = ', tırmanış kapısı test kısayoluyla açıldı';
     let durdu = false, maxX = W.P.x, x0 = W.P.x;
     for (let k = 0; k < SANIYE * 60 && !durdu; k++) {
       // bot: sağa yürü, düzenli saldır ve zıpla, ara sıra yetenek ve çekiş kullan; enerji dolu tutulur (ölüm ayrı sınanır)
@@ -53,7 +57,7 @@ for (const [ti, tohum] of TOHUMLAR.entries()) {
     W.keys.ArrowRight = false;
     hataAl(ad);
     if (!W.MUS.src || !W.MUS.tr.length) kaydet(ad, `müzik çalmıyor (müzik yolu ${muzik}, MUS.key=${W.MUS.key}, parça ${W.MUS.tr.length})`);
-    console.log(`  ${ad}: ilerleme ${Math.round(maxX - x0)} px, öldürme ${W.S.kills}, mod ${W.S.mode}, düşman ${W.E.length}`);
+    console.log(`  ${ad}: ilerleme ${Math.round(maxX - x0)} px, öldürme ${W.S.kills}, mod ${W.S.mode}, düşman ${W.E.length}${kisayol}`);
 
     // ölüm ve kontrol noktasından dönüş
     dene(ad + ' ölüm', () => {

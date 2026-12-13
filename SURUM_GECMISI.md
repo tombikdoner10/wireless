@@ -15,6 +15,10 @@ Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrınt�
 - **kararli-20 (G-040, G-028):** Lora çekişi, hedef Lora'dan 8 pikselden fazla aşağıdaysa tek yönlü platformdan aşağı iner. Liam yerdeyken önünde asit ya da boşluk varsa Lora çekişle Liam'ın üstüne gelir; varış yalnız Liam'a yaklaşınca sayılır, Lora çukurda kalmaz.
 - **kararli-21 (G-026):** Kuluçka giriş animasyonu sürerken can eşiğinin altına inilirse faz geçişi ertelenir. Giriş bozulmaz, boss zemine gömülü kalmaz.
 - **kararli-22 (G-051, G-044):** M5 L1. Mekanik o an çalışacaksa tuş etiketleri çıkar: "S fırlat", "Boşluk çekil", "S Lora'yı gönder", "← → sürün · Boşluk vazgeç". Kanca, çatal ve kanal ipuçları ölümden sonra odaya yeniden girilince tekrar gösterilir. Vana açılınca vanadan kapıya ışık izi çıkar. G-044: hiçbir vuruşu isabet etmeyen Q zinciri kombo efekti oynatmaz; zincirde önceki bir vuruş isabet ettiyse kombo efektleri ve 4. vuruşun slam efektleri oynar. Ekip isteği.
+- **kararli-23 (G-055):** Arena bitince bölüm ortasında kontrol noktası oluşur; ölünce bu noktadan devam edilir (K-024).
+- **kararli-24 (G-060):** Kablo yayından sonra Lora'nın hızı kare başına bir karodan az tutulur; hızlanan Lora duvardan geçmez (K-028).
+- **kararli-25 (G-056, M6, K1):** Varsayılan kontrol şeması Fare + WASD. Başlık ekranındaki Kontroller düğmesiyle Klasik şema seçilebilir. Sol tık dövüş kombosu, sağ tık Ark Mermisi; Faz Atılımı Shift'e, Topaç C'ye, Kan Hasadı V'ye, Lora'yı çekme Q'ya, Lora'yı sırta alma E'ye atandı. Ekrandaki tuş adları seçili şemaya göre değişir. Ok tuşları iki şemada da çalışır (K-025).
+- **kararli-26 (G-052):** 2., 3. ve 4. bölümlerde tırmanış odası: yüksek blok, blok üstünde kapı ve kenarın ötesinde kanca. Kapı yalnız Lora kancaya tutununca kalıcı açılır; kancasız geçiş yoktur. 2. bölümde vitrin kanca odasından sonra, çataldan önce; 3. ve 4. bölümde arenadan önce (K-027).
 
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.

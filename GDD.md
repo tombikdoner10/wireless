@@ -23,7 +23,7 @@ Oyuncu, güç hücresi sökülmüş savunma androidi **Liam**'ı yönetir. Liam'
 
 | Anlam | Oyundaki karşılığı |
 |---|---|
-| **Fiziksel olarak bağlı** | Liam ile Lora gerçek bir kabloyla birbirine bağlı. Kablo kısa: Lora'yı sürüklemek, Boşluk ile kendine çekmek, S ile sırtına alıp fırlatmak, R ile etrafında döndürmek, fırlattığı Lora'yı kancaya tutundurup Boşluk ile ona çekilmek. Bütün hareket ve dövüş bu bağ üzerine kurulu. |
+| **Fiziksel olarak bağlı** | Liam ile Lora gerçek bir kabloyla birbirine bağlı. Kablo kısa: Lora'yı sürüklemek, Q ile kendine çekmek, E ile sırtına alıp fırlatmak, C ile etrafında döndürmek, fırlattığı Lora'yı kancaya tutundurup Q ile ona çekilmek. Bütün hareket ve dövüş bu bağ üzerine kurulu. |
 | **Hayatta kalmak için bağımlı** | Liam'ın kendi güç hücresi yok. Enerjisinin tek kaynağı kablo; kan Lora'ya akar, akım Liam'a. Can barı olmaması bu bağımlılığı oyuncuya her saniye hissettiriyor: öldürmezsen sönersin. |
 | **Duygusal bağ** | Ara sahnelerdeki "BAĞ" göstergesi her bölüm %20'den %90'a yükseliyor. Liam, Lora'ya bağlanıyor. |
 | **Tutsaklık** | Sonda bu bağın Lora'nın kurduğu bir kontrol aracı olduğu ortaya çıkıyor. Bağ göstergesi kırmızıya döner ve "KONTROL" olur. Liam'a sevgi sandığı şey, onu yürüten zincirdi. |
@@ -34,7 +34,7 @@ Oyuncu, güç hücresi sökülmüş savunma androidi **Liam**'ı yönetir. Liam'
 
 ## 3. Çekirdek döngü
 
-1. **İlerle:** Lora'yı kablonla sürükleyerek parkurda ilerle. Kablo kısa; Lora takılırsa Boşluk ile kendine çek ya da S ile sırtına al.
+1. **İlerle:** Lora'yı kablonla sürükleyerek parkurda ilerle. Kablo kısa; Lora takılırsa Q ile kendine çek ya da E ile sırtına al.
 2. **Öldür:** Zombilere vurdukça enerji kazan. Vurulan zombi kan saçar, kan Lora'ya akar ve enerjiye dönüşür.
 3. **Hayatta kal:** Can barı yoktur, sadece enerji vardır. Darbe almak enerjiyi düşürür, enerji biterse Liam söner. Oyuncu sürekli saldırmaya zorlanır.
 4. **Boss'u yen:** Her bölüm, bir sonraki bölümün zombi türünün dev "alfa" haliyle biter.
@@ -45,52 +45,54 @@ Oyuncu, güç hücresi sökülmüş savunma androidi **Liam**'ı yönetir. Liam'
 
 ### Kablo ve Lora
 
+Tuş adları yeni şemaya (Fare + WASD) göredir; klasik karşılıkları §9'da.
+
 | Eylem | Tuş | Açıklama |
 |---|---|---|
 | Sürükleme | (otomatik) | Lora kablo uzunluğu kadar arkandan sürüklenir. Zıplarken Lora sana doğru savrulur. |
-| Kendine çekme | Boşluk | Liam kabloya asılır, Lora ona doğru savrulur ve yolundaki zombileri biçer. Bekleme süresi 2 saniye. Lora tek yönlü platformun üstündeyse ve çekiş hedefi (Liam'ın ayaklarının hizası) Lora'dan 8 pikselden fazla aşağıdaysa platformdan aşağı geçer. Liam yerdeyken önündeki zeminde boşluk ya da asit varsa Lora Liam'ın ortasına çekilir; varış yalnız Liam'a yaklaşınca sayılır, bu yüzden Lora çukurda kalmaz. |
-| Sırta alma / fırlatma | S | Lora'nın yanındayken alınır; düşman yakında olsa da olur. Fırlattıktan sonra 2 saniye yeniden alınamaz (bekleme süresi S düğmesinde görünür). Sırttayken sadece W ve E kullanılır. Fırlatılan Lora düştüğü yeri sarsar. |
-| Kancaya tutunma | S (fırlatırken) | 2. bölümde işaretli bir kanca var (tavandan sarkan halka; Lora yakınken hafifçe parlar). Fırlatılan Lora, kancanın 24 piksel yakınına girerse kancaya tutunur ve halkanın altında asılı kalır. Sürüklenen ya da çekilen Lora tutunmaz. |
-| Kancaya çekilme | Boşluk (Lora tutunuyorken) | Liam kancaya, yani Lora'ya doğru çekilir ve hızını koruyarak serbest kalır; havada zıplama hakkı yenilenir. Kancaya varınca ya da 0,6 saniye dolunca biter. Bekleme süresi Lora'yı çekmeyle aynıdır. Çekiliş hasar vermez. |
-| Kanalda Lora'yı yönetme | S (kanal ağzında) | 2. bölümdeki kanal odasında Lora (sırttaysa Liam) kanal ağzının 56 piksel solundaki bölgedeyken S kontrolü Lora'ya verir. ← → ile sürünür; zıplamaz, saldırmaz. Boşluk vazgeçer. Ayrıntı aşağıda ("Kanal odası"). |
+| Kendine çekme | Q | Liam kabloya asılır, Lora ona doğru savrulur ve yolundaki zombileri biçer. Bekleme süresi 2 saniye. Lora tek yönlü platformun üstündeyse ve çekiş hedefi (Liam'ın ayaklarının hizası) Lora'dan 8 pikselden fazla aşağıdaysa platformdan aşağı geçer. Liam yerdeyken önündeki zeminde boşluk ya da asit varsa Lora Liam'ın ortasına çekilir; varış yalnız Liam'a yaklaşınca sayılır, bu yüzden Lora çukurda kalmaz. |
+| Sırta alma / fırlatma | E | Lora'nın yanındayken alınır; düşman yakında olsa da olur. Fırlattıktan sonra 2 saniye yeniden alınamaz (bekleme süresi E düğmesinde görünür). Sırttayken yetenek olarak yalnızca sağ tık ve Shift kullanılır. Fırlatılan Lora düştüğü yeri sarsar. |
+| Kancaya tutunma | E (fırlatırken) | 2. bölümde işaretli bir kanca var (tavandan sarkan halka; Lora yakınken hafifçe parlar). Fırlatılan Lora, kancanın 24 piksel yakınına girerse kancaya tutunur ve halkanın altında asılı kalır. Sürüklenen ya da çekilen Lora tutunmaz. |
+| Kancaya çekilme | Q (Lora tutunuyorken) | Liam kancaya, yani Lora'ya doğru çekilir ve hızını koruyarak serbest kalır; havada zıplama hakkı yenilenir. Kancaya varınca ya da 0,6 saniye dolunca biter. Bekleme süresi Lora'yı çekmeyle aynıdır. Çekiliş hasar vermez. |
+| Kanalda Lora'yı yönetme | E (kanal ağzında) | 2. bölümdeki kanal odasında Lora (sırttaysa Liam) kanal ağzının 56 piksel solundaki bölgedeyken E kontrolü Lora'ya verir. A / D ile sürünür; zıplamaz, saldırmaz. Q vazgeçer. Ayrıntı aşağıda ("Kanal odası"). |
 
-**Kancadan bırakma.** Lora kancadan şu durumlarda ayrılır: S'ye basılırsa; kablo gerilir ya da takılma sıçraması çalışırsa (Liam kablo boyundan uzaklaşırsa); Lora hasar alırsa; bölüm yeniden yüklenirse. Bırakılan kancaya 0,5 saniye yeniden tutunulmaz. Liam çekiliş sırasında hasar alırsa çekiliş biter. Lora tutunuyorken R (topaç) çalışmaz. Kontrol noktasına dönüşte Lora yerde başlar. Kanca çekilişinden önce basılmış (bayat) bir zıplama tuşu çekiliş başlarken silinir; çekiliş bitince kendiliğinden zıplatmaz.
+**Kancadan bırakma.** Lora kancadan şu durumlarda ayrılır: E'ye basılırsa; kablo gerilir ya da takılma sıçraması çalışırsa (Liam kablo boyundan uzaklaşırsa); Lora hasar alırsa; bölüm yeniden yüklenirse. Bırakılan kancaya 0,5 saniye yeniden tutunulmaz. Liam çekiliş sırasında hasar alırsa çekiliş biter. Lora tutunuyorken C (topaç) çalışmaz. Kontrol noktasına dönüşte Lora yerde başlar. Kanca çekilişinden önce basılmış (bayat) bir zıplama tuşu çekiliş başlarken silinir; çekiliş bitince kendiliğinden zıplatmaz.
 
-**Kanal odası.** 2. bölümde arena odasından sonra, boss odasından önce bir kanal odası gelir (40 karo genişliğinde). Yolu bir kapı keser; kanalın ağzı kapının solunda, vana sağındadır. Kanal yeni bir ızgara karosuyla kurulmuştur: Liam, düşmanlar ve normal durumdaki Lora için katıdır; yalnızca oyuncu yönetirken Lora içinden geçer. Kapı vana açılana kadar geçilmez. Oda ipucu olarak "Sen sığmazsın. Beni kanala bırak (S); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın." cümlesini gösterir.
-- **Lora:** ← → ile sürünür. Zıplamaz, saldırmaz. Kamera onu izler; kablo çizilmeye devam eder, Lora yönetilirken kablo sınırı askıdadır. Vanaya ulaşınca kapı kalıcı olarak açılır, açık durumu kontrol noktasına yazılır; kontrol Liam'a döner ve Lora kanal ağzına alınır. Vana açılınca vanadan kapının sütununa doğru camgöbeği ve beyaz bir parçacık izi çıkar.
+**Kanal odası.** 2. bölümde arena odasından sonra, boss odasından önce bir kanal odası gelir (40 karo genişliğinde). Yolu bir kapı keser; kanalın ağzı kapının solunda, vana sağındadır. Kanal yeni bir ızgara karosuyla kurulmuştur: Liam, düşmanlar ve normal durumdaki Lora için katıdır; yalnızca oyuncu yönetirken Lora içinden geçer. Kapı vana açılana kadar geçilmez. Oda ipucu olarak "Sen sığmazsın. Beni kanala bırak (E); vanayı ben açarım. Çabuk ol, sen savunmasız kalacaksın." cümlesini gösterir.
+- **Lora:** A / D ile sürünür. Zıplamaz, saldırmaz. Kamera onu izler; kablo çizilmeye devam eder, Lora yönetilirken kablo sınırı askıdadır. Vanaya ulaşınca kapı kalıcı olarak açılır, açık durumu kontrol noktasına yazılır; kontrol Liam'a döner ve Lora kanal ağzına alınır. Vana açılınca vanadan kapının sütununa doğru camgöbeği ve beyaz bir parçacık izi çıkar.
 - **Liam savunmasızdır:** Hareket etmez, saldırmaz; enerjisi normal hızda tükenir. Kontrol Lora'ya geçtikten 1,2 saniye sonra ağzın yaklaşık 300 piksel solunda iki düşman (koşucu ve yürüyen) belirir ve Liam'a yürür. Vururlarsa Liam normal hasar alır; hasar modu bitirmez. Enerjisi biterse normal ölüm olur.
-- **Vazgeçme:** Boşluk kontrolü hemen Liam'a döndürür ve Lora kanal ağzına alınır. Kapı kapalı kalır, yeniden denenebilir. Önceki denemeden canlı kalan düşmanlar sayılır; yeni denemede toplam ikiye tamamlanır.
+- **Vazgeçme:** Q kontrolü hemen Liam'a döndürür ve Lora kanal ağzına alınır. Kapı kapalı kalır, yeniden denenebilir. Önceki denemeden canlı kalan düşmanlar sayılır; yeni denemede toplam ikiye tamamlanır.
 - **Düşük enerji:** Odaya az enerjiyle gelen oyuncunun enerjisi vanaya varmadan bitebilir. Ölçüm (botla): 30 enerjiyle girip yavaş sürünen ya da 2 saniye duraksayan oyuncu kanalda ölüyor; 30 enerjiyle girip vazgeçerek düşmanları öldüren ve yeniden deneyen oyuncu 8 tohumun 8'inde vanaya ulaşıyor (vanada 3-7 enerjiyle). Kanalda ölen oyuncu 2. bölümü baştan oynar, çünkü odadan önce kontrol noktası yoktur.
 - Sürünme hızı, düşman gecikmesi, sayısı ve uzaklığı gibi ilk sayı değerlerini ekip oynayarak ayarlayabilir (`ajan/ONERILER.md`, Ö-009).
 
 **Tuş etiketleri.** 2. bölümde, ilgili mekanik o an çalışacaksa tuşun adı kısa bir etiketle gösterilir. Etiket yalnızca çizimdir; koşulunu mekaniğin kendisi belirler.
-- "S fırlat": S Lora'yı bir kancaya fırlatacaksa, kancanın yanında.
-- "Boşluk çekil": Lora kancadayken Liam çekilebiliyorsa, Liam'ın Lora'nın karşısındaki yanında.
-- "S Lora'yı gönder": Lora kanal ağzından gönderilebiliyorsa, kanal ağzının yanında.
-- "← → sürün · Boşluk vazgeç": Lora kanalda yönetilirken, ekranın altında yetenek çubuğunun üstünde ortada.
+- "E fırlat": E Lora'yı bir kancaya fırlatacaksa, kancanın yanında.
+- "Q çekil": Lora kancadayken Liam çekilebiliyorsa, Liam'ın Lora'nın karşısındaki yanında.
+- "E Lora'yı gönder": Lora kanal ağzından gönderilebiliyorsa, kanal ağzının yanında.
+- "A / D sürün · Q vazgeç": Lora kanalda yönetilirken, ekranın altında yetenek çubuğunun üstünde ortada.
 
-Etiketlerdeki tuş adları ileride kontrol şemasına bağlanacaktır (K-025, M6); şimdilik sabit metindir.
+Etiketlerdeki tuş adları seçili kontrol şemasına göre yazılır (§9). Yukarıdaki etiketler yeni şemadadır; klasik şemada bunlar "S fırlat", "Boşluk çekil", "S Lora'yı gönder" ve "← → sürün · Boşluk vazgeç" olarak görünür.
 
 ### Yetenekler
 
 | Tuş | Yetenek | Açıldığı yer | Etkisi |
 |---|---|---|---|
-| Q | Dövüş kombosu | Başlangıç | 4 vuruş: kesik, ters kesik, tekme, yere saplanan şimşek yarığı. Arkadan vuruş kritik. |
-| W | Ark Mermisi | 1. bölüm sonu | 5'li seri atış; ısınma sistemi var. |
-| E | Faz Atılımı | 2. bölüm sonu | Düşmanların içinden geçip hasar verir. |
-| R | Lora Topacı | 3. bölüm sonu | Lora'yı 1 saniye etrafında döndürür; yakındakileri içe çekip vurur. |
-| A | Kan Hasadı | 4. bölüm sonu | Yakındaki zombileri dondurur, kanlarını doğrudan çeker. |
+| Sol tık | Dövüş kombosu | Başlangıç | 4 vuruş: kesik, ters kesik, tekme, yere saplanan şimşek yarığı. Arkadan vuruş kritik. |
+| Sağ tık | Ark Mermisi | 1. bölüm sonu | 5'li seri atış; ısınma sistemi var. |
+| Shift | Faz Atılımı | 2. bölüm sonu | Düşmanların içinden geçip hasar verir. |
+| C | Lora Topacı | 3. bölüm sonu | Lora'yı 1 saniye etrafında döndürür; yakındakileri içe çekip vurur. |
+| V | Kan Hasadı | 4. bölüm sonu | Yakındaki zombileri dondurur, kanlarını doğrudan çeker. |
 
 ### Bölüm sonu geliştirmeleri
 
 1-4. bölümlerin sonunda iki aşama vardır. 5. bölümün sonunda Kuluçka'nın ardından final gelir, geliştirme yoktur.
 
-1. **Pilon modülü (sabit):** Boss ölünce Lora pilona götürülür ve çıkan modül toplanır. Modül hem yeteneği açar hem sabit bir etki verir: 1. bölümde Hasar +%35 (W), 2. bölümde Kablo +40 birim (E), 3. bölümde bekleme süreleri −%30 ve silah ısınması %25 daha yavaş (R), 4. bölümde Kan Hasadı (A; ek sayısal etkisi yok).
+1. **Pilon modülü (sabit):** Boss ölünce Lora pilona götürülür ve çıkan modül toplanır. Modül hem yeteneği açar hem sabit bir etki verir: 1. bölümde Hasar +%35 (sağ tık), 2. bölümde Kablo +40 birim (Shift), 3. bölümde bekleme süreleri −%30 ve silah ısınması %25 daha yavaş (C), 4. bölümde Kan Hasadı (V; ek sayısal etkisi yok).
 2. **Yükseltme kartı (seçim):** Bölüm sonu sahnesi ve eğitim sayfasından sonra 20 yükseltmelik havuzdan rastgele 3 kart sunulur, oyuncu 1 tanesini seçer. Havuzun ve seçimin ayrıntısı §6'dadır.
 
 ### Ölüm ve kontrol noktası
 
-- Bölüm içinde ölürsen bölümün başından devam edersin.
+- Bölüm içinde ölürsen bölümün başından devam edersin; bir arenayı temizledikten sonra ölürsen arenanın sonundaki kontrol noktasından devam edersin.
 - Boss dövüşünde ölürsen dövüşün başından devam edersin.
 - Ölünce kanca, çatal ve kanal odalarının ipuçları yeniden gösterilebilir olur; odaya yeniden girilince tekrar çıkar.
 
@@ -100,19 +102,19 @@ Kombolar yeni bir tuş ya da yetenek getirmez. Oyuncu zaten sahip olduğu hareke
 
 | Kombo | Girdi | Etkisi | Açılma |
 |---|---|---|---|
-| Kusursuz Zincir | Q vuruşu değdiği an tekrar Q (tuşa basıp durmak sayılmaz) | Vuruş ×1,3; 2-3-4 kusursuzsa son vuruş ×1,5 | Baştan |
-| Kablo Kırbacı | Q Q Q (tekme) → 0,6 sn içinde Boşluk | Çekiş hazırlıksız başlar, Lora ×1,5 hasar verir ve daha hızlı savrulur, çekiş bekleme süresi yarıya iner | Baştan |
-| Kan Mührü | W ile vurulan zombi 3 sn işaretlenir; Q son vuruşu, Lora çekişi ya da fırlatmasıyla öldürülürse patlar | 64 px çapta 32 hasar, sersemletme, Lora'ya +4 kan; zincirleme patlayabilir | W ile |
-| Faz Düşüşü | Havada E → 0,55 sn içinde Q | Dördüncü vuruş anında gelir; alan ×1,5, hasar ×1,4, iki yöne yarık | E ile |
-| Topaç Fırlatma | R topacı dönerken S | Lora ileri fırlar; iniş hasarı ×1,6, alanı ×1,45 | R ile |
+| Kusursuz Zincir | Sol tık vuruşu değdiği an tekrar sol tık (tuşa basıp durmak sayılmaz) | Vuruş ×1,3; 2-3-4 kusursuzsa son vuruş ×1,5 | Baştan |
+| Kablo Kırbacı | Sol tık üç kez (tekme) → 0,6 sn içinde Q | Çekiş hazırlıksız başlar, Lora ×1,5 hasar verir ve daha hızlı savrulur, çekiş bekleme süresi yarıya iner | Baştan |
+| Kan Mührü | Sağ tık ile vurulan zombi 3 sn işaretlenir; sol tık son vuruşu, Lora çekişi ya da fırlatmasıyla öldürülürse patlar | 64 px çapta 32 hasar, sersemletme, Lora'ya +4 kan; zincirleme patlayabilir | Sağ tık ile |
+| Faz Düşüşü | Havada Shift → 0,55 sn içinde sol tık | Dördüncü vuruş anında gelir; alan ×1,5, hasar ×1,4, iki yöne yarık | Shift ile |
+| Topaç Fırlatma | C topacı dönerken E | Lora ileri fırlar; iniş hasarı ×1,6, alanı ×1,45 | C ile |
 
 Kombolar eğitim sayfalarında (sarı "KOMBO" satırları) ve duraklatma ekranında listelenir.
 
-**Q kombosunun kuralları:**
-- Kusursuz pencere açıldığında Liam'ın elinde küçük beyaz bir parıltı çakar; o anda Q'ya basmak kusursuz vuruştur.
-- Dördüncü vuruş (ezici darbe) yarıda kesilemez; ardından Q yalnızca 0,12 saniye bekler. Vuruşlar arasında 0,4 saniye içinde Q'ya basılırsa kombo devam eder. Önceden bu darbe yeni bir komboyla iptal edilip bekleme süresi atlanabiliyordu.
+**Dövüş kombosunun kuralları:**
+- Kusursuz pencere açıldığında Liam'ın elinde küçük beyaz bir parıltı çakar; o anda sol tıka basmak kusursuz vuruştur.
+- Dördüncü vuruş (ezici darbe) yarıda kesilemez; ardından sol tık yalnızca 0,12 saniye bekler. Vuruşlar arasında 0,4 saniye içinde sol tıka basılırsa kombo devam eder. Önceden bu darbe yeni bir komboyla iptal edilip bekleme süresi atlanabiliyordu.
 - Darbe yiyince kombo ve kusursuz sayacı sıfırlanır.
-- Hiçbir vuruşu isabet etmeyen zincirde (boşa Q) kombo efektleri oynamaz: "KOMBO" ve "KUSURSUZ" yazıları, halka, flaş, yavaşlama, sesler, kombo sayacı (artmaz) ve Lora'nın kombo repliği; dördüncü vuruşun yere çarpma efektleri (şok, moloz, sarsıntı, flaş, slam sesi) de oynamaz. Zincirde önceki bir vuruş isabet ettiyse bunların hepsi oynar. Hasar ve zamanlama değişmez.
+- Hiçbir vuruşu isabet etmeyen zincirde (boşa sol tık) kombo efektleri oynamaz: "KOMBO" ve "KUSURSUZ" yazıları, halka, flaş, yavaşlama, sesler, kombo sayacı (artmaz) ve Lora'nın kombo repliği; dördüncü vuruşun yere çarpma efektleri (şok, moloz, sarsıntı, flaş, slam sesi) de oynamaz. Zincirde önceki bir vuruş isabet ettiyse bunların hepsi oynar. Hasar ve zamanlama değişmez.
 - Ekranın üstünde art arda vuruş sayacı çıkar (1,4 saniye içinde vuruş gelmezse sıfırlanır); 8 ve 15 vuruşta rengi değişir.
 
 ## 5a. Denge modeli
@@ -122,11 +124,11 @@ Bütün can ve hasar değerleri tek bir kural setinden gelir (kodda `BAL` ve `ZT
 - **Liam:** 100 enerji hem can hem kaynaktır. Darbeler enerjiyi doğrudan düşürür. Zaman içinde hızla azalır (saniyede 3,95'ten 5. bölümde 6,15'e); Liam ancak öldürdükçe hayatta kalır. Bir zombi öldürmek ortalama 15-45 enerji getirir. Enerji %25'in altına düşünce azalma %62'ye iner (son şans payı); bölüm başı yazısı ekrandayken enerji azalmaz.
 - **Enerji kazanımı:** Verilen gerçek hasara bağlıdır (ölmüş düşmana fazladan vurmak enerji vermez). Yakın dövüş tam, uzak menzilli Ark Mermisi yarım kazandırır, çünkü kan Lora'ya ulaşmaz. Böylece risk alan oyuncu ödüllendirilir.
 - **Bölüm ölçeklemesi:** Her bölümde düşman canı %11, hasarı %10 artar (5. bölümde can ×1,44, hasar ×1,40). Elitler can ×1,6, hasar ×1,25. Elit çıkma şansı bölüm başına %4 + %2,5 (5. bölümde %16,5).
-- **İnfaz:** Yakın dövüşte (Q, E) canı %10'un altına inen normal zombi o vuruşta ölür; son bir iki can için kovalamak gerekmez.
+- **İnfaz:** Yakın dövüşte (sol tık, Shift) canı %10'un altına inen normal zombi o vuruşta ölür; son bir iki can için kovalamak gerekmez.
 - **Kalkan:** Kalkanlının kalkanı önden gelen hasarın %75'ini keser (önceden %88).
 - **Sıralama kuralı:** Can bakımından sıradan düşman < alfa boss < Kuluçka. Hasarda kural yalnızca en sert vuruş için geçerlidir: o her zaman son boss'undur (Kuluçka 38). Sıradan bir düşmanın vuruşu bazı alfa vuruşlarından güçlü olabilir (5. bölümde Şişkin patlaması 28, Alfa Koşucu atılışı 14).
 
-| Bölüm | Düşman | Can | Hasar | Kaç Q vuruşunda ölür | Liam'ı kaç darbede söndürür |
+| Bölüm | Düşman | Can | Hasar | Kaç dövüş vuruşunda ölür | Liam'ı kaç darbede söndürür |
 |---|---|---|---|---|---|
 | 1 | Yürüyen | 36 | 12 | 3 | 9 |
 | 3 | Tükürücü | 37 | 13 | 3 | 8 |
@@ -134,7 +136,7 @@ Bütün can ve hasar değerleri tek bir kural setinden gelir (kodda `BAL` ve `ZT
 | 5 | Yürüyen | 52 | 17 | 4 | 6 |
 | 5 | Şişkin (patlama) | 55 | 28 | 4 | 4 |
 
-"Kaç Q vuruşunda ölür" sütunu Q kombosunun hasarıyla hesaplanır (Q1-Q4 çarpanları 1 / 1 / 1,3 / 2,5, taban hasar 10) ve infazı içerir. 3. bölümdeki Tükürücü ve 5. bölümdeki satırlar Hasar Çekirdeği'ni (×1,35, 1. bölüm sonunda alınır) da içerir; yükseltme kartları dahil değildir. Kalkanlı satırı kombo değil, her vuruşun Q1 olduğu arkadan saldırıya göre hesaplanır (Hasar Çekirdeği dahil, arkadan kritik ×1,5).
+"Kaç dövüş vuruşunda ölür" sütunu dövüş kombosunun hasarıyla hesaplanır (1.-4. vuruş çarpanları 1 / 1 / 1,3 / 2,5, taban hasar 10) ve infazı içerir. 3. bölümdeki Tükürücü ve 5. bölümdeki satırlar Hasar Çekirdeği'ni (×1,35, 1. bölüm sonunda alınır) da içerir; yükseltme kartları dahil değildir. Kalkanlı satırı kombo değil, her vuruşun 1. vuruş olduğu arkadan saldırıya göre hesaplanır (Hasar Çekirdeği dahil, arkadan kritik ×1,5).
 
 | Boss | Can | En sert vuruş |
 |---|---|---|
@@ -166,7 +168,7 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 - Alfalar yalnızca belirli yollarla sersemler: Lora çekişi (0,6 saniye), Kan Hasadı (0,8 saniye) ve Lora'nın iniş patlaması (0,9 saniye). Alfa Kalkanlı ayrıca kalkanı Lora Topacı, çekiş ya da patlamayla kırılınca (1,6 saniye) ve hücumda duvara çarpınca (1,8 saniye) sersemler. Arka arkaya vurulurlarsa (7 vuruş) kükreyip yakındaki oyuncuyu geri fırlatırlar ve 4 saniye öfkelenirler.
 - **Alfa Koşucu (1. bölüm):** Yakındaki oyuncuya kızıl uyarıdan sonra (0,38 sn) pençe savurur; uzaktaysa (250 piksele kadar) atılır. Atılışın inişi zemini sarsar ve yakında yerde duranı vurur. Canı yarıya inince öfkelenir: kükrer, oyuncuyu iter; daha hızlı yürür, iki kez arka arkaya atılır, pençeyi ikili savurur.
 - **Alfa Tükürücü (2. bölüm):** Mesafe korur ve yelpaze halinde 3 asit atar (öfkede 5). Her üç saldırısından biri asit yağmurudur: oyuncunun çevresine yüksekten 6 (öfkede 8) damla düşer. Ona yapışan oyuncuya kabarıp asit patlaması yapar (0,5 sn uyarı, 3,8 sn bekleme), iki yanına asit gölü bırakır. Canı yarıya inince öfkelenir; daha sık saldırır.
-- Alfalar her zaman Kuluçka'dan kolaydır. Ölçüm (bossun dibinde kaçmadan Q ile vuran oyuncu, 20 sn): Alfa Koşucu 0 → 6–8 darbe, Alfa Tükürücü 5–6 → 9–14 darbe (asit gölleri dahil), Kuluçka 4–7 darbe ama çok daha ağır.
+- Alfalar her zaman Kuluçka'dan kolaydır. Ölçüm (bossun dibinde kaçmadan sol tık ile vuran oyuncu, 20 sn): Alfa Koşucu 0 → 6–8 darbe, Alfa Tükürücü 5–6 → 9–14 darbe (asit gölleri dahil), Kuluçka 4–7 darbe ama çok daha ağır.
 - **Boss can çubuğu:** Kaybedilen can kısa süre beyaz iz olarak kalır. Faz eşikleri çubukta işaretlidir: Alfa Koşucu ve Alfa Tükürücü'de %50'de (öfke evresi), Kuluçka'da %60 ve %30'da. Alfa Kalkanlı ve Alfa Şişkin'de öfke evresi olmadığı için çubukta işaret yoktur. Öfke evresinde çubuk kırmızı yanıp söner ve yanında "ÖFKE" yazar.
 - 5. bölümün sonunda Kuluçka'nın kendisiyle savaşılır. Üç fazlıdır:
   - **1. faz:** pençe, zemin sarsıntısı (iki yana dalga), asit yağmuru (5 damla), koşucu çağırma.
@@ -177,23 +179,25 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 
 | Bölüm | Mekân | Yeni tür | Bölüm sonu boss'u | Açılan yetenek |
 |---|---|---|---|---|
-| 1 | Çürümüş Şehir | Yürüyen | Alfa Koşucu | W |
-| 2 | Kanalizasyon | Koşucu | Alfa Tükürücü | E |
-| 3 | Kanalizasyon (derin) | Tükürücü | Alfa Kalkanlı | R |
-| 4 | Virüs Laboratuvarı | Kalkanlı | Alfa Şişkin | A |
+| 1 | Çürümüş Şehir | Yürüyen | Alfa Koşucu | sağ tık |
+| 2 | Kanalizasyon | Koşucu | Alfa Tükürücü | Shift |
+| 3 | Kanalizasyon (derin) | Tükürücü | Alfa Kalkanlı | C |
+| 4 | Virüs Laboratuvarı | Kalkanlı | Alfa Şişkin | V |
 | 5 | Virüs Laboratuvarı (çekirdek) | Şişkin | Kuluçka | – |
 
 - Her bölüm el yapımı odaların rastgele birleşiminden oluşur: başlangıç, yeteneği tanıtan vitrin odası, parkur, kapıları kilitlenen arena, boss ve bölüm sonu.
-- 2. bölümde, yeteneği tanıtan galeri odasından sonra bir kanca vitrin odası gelir: çift zıplama ve duvar sekmesiyle çıkılamayan bir çıkıntı ve çıkıntıya çıkmak için kullanılan bir kanca (kanca çıkıntının sol altındadır). Oda ipucu olarak "Kancayı görüyor musun? Beni ona fırlat (S), sonra Boşluk ile kendini bana çek." cümlesini gösterir. Oda zorunlu değildir: zemin yolu açıktır. Çıkıntıya havada Q ile çift zıplama ve "Sıçrama İticileri" yükseltmesiyle üçlü zıplama da ulaşır.
+- 2. bölümde, yeteneği tanıtan galeri odasından sonra bir kanca vitrin odası gelir: çift zıplama ve duvar sekmesiyle çıkılamayan bir çıkıntı ve çıkıntıya çıkmak için kullanılan bir kanca (kanca çıkıntının sol altındadır). Oda ipucu olarak "Kancayı görüyor musun? Beni ona fırlat (E), sonra Q ile kendini bana çek." cümlesini gösterir (klasik şemada S ve Boşluk). Oda zorunlu değildir: zemin yolu açıktır. Çıkıntıya havada sol tık ile çift zıplama ve "Sıçrama İticileri" yükseltmesiyle üçlü zıplama da ulaşır.
+- 2. bölümde kanca vitrin odasından sonra bir tırmanış odası gelir, çatal odasından önce: yüksek bir blok, blok üstünde kapı ve bloğun kenarının ötesinde bir kanca. Kapı yalnız Lora kancaya tutununca kalıcı açılır; kancaya tutunmadan kapıdan geçilmez. Kapının üstünden kancaya kırmızı bir hat çekilir; kapı açılınca hat camgöbeğine döner.
+- 3. ve 4. bölümde arenadan önce de birer tırmanış odası gelir; kuralı 2. bölümdekiyle aynıdır.
 - 2. bölümde kanca vitrin odasından sonra bir çatal odası gelir (44 karo genişliğinde). Yol ikiye ayrılır ve oda sonunda birleşir. Oda ipucu olarak "Yukarısı sessiz ama kan yok. Aşağısı kalabalık." cümlesini gösterir.
   - **Üst yol:** iki kanca ve tek yönlü iki platformdan oluşur; düşman yoktur. Kanca fırlatmasıyla geçilir; kan kazanılmaz, enerji tükenmeye devam eder.
   - **Alt yol:** zeminde 9 düşman (6 yürüyen, 3 koşucu) bulunur; arena kapısı yoktur. Kan kazanılır.
-  - Üst yola çift zıplama, duvar sekmesi ve normal zıplamayla çıkılamaz. Havada Q zinciriyle ve "Sıçrama İticileri" yükseltmesiyle çıkılabilir. Alt yol kancasız geçilir. Üstten düşen oyuncu alt yola iner ve devam eder.
+  - Üst yola çift zıplama, duvar sekmesi ve normal zıplamayla çıkılamaz. Havada sol tık zinciriyle ve "Sıçrama İticileri" yükseltmesiyle çıkılabilir. Alt yol kancasız geçilir. Üstten düşen oyuncu alt yola iner ve devam eder.
 - 2. bölümde çatal odasından sonra arena odası, ardından kanal odası gelir (yukarıda "Kanal odası"); bölüm boss odasıyla (Alfa Tükürücü) ve bölüm sonuyla biter.
 - Parkur havuzunda 10 oda var (tepe, çukurlar, tünelli yayla, salon, köprü, havza, iki katlı yıkık bina, adacıklar, üst geçit, kanyon). Bir bölüm yaklaşık 140 karo genişliğindedir.
 - Her odanın arkasında ortama özel büyük yapılar durur. Şehirde yıkık otoyol köprüsü, neon reklam panosu, yanık kule, vinç ve su kulesi; kanalizasyonda asit akıtan kanal ağzı, vana, asılı kafes ve kemerler; laboratuvarda içinde örnek yüzen tank, sunucu dolapları, robot kol ve reaktör halkası. Bu yapılar sisle soluklaşır ve hafif paralaksla kayar.
 - Zorluk; düşman sayısı, tür çeşitliliği, enerji tüketimi ve boss gücüyle artar.
-- **Yükseltmeler:** 1-4. bölümlerin sonunda, bölüm sonu sahnesinden sonra Lora sistemleri günceller. Oyuncu üç rastgele karttan birini seçer (fare, Enter ya da 1/2/3). Havuzda 20 yükseltme var: kablo menzili, çekiş, kombo hasarı, kan sifonu, sırttan kritik, ark mermisi, faz atılımı, topaç, Lora'nın reaktörü, haznesi ve zırhı, Liam'ın şasi zırhı, çift zıplama ve kapasitör. Yalnızca açılmış yeteneklerin yükseltmeleri çıkar. Seçilen yükseltme kontrol noktasına kaydedilir, ölünce kaybolmaz.
+- **Yükseltmeler:** 1-4. bölümlerin sonunda, bölüm sonu sahnesinden sonra Lora sistemleri günceller. Oyuncu üç rastgele karttan birini seçer (fare ya da 1/2/3). Havuzda 20 yükseltme var: kablo menzili, çekiş, kombo hasarı, kan sifonu, sırttan kritik, ark mermisi, faz atılımı, topaç, Lora'nın reaktörü, haznesi ve zırhı, Liam'ın şasi zırhı, çift zıplama ve kapasitör. Yalnızca açılmış yeteneklerin yükseltmeleri çıkar. Seçilen yükseltme kontrol noktasına kaydedilir, ölünce kaybolmaz.
 
 ## 7. Hikâye ve anlatım
 
@@ -228,7 +232,7 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
   - Saldırmaya hazırlanan zombi düz kırmızıya boyanmaz; kırmızı bir kontur ve nabız gibi atan yarı saydam bir kızıllık alır, başının üstünde ünlem çıkar.
   - Ölen zombinin koyu silueti vuruş yönüne devrilip yere çökerek yarım saniyede söner. Siluet ölüm anında bir kez küçük bir tuvale çizilir; sonraki karelerde yalnızca döndürülür (aynı anda en fazla 10).
   - Yakın dövüş vuruşlarında darbe noktasında küçük bir şok halkası açılır (kritikte altın renkli ve büyük).
-  - **Q kombosu:** Her vuruş katmanlı, parlayan, ucu incelen bir hilal bırakır (1–2 camgöbeği/mor, 3 altın tekme). Vuruş bir düşmana değerse hilalin iç kenarı kana bulanır. Saldırı sırasında kombo rengindeki soluk ardıl görüntüler (en fazla 2) ve bir kılıç şeridi kalır. Parlamalar abartısız tutulur: genel ışık haleleri ve bloom oyun sırasında hafifletildi (ara sahneler aynı). 4. vuruşta Liam havalanır; inerken bir ışık sütunu düşer, iki yana şok dalgası yayılır, zemin çatlar, moloz ve toz savrulur. Kısa bir ağır çekim ve kamera yakınlaşması eşlik eder.
+  - **Dövüş kombosu:** Her vuruş katmanlı, parlayan, ucu incelen bir hilal bırakır (1–2 camgöbeği/mor, 3 altın tekme). Vuruş bir düşmana değerse hilalin iç kenarı kana bulanır. Saldırı sırasında kombo rengindeki soluk ardıl görüntüler (en fazla 2) ve bir kılıç şeridi kalır. Parlamalar abartısız tutulur: genel ışık haleleri ve bloom oyun sırasında hafifletildi (ara sahneler aynı). 4. vuruşta Liam havalanır; inerken bir ışık sütunu düşer, iki yana şok dalgası yayılır, zemin çatlar, moloz ve toz savrulur. Kısa bir ağır çekim ve kamera yakınlaşması eşlik eder.
   - **Vahşet:** Yakın dövüş öldürmelerinin %40'ında (tekmede ve arkadan kritikte her zaman) zombinin kafası kopar ve boynundan nabız gibi kan fışkırır. 4. vuruşla öldürülen zombi parçalanır. Kan gölcüğü ölümden sonra bir süre yayılır. Hasar alan zombilerin gövdesinde kanayan yaralar belirir. Liam yakın dövüşte öldürdükçe kana bulanır, üstünden kan damlar; bu yavaşça kurur. Çok yakından yapılan ağır öldürmelerde ekrana kan sıçrar (en sık 3,5 saniyede bir), ve akarak kaybolur.
   - **Yazılar:** Aynı anda çıkan hasar sayıları ve bildirimler üst üste binmez, yukarı doğru dizilir.
   - Kamera, öldürmelerde, kombo bitirişlerinde, Kan Mührü patlamasında, Kuluçka'nın sarsıntı ve hücum çarpmalarında ve boss ölümlerinde çok kısa bir an yakınlaşır (%1–7). Arayüz bu yakınlaşmadan etkilenmez.
@@ -236,7 +240,7 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 - **Işık sonrası işleme:** Parlak alanlar düşük çözünürlükte eşiklenip iki kademeli bir parıltı (bloom) olarak eklenir. Ara sahnelerde bu parıltı daha güçlüdür; ek olarak yatay mercek parlaması, camgöbeği-turuncu renk tonlaması, film greni ve her çekimde yavaş bir kamera yaklaşması vardır.
 - **Performans:** Oyun 60 adımlı sabit zaman adımıyla çalışır ve yalnızca durum değiştiğinde çizer; yüksek yenileme hızlı ekranlarda gereksiz kareler çizilmez. Çizim süresi uzun süre 11 ms'yi aşarsa oyun kendini düşük kaliteye alır: ekran çözünürlüğünü düşürür ve ikinci parıltı katmanını kapatır.
 - **Yoğun çatışma:** Parçacıklar renk ve saydamlığa göre gruplanıp toplu çizilir, ekran dışındakiler atlanır; ekranda çok parçacık varken yeni kan/kıvılcım sayısı kendiliğinden azalır (en fazla 1100). Yere düşen kan lekeleri biriktirilip saniyede ~8 kez topluca zemine işlenir. Aynı düşmana kısa sürede yapılan vuruşların hasar sayıları tek sayıda toplanır. Art arda öldürmelerde vuruş donması (hitstop) 0,4 saniyede en fazla ~0,14 saniyeyle sınırlıdır. Ölçüm (14 zombi, üçlü delici mermi): ortalama kare 20,8 ms → 7 ms.
-- **Karakter çizimi:** Gölge hacmi ve renk tonları doğrudan karakterin kendi tamponuna işlenir; ara tuvale gidip gelme sayısı azaldı. Kılıç hilalleri piksel piksel değil, tek bir yol olarak çizilir. Aynı anda en fazla 72 ışık çizilir; kalabalıkta sönük ve küçük ışıklar elenir. Ölçüm (14 zombiye art arda Q): ortalama kare 20,8 ms → 13,8 ms, uzun kareler 15 → 2–5.
+- **Karakter çizimi:** Gölge hacmi ve renk tonları doğrudan karakterin kendi tamponuna işlenir; ara tuvale gidip gelme sayısı azaldı. Kılıç hilalleri piksel piksel değil, tek bir yol olarak çizilir. Aynı anda en fazla 72 ışık çizilir; kalabalıkta sönük ve küçük ışıklar elenir. Ölçüm (14 zombiye art arda sol tık): ortalama kare 20,8 ms → 13,8 ms, uzun kareler 15 → 2–5.
 - **Otomatik kalite:** Çizim yavaşsa ya da ekran kartı yetişemiyorsa (oyun sırasında ortalama kare aralığı 30 ms'yi geçerse) çıkış çözünürlüğü düşürülür ve ikinci parlama katmanı kapanır.
 
 ### Ses
@@ -245,7 +249,7 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 - Ton ciddi ve gerçekçidir: bip, melodi ya da "oyun" sesi yok. Sesler filtrelenmiş gürültü katmanlarından, alçak frekanslı darbelerden ve hafif bozulmadan kurulur; hepsi ortak bir yankı odasından ve sıkıştırıcıdan geçer.
 - Ark Mermisi üç katmanlıdır: keskin çatlama, alçak gövde ve kısa yankı kuyruğu. Her atışta ton hafifçe değişir.
 - Zombi iniltileri ve çığlıklar ses yolu (formant) filtreleriyle üretilir; kükremeler alçak ve hırıltılıdır.
-- Arayüz tıkları, ara sahne yazı tıkırtısı, enerji küresi, hazır bildirimi, zıplama, iniş, tekme ve hata sesleri kaldırıldı; Q savuruşu yalnızca güçlü vuruşlarda boğuk bir hışırtı çıkarır.
+- Arayüz tıkları, ara sahne yazı tıkırtısı, enerji küresi, hazır bildirimi, zıplama, iniş, tekme ve hata sesleri kaldırıldı; kombo savuruşu yalnızca güçlü vuruşlarda boğuk bir hışırtı çıkarır.
 - Bütün sesler bir alçak geçiren filtreden geçer, yankı koyu tutulur; metal çınlamaları ve darbeler alçak frekanslıdır. Düşük enerjide (enerji %30'un altındayken, yaklaşık 1,1 saniyede bir) iki kısa, boğuk vuruşlu kalp atışı sesi duyulur.
 - Arka planda alçak bir uğultu ile rüzgâr benzeri bir doku sürekli çalar. Müzik çalarken bu katman biraz kısılır ama kapanmaz.
 - Ortam sesleri: 14–32 saniyede bir uzaktan ya da yakından yuvarlanan gök gürültüsü (küçük hoparlörlerde de duyulsun diye orta frekans katmanı var; gürlerken müzik bir anlığına geri çekilir), 35–70 saniyede bir uzak bir metal inlemesi, birkaç dakikada bir çok uzaktan duyulan boğuk bir siren. Hepsi müziğin arkasında, düşük seviyede kalır; duraklatma ve menülerde susar.
@@ -259,4 +263,20 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 
 ## 9. Kontroller
 
-← → yürü · ↑ zıpla · ↓ in · Q dövüş · Boşluk çek (Lora kancadayken Liam ona çekilir) · S sırta al / fırlat (kancadaki Lora'yı bırakır; 2. bölümde kanal ağzında kontrolü Lora'ya verir, kanalda ← → sürün, Boşluk vazgeç) · W E R A yetenekler · Enter ilerle (ara sahnede Boşluk / Q de) · 1 / 2 / 3 yükseltme ve son seçimi · Esc / P duraklat (ara sahnede Esc atlar) · M ses · - / + müzik seviyesi · F tam ekran
+Varsayılan şema **Fare + WASD**'dir. Başlık ekranındaki **Kontroller** düğmesiyle **Klasik** şemaya geçilir. Ok tuşları iki şemada da çalışır.
+
+**Fare + WASD**
+
+- A / D yürü · W ya da Boşluk zıpla · S aşağı in (ince platformdan)
+- Sol tık: dövüş kombosu · Sağ tık: Ark Mermisi
+- Shift: Faz Atılımı · C: Lora Topacı · V: Kan Hasadı
+- Q: Lora'yı kendine çek (kancadaki Lora varsa Liam kancaya çekilir)
+- E: Lora'yı sırtına al / fırlat (kancadaki Lora'yı bırakır; 2. bölümde kanal ağzında kontrolü Lora'ya verir, kanalda A / D ile sürün, Q vazgeç)
+
+**Klasik**
+
+- ← → yürü · ↑ zıpla · ↓ in · Q dövüş · W Ark Mermisi · E Faz Atılımı · R Lora Topacı · A Kan Hasadı · Boşluk Lora'yı çek (kancadayken Liam ona çekilir) · S Lora'yı sırta al / fırlat (kanalda ← → sürün, Boşluk vazgeç)
+
+**Ortak:** Enter ilerle (ara sahne ve eğitimde; ara sahnede Boşluk ve Q de), ölüm ekranında yeniden başlatır · 1 / 2 / 3 yükseltme ve son seçimi · Esc / P duraklat (ara sahnede Esc atlar) · M ses · - / + müzik seviyesi · F tam ekran.
+
+Fare düğmeleri yalnız oynanış sırasında çalışır. Bu belgedeki tuş adları yeni şemaya göredir. Klasik karşılıkları: sol tık Q, sağ tık W, Shift E, C R, V A, Q Boşluk, E S; A / D ← →, W ve Boşluk ↑, S ↓.
