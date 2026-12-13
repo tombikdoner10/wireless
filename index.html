@@ -612,18 +612,20 @@ swarm:{w:36,show:1,ban:'YENİ: {KeyA^} · KAN HASADI',hint:'Kalabalığın ortas
 '..........w.w.ww.r.ww.w.w.s.........',
 '####################################',
 F,F,F,F]},
-hook:{w:36,show:1,hint:'Kancayı görüyor musun? Beni ona fırlat ({KeyS}), sonra {Space} ile kendini bana çek.',l:[
-'..................========..........',
-'....................................',
-'....................................',
-'................H...................',
-'....................................',
-'....................................',
-'....................................',
-'....................................',
-'....................................',
-'........L...........................',
-F,F,F,F,F]},
+hook:{w:48,show:1,pool:1,hint:'Kancayı görüyor musun? Beni ona fırlat ({KeyS}), sonra {Space} ile kendini bana çek.',l:[ /* G-076: kanca zorunlu; çıkıntının altında atlanamayan asit havuzu (19 karo, 1 karo derin: kısa sıçrayış da kıyıya çıkarır) */
+'............====================................',
+'................................................',
+'................................................',
+'..........H.....................................',
+'................................................',
+'................................................',
+'................................................',
+'................................................',
+'................................................',
+'........L...............................L.......',
+'###############...................##############',
+'###############~~~~~~~~~~~~~~~~~~~##############',
+F,F,F]},
 climb:{w:36,show:1,cg:{gc:21},hint:'Kapı kilitli. Beni şu kancaya fırlat ({KeyS}); kapıyı ben açarım.',l:[
 '.....................#..............',
 '.....................#..............',
@@ -709,7 +711,7 @@ const list=['start'],SHOW=[null,null,'gallery','gauntlet','horde','swarm'][stage
 if(SHOW)list.push(SHOW);if(stage===2)list.push('hook','climb','fork');else if(stage===3||stage===4)list.push('climb');if(stage===1||boss)list.push(bag.pop());if(!boss)list.push('arena');if(stage===2)list.push('duct');
 list.push(boss?'boss':'den');list.push('end');
 const rows=22;let cols=0;for(const k of list)cols+=RM[k].w;
-const t=new Uint8Array(cols*rows),spawns=[],its=[],lamps=[],arenas=[],hints=[],hooks=[];let station=null,bossA=null,x0=0,m3=null,cg=null,vh=null;
+const t=new Uint8Array(cols*rows),spawns=[],its=[],lamps=[],arenas=[],hints=[],hooks=[],pools=[];let station=null,bossA=null,x0=0,m3=null,cg=null,vh=null;
 const map={'#':1,'=':2,'~':3,'%':5,'|':4,'+':6};
 for(const k of list){const cnt={},rm=RM[k],w=rm.w,mir=!rm.end&&!rm.boss&&!rm.show&&k!=='start'&&rr()<.5,top=rows-rm.l.length;
 for(let r=0;r<rows;r++){const line=r>=top?rm.l[r-top]:'';for(let i=0;i<w;i++){const si=mir?w-1-i:i;let ch=line[si];if(ch===undefined)ch=r>=17?'#':'.';const v=map[ch]||0;t[r*cols+x0+i]=v;
@@ -724,6 +726,7 @@ if(rm.boss)bossA={x0:x0*TS,x1:(x0+w)*TS,gx0:x0,gx1:x0+w-1,y:17*TS,started:false,
 if(rm.end)station={x:(x0+15)*TS,y:17*TS};
 if(rm.m3)m3={gc:x0+rm.m3.gc,mx:(x0+rm.m3.mc)*TS,vx:(x0+rm.m3.vc)*TS+8,st:(rm.m3.st||[]).map(c=>(x0+c)*TS+8),open:false};
 if(rm.cg)cg={x0:x0*TS,gc:x0+rm.cg.gc,hk:hooks[hooks.length-1],open:false};if(k==='hook')vh={x0:x0*TS,hk:hooks[hooks.length-1]}; /* G-063: vitrin kanca odası (yönlendirme) */
+if(rm.pool){let a=1e9,b=-1,ry=99;for(let r=0;r<rows;r++)for(let i=0;i<w;i++)if(t[r*cols+x0+i]===3){a=Math.min(a,i);b=Math.max(b,i);ry=Math.min(ry,r)}if(b>=0)pools.push({x0:(x0+a)*TS,x1:(x0+b+1)*TS,y:ry*TS})} /* G-076: havuz kaydı (itme ve karanlıkta parlak yüzey) */
 x0+=w}
 if(bi.ceil)for(let i=0;i<cols;i++){const h=hash(i>>2,stage)<.3?3:2;for(let r=0;r<h;r++)if(!t[r*cols+i])t[r*cols+i]=1}
 // decorations
@@ -731,7 +734,7 @@ const deco=[],hang=[];let lastX=-99;
 for(let i=2;i<cols-2;i++)for(let r=3;r<rows;r++){const v=t[r*cols+i];if(v===1&&t[(r-1)*cols+i]===0&&t[r*cols+i-1]===1&&t[r*cols+i+1]===1&&t[(r-1)*cols+i-1]===0&&t[(r-1)*cols+i+1]===0){const h=hash(i*13,r*7+stage*31);if(h<.11&&i-lastX>3){deco.push({x:i*TS+8,y:r*TS,k:DECO[bi.kind][Math.floor(hash(i,r*3)*DECO[bi.kind].length)],s:h*1000|0,f:hash(i,r)<.5?-1:1});lastX=i}}}
 if(bi.ceil)for(let i=0;i<cols;i++){let r=0;while(r<rows&&t[r*cols+i]===1)r++;if(r>0&&r<6&&hash(i*5,stage)<.12)hang.push({x:i*TS+R(2,14),y:r*TS,len:RI(10,40),k:bi.kind==='lab'?'cable':'chain',s:Math.random()*6})}
 const fg=[];for(let x=0;x<cols*TS*1.3+LW;x+=RI(60,140))fg.push({x,w:RI(30,70),h:RI(10,26),s:Math.random()*1000|0});
-return{t,cols,rows,bi,spawns,its,lamps,hooks,arenas,station,bossA,m3,cg,vh,boss,hints,deco,hang,fg,props:genProps(list,rr,bi.kind),bg:genBG(cols,rr),sky:makeSky(bi)};
+return{t,cols,rows,bi,spawns,its,lamps,hooks,pools,arenas,station,bossA,m3,cg,vh,boss,hints,deco,hang,fg,props:genProps(list,rr,bi.kind),bg:genBG(cols,rr),sky:makeSky(bi)};
 }
 function genBG(cols,rr){const span=cols*TS,lay=[];[[.1,50,110],[.25,40,95],[.5,24,70]].forEach(([f,a,b],li)=>{const it=[];let x=-40;const end=span*f+LW+100;while(x<end){const w=Math.round(18+rr()*44);it.push({x:Math.round(x),w,h:Math.round(a+rr()*(b-a)),s:rr()*1e6|0,br:rr()<.5,d:rr()});x+=w+2+rr()*(li===0?6:22)}lay.push({f,it})});return lay}
 /* ---------- set pieces (arka plan yapıları) ---------- */
@@ -862,6 +865,8 @@ const solBox=(x,y,w,h)=>{for(let ty=Math.floor(y/TS);ty<=Math.floor((y+h-.01)/TS
 function loraYerles(x,y){let x0=P.x+P.w/2-Kr.w/2;const y0=P.y+P.h/2-Kr.h/2;for(const dx of[0,-2,2,-4,4])if(!solBox(x0+dx,y0,Kr.w,Kr.h)){x0+=dx;break}let bx=x0,by=y0;for(let i=1;i<=20;i++){const t=i/20,nx=x0+(x-x0)*t,ny=y0+(y-y0)*t;if(solBox(nx,ny,Kr.w,Kr.h))break;bx=nx;by=ny}Kr.x=bx;Kr.y=by}
 const touchWall=(b,d)=>{const tx=Math.floor((d>0?b.x+b.w+1.5:b.x-1.5)/TS);for(let ty=Math.floor((b.y+3)/TS);ty<=Math.floor((b.y+b.h-4)/TS);ty++)if(sol(tAt(tx,ty)))return true;return false};
 const inAcid=b=>tAt(Math.floor((b.x+b.w/2)/TS),Math.floor((b.y+b.h-2)/TS))===3;
+/* G-076 havuz: asit hasarı ve sıçrama değişmez; havuzdaki Liam son bastığı zeminin bulunduğu yakaya (havuz ortasına göre) itilir, yere basana kadar yatay kontrol yoktur. v itme hızı (px/sn) */
+const PL={v:150};function poolPush(p){if(!L.pools)return;const x=p.x+p.w/2;for(const q of L.pools)if(x>=q.x0&&x<q.x1){p.poolD=(p.lgx??0)<(q.x0+q.x1)/2?-1:1;p.vx=p.poolD*PL.v;return}}
 const onPlat=b=>{const ty=Math.floor((b.y+b.h+1)/TS);return tAt(Math.floor((b.x+1)/TS),ty)===2||tAt(Math.floor((b.x+b.w-1)/TS),ty)===2};
 const ov=(a,b,p=0)=>a.x-p<b.x+b.w&&a.x+a.w+p>b.x&&a.y-p<b.y+b.h&&a.y+a.h+p>b.y;
 const cen=b=>({x:b.x+b.w/2,y:b.y+b.h/2});
@@ -1200,7 +1205,7 @@ for(const e of E)if(e.alive&&!p.dashHit.has(e)&&ov(p,e,3)){p.dashHit.add(e);hurt
 if(p.dashT<=0){p.vx=p.face*150;if(p.eShock)fx.push({k:'static',x0:Math.min(p.dashX0,p.x+p.w/2),x1:Math.max(p.dashX0,p.x+p.w/2),y:p.y+p.h-3,t:0,dur:1.3,tick:0})}
 }else{
 const lock=p.atk||p.hurtT>0||p.pull||p.harvT>0;
-p.cfH=0;if(p.wallLock<=0&&!p.pull){if(ix&&!lock&&!(KS&&MS.on&&p.shootT>0))p.face=ix;else if(KS&&MS.on&&!ix&&!lock&&p.onGround&&!p.hpull&&!(p.throwT>0)&&!(p.pickT>0)&&!(p.spinT>0)&&!(p.beamT>0)){const d=aimPt().x-(p.x+p.w/2);if(Math.abs(d)>8)p.face=Math.sign(d);p.cfH=1} /* G-064: yeni şemada boştayken fareye dön (±8 px ölü bölge); G-068: bu dal kamera bakış payını (camFace) tutar, hareket ve saldırı (lock) dalı dışında olduğundan onlar değiştirir */const tgt=lock?0:ix*p.speed*(p.carry?.82:1)*(p.spinT>0?.45:1),acc=p.onGround?(lock?900:1500):950;p.vx=p.vx<tgt?Math.min(tgt,p.vx+acc*h):Math.max(tgt,p.vx-acc*h)}
+p.cfH=0;if(p.wallLock<=0&&!p.pull){if(ix&&!lock&&!(KS&&MS.on&&p.shootT>0))p.face=ix;else if(KS&&MS.on&&!ix&&!lock&&p.onGround&&!p.hpull&&!(p.throwT>0)&&!(p.pickT>0)&&!(p.spinT>0)&&!(p.beamT>0)){const d=aimPt().x-(p.x+p.w/2);if(Math.abs(d)>8)p.face=Math.sign(d);p.cfH=1} /* G-064: yeni şemada boştayken fareye dön (±8 px ölü bölge); G-068: bu dal kamera bakış payını (camFace) tutar, hareket ve saldırı (lock) dalı dışında olduğundan onlar değiştirir */const tgt=lock?0:ix*p.speed*(p.carry?.82:1)*(p.spinT>0?.45:1),acc=p.onGround?(lock?900:1500):950;p.vx=p.vx<tgt?Math.min(tgt,p.vx+acc*h):Math.max(tgt,p.vx-acc*h)}if(p.poolD)p.vx=p.poolD*PL.v; /* G-076 */
 if(pressed.ArrowUp)p.jumpBuf=.13;
 p.jumpBuf-=h;p.coyote=p.onGround?.1:p.coyote-h;
 const wl=!p.onGround&&touchWall(p,-1),wr=!p.onGround&&touchWall(p,1);
@@ -1218,10 +1223,10 @@ if(pressed.ArrowDown&&p.onGround&&onPlat(p)){p.dropT=.25;p.y+=2}
 }
 const wasG=p.onGround,vy0=p.vy;
 moveBody(p,h);
-if(p.onGround){p.airJumps=0;if(!wasG&&vy0>200){p.land=.12;sfx.land();dust(p.x+p.w/2,p.y+p.h,vy0>420?7:3);if(vy0>460)S.shake=Math.max(S.shake,2)}}
+if(p.onGround){p.airJumps=0;p.lgx=p.x+p.w/2;p.poolD=0;if(!wasG&&vy0>200){p.land=.12;sfx.land();dust(p.x+p.w/2,p.y+p.h,vy0>420?7:3);if(vy0>460)S.shake=Math.max(S.shake,2)}}
 const ph0=p.ph;if(Math.abs(p.vx)>15&&p.onGround)p.ph+=Math.abs(p.vx)*h*.075;
 if(p.onGround&&Math.abs(p.vx)>60&&Math.floor(p.ph/PI)!==Math.floor(ph0/PI))dust(p.x+p.w/2,p.y+p.h,1,-p.face);
-if(inAcid(p)){hurtPlayer(BAL.acid*BAL.dm(S.stage),p.x+p.w/2-p.face);p.vy=-380;p.jumpBuf=0;sparks(p.x+p.w/2,p.y+p.h,10,L.bi.acid)}
+if(inAcid(p)){hurtPlayer(BAL.acid*BAL.dm(S.stage),p.x+p.w/2-p.face);p.vy=-380;p.jumpBuf=0;sparks(p.x+p.w/2,p.y+p.h,10,L.bi.acid);poolPush(p)}
 if(p.en<p.maxEn*.3&&Math.random()<.25){const sx=p.x+R(0,p.w),sy=p.y+R(4,p.h-4);sparks(sx,sy,RI(1,3),pick(['#ffd27a','#ff8a3a','#ffffff']),140);if(Math.random()<.3)smoke(sx,sy,1,'rgba(60,60,70,')}
 if(p.en<p.maxEn*.3&&lim('beep',1100))sfx.heart();
 }
@@ -2635,6 +2640,8 @@ LO.restore()}
 function drawGrade(){if(!gradeC){gradeC=document.createElement('canvas');gradeC.width=LW;gradeC.height=LH;const g=gradeC.getContext('2d'),gr=g.createLinearGradient(0,0,0,LH);gr.addColorStop(0,'#5a6874');gr.addColorStop(.55,'#808078');gr.addColorStop(1,'#2a3036');g.fillStyle=gr;g.fillRect(0,0,LW,LH);
 for(let n=0;n<3;n++){const c=document.createElement('canvas');c.width=LW;c.height=LH;const q=c.getContext('2d');for(let i=0;i<2600;i++){q.fillStyle=Math.random()<.5?'#000':'#fff';q.fillRect(Math.random()*LW|0,Math.random()*LH|0,1,1)}grainC.push(c)}}
 X.globalCompositeOperation='soft-light';X.globalAlpha=.45;X.drawImage(gradeC,0,0);X.globalCompositeOperation='source-over';X.globalAlpha=.07;X.drawImage(grainC[(Math.floor(Math.abs(T2)*24)%3+3)%3],0,0);X.globalAlpha=1}
+/* G-076: havuz yüzeyi karanlık katman ve vinyetten sonra çizilir (karanlıkta net görünsün): ışıma şeridi ve dalgalı parlak çizgi */
+function drawPool(cx,cy){if(!L.pools)return;const T=S.time,c=L.bi.acid;for(const q of L.pools){if(q.x1<cx||q.x0>cx+LW)continue;const y=q.y+3-cy,x0=Math.max(q.x0,Math.floor(cx)),x1=Math.min(q.x1,Math.ceil(cx+LW));X.globalCompositeOperation='lighter';const g=X.createLinearGradient(0,y-12,0,y+10);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.55,hexA(c,.32));g.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=g;X.fillRect(x0-cx,y-12,x1-x0,22);X.globalCompositeOperation='source-over';for(let x=x0;x<x1;x+=2){const wy=Math.round(Math.sin(T*3+x*.3)*1.2);fr(x-cx,y+wy,2,1,c);fr(x-cx,y+wy+1,2,1,hexA(c,.6))}}}
 function draw(){
 if(S.mode==='title'){drawTitle();return}
 X=LO;LO.setTransform(HD,0,0,HD,0,0);LO.imageSmoothingEnabled=true;
@@ -2652,7 +2659,7 @@ for(const e of E)if(e.x>cx-80&&e.x<cx+LW+80)drawZombie(e);drawMarks();
 drawGhosts();drawPlayer();drawProj();drawFx();drawOrbs();drawParts();drawAcid(cx,cy);
 LO.restore();
 drawLighting(cx,cy);drawSteam(cx,cy);if(S.lgt>.45){const l=S.lgt,fl=(l>.82?1:l>.7?.15:l>.55?.85:.1)*(S.lgtA||1)*(S.lgtV??1);X.globalCompositeOperation='lighter';X.fillStyle=`rgba(140,160,220,${.07*fl})`;X.fillRect(0,0,LW,LH);X.globalCompositeOperation='source-over'}drawMist(cx,cy);drawAmb();{const oX=X;FGX.setTransform(1,0,0,1,0,0);FGX.clearRect(0,0,fgc.width,fgc.height);FGX.setTransform(.5,0,0,.5,0,0);X=FGX;try{drawFG(cx,cy)}finally{X=oX}LO.drawImage(fgc,0,0,LW,LH)}drawGrade();
-X.drawImage(vig,0,0);drawSig(cx,cy);
+X.drawImage(vig,0,0);drawPool(cx,cy);drawSig(cx,cy);
 drawLcTop(cx,cy);{const low=clamp((.35-P.en/P.maxEn)/.35,0,1),a=Math.max(S.hurt>0?S.hurt*1.3:0,low*(.55+.3*Math.sin(T2*(4+low*4))));if(a>0&&S.mode!=='dead'){X.globalAlpha=Math.min(1,a);X.drawImage(rvig,0,0);X.globalAlpha=1}if(S.hurt>0)fr(0,0,LW,LH,`rgba(200,10,30,${S.hurt*.12})`)}
 if(P.en<P.maxEn*.15&&S.mode==='play'){const a=(.5+.5*Math.sin(T2*6))*.22;X.fillStyle=`rgba(255,60,40,${a})`;X.fillRect(0,0,LW,3);X.fillRect(0,LH-3,LW,3);X.fillRect(0,0,3,LH);X.fillRect(LW-3,0,3,LH)}
 if(S.flash>0)fr(0,0,LW,LH,`rgba(220,255,255,${S.flash*.55})`);
