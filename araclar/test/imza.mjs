@@ -1,7 +1,7 @@
 // M4 testi (K-019): alfaların imza saldırıları. Şimdilik yalnız Alfa Koşucu (1. bölüm, uzun sıçrama).
 // Yeni alfa eklenince ALFA tablosuna bir satır ve gerekirse kendi kaçış tepkisi eklenir; denetimler aynı kalır.
 // Denetimler:
-//  1. eşitlik: SIG.off=1 iken boss dövüşü taban dosyayla (varsayılan: git'teki main) aynı tohumda kare kare aynı
+//  1. eşitlik: SIG.off=1 iken boss dövüşü taban dosyayla (varsayılan: imza saldırılarından önceki main, eea194c) aynı tohumda kare kare aynı
 //     (Liam, Lora, boss x/y/can, düşman sayısı; 2400 kare = 40 sn)
 //  2. kaçılabilirlik: hedef hazırlığın başında sabitlenir (belge M4). 0,35 sn sonra 0,33 sn yer değiştirip duran bot 20/20
 //     hasarsız; tepkisiz bot >= 18/20 vurulur. Köşe: Liam sol/sağ arena kapısına bitişik, 0,25 sn sonra 0,5 sn yürüyüp duran bot
@@ -111,7 +111,7 @@ function tabanDosya() {
   const t = arg('taban', null);
   if (t) return t;
   try {
-    const metin = execFileSync('git', ['show', 'main:index.html'], { cwd: KOK, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
+    const metin = execFileSync('git', ['show', 'eea194c:index.html'] /* imza saldırıları eklenmeden önceki main (kararli-30 sonrası); sabit taban */, { cwd: KOK, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
     const yol = path.join(os.tmpdir(), `imza_taban_${process.pid}.html`);
     fs.writeFileSync(yol, metin);
     return yol;
