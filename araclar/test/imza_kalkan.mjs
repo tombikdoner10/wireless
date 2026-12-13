@@ -167,7 +167,7 @@ function deneme(W, yer, tepki, izc) {
     if (basladi && sald(b.state) && (f % 20 === 0)) W.draw();
     if (W.P.hurtT > .2 && W.P.en < en0) { vuruldu = true; hasar += en0 - W.P.en; } // atılmanın enerji bedeli vuruş sayılmaz
     if (basladi && !sald(b.state)) break;
-    if (!basladi && f > 10) throw new Error(`saldırı başlamadı (durum ${b.state})`);
+    if (!basladi && f > 10) break; // saldırı başlamadı: kaçış sayılmaz
   }
   for (const k in W.keys) W.keys[k] = false;
   return { vuruldu, hasar, basladi, sersem: b.stun > 0 };
@@ -184,7 +184,7 @@ function kacisTum() {
   for (const [ad, yf] of yerler) {
     const r = rastgele(4321 + ad.length * 7 + ad.charCodeAt(0));
     let kac = 0, vur = 0;
-    for (let i = 0; i < 20; i++) { const s = deneme(W, yf(r), true, izc); if (!s.vuruldu) kac++; ENCOK = Math.max(ENCOK, s.hasar); if (s.sersem) sersem++; toplam++; }
+    for (let i = 0; i < 20; i++) { const s = deneme(W, yf(r), true, izc); if (s.basladi && !s.vuruldu) kac++; ENCOK = Math.max(ENCOK, s.hasar); if (s.sersem) sersem++; toplam++; }
     for (let i = 0; i < 20; i++) { const s = deneme(W, yf(r), false, izc); if (s.vuruldu) vur++; ENCOK = Math.max(ENCOK, s.hasar); }
     dogrula(`kaçış ${ad} (0,25 sn tepki, atılma)`, kac >= 18, `${kac}/20 hasarsız`);
     dogrula(`tepkisiz ${ad}`, vur === 20, `${vur}/20 vuruldu`);
