@@ -52,9 +52,13 @@ function senaryo(s, kurban, sira) {
   adim(W, 1);
   const mod = W.S.mode, metin = btn(), bossOlu = !!a.dead;
   console.log(`  ${ad}: kare sonu mod=${mod} boss ölü=${bossOlu} düğme="${metin}"`);
-  if (sira === 'boss-once' && kurban === 'liam') {
-    // boss önce ölünce bossDead Liam'ı korur (P.inv 2.5, en>=45): ölüm olmamalı
+  if (sira === 'boss-once') {
+    // boss önce ölünce bossDead Liam'ı (P.inv 2.5, en>=45) ve Lora'yı (Kr.inv 2.5, G-071a) korur: ölüm olmamalı
     dogrula(ad, mod === 'play' && bossOlu, `mod=${mod}, boss ölü=${bossOlu} (beklenen: play, boss ölü)`);
+    if (kurban === 'lora') { // G-071a: boss ölümünden hemen sonra (1 sn içinde) Lora'ya ölümcül hasar
+      adim(W, 30); W.hurtLora(9999, cen(W.Kr).x);
+      dogrula(`${ad} sonrası Lora'ya ölümcül hasar (G-071a)`, W.S.mode === 'play' && W.Kr.hp > 0, `mod=${W.S.mode}, Lora canı ${W.Kr.hp}`);
+    }
     return;
   }
   if (mod !== 'dead') { dogrula(ad, false, `ölüm ekranına geçilmedi (mod ${mod})`); return; }
