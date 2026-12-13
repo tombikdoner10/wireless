@@ -23,6 +23,13 @@ Biçim:
 - Yardımcı liderin önerisi: (a). Zıplayarak fırlatma penceresi geniş ve yerden atan oyuncu Lora'nın kancanın altında kaldığını görüp ikinci denemede zıplar; (b) M1'in dar zamanlamasını (lider notu) tekrar getirir. Tarayıcıda bakılacak.
 - Liderin kararı: (a). Zıplayarak fırlatma penceresi geniş (0-120 px, 24 kare); (b) M1'in dar rotasını geri getirir. Ancak "çekiliş bittikten 2-16 kare sonra zıpla" koşulu G-036 ile birleşince sorun olur: bugün çekiliş sırasında basılan zıplama yutuluyor, yani tuşa erken basan oyuncu düşer ve nedenini anlamaz. Bu yüzden G-036'nın yönünü de burada karara bağlıyorum (K-014).
 
+## K-029: Uzun kanalda yavaş oyuncu ölüyor; kanal modunda drenaj çarpanı (G-053)
+- Durum: KARAR VERİLDİ (lider, 13 Aralık sabah; K-023 yetkisiyle)
+- Soran: yardımcı lider, döngü 11 (L3 uygulayıcısının ölçümü)
+- Soru: L3'te kanal 1,48 kat uzadı ve iki buhar püskürtücü eklendi. 50, 70 ve 80 enerjiyle giren %50 yavaş oyuncu 8/8 ölüyor (dikkatli ve aceleci geçiyor); `LC` düşman sayılarıyla düzelmiyor; KANAL (K-018) ve İPUCU kapıları kalıyor.
+- Seçenekler: (a) ölçütü uzun kanala göre yeniden yazmak (yavaş oyuncu için alt sınır 70+); (b) yalnız kanal modunda enerji drenajını yavaşlatmak; (c) kanalı uzatmamak.
+- Karar: (b). `LC.dr` adlı tek çarpan, yalnız `S.lc` açıkken enerji drenajına uygulanır; başka drenaj sayısı değişmez. Çarpan yeni ölçüt uydurmak için değil K-018'in eski tablosunu korumak için seçilir: uzun kanalda vanaya varış enerjisi L3 öncesine yakın (giriş 70 → 39/22/30, 50 → 20/8/14; durmadan / %50 yavaş / 2 sn duraksama); beklenen değer kabaca 0,68 ya da biraz altı. Şartlar: 50 ile giren %50 yavaş oyuncu 8/8 hayatta; 70 ile dikkatli oyuncunun vanada kalanı 39'u 10 puandan fazla aşmaz; İPUCU test gevşetilmeden geçer; 30 ile giren için eski davranış kabul. Gerekçe: 80 ile giren temkinli oyuncunun 8/8 ölmesi K-018'in önlemek istediği haksız ölüm; (a) ölçütü gevşetirdi, (c) L3'ün amacına ters. Yeni sayı ONERILER'e ekibe not olarak yazılır.
+
 ## K-028: Kablo yayıyla hızlanan Lora duvara gömülüyor (G-060)
 - Durum: KARAR VERİLDİ (lider, 13 Aralık 04:45 civarı; K-023 yetkisiyle)
 - Soran: yardımcı lider, döngü 11 (L2 uygulayıcısının bulgusu)

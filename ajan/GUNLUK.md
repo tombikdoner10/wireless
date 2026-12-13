@@ -19,11 +19,35 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 
 ## Sistem durumu
 
-- Son kararlı etiket: `kararli-18`. Ekip 13 Aralık 01:30'da uyudu; karar yetkisi liderde (K-023). Ekip M1-M3'ü oynayıp yetersiz buldu; sıra: L1 → küçük düzeltmeler → L2 → kontrol noktası → L3 → M4.
+- Son kararlı etiket: `kararli-28` (13 Aralık 06:02). Ekip uyuyor; karar yetkisi liderde (K-023). Gece özeti aşağıda ("Sabah raporu").
 - Kalp atışı: lider oturumunda yaklaşık 20 dakikada bir çalışan oturum içi zamanlayıcı. Uygulama kapanırsa ya da lider oturumu sonlanırsa kaybolur; o durumda kullanıcı lider oturumuna "devam" yazmalı.
 - Döngü sayısı: 10
 
 ## Kayıtlar
+
+### Sabah raporu (lider, 13 Aralık 06:15; gün içinde güncellenecek)
+
+**Gece `main`'e girenler**
+- `kararli-19` kalp atışı sesi · `kararli-20` çekiş düzeltmeleri · `kararli-21` Kuluçka giriş animasyonu
+- `kararli-22` açıklamalar (kalıcı tuş etiketleri, ipuçlarının ölümden sonra yinelenmesi, vana izi) ve boşa Q'da kombo efekti yok
+- `kararli-23` arena bitince kontrol noktası · `kararli-24` kablo çekişinde Lora'ya hız sınırı (duvara gömülme hatası)
+- `kararli-25` Fare + WASD kontrol şeması (başlıkta düğme; Klasik şema korunuyor) · `kararli-26` tırmanış odası (kancaya bağlı kapı)
+- `kararli-27` fare nişanı, kamera kayması, nişanlı Ark Mermisi · `kararli-28` namlu parlaması
+
+**Dalda / sürüyor:** tünel (uzama + buhar; K-029 ve görünürlük düzeltmesi bekliyor, sınır 11:00), boss ile aynı karede ölme (G-019).
+**Yapılmadı:** kombo çeşitleri (K4), alfa imza saldırıları (M4).
+
+**Gece kararları:** K-021 eki, K-024, K-026, K-027, K-028, K-029 (`ajan/KARARLAR.md`). Ekibin gözden geçirmesi gerekenler `ajan/ONERILER.md` Ö-010 – Ö-013.
+
+**Önce bunları oynayın / dinleyin (önem sırasıyla)**
+1. Tırmanış odası (2-4. bölüm): fikir işliyor mu; "yüksek duvar" değil "kilitli kapı" gibi okunuyor.
+2. Yeni kontrol şeması ve nişan: his; nişan yüksekteki tükürücüleri belirgin kolaylaştırıyor (yatay 0/42, nişanlı 41/42).
+3. Etiketler ve vana izi: okunuyor mu (vana izi orta şiddette).
+4. Sesler: lazer (`shot`) ve kalp atışı (`heart`) hiç dinlenmedi; eski tanımlar saklı, geri dönüş bir satır.
+5. Kontrol noktası: arena sonrası ölümde dönüş.
+6. Shift'e art arda basınca Windows Yapışkan Tuşlar penceresi açılabilir.
+
+**Kayıplar:** 01:59-02:31 kota duruşu; 02:45-04:15 internet kesintisi (üç alt ajan düştü, iş kaybı yok).
 
 ### Döngü 10: 13 Aralık 2026, yaklaşık 00:30-02:25 (yardımcı lider)
 
