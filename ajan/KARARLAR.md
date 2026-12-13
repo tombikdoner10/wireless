@@ -23,6 +23,11 @@ Biçim:
 - Yardımcı liderin önerisi: (a). Zıplayarak fırlatma penceresi geniş ve yerden atan oyuncu Lora'nın kancanın altında kaldığını görüp ikinci denemede zıplar; (b) M1'in dar zamanlamasını (lider notu) tekrar getirir. Tarayıcıda bakılacak.
 - Liderin kararı: (a). Zıplayarak fırlatma penceresi geniş (0-120 px, 24 kare); (b) M1'in dar rotasını geri getirir. Ancak "çekiliş bittikten 2-16 kare sonra zıpla" koşulu G-036 ile birleşince sorun olur: bugün çekiliş sırasında basılan zıplama yutuluyor, yani tuşa erken basan oyuncu düşer ve nedenini anlamaz. Bu yüzden G-036'nın yönünü de burada karara bağlıyorum (K-014).
 
+## K-031: Kısa boss hazırlıkları 0,35 sn'ye çıkar (G-086 madde 6)
+- Durum: KAPANDI, BU SÜRÜMDE UYGULANMADI (lider, 15:25). Değişiklik imza.mjs SIG.off eşitliğini (taban eea194c, bölüm 1, 87. kare) kırdı; ekibe verilen koşul gereği madde düştü, taban taşınmadı.
+- Soran: yardımcı lider (G-077 bulgusu)
+- Karar: 0,35 sn'den kısa boss/alfa saldırı hazırlıkları 0,35 sn'ye çıkar (Alfa Koşucu öfke atılması 0,26, çift atılma 0,20, öfke pençesi 0,30, çift pençe 0,22; Kuluçka 3. faz pençe 0,30; varsa başkaları). Sabit tabanlı testleri (imza*, nisan, ses, sema, duman) kırarsa taban/bant değiştirilmez, madde bırakılır.
+
 ## K-030: Kod donması 15:00'e alındı; iş başına model seçimi liderde
 - Durum: KARAR VERİLDİ (ekip, 13 Aralık; Egemen: "Evet, 15:00 olsun")
 - Soran: lider

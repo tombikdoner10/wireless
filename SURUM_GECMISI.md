@@ -47,6 +47,7 @@ Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrınt�
 - **kararli-47 (G-076):** 2. bölümün vitrin kanca odasında kanca zorunlu: kancanın altında asit havuzu. Havuza düşen Liam yakaya itilir. Ekip isteği.
 - **kararli-48 (G-074, G-075):** 2-4. bölümlere birer dövüş odası eklendi (2. bölümde kanal odasından sonra). 3. bölümden itibaren arena dalgalarında birer zombi fazla (6 ve 7). Çıkıntıda doğan tükürücü ve kalkanlı payı arttı. Ekip isteği.
 - **kararli-49 (G-084, G-085):** Kanal modunda Liam yerinde durur ama saldırabilir: yeni şemada sol ve sağ tık fareye doğru, Klasik şemada Q ve W. Üst HUD panelleri %85 ölçeğe küçüldü; boss can çubuğuyla çakışmıyor. Ekip isteği.
+- **kararli-50 (G-086):** Havuzlu kanca odasının ipucuna "ve havada zıpla" eklendi. Esc menüsündeki Güçlendirmeler listesi dört sütuna yayıldı, bütün girdiler görünüyor. Kalkan çatlağı ve Alfa Şişkin'in gaz duvarı daha belirgin çiziliyor (sayılar aynı). Kontrol şeması seçimi tarayıcıda saklanıyor. Ekip isteği. Kısa boss hazırlık sürelerinin uzatılması denendi, bırakıldı (K-031).
 
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.
