@@ -15,7 +15,7 @@ const DOSYA = arg('dosya', path.join(KOK, 'index.html'));
 const TS = 16, sorunlar = [];
 
 // düzeltmeyi kapatan kopya
-const MUT = [['if(ex>40){const v0', 'if(false){const v0']];
+const MUT = [['if(ex>40&&!Kr.anchor){const v0', 'if(false){const v0']];
 const kaynak = fs.readFileSync(DOSYA, 'utf8');
 let mutKod = kaynak;
 for (const [a, b] of MUT) { if (!mutKod.includes(a)) sorunlar.push(`mutasyon: "${a}" bulunamadı (düzeltme değişmiş, testi güncelle)`); mutKod = mutKod.replace(a, b); }
