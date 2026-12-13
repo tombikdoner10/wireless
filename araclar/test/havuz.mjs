@@ -310,6 +310,27 @@ senaryo('etiketler: fırlat ve çekil çizilir', () => {
   return { hatalar: y.hatalar, sorun: o };
 });
 
+// ---------- 8b. kamera (G-087) ----------
+// yakın kıyıda kamera oturunca kanca üst kenardan en az 30 px içeride, Liam ve havuz yüzeyi ekranda; çekilişte ve çıkıntıda kanca ekranda
+senaryo('kamera: yakın kıyıda kanca, Liam ve havuz yüzeyi ekranda; çekilişte ve çıkıntıda kanca ekranda', () => {
+  const y = yeni(), W = y.W, P = W.P, o = [], LH = 270; let n = 0, enKotu = 1e9;
+  const gor = (ad) => { const c = W.cam.y; enKotu = Math.min(enKotu, y.hk.y - c); if (c + 30 > y.hk.y) o.push(`${ad}: kanca üst kenara ${(y.hk.y - c).toFixed(1)} px (cam.y ${c.toFixed(1)})`); };
+  for (const k of KONUM) {
+    y.sema(0); yerlestir(W, kpx(y, k), 1); W.cam.y = 120; for (let i = 0; i < 180; i++) { doldur(W); adim(W); } n++;
+    gor(`yakın kıyı k ${k}`); const c = W.cam.y;
+    if (P.y + P.h > c + LH || P.y < c) o.push(`yakın kıyı k ${k}: Liam ekran dışında`);
+    if (y.q.y + 3 > c + LH) o.push(`yakın kıyı k ${k}: havuz yüzeyi ekran dışında (y ${y.q.y}, cam.y ${c.toFixed(1)})`);
+  }
+  for (const k of [1, 3.5, 6]) {
+    y.sema(0); yerlestir(W, kpx(y, k), 1); sirtla(W); W.pressed.KeyS = true; if (tutun(W, y.hk) < 0) { o.push(`k ${k}: tutunmadı`); continue; }
+    W.pressed.Space = true; adim(W); let i = 0; for (; i < 120 && P.hpull; i++) { adim(W); if (P.hpull) gor(`çekiliş k ${k} kare ${i}`); }
+    for (let j = 0; j < 120; j++) { doldur(W); adim(W); } if (ustte(W, y.ck)) gor(`çıkıntı k ${k}`); else o.push(`k ${k}: çıkıntıda değil`);
+  }
+  y.sema(1);
+  bilgi.push(ODA.ad + `kamera: ${n} yakın kıyı konumu + 3 çekiliş/çıkıntı; kancanın üst kenara en kısa uzaklığı ${enKotu.toFixed(1)} px`);
+  return { hatalar: y.hatalar, sorun: o.slice(0, 8) };
+});
+
 // ---------- 9. karanlık ----------
 senaryo('karanlık: havuz yüzeyi karanlık katman ve vinyetten sonra çizilir', () => {
   const o = [];
