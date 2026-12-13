@@ -48,6 +48,11 @@ button:hover{background:rgba(232,230,226,.12);border-color:#e8e6e2}button:active
 .stats{display:flex;gap:22px;justify-content:center;margin:12px 0 18px;flex-wrap:wrap}
 .stats div{font:700 32px 'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.stats span{display:block;font-size:14px;font-weight:400;color:var(--mut)}
 @media(max-width:700px){#cards{grid-template-columns:1fr}.card{min-height:0}}
+/* G-069 Esc menüsü: canvas duraklatma ekranının (başlık, kombolar) altında */
+#pmenu{position:absolute;left:0;right:0;bottom:0;padding:1.1em 0 1.8em;display:none;flex-direction:column;align-items:center;gap:.7em;font-size:min(1.3vw,2.3vh);color:#d0c2be;background:rgba(6,4,6,.9);border-top:1px solid rgba(95,246,255,.22)}#pmenu.on{display:flex}#pmenu [hidden]{display:none!important}
+#pmenu .pmr{display:flex;align-items:center;justify-content:center;gap:1.6em;flex-wrap:wrap}#pmenu label{display:flex;align-items:center;gap:.6em;letter-spacing:.12em}#pmenu output{min-width:2.2em;text-align:right;color:#5ff6ff;font-variant-numeric:tabular-nums}
+#pmenu input[type=range]{width:9em;accent-color:#5ff6ff;cursor:pointer}#pmenu input[type=range]:focus-visible{outline:2px solid #5ff6ff;outline-offset:4px}
+#pmenu button{font-size:1em;letter-spacing:.12em;text-transform:none;padding:.45em 1.3em;min-height:0;border-color:rgba(95,246,255,.4)}#pmenu button:hover,#pmenu button:focus-visible{border-color:#5ff6ff;background:rgba(95,246,255,.12);outline:none}#pmAsk span{color:#ff9aa8;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -80,6 +85,11 @@ button:hover{background:rgba(232,230,226,.12);border-color:#e8e6e2}button:active
 <button id="againBtn">Bölümden devam et</button>
 <small>Enter ile devam et</small>
 </div></div>
+<div id="pmenu" role="dialog" aria-label="Duraklatma menüsü">
+<div class="pmr"><label>Ana ses <input type="range" id="vA" min="0" max="100" step="1"><output id="vAo"></output></label><label>Müzik <input type="range" id="vM" min="0" max="100" step="1"><output id="vMo"></output></label><label>Efektler <input type="range" id="vE" min="0" max="100" step="1"><output id="vEo"></output></label></div>
+<div class="pmr" id="pmMain"><button id="pmGo">Devam et</button><button id="pmCtl">Kontroller: Fare + WASD</button><button id="pmHome">Ana menüye dön</button></div>
+<div class="pmr" id="pmAsk" hidden><span>İlerleme kaybolur. Emin misin?</span><button id="pmYes">Evet</button><button id="pmNo">Hayır</button></div>
+</div>
 </main>
 <script>
 {
@@ -153,7 +163,7 @@ const KN={KeyQ:['Q','sol\u00a0tık',0,'Sol'],KeyW:['W','sağ\u00a0tık',0,'Sağ'
 function kn(c,v){const n=KN[c];if(v==='+')return KNA[c][KS];if(v==='.')return n[2+KS]||n[KS];const s=n[KS];return v==='^'?(s==='Shift'?'SHIFT':s.toLocaleUpperCase('tr')):s}
 const kt=s=>typeof s!=='string'||!s.includes('{')?s:s.replace(/\{(\w+)([\^+.]?)\}/g,(m,c,v,i)=>{const r=kn(c,v);return i===0||/[.!?] $/.test(s.slice(Math.max(0,i-2),i))?r[0].toLocaleUpperCase('tr')+r.slice(1):r});
 const knL=(s,v='')=>{const c=Object.keys(KN).find(k=>KN[k][0]===s);return c?kt('{'+c+v+'}'):s};
-function ctlSet(v){KS=v?1:0;for(const k in keys)keys[k]=false;for(const k in held)delete held[k];$('#ctlBtn').textContent='Kontroller: '+(KS?'Fare + WASD':'Klasik')}
+function ctlSet(v){KS=v?1:0;for(const k in keys)keys[k]=false;for(const k in held)delete held[k];$('#ctlBtn').textContent=$('#pmCtl').textContent='Kontroller: '+(KS?'Fare + WASD':'Klasik')}
 function ctlClick(e){ctlSet(!KS);if(e.detail)e.currentTarget.blur()} // fareyle tıklanınca odak bırakılır: sonraki Enter oyunu başlatır, şemayı geri çevirmez
 $('#ctlBtn').addEventListener('click',ctlClick);
 const mapOld=e=>{const k=(e.key||'').toLowerCase();if(k.length===1&&'qwersa'.includes(k))return'Key'+k.toUpperCase();if(k===' ')return'Space';return e.code;};
@@ -176,7 +186,7 @@ addEventListener('dblclick',e=>{if(e.target===cv&&!(KS&&S.mode==='play'&&!S.paus
 /* ---------- audio ---------- */
 let AC=null,master=null,muted=false,drone=null,REV=null,COMP=null;const lastS={};let nbuf=null,bbuf=null,DIST=null;
 function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();COMP=AC.createDynamicsCompressor();COMP.threshold.value=-16;COMP.knee.value=10;COMP.ratio.value=4;COMP.attack.value=.004;COMP.release.value=.18;COMP.connect(AC.destination);
-master=AC.createGain();master.gain.value=.6;const MLP=AC.createBiquadFilter();MLP.type='lowpass';MLP.frequency.value=7000;MLP.Q.value=.5;master.connect(MLP);MLP.connect(COMP);
+master=AC.createGain();master.gain.value=.6*VOL.a*VOL.e;const MLP=AC.createBiquadFilter();MLP.type='lowpass';MLP.frequency.value=7000;MLP.Q.value=.5;master.connect(MLP);MLP.connect(COMP);
 const sr=AC.sampleRate,len=Math.floor(sr*1.9),ir=AC.createBuffer(2,len,sr);for(let ch=0;ch<2;ch++){const a=ir.getChannelData(ch);let lp=0;for(let i=0;i<len;i++){const t=i/len;lp+=(Math.random()*2-1-lp)*.35;a[i]=lp*Math.pow(1-t,3.2)*(i<sr*.012?i/(sr*.012):1)}}
 const cv=AC.createConvolver();cv.buffer=ir;const rlp=AC.createBiquadFilter();rlp.type='lowpass';rlp.frequency.value=2200;const rg=AC.createGain();rg.gain.value=.55;cv.connect(rlp);rlp.connect(rg);rg.connect(master);REV=cv;
 nbuf=AC.createBuffer(1,sr*2,sr);const a=nbuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
@@ -245,7 +255,7 @@ const k=musPick();if(k!==undefined&&k!==MUS.key){const src=k&&MUSIC[k].src;
 if(src&&src===MUS.src)MUS.key=k; // aynı parça: kesmeden devam
 else{const b=src&&MUS.buf[src];if(!k||(b&&b!=='loading')){for(const t of MUS.tr)t.tv=0;if(k)musStart(k);MUS.key=k;MUS.src=src||null}}}
 MUS.dk=Math.min(1,MUS.dk+dt*.9);
-const duck=S.paused?.4:S.mode==='dead'?.55:1,mv=muted?0:MUS.vol*duck*MUS.dk;
+const duck=S.paused?.4:S.mode==='dead'?.55:1,mv=muted?0:MUS.vol*VOL.a*duck*MUS.dk;
 for(let i=MUS.tr.length-1;i>=0;i--){const t=MUS.tr[i];t.v+=Math.sign(t.tv-t.v)*Math.min(Math.abs(t.tv-t.v),t.f*dt);const e=t.tv>0?Math.sin(t.v*Math.PI/2):t.v*t.v;t.set(e*t.mv*mv);if(t.tv===0&&t.v<=0){t.stop();MUS.tr.splice(i,1)}}
 if(drone)drone.gain.setTargetAtTime(muted?0:MUS.src?.015:.05,AC.currentTime,.6);
 const live=(S.mode==='play'||S.mode==='boot'||S.mode==='cine'||S.mode==='title')&&!S.paused;if(!live)return;
@@ -253,7 +263,13 @@ AMB.t-=dt;AMB.c-=dt;AMB.s-=dt;
 if(AMB.t<=0){AMB.t=rv(14,32);thunder(Math.random()<.35?rv(0,.4):rv(.4,1))}
 if(AMB.c<=0){AMB.c=rv(35,70);creak()}
 if(AMB.s<=0){AMB.s=rv(150,260);siren()}}
-function musVol(d){MUS.vol=Math.round(Math.max(0,Math.min(1,MUS.vol+d))*10)/10;S.volT=1.6}
+function musVol(d){MUS.vol=Math.round(Math.max(0,Math.min(1,MUS.vol+d))*10)/10;S.volT=1.6;volSave()}
+/* G-069 ses ayarları: VOL.a ana ses, VOL.e efektler (0-1, master kazancı .6 ile çarpılır), müzik MUS.vol (- / + ile aynı değer). localStorage'da saklanır; erişim hata verirse ayar bellekte kalır. */
+const VOL={a:1,e:1},VOLK='wireless.ses';
+function volApply(){if(master)master.gain.value=.6*VOL.a*VOL.e}
+function volSave(){try{localStorage.setItem(VOLK,JSON.stringify({a:Math.round(VOL.a*100),m:Math.round(MUS.vol*100),e:Math.round(VOL.e*100)}))}catch(e){}}
+function volSet(k,v){v=clamp(Math.round(+v)||0,0,100)/100;if(k==='m')MUS.vol=v;else VOL[k]=v;volApply();volSave()}
+try{const o=JSON.parse(localStorage.getItem(VOLK)||'null');if(o)for(const k of['a','m','e'])if(typeof o[k]==='number'&&isFinite(o[k])){const v=clamp(Math.round(o[k]),0,100)/100;if(k==='m')MUS.vol=v;else VOL[k]=v}}catch(e){}
 function lim(n,t){const now=performance.now();if(lastS[n]&&now-lastS[n]<t)return false;lastS[n]=now;return true}
 const rv=(a,b)=>a+Math.random()*(b-a);
 const sfx={
@@ -1127,6 +1143,7 @@ else if(S.mode==='title'&&(c==='Enter'||c==='NumpadEnter')&&document.activeEleme
 else if((S.mode==='dead'||S.mode==='won')&&(c==='Enter'||c==='NumpadEnter')&&$('#dead').classList.contains('on')){e.preventDefault();restart()}
 else if(S.mode==='pickup'&&S.pk&&S.pk.applied&&S.pk.t>2.8&&!e.repeat&&(c==='Enter'||c==='Space'||c==='KeyQ'||KS&&e.code==='Space')){S.pk.t=5.6}
 else if(S.mode==='upgrade'){const m={Digit1:0,Digit2:1,Digit3:2,Numpad1:0,Numpad2:1,Numpad3:2}[c];if(m!==undefined&&S.offer[m])chooseUp(m)}
+else if(S.mode==='play'&&S.paused&&PM.on&&pmKey(c,e)){if(e)e.preventDefault()} /* G-069: menüde gezinme; Esc/P aşağıdaki gibi kapatır */
 else if((S.mode==='play'||S.paused)&&(c==='Escape'||c==='KeyP')){S.paused=!S.paused}
 }
 function updPlayer(h){
@@ -1905,6 +1922,24 @@ $('#cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)
 $('#startBtn').addEventListener('click',start);
 $('#againBtn').addEventListener('click',restart);
 $('#endA').addEventListener('click',()=>pickEnd('A'));$('#endB').addEventListener('click',()=>pickEnd('B'));$('#replayBtn').addEventListener('click',()=>{$('#choice').classList.remove('on');start()});
+/* G-069 Esc menüsü: duraklatma ekranının altındaki HTML paneli. Görünürlük her kare S.paused ile eşlenir (pmSync); PM.i odaktaki öğe (klavye ok/Tab/Enter, fare odağı da günceller). */
+const PM={on:false,ask:false,i:3},PMA=['#vA','#vM','#vE','#pmGo','#pmCtl','#pmHome'],PMB=['#pmYes','#pmNo'],pmL=()=>PM.ask?PMB:PMA;
+function pmVals(){for(const[id,v]of[['#vA',VOL.a],['#vM',MUS.vol],['#vE',VOL.e]]){const r=Math.round(v*100);$(id).value=r;$(id+'o').textContent=r}}
+function pmFocus(i){const l=pmL();PM.i=(i+l.length)%l.length;$(l[PM.i]).focus()}
+function pmAsk(v){PM.ask=v;$('#pmMain').hidden=v;$('#pmAsk').hidden=!v;pmFocus(v?1:5)} /* onayda odak Hayır'da: yanlışlıkla Enter ilerlemeyi silmesin */
+function pmShow(v){PM.on=v;PM.ask=false;$('#pmMain').hidden=false;$('#pmAsk').hidden=true;$('#pmenu').classList.toggle('on',v);if(v){pmVals();pmFocus(3)}else{const a=document.activeElement;if(a&&a.closest&&a.closest('#pmenu'))cv.focus()}}
+function pmSync(){const v=!!(S.paused&&S.mode==='play');if(v!==PM.on)pmShow(v)}
+function pmResume(){if(S.mode==='play')S.paused=false;pmSync()}
+function pmAct(){const id=pmL()[PM.i];if(id==='#pmGo')pmResume();else if(id==='#pmCtl')ctlSet(!KS);else if(id==='#pmHome')pmAsk(true);else if(id==='#pmYes')goTitle();else if(id==='#pmNo')pmAsk(false)}
+function pmKey(c,e){const k=e&&e.code||c,sl=!PM.ask&&PM.i<3,sh=e&&e.shiftKey;
+if(k==='ArrowDown'||k==='Tab'&&!sh){pmFocus(PM.i+1);return true}if(k==='ArrowUp'||k==='Tab'){pmFocus(PM.i-1);return true}
+if(k==='ArrowLeft'||k==='ArrowRight'){const d=k==='ArrowLeft'?-1:1;if(sl){const id=PMA[PM.i];volSet(['a','m','e'][PM.i],+$(id).value+d*5);pmVals()}else pmFocus(PM.i+d);return true}
+if(k==='Enter'||k==='NumpadEnter'){if(!sl)pmAct();return true}return false}
+function goTitle(){pmShow(false);S.paused=false;S.lc=null; /* loadStage da sıfırlar; açıkça burada */for(const k in keys)delete keys[k];for(const k in pressed)delete pressed[k];for(const k in held)delete held[k];MS.on=false;for(const i of['#upg','#choice','#dead'])$(i).classList.remove('on');
+newGame();delete S.ck;S.mode='title';S.shake=S.flash=S.hurt=0;$('#title').classList.add('on');$('#startBtn').focus()}
+for(const[id,k]of[['#vA','a'],['#vM','m'],['#vE','e']])$(id).addEventListener('input',e=>{volSet(k,e.target.value);pmVals()});
+$('#pmenu').addEventListener('focusin',e=>{const i=pmL().indexOf('#'+e.target.id);if(i>=0)PM.i=i});
+$('#pmGo').addEventListener('click',pmResume);$('#pmCtl').addEventListener('click',ctlClick);$('#pmHome').addEventListener('click',()=>pmAsk(true));$('#pmYes').addEventListener('click',goTitle);$('#pmNo').addEventListener('click',()=>pmAsk(false));
 cv.addEventListener('pointerdown',()=>cv.focus());
 
 /* ---------- glow & light ---------- */
@@ -2595,7 +2630,7 @@ X0.setTransform(SC,0,0,SC,0,0);X=X0;try{if(SCRB.length)drawScrBlood(S.mode==='pl
 let last=performance.now(),acc=0;
 function frame(now){
 const dt=clamp((now-last)/1000,0,.1);last=now;T2+=dt;FDT=dt;try{musTick(dt)}catch(e){console.error(e)}if(S.volT>0)S.volT-=dt;
-if(S.fade>0&&S.mode==='play')S.fade=Math.max(0,S.fade-dt*1.5);{const hc=S.mode==='play'&&!S.paused;if(hc!==frame.hc){frame.hc=hc;$('#frame').classList.toggle('hide-cursor',hc)}}
+if(S.fade>0&&S.mode==='play')S.fade=Math.max(0,S.fade-dt*1.5);{const hc=S.mode==='play'&&!S.paused;if(hc!==frame.hc){frame.hc=hc;$('#frame').classList.toggle('hide-cursor',hc)}}pmSync();
 let n=0;if(L&&S.mode!=='title'){acc+=dt;while(acc>=1/60&&n<5){try{step(1/60)}catch(err){console.error(err);recoverStep(err)}acc-=1/60;n++;if(!S.keepKeys)for(const k in pressed)delete pressed[k];S.keepKeys=0}if(n===5)acc=0}
 else for(const k in pressed)delete pressed[k];
 if(n>0||!L||S.mode==='title'||S.paused||frame.idle++>8){frame.idle=0;const d0=performance.now();try{draw()}catch(err){console.error(err)}const dd=performance.now()-d0;frame.avg=(frame.avg||4)*.97+dd*.03;if(!LOWQ&&frame.avg>11&&T2>6){LOWQ=true;fit()}}
