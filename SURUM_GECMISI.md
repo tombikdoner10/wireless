@@ -28,6 +28,14 @@ Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrınt�
 - **kararli-33 (G-048, M4):** Alfa Tükürücü (2. bölüm boss'u) yeni bir saldırı kazandı: asit yaylımı. Alfa önce hazırlanır. Hazırlığın başında Liam'ın durduğu yerin ve iki yanının beş noktası yerde işaretlenir. Damlalar oraya düşer ve kısa süren birikinti bırakır. İşaretlerin arasında durmak yeter.
 - **kararli-34 (G-065):** Kanaldaki buhar artık Lora'ya da hasar veriyor: vuruş başına Lora canının %10'u; vuruşlar arasında 0,8 sn dokunulmazlık. İtme aynı kalıyor. Lora kanalda ölürse kontrol noktasına dönülür ve Lora tam canla gelir.
 - **kararli-35 (G-063, G-064):** Tırmanış odasında Lora ipucu veriyor. Lora'yı alabilecek uzaklıkta "Lora'yı al" etiketi çıkıyor. Lora sırttayken kancada nabız gibi atan bir çağrı işareti var. Yeni şemada boşta duran Liam fareye dönüyor; nişan 360°.
+- **kararli-36 (G-066, G-071a):** Alfa Koşucu'nun uzun sıçraması sertleşti: iniş alanı daha geniş (hedef işareti de büyüdü), inişten sonraki duruş daha kısa. Boss öldükten sonra Lora da 2,5 saniye boyunca ölmez.
+- **kararli-37 (G-067):** Kanalda buhar uyarısı belirgin, turuncu bir sütun oldu. Vana açılınca vanadan kapıya 2 saniye kalan bir iz çıkıyor.
+- **kararli-38 (G-068, G-069, G-070, G-071b):**
+  - Esc menüsü: devam, ses kaydırıcıları (Ana ses, Müzik, Efektler; ayar saklanır), kontrol şeması, onaylı ana menüye dönüş.
+  - Ölüm ekranında bölüm ortası kontrol noktası için "Kontrol noktasından devam et" düğmesi.
+  - Giriş ekranı cilası: kablo çizgisi, düğme odağı, kontrol satırı, ekip satırı.
+  - Yeni şemada boşta fareye dönüş artık kamerayı kaydırmıyor.
+  - Yeni şemada kombo satırında "Sol tık ×3".
 
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.

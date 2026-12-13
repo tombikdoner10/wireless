@@ -58,7 +58,7 @@ Varsayılan şema Fare + WASD'dir. Başlık ekranındaki **Kontroller** düğmes
 | Enter / Boşluk / Q | Ara sahnede ilerle |
 | Enter | Ölüm ekranında yeniden başla |
 | 1 · 2 · 3 | Yükseltme kartını seç (son seçimde 1 · 2) |
-| Esc / P | Duraklat; ara sahnede Esc ara sahneyi atlar |
+| Esc / P | Duraklat (menü: ses, kontroller, ana menü); ara sahnede Esc ara sahneyi atlar |
 | M | Ses |
 | - / + | Müzik seviyesi |
 | F | Tam ekran |

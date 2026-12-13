@@ -28,7 +28,7 @@ Varsayılan şema **Fare + WASD**'dir. Başlık ekranındaki **Kontroller** dü�
 | Q | Lora'yı kendine çek (tek basış). Lora bir kancaya tutunmuşken bunun yerine Liam kancaya çekilir |
 | E | Lora'nın yanındayken onu sırtına al; tekrar basınca fırlat (fırlattıktan sonra 2 sn yeniden alınamaz). 2. bölümdeki işaretli kancaya fırlatılan Lora tutunur; Lora kancadayken E onu bırakır. 2. bölümde kanal ağzında E kontrolü Lora'ya verir: A / D ile sürünür, Q vazgeçer; bu sırada Liam savunmasızdır |
 | Enter | Ara sahnelerde ve eğitimde ilerle |
-| Esc / P | Duraklat (ara sahnede: atla) |
+| Esc / P | Duraklat (menü: ses, kontroller, ana menü; ara sahnede: atla) |
 | M | Sesi aç/kapat |
 | - / + | Müzik seviyesi |
 | F | Tam ekran (oyunu başlatınca kendiliğinden tam ekrana geçer) |
