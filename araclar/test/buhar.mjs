@@ -223,6 +223,25 @@ senaryo('kademeli doğuş (K-029): ilk düşman LC.dl\'de, ikincisi LC.d2 sn son
   return { hatalar: [...y.hatalar, ...y2.hatalar], sorun: o };
 });
 
+// ilk düşman ikinci doğuştan önce öldürülürse dl+d2'de yalnız ikinci (yürüyen) doğar; öldürülen geri gelmez
+senaryo('kademeli doğuş: sp=.5 iken ilk düşman öldürülürse dl+d2\'de yalnız bir düşman (yürüyen) doğar', () => {
+  const y = yeni(1), W = y.W, LC = y.LC, o = [];
+  moda(y);
+  const m3 = () => W.E.filter(e => e.m3);
+  if (bekle(W, () => m3().length >= 1, 5 * 60, () => { W.P.en = W.P.maxEn; W.P.inv = 99; }) < 0) return { hatalar: y.hatalar, sorun: ['kurulum: ilk düşman doğmadı'] };
+  if (W.S.lc.sp !== .5) o.push(`ilk doğuştan sonra sp ${W.S.lc.sp} (.5 bekleniyordu)`);
+  const ilk = m3()[0]; W.hurtEnemy(ilk, 99999, { type: 'q', dir: 1, x: ilk.x, kb: 0 });
+  if (ilk.alive) o.push('kurulum: ilk düşman ölmedi');
+  const t0 = W.S.lc.t, eski = new Set(W.E); // ölü düşman E'den silinebilir; yeniler kimlikle ayrılır
+  bekle(W, () => !W.S.lc || W.S.lc.t > LC.dl + LC.d2 + .5, 10 * 60, () => { W.P.en = W.P.maxEn; W.P.inv = 99; });
+  const yeniler = m3().filter(e => !eski.has(e));
+  if (yeniler.length !== 1) o.push(`dl+d2'de ${yeniler.length} düşman doğdu (${yeniler.map(e => e.type).join(', ')}; 1 bekleniyordu)`);
+  else if (yeniler[0].type !== 'walker') o.push(`doğan düşman ${yeniler[0].type} (yürüyen bekleniyordu)`);
+  if (W.S.lc && W.S.lc.sp !== 1) o.push(`sp ${W.S.lc.sp} (1 bekleniyordu)`);
+  bilgi.push(`kademeli doğuş, ilk düşman ${t0.toFixed(2)} sn'de öldürüldü: dl+d2'de doğan ${yeniler.map(e => e.type).join(', ') || 'yok'}`);
+  return { hatalar: y.hatalar, sorun: o };
+});
+
 // ---------- 4. kilit yok ----------
 senaryo('kilit yok: ağızda 0..T sn bekleyip sağa basan (tam / yarı / üçte iki hız) her zaman vanaya varır; dikkatli bot hiç itilmez', () => {
   const o = [], kim = new Set(), hat = [];

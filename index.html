@@ -1100,7 +1100,7 @@ function m3Open(q){const m=L.m3;m.open=true;for(let y=0;y<17;y++){const i=y*L.co
 function lcPl(h){if(pressed.Space){lcEnd(0);if(Math.hypot(Kr.x-P.x,Kr.y-P.y)<=30)delete pressed.Space;updPlayer(h);return}const kk=Object.assign({},keys);for(const k in keys)keys[k]=false;for(const k in pressed)delete pressed[k];try{updPlayer(h)}finally{Object.assign(keys,kk)}}
 function lcLora(k,h){const c=S.lc,ix=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);c.t+=h;k.vx=ix*LC.sp;if(ix)k.face=ix;lcSteam(k);k.vy=Math.min(k.vy+G*h,620);KRG=1;try{moveBody(k,h)}finally{KRG=0}
 const x0=L.m3.mx-k.w-.5;if(k.x<x0){k.x=x0;k.vx=0}
-if(!c.sp&&c.t>=LC.dl){c.sp=.5;lcSpawn(1)}if(c.sp===.5&&c.t>=LC.dl+LC.d2){c.sp=1;lcSpawn()}if(k.x+k.w/2>=L.m3.vx)lcEnd(1)}
+if(!c.sp&&c.t>=LC.dl){c.sp=.5;lcSpawn(1)}if(c.sp===.5&&c.t>=LC.dl+LC.d2){c.sp=1;lcSpawn(LC.n,1)}if(k.x+k.w/2>=L.m3.vx)lcEnd(1)}
 // G-053 (K-020 L3): kanalda iki zamanlamalı buhar püskürtücü (L.m3.st); açık buhara giren Lora hasar almaz, püskürtücünün gerisine (ağız yönüne) itilir. Liam'ı etkilemez (yalnız modda).
 // T döngü (sn), o açık kalma (sn), w açılmadan önceki uyarı (sn), f püskürtücü başına faz (sn), z buhar genişliği (px), pv itme hızı (px/sn), g itme bitince Lora ile buhar arasındaki boşluk (px)
 const LCB={T:3,o:.8,w:.7,f:[1.5,0],z:16,pv:200,g:24};
@@ -1108,7 +1108,7 @@ function lcPh(i){return S.lc?(S.lc.t+LCB.f[i])%LCB.T:-1} // <o açık, >=T-w uya
 function lcSteam(k){const c=S.lc,st=L.m3.st||[];c.so=c.so||[];for(let i=0;i<st.length;i++){const op=lcPh(i)<LCB.o,z0=st[i]-LCB.z/2;if(op&&!c.so[i]){sfx.steam();smoke(st[i],15*TS+6,5,'rgba(225,230,240,')}c.so[i]=op;if(op&&c.kb==null&&k.x+k.w>z0&&k.x<z0+LCB.z)c.kb=Math.max(z0-k.w-LCB.g,L.m3.mx-k.w-.5)}
 if(c.kb!=null){if(k.x>c.kb+.01)k.vx=-LCB.pv;else c.kb=null}}
 // düşmanlar ağzın solundan Liam'a doğru gelir; önceki denemeden canlı kalanlar sayılır (birikmez)
-function lcSpawn(q=LC.n){const m=L.m3,al=E.filter(e=>e.alive&&e.m3).length;for(let i=al;i<Math.min(q,LC.n);i++){const k=LC.k[i%LC.k.length],x=m.mx-LC.dx-i*28,e=mkEnemy(zAllowed(k)?k:'walker',x,17*TS,false);e.awake=true;e.state='walk';e.face=1;e.m3=1;E.push(e);dust(x,17*TS,6)}}
+function lcSpawn(q=LC.n,b=0){const m=L.m3,al=E.filter(e=>e.alive&&e.m3).length;for(let i=Math.max(al,b);i<Math.min(q,LC.n);i++){const k=LC.k[i%LC.k.length],x=m.mx-LC.dx-i*28,e=mkEnemy(zAllowed(k)?k:'walker',x,17*TS,false);e.awake=true;e.state='walk';e.face=1;e.m3=1;E.push(e);dust(x,17*TS,6)}}
 
 /* ---------- update ---------- */
 function onKey(c,e){
