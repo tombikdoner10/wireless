@@ -13,27 +13,31 @@ Kingdom Jam 2026 (tema: **The Bound**) için yapılmış, tarayıcıda çalışa
 
 ## Kontroller
 
+Varsayılan şema **Fare + WASD**'dir. Başlık ekranındaki **Kontroller** düğmesiyle **Klasik** şemaya geçebilirsin. Ok tuşları iki şemada da çalışır.
+
 | Tuş | İşlev |
 |---|---|
-| ← → | Yürü |
-| ↑ | Zıpla (havada bir kez daha zıplar, duvardan seker) |
-| ↓ | İnce platformdan in |
-| Q | Dört vuruşluk dövüş kombosu |
-| Boşluk | Lora'yı kendine çek (tek basış). Lora bir kancaya tutunmuşken bunun yerine Liam kancaya çekilir |
-| S | Lora'nın yanındayken onu sırtına al; tekrar basınca fırlat (fırlattıktan sonra 2 sn yeniden alınamaz). 2. bölümdeki işaretli kancaya fırlatılan Lora tutunur; Lora kancadayken S onu bırakır. 2. bölümde kanal ağzında S kontrolü Lora'ya verir: ← → ile sürünür, Boşluk vazgeçer; bu sırada Liam savunmasızdır |
-| W | Ark Mermisi (1. bölüm sonunda açılır) |
-| E | Faz Atılımı (2. bölüm sonunda açılır) |
-| R | Lora Topacı (3. bölüm sonunda açılır) |
-| A | Kan Hasadı (4. bölüm sonunda açılır) |
+| A / D | Yürü |
+| W ya da Boşluk | Zıpla (havada bir kez daha zıplar, duvardan seker) |
+| S | İnce platformdan in |
+| Sol tık | Dört vuruşluk dövüş kombosu |
+| Sağ tık | Ark Mermisi (1. bölüm sonunda açılır) |
+| Shift | Faz Atılımı (2. bölüm sonunda açılır) |
+| C | Lora Topacı (3. bölüm sonunda açılır) |
+| V | Kan Hasadı (4. bölüm sonunda açılır) |
+| Q | Lora'yı kendine çek (tek basış). Lora bir kancaya tutunmuşken bunun yerine Liam kancaya çekilir |
+| E | Lora'nın yanındayken onu sırtına al; tekrar basınca fırlat (fırlattıktan sonra 2 sn yeniden alınamaz). 2. bölümdeki işaretli kancaya fırlatılan Lora tutunur; Lora kancadayken E onu bırakır. 2. bölümde kanal ağzında E kontrolü Lora'ya verir: A / D ile sürünür, Q vazgeçer; bu sırada Liam savunmasızdır |
 | Enter | Ara sahnelerde ve eğitimde ilerle |
 | Esc / P | Duraklat (ara sahnede: atla) |
 | M | Sesi aç/kapat |
 | - / + | Müzik seviyesi |
 | F | Tam ekran (oyunu başlatınca kendiliğinden tam ekrana geçer) |
 
+Klasik şemada: ← → yürü, ↑ zıpla, ↓ in, Q dövüş, W Ark Mermisi, E Faz Atılımı, R Lora Topacı, A Kan Hasadı, Boşluk Lora'yı kendine çek, S Lora'yı sırtına al / fırlat. Diğer tuşlar aynıdır.
+
 ### Yükseltmeler
 
-1-4. bölümlerin sonunda üç karttan birini seçersin (fare, Enter ya da 1 / 2 / 3). Yalnızca açtığın yeteneklerin yükseltmeleri çıkar; seçimin kontrol noktasına kaydedilir.
+1-4. bölümlerin sonunda üç karttan birini seçersin (fare ya da 1 / 2 / 3). Yalnızca açtığın yeteneklerin yükseltmeleri çıkar; seçimin kontrol noktasına kaydedilir.
 
 ### Kombolar
 
@@ -41,11 +45,11 @@ Yeni tuş yok: kombolar mevcut hareketlerin doğru sırayla ya da doğru anda ya
 
 | Kombo | Nasıl | Etkisi |
 |---|---|---|
-| Kusursuz Zincir | Q vuruşu değdiği an tekrar Q | Vuruş %30 güçlü; 2-3-4 kusursuzsa son vuruş ×1,5 |
-| Kablo Kırbacı | Q Q Q (tekme) → hemen Boşluk | Çekiş beklemeden başlar, Lora %50 sert vurur, çekiş bekleme süresi yarıya iner |
-| Kan Mührü | W ile vur (3 sn işaret) → Q son vuruşu ya da Lora ile öldür | Zombi patlar, çevresine hasar verir, Lora'ya kan kazandırır |
-| Faz Düşüşü | Havada E → hemen Q | Son vuruş anında gelir; şok dalgası %50 geniş, %40 güçlü |
-| Topaç Fırlatma | R ile dönerken S | Lora ileri fırlar; düştüğü yer %60 sert ve daha geniş sarsılır |
+| Kusursuz Zincir | Sol tık vuruşu değdiği an tekrar sol tık | Vuruş %30 güçlü; 2-3-4 kusursuzsa son vuruş ×1,5 |
+| Kablo Kırbacı | Sol tık üç kez (tekme) → hemen Q | Çekiş beklemeden başlar, Lora %50 sert vurur, çekiş bekleme süresi yarıya iner |
+| Kan Mührü | Sağ tık ile vur (3 sn işaret) → sol tık son vuruşu ya da Lora ile öldür | Zombi patlar, çevresine hasar verir, Lora'ya kan kazandırır |
+| Faz Düşüşü | Havada Shift → hemen sol tık | Son vuruş anında gelir; şok dalgası %50 geniş, %40 güçlü |
+| Topaç Fırlatma | C ile dönerken E | Lora ileri fırlar; düştüğü yer %60 sert ve daha geniş sarsılır |
 
 ## Proje yapısı
 
