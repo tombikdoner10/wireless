@@ -37,6 +37,10 @@ Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrınt�
   - Yeni şemada boşta fareye dönüş artık kamerayı kaydırmıyor.
   - Yeni şemada kombo satırında "Sol tık ×3".
 - **kararli-39:** Giriş ekranındaki kontrol satırı daha okunur oldu (daha büyük ve açık renk; arka plandaki lamba parlamasında soluk kalıyordu).
+- **kararli-40 (G-072):** Sıradan Kalkanlı'nın kalkanı önden 4 bloklanan vuruşta kırılır. Zombi kısa süre sersemler, kalkan kalıcı gider. 2. ve 3. vuruşta kalkanda çatlak görünür. Lora ile kırma yolları aynı. Ekip isteği.
+- **kararli-41 (G-050):** Alfa Şişkin'in imza saldırısı: gaz halkası. Alfa şişer, yerden iki yana genişleyen alçak bir halka çıkarır; üstünden zıplanarak geçilir.
+- **kararli-42 (G-049):** Alfa Kalkanlı'nın imza saldırısı: hücum. Zeminde hücum hattı ve bitiş direği işaretlenir; duvara çarparsa sersemler. Üstünden zıplanır ya da atılmayla geçilir.
+- **kararli-43 (G-073):** Sesler. Ateş sesi kısa ve tok oldu. Adım sesi eklendi. Gök gürültüsü ve şimşek seyrekleşti (ortalama ~29 sn). Arka plandaki metalik inleme ve uğultu yumuşadı. Ekip isteği.
 
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.

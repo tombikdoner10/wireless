@@ -62,7 +62,7 @@ Bütün oyun kodu tek bir dosyada: `index.html`. Yanında yalnızca `muzik/` kla
 - **HTML/CSS:** başlık ekranı, menüler ve kaplamalar.
 - **JavaScript (kütüphanesiz):** oyun döngüsü, fizik, yapay zekâ, bölüm üretimi, ara sahneler.
 - **Grafik:** Bütün görseller kodla, yüksek çözünürlüklü bir canvas'a vektör şekillerle çiziliyor; sis, ışık huzmeleri ve siluet karakterlerle atmosferik bir görünüm. Harici görsel dosyası yok.
-- **Ses efektleri:** Web Audio API ile çalışma anında üretiliyor; hazır efekt dosyası yok.
+- **Ses efektleri:** Web Audio API ile çalışma anında üretiliyor (adım sesi dahil); hazır efekt dosyası yok.
 - **Müzik:** Ahmet Ata Tuncer'in `muzik/` klasöründeki altı WAV parçası (menü/hikâye teması ve 1–5. bölüm müzikleri). Döngü noktalarından kesintisiz tekrar eder.
 
 ## Klasörler

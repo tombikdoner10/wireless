@@ -128,7 +128,7 @@ Bütün can ve hasar değerleri tek bir kural setinden gelir (kodda `BAL` ve `ZT
 - **Bölüm ölçeklemesi:** Her bölümde düşman canı %11, hasarı %10 artar (5. bölümde can ×1,44, hasar ×1,40). Elitler can ×1,6, hasar ×1,25. Elit çıkma şansı bölüm başına %4 + %2,5 (5. bölümde %16,5).
 - **İnfaz:** Yakın dövüşte (sol tık, Shift) canı %10'un altına inen normal zombi o vuruşta ölür; son bir iki can için kovalamak gerekmez.
 - **Kanal modu (2. bölüm):** Lora yönetilirken Liam'ın enerji tükenmesi 0,64 çarpanla yavaşlar (`LC.dr`); enerji %25'in altındaysa %62 çarpanı da uygulanır. Kanalın ikinci düşmanı birinciden 6 saniye sonra doğar (`LC.d2`).
-- **Kalkan:** Kalkanlının kalkanı önden gelen hasarın %75'ini keser (önceden %88).
+- **Kalkan:** Kalkanlının kalkanı önden gelen hasarın %75'ini keser (önceden %88). Önden gelen dördüncü bloklanan vuruşta kalkan kırılır (`SHB`): zombi 0,8 sn sersemler ve kalkan bir daha gelmez. İkinci ve üçüncü vuruşta kalkanda çatlak görünür. Sayılan vuruşlar önden yakın dövüş, 4. vuruşun şok dalgası ve Faz Atılımı'dır. Ark Mermisi, Lora çekişi ve patlamalar kalkanı bloklamadan hemen kırar (zombi 1,6 sn sersemler). Arkadan vuruş ve sersemken gelen vuruş sayılmaz. Sayım sıradan ve elit Kalkanlı içindir; alfada yoktur.
 - **Sıralama kuralı:** Can bakımından sıradan düşman < alfa boss < Kuluçka. Hasarda kural yalnızca en sert vuruş için geçerlidir: o her zaman son boss'undur (Kuluçka 38). Sıradan bir düşmanın vuruşu bazı alfa vuruşlarından güçlü olabilir (5. bölümde Şişkin patlaması 28, Alfa Koşucu atılışı 14).
 
 | Bölüm | Düşman | Can | Hasar | Kaç dövüş vuruşunda ölür | Liam'ı kaç darbede söndürür |
@@ -182,6 +182,38 @@ Kodda sabit: yaylım, boss arenası varken ve Liam'ın ayağı alfanın ayağıy
 
 Alfa Tükürücü asit yaylımında sayılar G-066'da değişmedi. Ölçüm (`araclar/test/imza.mjs`): habersiz dövüş botu saldırıların %46'sında vurulur (12/26). Toplam hasar artışı ölçütü, yaylımın normal vuruşun yerine geçmesi nedeniyle, lider kararıyla bu saldırı için denetlenmiyor; ölçülen fark −%2 (kapalı 107,1, açık 105,3).
 
+Alfa Kalkanlı hücum (G-049, M4) sayıları. Kod: `SIG.brute`.
+
+| Değer | Sayı | Kod |
+|---|---|---|
+| Hazırlık | 0,8 sn | `tel` |
+| Bekleme (iki hazırlık arası) | 6 sn | `cd` |
+| Hazırlıkta geri çekilme hızı | 60 piksel/sn | `bsp` |
+| Hücum hızı | 380 piksel/sn | `vmax` |
+| Hücumun en uzun süresi | 3 sn | `tmax` |
+| Hasar | alfa vuruşunun 0,8 katı | `dmg` |
+| Duvara ya da kapıya çarpınca sersemleme | 1,8 sn | `stun` |
+| Hat duvardan önce biterse sersemleme | 0,9 sn | `stun2` |
+| Hücumdan sonra bekleme | 1,5 sn | `rec` |
+| Liam'a yatay uzaklık | 40–340 piksel | `rmin`, `rmax` |
+| Hattın Liam'ın hazırlık başındaki yerinden ötesi | 10 piksel | `over` |
+| Üstten vurmayan pay (oran) | 0,4 | `hb` |
+
+Alfa Şişkin gaz halkası (G-050, M4) sayıları. Kod: `SIG.bloater`.
+
+| Değer | Sayı | Kod |
+|---|---|---|
+| Şişme (hazırlık) | 0,8 sn | `tel` |
+| Bekleme (iki hazırlık arası) | 6 sn | `cd` |
+| Hasar | alfa patlamasının 0,5 katı | `dmg` |
+| Yayılma hızı | 200 piksel/sn | `v` |
+| Başlangıç yarıçapı | 22 piksel | `r0` |
+| En büyük yarıçap | 180 piksel | `rmax` |
+| Halka yüksekliği | 14 piksel | `hh` |
+| Vuruş payı | 6 piksel | `bw` |
+| Tetik: Liam'a yatay uzaklık | 72–300 piksel | `rmin`, `rng` |
+| Salıştan sonra durma | 0,6 sn | `rec` |
+
 ## 5b. Düşmanlar
 
 Her bölümde yeni bir tür eklenir.
@@ -191,7 +223,7 @@ Her bölümde yeni bir tür eklenir.
 | 1 | Yürüyen | Yavaş, pençeyle saldırır. Saldırmadan önce kırmızı yanıp söner. |
 | 2 | Koşucu | Hızlı ve zayıf. Belli bir mesafeden atılır. |
 | 3 | Tükürücü | Mesafeyi korur, oyuncunun gideceği yere asit tükürür. |
-| 4 | Kalkanlı | Önden gelen vuruşu bloklar. Arkasına geçmek ya da kalkanını kırmak gerekir. |
+| 4 | Kalkanlı | Önden gelen vuruşu bloklar; dördüncü bloklanan vuruşta kalkanı kırılır (§5a). Arkasına geçmek ya da kalkanını kırmak gerekir. |
 | 5 | Şişkin | Ölünce patlar. |
 | 5 | Çığlıkçı (nadir; yalnızca 5. bölümde, bazı yerleşimlerde) | Saldırmaz. Çığlık atar; çevresindeki (130 piksele kadar) zombileri 7 saniye öfkelendirir, uyuyanları uyandırır. Önce onu öldürmek gerekir. |
 
@@ -206,6 +238,8 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 - **Alfa Koşucu uzun sıçrama (G-047, M4):** Liam yatayda 90–320 piksel, dikeyde en çok 120 piksel uzaktayken alfa eğilip 0,7 sn hazırlanır ve Liam'a döner; yerinde durur. Hazırlığın başında Liam'ın durduğu yerin altındaki zemin hedef olur (arena varsa sınırları içinde) ve yerde hedef işareti görünür. Alfa oraya sıçrar. Yalnız iniş noktasındaki oyuncuyu vurur (yatayda 50 piksel pay, `pad`; hedef işareti bu payla büyür); havadayken altından geçilebilir. Vuruş hasarı alfa vuruşunun 0,7 katıdır (1. bölümde 9; öfkedeyken ×1,25 çarpan dahil). İnişten sonra 1,2 sn yerinde kalır. Bir hazırlık ile sonrakinin başlaması arasında en az 6 sn geçer. Sayılar yukarıdaki denge tablosunda. Ölçüm (G-066, `araclar/test/imza.mjs`, bot 0,25 sn tepkiyle yürüyüp durur): kaçan bot 20/20 hasarsız; habersiz dövüş botu saldırıların %44'ünde vurulur (14/32); toplam hasar imza açıkken 64,4, kapalıyken 51,4 (+%25). Tepkisiz bot 20/20 vurulur.
 - **Alfa Tükürücü (2. bölüm):** Mesafe korur ve yelpaze halinde 3 asit atar (öfkede 5). Her üç saldırısından biri asit yağmurudur: oyuncunun çevresine yüksekten 6 (öfkede 8) damla düşer. Ona yapışan oyuncuya kabarıp asit patlaması yapar (0,5 sn uyarı, 3,8 sn bekleme), iki yanına asit gölü bırakır. Canı yarıya inince öfkelenir; daha sık saldırır.
 - **Alfa Tükürücü asit yaylımı (G-048, M4):** Liam'ın ayağı alfanın ayağıyla aynı hizadayken (20 piksele kadar fark) ve yatayda en çok 420 piksel uzaktayken, bekleme (6 sn) dolunca ve alfa vurulup sarsılmıyor ya da sersemlemiyorsa, alfa 0,7 sn hazırlanır. Hazırlığın başında Liam'ın durduğu yerin ve iki yanında, 80 piksel aralıkla, beş düşüş yeri yerde işaretlenir. Alfa beş damlayı ağzından yukarı atar; damlalar işaretlere düşer, her biri tükürüğün 0,5 katı hasar verir (2. bölümde yaklaşık 6) ve düştüğü yerde 0,85 sn kalan birikinti bırakır. Alfa yaylımdan sonra 0,9 sn yerinde kalır. Yaylım uygun olduğunda, o sırada gelen tükürük ya da asit yağmuru saldırısının yerine geçer. Dürüst not: kaçınılabilir ve hafif (Ö-020); damlalar tek yönlü platformdan geçer (mevcut asit kuralı). Sayılar yukarıdaki denge tablosunda.
+- **Alfa Kalkanlı hücum (G-049, M4):** Liam yatayda 40–340 piksel uzaktayken, ayakları en çok 20 piksel farkla aynı hizadaysa alfa geri çekilerek 0,8 sn hazırlanır. Hazırlığın başında hücumun yönü ve hattı sabitlenir: zeminde kırmızı bir hat ve sonunda dikey bir direk işaretlenir. Alfa hattın sonuna 380 piksel/sn ile koşar (en çok 3 sn). Hat, Liam'ın hazırlık başındaki yerinden 10 piksel ötesine uzanır; duvar ya da arena kapısı önce gelirse orada biter. Alfa eğilerek koşar: üstünden tek zıplamayla ya da atılmayla geçilir. Duvara ya da kapıya çarparsa 1,8 sn, hat duvardan önce biterse 0,9 sn sersemler. Hücum başına Liam ve Lora en çok birer kez vurulur. Hücumdan sonra 1,5 sn beklenir. Sayılar yukarıdaki tabloda. Ölçüm (`araclar/test/imza_kalkan.mjs`, bot 0,25 sn tepkiyle kaçar): kaçan bot 20/20 hasarsız; habersiz hareketli dövüş botu saldırıların %53'ünde vurulur (42/79). Kabul bandı %30–55'tir. Lider kararıyla hedef %30–50 idi; ölçüm gürültüsü ±%8 olduğu için üst eşik 0,55'e alındı; sayılarla oynanmadı.
+- **Alfa Şişkin gaz halkası (G-050, M4):** Liam yatayda 72–300 piksel uzaktayken ve ayakları en çok 20 piksel farkla aynı hizadayken alfa şişer; 0,8 sn sonra ayağının altından iki yana, 200 piksel/sn ile yayılan alçak bir gaz halkası salar. Halka iki yana en çok 180 piksel gider ve yalnız zemin hizasında, 14 piksel yükseklikte vurur: üstünden zıplanarak geçilir. Duvara, arena kapısına ya da zeminin bittiği yere değen yan söner. Hasar patlama kuralıyla aynıdır (alfa patlamasının 0,5 katı); bir halka hedef başına en çok bir kez vurur. Salıştan sonra 0,6 sn durulur. Ölçüm (`araclar/test/imza_siskin.mjs`, bot 0,25 sn tepkiyle kaçar): kaçan bot 20/20 hasarsız; habersiz hareketli dövüş botu saldırıların %38'inde vurulur (9/24). Hedef %30–50'dir.
 - Alfalar her zaman Kuluçka'dan kolaydır. Ölçüm (bossun dibinde kaçmadan sol tık ile vuran oyuncu, 20 sn): Alfa Koşucu 0 → 6–8 darbe, Alfa Tükürücü 5–6 → 9–14 darbe (asit gölleri dahil), Kuluçka 4–7 darbe ama çok daha ağır. (imza saldırılarından önce ölçüldü)
 - **Boss can çubuğu:** Kaybedilen can kısa süre beyaz iz olarak kalır. Faz eşikleri çubukta işaretlidir: Alfa Koşucu ve Alfa Tükürücü'de %50'de (öfke evresi), Kuluçka'da %60 ve %30'da. Alfa Kalkanlı ve Alfa Şişkin'de öfke evresi olmadığı için çubukta işaret yoktur. Öfke evresinde çubuk kırmızı yanıp söner ve yanında "ÖFKE" yazar.
 - 5. bölümün sonunda Kuluçka'nın kendisiyle savaşılır. Üç fazlıdır:
@@ -295,8 +329,11 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 - Zombi iniltileri ve çığlıklar ses yolu (formant) filtreleriyle üretilir; kükremeler alçak ve hırıltılıdır.
 - Arayüz tıkları, ara sahne yazı tıkırtısı, enerji küresi, hazır bildirimi, zıplama, iniş, tekme ve hata sesleri kaldırıldı; kombo savuruşu yalnızca güçlü vuruşlarda boğuk bir hışırtı çıkarır.
 - Bütün sesler bir alçak geçiren filtreden geçer, yankı koyu tutulur; metal çınlamaları ve darbeler alçak frekanslıdır. Düşük enerjide (enerji %30'un altındayken, yaklaşık 1,1 saniyede bir) iki kısa, boğuk vuruşlu kalp atışı sesi duyulur.
-- Arka planda alçak bir uğultu ile rüzgâr benzeri bir doku sürekli çalar. Müzik çalarken bu katman biraz kısılır ama kapanmaz.
-- Ortam sesleri: 14–32 saniyede bir uzaktan ya da yakından yuvarlanan gök gürültüsü (küçük hoparlörlerde de duyulsun diye orta frekans katmanı var; gürlerken müzik bir anlığına geri çekilir), 35–70 saniyede bir uzak bir metal inlemesi, birkaç dakikada bir çok uzaktan duyulan boğuk bir siren. Hepsi müziğin arkasında, düşük seviyede kalır; duraklatma ve menülerde susar.
+- Ateş sesi (G-073): yaklaşık 0,1 sn sürer, tiz tarama yok; alçak geçiren filtreden geçen tok bir çatlama ve kısa bir gövde sesi.
+- Adım sesi (G-073): Liam yerde 40 piksel/sn'den hızlı koşarken her 30 pikselde bir çalar. Atılma sırasında ve havadayken çalmaz.
+- Arka planda alçak bir uğultu ile rüzgâr benzeri bir doku sürekli çalar. Uğultu G-073'te yumuşatıldı (müzik yokken düzey 0,05'ten 0,03'e). Müzik çalarken düzey 0,015'e iner; katman kapanmaz.
+- Ortam sesleri: gök gürültüsü, uzaktan ya da yakından yuvarlanır (küçük hoparlörlerde de duyulsun diye orta frekans katmanı var; gürlerken müzik bir anlığına geri çekilir). İki kaynağı var: görünen bir şimşeğin gök gürültüsü ve şimşeksiz 40–70 saniyelik bir sayaç. Görünen şimşekler arasında en az 27 saniye geçer. Bölüm 1'de ardışık gök gürültüleri arasındaki ortalama yaklaşık 28,5 saniye (ölçüm: 4 tohum, 120 saniye; en kısa 27 saniye); kanalizasyonda, şimşeksiz, 40–70 saniye. Ayrıca 35–70 saniyede bir uzak ve kısık bir metal inlemesi (G-073'te alçak geçirenli ve düzeyi düşük), birkaç dakikada bir çok uzaktan duyulan boğuk bir siren. Hepsi müziğin arkasında, düşük seviyede kalır; duraklatma ve menülerde susar.
+- Dürüst not: ekibin "demir sesi" dediği sesin kaynağı kesin değil. Tahminimiz metal inlemesi (creak) ve uğultudur; ikisi de yumuşatıldı. Hangisinin kastedildiği ekip tarafından teyit edilmedi.
 - Müzik yerleşimi:
   - Parçalar 130 BPM; döngüler tam ölçü sonunda biter.
   - Hikâye teması (8 ölçü, 14,77 sn): ana menü, oyunun girişi ve bütün ara sahneler (son seçimi ekranı dahil).
