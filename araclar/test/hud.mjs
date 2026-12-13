@@ -97,9 +97,9 @@ function olc() {
   // vuruş sayacı (üst orta): boss varken 12 vuruş
   W.S.hitN = 12; W.S.hitT = W.S.time; const C = kare(W); W.S.hitN = 0;
   for (const c of C) if (c.ad === 'yazı' && / VURUŞ$/.test(c.s)) hud.push({ ...c, sayac: 1 });
-  return { boss, hud };
+  return { boss, hud, A, B, C };
 }
-const { boss, hud } = olc();
+const { boss, hud, A, B, C } = olc();
 const SCm = ctx.canvas.width / LW; // HUD SC ile ölçekli çizilir; mantıksala bölünür
 const mant = k => ({ x0: k.x0 / SCm, y0: k.y0 / SCm, x1: k.x1 / SCm, y1: k.y1 / SCm });
 if (!boss.length) sorunlar.push('boss çubuğu çağrıları bulunamadı (boss varken ve yokken kareler aynı)');
@@ -120,6 +120,16 @@ for (const [ad, gw, gh] of COZ) {
   bilgi.push(`${ad}: kesişen çağrı çifti ${top}${top ? ' (' + Object.entries(say).map(([g, n]) => g + ' ' + n).join(', ') + ')' : ''}`);
   if (top) sorunlar.push(`${ad}: boss çubuğu üst HUD ile kesişiyor: ${Object.entries(say).map(([g, n]) => g + ' ' + n).join(', ')}`);
 }
+// ekran içi: üst yarıdaki her HUD kutusu 0..LW × 0..LH içinde (1 mantıksal px pay: çizgi kalınlığı, eğim); boss varken, yokken ve 3. bölümün olağan oynanışında
+function ekranIci(calls, ad) {
+  let n = 0, ilk = null, sag = null;
+  for (const c of calls) { const k = mant(c.k); if (k.y0 >= LH / 2 || k.x1 - k.x0 >= LW - 2) continue; if ((k.x0 + k.x1) / 2 > LW * 2 / 3) sag = sag ? birlesik([sag, k]) : k; if (k.x0 < -1 || k.y0 < -1 || k.x1 > LW + 1 || k.y1 > LH + 1) { n++; ilk ||= `${c.ad}${c.s ? ' "' + c.s + '"' : ''} ${yaz(k)}`; } }
+  bilgi.push(`ekran içi, ${ad}: dışarı taşan kutu ${n}${sag ? '; sağ üst (mantıksal) ' + yaz(sag) : ''}`);
+  if (n) sorunlar.push(`ekran içi, ${ad}: ${n} kutu ekran dışına taşıyor (ilki ${ilk})`);
+  if (!sag || sag.x1 - sag.x0 < 60) sorunlar.push(`ekran içi, ${ad}: sağ üst panel bulunamadı ya da çok dar`);
+}
+ekranIci(A, 'boss var'); ekranIci(B, 'boss yok (aynı oda)'); ekranIci(C, 'boss var, vuruş sayacı');
+{ W.S.boss = null; bolumBaslat(W, 3); W.E.length = 0; W.S.cardT = 0; for (let n = 0; n < 30; n++) { W.P.en = W.P.maxEn; adim(W); } W.S.say = null; W.S.sayQ.length = 0; W.S.banner = null; kare(W); ekranIci(kare(W), '3. bölüm olağan oynanış'); }
 if (y.hatalar.length) sorunlar.push('console.error: ' + y.hatalar[0].split('\n')[0]);
 
 if (!DOSYA) {
