@@ -13,7 +13,7 @@
 //     (şimşek draw içinde Math.random tüketir; bekleme sırasındaki şimşek görünmez çizilir, tüketim aynı kalmalı).
 //  5. Mutasyonlar: eski ateş sesi, uzun shot, adım çağrısı yok, yüksek adım, eski AMB aralığı, şimşek beklemesi yok, bekleyen şimşeğin
 //     RNG tüketmemesi, shot'a fazladan rv: kapı kalmalı.
-// Taban (--taban, varsayılan de3b0b1: G-073 öncesi main). Oynanış RNG'sini değiştiren sonraki bir iş bu tabanı güncellemeli.
+// Taban (--taban, varsayılan aa0ee12: G-073 öncesi main). Oynanış RNG'sini değiştiren sonraki bir iş bu tabanı güncellemeli.
 // Çalıştırma: node araclar/test/ses.mjs [--dosya yol] [--taban commit] [--mutasyonsuz] [--olc]
 //   --olc: 60 sn sıklık ve 600 sn gök gürültüsü ölçümünü de yazar (rapor için).
 import fs from 'node:fs';
@@ -24,7 +24,7 @@ import vm from 'node:vm';
 import { oyunuYukle, adim, bolumBaslat, KOK } from './kosum.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
-const DOSYA = arg('dosya', path.join(KOK, 'index.html')), TABAN = arg('taban', 'de3b0b1');
+const DOSYA = arg('dosya', path.join(KOK, 'index.html')), TABAN = arg('taban', 'aa0ee12');
 const MUTASYON = !process.argv.includes('--mutasyonsuz'), OLC = process.argv.includes('--olc');
 const t0 = Date.now();
 
