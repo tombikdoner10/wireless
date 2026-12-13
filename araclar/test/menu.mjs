@@ -259,7 +259,50 @@ function donuslar(src, tam) {
   return o;
 }
 
-const DENETIM = { 'aç/kapa': acKapa, 'kaydırıcı': kaydirici, 'saklama': saklama, 'dönüş': src => donuslar(src, true) };
+// G-082: Esc menüsünde "Güçlendirmeler" listesi (alınan kalıntılar ve yükseltmeler; boşken "Henüz yok"); en kötü dolulukta 1024x768 ve 1280x720'de taşma.
+// Metin ölçüsü Node'da yok: sahte measureText yerine harf başına 4,2 px (7 px yazı için dikey/yatay üst sınır) varsayılır. Esc panelinin yüksekliği CSS'ten kestirilir (~7,6 em).
+function guclendirmeler(src) {
+  const o = [], f = path.join(GECICI, 'g' + (guclendirmeler.n = (guclendirmeler.n || 0) + 1) + '.html'); fs.writeFileSync(f, src);
+  const cek = (W, kur) => {
+    const t = []; let acik = false;
+    const y = oyunuYukle({ dosya: f, tohum: 5, cizim: (p, a) => { if (acik && p === 'fillText') t.push([String(a[0]), a[1], a[2]]); } });
+    const W2 = y.W; bolumBaslat(W2, W); kur(W2); W2.S.paused = true; acik = true; W2.draw();
+    return t;
+  };
+  const bos = cek(1, () => {});
+  if (!bos.some(q => q[0] === 'Güçlendirmeler')) o.push('boş: başlık yok');
+  if (!bos.some(q => q[0] === 'Henüz yok')) o.push('boş: "Henüz yok" yok');
+  if (!bos.some(q => q[0] === 'KOMBOLAR')) o.push('boş: kombo listesi bozuldu');
+  const ad = [];
+  const dolu = cek(5, W => {
+    const en = [...W.UPS].sort((a, b) => b.n.length - a.n.length).filter(u => u.id !== 'w_pierce').slice(0, 5);
+    for (const u of en) { W.ups[u.id] = u.max; ad.push([u.n, u.max + '/' + u.max]); }
+    for (const r of W.RELIC) if (r && W.P.unl[r.sk]) ad.push([r.n, '1/1']);
+  });
+  if (ad.length !== 9) o.push(`dolu: kurulum ${ad.length} girdi (beklenen 9: 5 yükseltme + 4 kalıntı)`);
+  if (dolu.some(q => q[0] === 'Henüz yok')) o.push('dolu: "Henüz yok" görünüyor');
+  const satir = new Map();
+  for (const [m, x, y] of dolu) if (y >= 205 && y <= 222 && Number.isInteger(Math.round(y - 209)) && !satir.has(m + '|' + Math.round(y))) satir.set(m + '|' + Math.round(y), [m, x, y]);
+  const ucmu = [...satir.values()];
+  for (const [n, v] of ad) {
+    const q = ucmu.find(z => z[0] === n); if (!q) { o.push(`dolu: "${n}" listede yok`); continue; }
+    if (q[1] + n.length * 4.2 > 476) o.push(`dolu: "${n}" sağdan taşıyor (x ${q[1]})`);
+    if (q[1] < 2) o.push(`dolu: "${n}" soldan taşıyor`);
+    if (!dolu.some(z => z[0] === v)) o.push(`dolu: "${n}" düzeyi "${v}" yok`);
+  }
+  // sütun çakışması: aynı satırdaki iki hücre (sütun genişliği 95): ad (4,2 px/harf) + boşluk + değer sığmalı
+  for (const [n, v] of ad) { const q = ucmu.find(z => z[0] === n); if (q) { const kal = 95 - ((q[1] - 6) % 95); if (n.length * 4.2 + 4 + v.length * 4.2 > kal + (q[1] > 380 ? 100 : 0) - 1) o.push(`dolu: "${n}" hücresi komşuya taşıyor`); } }
+  const alt = Math.max(...ucmu.filter(z => ad.some(a => a[0] === z[0])).map(z => z[2]));
+  for (const [vw, vh] of [[1024, 768], [1280, 720]]) {
+    const em = Math.min(.013 * vw, .023 * vh), fw = Math.min(vw, vh * 16 / 9), fh = fw * 9 / 16, ust = 270 * (1 - 7.6 * em / fh);
+    if (alt + 2 > ust - 2) o.push(`${vw}x${vh}: liste alt ${alt}+2 > Esc paneli üstü ${ust.toFixed(1)}`);
+  }
+  const kombo = dolu.filter(q => q[2] >= 124 && q[2] <= 189 && q[0] !== 'Henüz yok').length;
+  if (!kombo) o.push('dolu: kombo listesi çizilmedi');
+  return o;
+}
+
+const DENETIM = { 'aç/kapa': acKapa, 'kaydırıcı': kaydirici, 'saklama': saklama, 'dönüş': src => donuslar(src, true), 'güçlendirmeler': guclendirmeler };
 const src = fs.readFileSync(DOSYA, 'utf8');
 let kaldi = 0;
 for (const [ad, f] of Object.entries(DENETIM)) {
@@ -282,6 +325,7 @@ const MUT = [
   ['Esc menüyü kapatmıyor', 'if(!sl)pmAct();return true}return false}', 'if(!sl)pmAct();return true}return true}', ['aç/kapa']],
   ['menü açılmıyor', 'if(v!==PM.on)pmShow(v)}', 'if(v!==PM.on&&!v)pmShow(v)}', ['aç/kapa']],
   ['başlık satırı şemayla güncellenmiyor', "'Kontroller: '+(KS?'Fare + WASD':'Klasik');ttlHint()}", "'Kontroller: '+(KS?'Fare + WASD':'Klasik')}", ['aç/kapa']],
+  ['güçlendirmeler listesi çizilmiyor', "ht('Güçlendirmeler',LW/2,199,8,'#5ff6ff','center');", "", ['güçlendirmeler']],
   ['başlık katmanı açılmıyor', "$('#title').classList.add('on');$('#startBtn').focus()}", "$('#startBtn').focus()}", ['dönüş']],
 ];
 if (!MUTASYONSUZ) {
