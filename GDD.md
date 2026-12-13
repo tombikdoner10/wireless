@@ -246,7 +246,7 @@ Her bölüm, bir sonraki türün iki kat büyük ve çok daha güçlü haliyle b
 - Ark Mermisi üç katmanlıdır: keskin çatlama, alçak gövde ve kısa yankı kuyruğu. Her atışta ton hafifçe değişir.
 - Zombi iniltileri ve çığlıklar ses yolu (formant) filtreleriyle üretilir; kükremeler alçak ve hırıltılıdır.
 - Arayüz tıkları, ara sahne yazı tıkırtısı, enerji küresi, hazır bildirimi, zıplama, iniş, tekme ve hata sesleri kaldırıldı; Q savuruşu yalnızca güçlü vuruşlarda boğuk bir hışırtı çıkarır.
-- Bütün sesler bir alçak geçiren filtreden geçer, yankı koyu tutulur; metal çınlamaları ve darbeler alçak frekanslıdır. Düşük enerjide (enerji %30'un altındayken, en çok 1,1 saniye arayla) iki kısa, boğuk vuruşlu kalp atışı sesi duyulur.
+- Bütün sesler bir alçak geçiren filtreden geçer, yankı koyu tutulur; metal çınlamaları ve darbeler alçak frekanslıdır. Düşük enerjide (enerji %30'un altındayken, yaklaşık 1,1 saniyede bir) iki kısa, boğuk vuruşlu kalp atışı sesi duyulur.
 - Arka planda alçak bir uğultu ile rüzgâr benzeri bir doku sürekli çalar. Müzik çalarken bu katman biraz kısılır ama kapanmaz.
 - Ortam sesleri: 14–32 saniyede bir uzaktan ya da yakından yuvarlanan gök gürültüsü (küçük hoparlörlerde de duyulsun diye orta frekans katmanı var; gürlerken müzik bir anlığına geri çekilir), 35–70 saniyede bir uzak bir metal inlemesi, birkaç dakikada bir çok uzaktan duyulan boğuk bir siren. Hepsi müziğin arkasında, düşük seviyede kalır; duraklatma ve menülerde susar.
 - Müzik yerleşimi:
