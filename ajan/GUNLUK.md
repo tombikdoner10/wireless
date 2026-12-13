@@ -21,10 +21,16 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 
 - Son kararlı etiket: `kararli-28` (13 Aralık 06:02). Ekip uyuyor; karar yetkisi liderde (K-023). Gece özeti aşağıda ("Sabah raporu").
 - Kalp atışı: lider oturumunda yaklaşık 20 dakikada bir çalışan oturum içi zamanlayıcı. Uygulama kapanırsa ya da lider oturumu sonlanırsa kaybolur; o durumda kullanıcı lider oturumuna "devam" yazmalı.
-- Döngü sayısı: 10
+- Döngü sayısı: 11
 - 13 Aralık sabah, ekip isteği ("zayıf noktamız olmasın"), üç paket, üç yazar (lider istisnası), güncel main 94ba893'ten; teslim 11:30, main'e giriş sınırı 12:30; ek inceleme yok, ekran görüntüsü hükmü yardımcı liderde. G-066: imza saldırıları sertleşir (ölçütler GOREVLER'de). G-067: buhar uyarısı, 1. püskürtücü kapıdan uzak (tutmazsa bırakılır), vana izi. G-068: fırlatış bölgesi ≥120 px, blok 6-7 karo (şartlı), boşta dönüş kamerayı kaydırmaz, yeni şemada kombo ×N. Yapılmayacaklar (lider ekibe yazar): ikinci kanal düşmanının erken gelmesi, vazgeçmenin kurtarıcı olması, nişanın tükürücüleri kolaylaştırması, Shift/Yapışkan Tuşlar (yalnız README/itch notu).
 
 ## Kayıtlar
+
+### Döngü 11: sabah ekip istekleri ve M4 (yardımcı lider, 13 Aralık)
+- `main`'e girenler: G-059 K4 (kararli-32), G-048 Tükürücü yaylımı (kararli-33), G-065 buhar Lora'ya hasar (kararli-34), G-063/G-064 tırmanış yönlendirmesi ve nişan 360° (kararli-35), G-066 imza sertleştirme + G-071a (kararli-36), G-067 buhar uyarısı ve vana izi (kararli-37), G-068 kamera ve ×N + PAKET D: Esc menüsü, giriş ekranı, ölüm ekranı düğmesi (kararli-38). Her biri için belge turu (haiku).
+- Düşenler: G-049, G-050 (zaman ve kota). Yapılmayanlar: G-067 (2) ve G-068 (1)(2); denendi, Klasik taban ya da oyun fiziği izin vermedi.
+- Ekran görüntüsü hükümleri: Tükürücü işaretleri, tırmanış etiketi ve çağrı işareti, buhar sütunu, vana izi, başlık ve Esc menüsü 1280×720'de yeterli. Zayıf: başlıktaki kontrol satırı küçük ve soluk.
+- Kota yüzünden bağımsız inceleme açılmadı; farklar yardımcı lider tarafından okundu.
 
 ### Sabah raporu (lider, 13 Aralık 06:15; gün içinde güncellenecek)
 

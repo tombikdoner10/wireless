@@ -36,6 +36,7 @@ Aşağıda v31–v38 ayrıntılı anlatılıyor. Daha eski sürümlerin ayrınt�
   - Giriş ekranı cilası: kablo çizgisi, düğme odağı, kontrol satırı, ekip satırı.
   - Yeni şemada boşta fareye dönüş artık kamerayı kaydırmıyor.
   - Yeni şemada kombo satırında "Sol tık ×3".
+- **kararli-39:** Giriş ekranındaki kontrol satırı daha okunur oldu (daha büyük ve açık renk; arka plandaki lamba parlamasında soluk kalıyordu).
 
 ## v38: Alfa bosslar yeniden
 - **Ekip geri bildirimi:** 1. ve 2. boss çok kolay, neredeyse hiç vurmuyorlar.
