@@ -21,9 +21,24 @@ Kural kitapçığına göre (özet: `ajan/JAM_KURALLARI.md`). Bunları ajanlar y
 
 - Son kararlı etiket: `kararli-18`. Ekip 13 Aralık 01:30'da uyudu; karar yetkisi liderde (K-023). Ekip M1-M3'ü oynayıp yetersiz buldu; sıra: L1 → küçük düzeltmeler → L2 → kontrol noktası → L3 → M4.
 - Kalp atışı: lider oturumunda yaklaşık 20 dakikada bir çalışan oturum içi zamanlayıcı. Uygulama kapanırsa ya da lider oturumu sonlanırsa kaybolur; o durumda kullanıcı lider oturumuna "devam" yazmalı.
-- Döngü sayısı: 9
+- Döngü sayısı: 10
 
 ## Kayıtlar
+
+### Döngü 10: 13 Aralık 2026, yaklaşık 00:30-02:25 (yardımcı lider)
+
+**Döngü içinde `main`'e giren:** G-041 + G-046 (`kararli-18`, a12ca4c). G-054c kalp atışı sesi (dal `worktree-agent-ae804be4b42844a1e`, c4fa45c; `kararli-19`). G-040 + G-028 çekiş düzeltmeleri (dal `worktree-agent-a875868dfdf826262`, 9d48e33 + 36e7024; `kararli-20`, `cekis.mjs` kapılara eklendi).
+
+**Hazır, inceleme bekliyor:** G-044 + G-051 (M5 L1) dalı `worktree-agent-a0befe729fd39e622` (e3cbbf5, 9c1f19b). Dört tuş etiketi, hook/fork/duct ipuçlarının ölümden sonra yinelenmesi, vana ışık izi; boşa Q zinciri kombo efekti oynatmıyor. İPUCU kapısı kalıyor (1. bölüm tohum 10 ve 20); main geçiyor. Bağımsız inceleme gerileme mi test kör noktası mı diye bakıyor. Tarayıcıda dört etiket okunuyor, çakışma yok; vana izi karanlıkta silik, kanal etiketindeki oklar küçük (lider düzeltme turuna ekledi).
+
+**Ölçüm ve keşif:**
+- G-055 fizibilitesi: Plan A (boss yolunun `S.bck` kalıbını arena sonuna genelleştirmek) önerildi, lider K-024 ile onayladı (Lora canı tam, enerji en az 70). Brif `g055-brif.md`.
+- L2 erişim ölçümü: kancasız çıkılamayan yükseklik yok (havada Q zinciri 17,5 karo, duvar zıplaması sınırsız; 2. bölüm tavanı 14-15 karo). Lider K-027: zorunluluk kancaya bağlı kapıyla. Brif `l2-brif.md`.
+- K1 keşfi (M6): girdi tek yerde, eşleme katmanı 40-45 satır, Ark Mermisi serbest açısı 5-6 satır; yedi karar lider tarafından kabul edildi (K-025). Brif `k1-brif.md`. Keşfin atladığı HUD yazısı (`LORA SIRTINDA · sadece W ve E · S: fırlat`) brife eklendi.
+
+**Sürüyor:** L2 (G-052, dal `worktree-agent-acd9093fa60ed0dce`, kota durdurmasından sonra devam), G-026 (küçük), L1 incelemesi. Sıra: G-055, L1 girince K1, sonra G-019.
+
+**Sistemle ilgili:** L2 ölçümü aynı anda 26 node süreci açtı (3,6 GB); bütün briflere "en çok 6 arka plan süreci" kuralı eklendi. İletiler kesişince L2 bir kez gereksiz durduruldu (iş kaybı yok). Kota %90'da bütün ajanlar durduruldu, 02:21'de devam edildi. Kapı koşusu paralel yük altında 3-4 dakika sürüyor.
 
 ### Döngü 9: 13 Aralık 2026 (yardımcı lider)
 
