@@ -244,6 +244,26 @@ senaryo('çekiliş: yalnız çekme tuşu (±15 kare) çıkıntıda; her karede z
   return { hatalar: y.hatalar, sorun: o };
 });
 
+// ---------- 4b. çekilişten sonra bırakma (G-092) ----------
+senaryo('çekilişten sonra Lora kendiliğinden bırakır: fırlat, çek, başka tuş yok -> 2 sn içinde kancada değil, Liam yanında, canı tam', () => {
+  const y = yeni(), W = y.W, P = W.P, K = W.Kr, o = [], say = { gom: 0 }; let iyi = 0, n = 0, enGec = 0;
+  for (let j = 0; j < 20; j++) {
+    const k = 1 + j * .25; n++; y.hk.cd = 0; /* önceki denemedeki bırakmanın kanca beklemesi */ const r = cek(y, k, 0, false, say);
+    if (!r.ust) { o.push(`k ${k}: çekiliş çıkıntıda bitmedi (${r.yer})`); continue; }
+    K.hp = K.maxHp; let hmin = K.hp;
+    const t = bekle(W, () => !K.anchor && K.onGround && Math.hypot(cen(K).x - cen(P).x, cen(K).y - cen(P).y) < 60, 120, () => { hmin = Math.min(hmin, K.hp); gomKontrol(W, say); });
+    hmin = Math.min(hmin, K.hp);
+    if (t < 0) { if (o.length < 8) o.push(`k ${k}: 2 sn içinde bırakmadı (anchor ${!!K.anchor}, Lora x ${K.x.toFixed(0)} y ${K.y.toFixed(0)})`); continue; }
+    if (hmin < K.maxHp) { o.push(`k ${k}: Lora can kaybetti (${hmin}/${K.maxHp})`); continue; }
+    if (!ustte(W, y.ck) || Math.abs(K.y + K.h - y.ck.y) > 1) { o.push(`k ${k}: Liam ya da Lora çıkıntıda değil`); continue; }
+    iyi++; enGec = Math.max(enGec, t);
+  }
+  if (iyi < n) o.push(`bırakma ${iyi}/${n}`);
+  if (say.gom) o.push(`gömülme ${say.gom}`);
+  bilgi.push(ODA.ad + `çekilişten sonra bırakma: ${iyi}/${n}; en geç ${enGec} kare (çekiliş bitip Liam yere bastıktan sonra)`);
+  return { hatalar: y.hatalar, sorun: o };
+});
+
 // ---------- 6. kilit yok ----------
 senaryo('kilit yok: havuza düşen Liam yakaya çıkar, Liam ve Lora ölmez (hasar mevcut asit kuralı)', () => {
   const y = yeni(), W = y.W, P = W.P, K = W.Kr, o = [], say = { gom: 0 }; let enCok = 0, loraCok = 0, enUzun = 0, n = 0;

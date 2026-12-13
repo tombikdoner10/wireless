@@ -1248,6 +1248,7 @@ function updCable(h){
 if(Kr.pull||Kr.carried||Kr.thrown||Kr.spin||P.hpull||S.lc){Kr.ten=0;updRope(h);return}
 const a=kPort(),b=pPort(),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,ex=d-P.cableLen;
 Kr.ten=Kr.yank>0?0:Math.max(0,ex);
+{const v=L.vh;if(v&&Kr.anchor===v.hk&&P.onGround&&P.y+P.h<v.hk.y+HK.hy+Kr.h+40){Kr.vhT=(Kr.vhT||0)+h;if(Kr.vhT>.3){Kr.vhT=0;hookRel()}}else Kr.vhT=0} /* G-092: vitrin havuz kancasında Liam çıkıntıda (yerde, ayakları kancanın hemen altında) 0,3 sn durunca Lora kancayı bırakır, çıkıntıya düşer ve takibe döner */
 if(ex>4&&Kr.yank<=0&&(!P.onGround||Kr.inAcidT>0)&&!vhHeld()){hookRel();const tx=P.x+P.w/2+P.vx*.3,ty=P.y+P.h,Tf=.55,kx=Kr.x+Kr.w/2,ky=Kr.y+Kr.h;
 Kr.vx=clamp((tx-kx)/Tf,-620,620);Kr.vy=clamp((ty-ky)/Tf-.5*G*Tf,-640,-160);Kr.yank=.5;Kr.onGround=false;sfx.grab();sparks(kx,ky-6,8,'#ffd27a',120);dust(kx,ky,4)}
 if(ex>0&&Kr.yank<=0){
