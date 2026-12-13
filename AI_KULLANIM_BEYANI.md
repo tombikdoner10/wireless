@@ -59,7 +59,7 @@ Yapay zekâ, ekibin fikirlerini ve tariflerini uygulayan araç olarak kullanıld
 
 ## Jüri geri bildirimi sonrası istekler ve kararlar (13 Aralık, K-020 – K-027)
 
-M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay zekâ, ekibin verdiği karar yetkisiyle (K-023) işleri sürdürdü. Kayıtlar: `ajan/KARARLAR.md` (K-020 – K-027); sürüm notları: `SURUM_GECMISI.md` (kararli-19 – kararli-25).
+M1-M3 oynandıktan sonra ekip yeni istekler bildirdi. Ekip uyurken lider yapay zekâ, ekibin verdiği karar yetkisiyle (K-023) işleri sürdürdü. Kayıtlar: `ajan/KARARLAR.md` (K-020 – K-027); sürüm notları: `SURUM_GECMISI.md` (kararli-19 – kararli-26).
 
 - **Ekibe ait:**
   - Lora mekaniklerinin yetersiz bulunması ve "güzelleştir ve işe yarar yap" isteği (K-020).
