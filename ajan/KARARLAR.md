@@ -33,6 +33,7 @@ Biçim:
 - Soran: lider
 - Karar: Kod donması 13:30 değil 15:00. Yeni ekip istekleri 15:00'e kadar girebilir; büyük iş 14:00'ten sonra başlamaz. 15:00-17:00 arası yalnız oynarken bulunan hatalar ve belge işleri; son kararlı etiket 17:00. Ekip model seçimini lidere bıraktı: lider her işin modelini yönergede yazar (küçük ayar, stil ve metin işleri sonnet uygulayıcı; yeni davranış ya da ortak yollara dokunan işler opus; belge işleri haiku).
 - Ek (ekip, 13 Aralık ~14:20; Egemen: "bekle"): G-074/G-075 (bölüm uzunluğu, zombi sayısı) için main'e giriş sınırı 15:30. Yalnız bu iş için; diğer işlerin sınırı 14:50. Kontrol noktası testinin kalma nedeni kanıtlanmadan dal girmez.
+- Ek (lider, ekip kararı, Egemen "17:15'e al"): son etiket 17:15; main'e giriş sınırı 16:55. Ajan teslimleri değişmedi (G-087 16:30, G-089 hazır olunca, G-090 16:35); yeni iş yok.
 
 ## K-029: Uzun kanalda yavaş oyuncu ölüyor; kanal modunda drenaj çarpanı (G-053)
 - Durum: KARAR VERİLDİ (lider, 13 Aralık sabah; K-023 yetkisiyle)
