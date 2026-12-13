@@ -24,7 +24,7 @@ import { oyunuYukle, adim, bolumBaslat, durumDenetle, KOK } from './kosum.mjs';
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
 const DOSYA = arg('dosya', path.join(KOK, 'index.html'));
 const SIGEK = arg('sig', null) ? JSON.parse(arg('sig')) : null;
-const ST = 4, TS = 16, H = 1 / 60, VMAX = 900, TABAN = 'c7c94ca';
+const ST = 4, TS = 16, H = 1 / 60, VMAX = 900, TABAN = 'aeda48a';
 const T0 = Date.now();
 let kaldi = 0;
 const dogrula = (ad, kosul, bilgi) => { if (!kosul) kaldi++; console.log(`${kosul ? 'GEÇTİ' : 'KALDI'} ${ad}: ${bilgi}`); };
