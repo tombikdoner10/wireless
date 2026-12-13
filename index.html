@@ -1246,7 +1246,7 @@ const nx=dx/d,ny=dy/d;
 Kr.vx+=nx*ex*40*h;Kr.vy+=ny*ex*34*h;
 const pn=P.vx*nx+P.vy*ny,kn=Kr.vx*nx+Kr.vy*ny;
 if(kn<pn*.85&&pn>0){Kr.vx+=nx*(pn*.85-kn);if(ny<0)Kr.vy+=ny*(pn*.85-kn)*.6}
-if(pn>0&&P.dashT<=0&&P.onGround){const f=ex>40?1:.3;P.vx-=nx*pn*f;if(ex>40&&ny<0)P.vy-=ny*pn*f}
+if(pn>0&&P.dashT<=0&&P.onGround){const f=ex>40?1:.3;P.vx-=nx*pn*f;if(ex>40&&ny<0)P.vy-=ny*pn*f;if(ex>40){const v0=P.vx+nx*pn*f,bx=P.x-v0*h;if(v0*nx>0&&!solBox(bx,P.y,P.w,P.h))P.x=bx}} /* G-089: kablo 40 birimden fazla gerginken (mevcut "Liam ilerleyemez" eşiği) Liam'ın bu karedeki dışa yatay adımı geri alınır (sıkışan Lora'dan sürünerek uzaklaşma deliği) */
 if(Kr.hitWall&&Kr.hopCd<=0){Kr.vy=-Math.min(560,300+ex*4);Kr.hopCd=.4;sparks(Kr.x+Kr.w/2,Kr.y+Kr.h,8,'#ffcf8a',120)}
 if(ex>70){Kr.stuck+=h;if(Kr.stuck>1.2){hookRel();Kr.vy=-560;Kr.vx=nx*180;Kr.stuck=0}}else Kr.stuck=0;
 }
@@ -1254,11 +1254,11 @@ updRope(h);
 }
 function initRope(){const a=kPort(),b=pPort();rope=[];for(let i=0;i<=RN;i++){const t=i/RN,x=lerp(a.x,b.x,t),y=lerp(a.y,b.y,t);rope.push({x,y,px:x,py:y})}}
 function updRope(h){
-const a=kPort(),b=pPort(),d=Math.hypot(b.x-a.x,b.y-a.y),taut=!!Kr.pull,seg=(taut?d:Math.max(d,P.cableLen*.85))/RN;
+const a=kPort(),b=pPort(),d=Math.hypot(b.x-a.x,b.y-a.y),taut=!!Kr.pull,seg=(taut?d:Math.max(d,P.cableLen*.85))/RN,top=Math.min(a.y,b.y);let los=true;for(let s=1,n=Math.ceil(d/6)+1;s<n;s++)if(sol(tAt(Math.floor(lerp(a.x,b.x,s/n)/TS),Math.floor(lerp(a.y,b.y,s/n)/TS)))){los=false;break} /* G-089: uçlar arası görüş açıksa iki ucun üstündeki düğümler karoya takılmaz (asılı bloğun üstüne dolanmış kablo kendini çözer); kablo yalnız çizimdir */
 for(let i=1;i<RN;i++){const p=rope[i],damp=taut?.6:.97,vx=(p.x-p.px)*damp,vy=(p.y-p.py)*damp;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+(taut?0:600*h*h)}
 const f0=rope[0],f1=rope[RN];f0.x=f0.px=a.x;f0.y=f0.py=a.y;f1.x=f1.px=b.x;f1.y=f1.py=b.y;
 for(let it=0;it<8;it++){for(let i=0;i<RN;i++){const p=rope[i],q=rope[i+1],dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy)||1,df=(dd-seg)/dd*.5,ox=dx*df,oy=dy*df;if(i>0){p.x+=ox;p.y+=oy}if(i+1<RN){q.x-=ox;q.y-=oy}}
-if(!taut)for(let i=1;i<RN;i++){const p=rope[i],v=tAt(Math.floor(p.x/TS),Math.floor(p.y/TS));if(sol(v)&&!(S.lc&&v===6))p.y=Math.floor(p.y/TS)*TS-1}}
+if(!taut)for(let i=1;i<RN;i++){const p=rope[i],v=tAt(Math.floor(p.x/TS),Math.floor(p.y/TS));if(sol(v)&&!(S.lc&&v===6)&&!(los&&p.y<top))p.y=Math.floor(p.y/TS)*TS-1}}
 if(taut)for(let i=1;i<RN;i++)rope[i].y+=Math.sin(S.time*60+i*2)*.6;
 }
 function updLora(h){
