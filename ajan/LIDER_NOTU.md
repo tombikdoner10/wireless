@@ -10,23 +10,14 @@ Lider oturumunun belleği özetlendiğinde önce bu dosyayı oku. Son güncellem
 - Kota: haftalık toplam %80 (saatte ~2 puan). 5 saatlik pencere %90 olursa ajanları durdur (kullanıcı talimatı). Ek inceleme ajanı açma; belge işleri haiku.
 - K-023 gece yetkisi bitti: yeni sayı/metin kararları ekibe bildirilir.
 
-## Açık işler (ekip isteği, 13 Aralık sabah)
+## Açık işler
 
-Egemen'in sözleri: "zayıf kalan yerlerin zayıflığını gider", "oyunun giriş ekranını cilala. bilinen küçük tutarsızlıkları da gider, oyuna esc ye basıldığında bir menü ekle ses seviyesini falan ayarlayabileceği, ana menüye dönebileceği."
+09:30 itibarıyla ekibin sabah istekleri `main`'de (`kararli-36` – `kararli-39`): G-066 (Koşucu pad 50, rec 1.2; Tükürücü aynı), G-071a, G-067 (uyarı sütunu, vana izi; püskürtücü taşınmadı), G-068 (kamera, ×N; fırlatış bölgesi ve blok YAPILMADI: fizik ve testler izin vermedi), G-069 Esc menüsü, G-070 giriş ekranı, G-071b. Sıradaki etiket `kararli-40`.
 
-Teslim hedefi 11:15-11:45, `main`'e giriş sınırı 12:30. Ayrıntılı yönergeler yardımcı liderde ve GUNLUK "Sistem durumu"nda.
-
-| İş | İçerik | Durum |
-|---|---|---|
-| G-066 | Koşucu ve Tükürücü imza saldırılarını sertleştir (yalnız `SIG` sayıları). Ölçüt: kaçmayı bilmeyen bot %30-50 vurulur, bilen ≥18/20 kaçar, hasar normal vuruşu aşmaz, dövüş +%10-30 | yazılıyor |
-| G-067 | Buhar uyarısı (turuncu sütun), vana izi (2 sn hat), birinci püskürtücüyü kapıdan uzaklaştır (denge tutmazsa bırak) | yazılıyor |
-| G-068 | Fırlatış bölgesi ≥120 px; blok 6-7 karo (iniş/tutunma 20/20 korunursa); boşta fareye dönüş kamerayı kaydırmasın; "Sol tık ×3" metni | yazılıyor |
-| G-069 | Esc menüsü: Devam et, Ana ses / Müzik / Efektler kaydırıcıları (localStorage), Kontroller, Ana menüye dön (onaylı); `menu.mjs` | yönerge kuyruğa girdi; başladığını doğrula |
-| G-070 | Giriş ekranı cilası (yalnız görsel; başlık ve alt başlık aynen); önce/sonra ekran görüntüsü | aynı |
-| G-071 | (a) boss öldükten sonra Lora ölemesin (G-066 yazarı, ikinci commit); (b) ölüm düğmesi "Kontrol noktasından devam et" | aynı |
-| Belge | README/itch'e Shift–Yapışkan Tuşlar notu (haiku); hepsi girince tek belge turu (GDD, SURUM_GECMISI, beyan) | sürüyor |
-
-Bilerek yapılmayanlar (ekibe gerekçesiyle söylendi): ikinci kanal düşmanının erken gelmesi, vazgeçmenin kurtarıcı olması, nişanın tükürücüleri kolaylaştırması, K-022 kapsamı, Kalkanlı ve Şişkin alfa saldırıları (G-049/050 düştü), eğitim kartındaki kombo önizlemesi, 5. bölüme kontrol noktası.
+- Sürüyor: tek belge turu (haiku): kararli-36..39, GDD, beyan, README/ITCH.
+- Sonra yeni iş başlatma; ekibin oynayıp yazacağı düzeltmeleri bekle.
+- Ekran görüntüleri: `ajan/goruntu/`.
+- Ekipten onay bekleyen yeni metinler: Esc menüsü (Devam et, Ana ses, Müzik, Efektler, Ana menüye dön, "İlerleme kaybolur. Emin misin?"), "Kontrol noktasından devam et", giriş ekranı kontrol ve ekip satırı.
 
 ## Birleştirme kalıbı
 
@@ -42,7 +33,6 @@ node araclar/test/test_derle.mjs
 ```
 
 - Commit sonu: `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. Geçmiş yeniden yazılmaz, zorla gönderme yok.
-- Sıradaki etiket: `kararli-36`.
 - Dört yazar aynı anda çalışıyor (kural iki; ekip isteğiyle istisna). Çakışma çıkarsa iki tarafı koruyarak çöz, kapıları koş.
 - Görsel işler 1280×720 ekran görüntüsüyle doğrulanır (karanlık katman altında görünmeme hatası dört kez yaşandı).
 
