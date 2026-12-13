@@ -1654,7 +1654,9 @@ camUpd(h);
 const CAMAX=60,CAMAY=35,CAMAK=4;
 function aimCam(h){const on=MS.on&&S.mode==='play'&&!S.paused&&!S.lc&&!(S.boss&&S.boss.state==='intro'),gx=on?clamp((MS.x-LW/2)/(LW/2),-1,1)*CAMAX:0,gy=on?clamp((MS.y-LH/2)/(LH/2),-1,1)*CAMAY:0,k=1-Math.exp(-CAMAK*h);cam.ax=lerp(cam.ax,gx,k);cam.ay=lerp(cam.ay,gy,k);if(!on&&Math.abs(cam.ax)<.05&&Math.abs(cam.ay)<.05)cam.ax=cam.ay=0}
 const aimPt=()=>({x:cam.x+cam.kx+MS.x,y:cam.y+cam.ky+MS.y}); // farenin dünya koordinatı (sarsıntı ve yakınlaşma hariç)
-function camUpd(h){if(KS)aimCam(h);if(!P.cfH||!P.camFace)P.camFace=P.face;const tx=S.lc?Kr.x+Kr.w/2-LW/2+(P.x-Kr.x)*.3:P.x+P.w/2+P.camFace*40-LW/2+(Kr.x-P.x)*.1,ty=S.lc?Kr.y+Kr.h-P.h-LH*.55:P.y-LH*.55;cam.x=lerp(cam.x,tx+cam.ax,1-Math.exp(-5*h));cam.y=lerp(cam.y,ty+cam.ay,1-Math.exp(-4*h));clampCam()}
+function camUpd(h){if(KS)aimCam(h);if(!P.cfH||!P.camFace)P.camFace=P.face;const tx=S.lc?Kr.x+Kr.w/2-LW/2+(P.x-Kr.x)*.3:P.x+P.w/2+P.camFace*40-LW/2+(Kr.x-P.x)*.1,ty=S.lc?Kr.y+Kr.h-P.h-LH*.55:P.y-LH*.55;cam.x=lerp(cam.x,tx+cam.ax,1-Math.exp(-5*h));const vz=vhCam();cam.y=lerp(cam.y,vz!==null?vz:ty+cam.ay,1-Math.exp(-4*h));clampCam()}
+/* G-087: vitrin kanca odasında Liam yakın kıyıdayken (oda başı ile kanca x'i arası) ya da bu kancaya çekilirken kamera Y hedefi kancanın 34 px üstü: kanca üst kenardan 34 px içeride, havuz yüzeyi alt kenarda görünür; çıkıntı üstünde olağan hedef zaten yukarıdadır */
+function vhCam(){const v=L.vh;if(!v||S.lc)return null;const hk=v.hk;if((P.hpull&&Kr.anchor===hk)||(P.x>=v.x0&&P.x+P.w/2<hk.x))return hk.y-34;return null}
 
 /* ---------- cinematics ---------- */
 let CI=null,cZ=null;const skyCache={};
