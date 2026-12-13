@@ -89,7 +89,7 @@ function dokum(dosya, sema) {
     for (const t of [1, 2, 3]) for (let st = 1; st <= 5; st++) {
       const y = yukle(dosya, sema, t), W = y.W; bolumBaslat(W, st);
       if (t === 1) ekle(`replik (${st}. bölüm başı)`, sozler(W));
-      for (const h of W.L.hints) if (!ip.has(h.id)) ip.set(h.id, [h.msg, h.ban].filter(Boolean));
+      for (const h of W.L.hints) { const id = h.id.replace(/^acid\d+$/, 'acid'); /* G-074: asit ipucu kimliği oda konumunu taşır; rastgele dövüş odaları eklenince konum tohuma göre değişir, metin aynı */ if (!ip.has(id)) ip.set(id, [h.msg, h.ban].filter(Boolean)); }
     }
     for (const id of [...ip.keys()].sort()) ekle(`ipucu ${id}`, ip.get(id));
   }

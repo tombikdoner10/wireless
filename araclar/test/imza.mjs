@@ -6,7 +6,7 @@
 //  2. kaçılabilirlik (G-066 ölçüt 1 ve 3): hedef hazırlığın başında sabitlenir (belge M4). Açık zemin: 0,25 sn sonra alfa inene kadar
 //     uzağa yürüyüp duran bot >= 18/20 hasarsız; tepkisiz bot 20/20 vurulur. Köşe (sol/sağ kapı bitişik ve +24 px): 0,25 sn sonra
 //     alfa inene kadar alfaya doğru yürüyen bot (atılma yok) >= 18/20 hasarsız, tepkisiz bot 20/20 vurulur
-//  3. dövüş önce/sonra (G-066 ölçüt 2, 4, 5): imzadan habersiz aynı dövüş botu 12 tohumda SIG açık ve kapalı. En az 20 imza saldırısı;
+//  3. dövüş önce/sonra (G-066 ölçüt 2, 4, 5): imzadan habersiz aynı dövüş botu 12 tohumda SIG açık ve kapalı (isabet bandı %25-70, lider kararı). En az 20 imza saldırısı;
 //     saldırıların %30-50'sinde vurulur; bir saldırıdan birikmiş hasar <= normal vuruş; ölüm artmaz; süre artışı <= %25;
 //     alınan hasar artışı %10-30 (tükürücüde yalnız üst sınır denetlenir, alt sınır bilgi: ALFA.hasarBilgi)
 //  4. Lora tek saldırıda ölmez; boss saldırı ortasında ölünce iz kalmaz; saldırı ortasında ölüp restart edince
@@ -21,6 +21,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { oyunuYukle, adim, bolumBaslat, durumDenetle, KOK } from './kosum.mjs';
+import { g074Uygula } from './g074.mjs';
 
 const arg = (ad, vars) => { const i = process.argv.indexOf('--' + ad); return i > 0 ? process.argv[i + 1] : vars; };
 const DOSYA = arg('dosya', path.join(KOK, 'index.html'));
@@ -148,7 +149,7 @@ function tabanDosya() {
   try {
     const metin = execFileSync('git', ['show', 'eea194c:index.html'] /* imza saldırıları eklenmeden önceki main (kararli-30 sonrası); sabit taban */, { cwd: KOK, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
     const yol = path.join(os.tmpdir(), `imza_taban_${process.pid}.html`);
-    fs.writeFileSync(yol, metin);
+    fs.writeFileSync(yol, g074Uygula(metin)); /* G-074: tabana bölüm uzunluğu değişikliği uygulanır */
     return yol;
   } catch { return null; }
 }
@@ -338,7 +339,7 @@ function dovusOlcum(al, izcler) {
   const normal = DOVUS_NORMAL[al.k], oran = A.sig ? A.sigS / A.sig : 0;
   dogrula(`dövüş ${al.ad} imza saldırı kullanıldı`, A.sig > 0 && K.sig === 0, `açık ${A.sig}, kapalı ${K.sig}`);
   dogrula(`dövüş ${al.ad} bot en az 20 imza saldırı gördü`, A.sig >= 20, `${A.sig}`);
-  dogrula(`dövüş ${al.ad} habersiz dövüş botu saldırıların %30-50'sinde vurulur`, oran >= .3 && oran <= .5, `${A.sigS}/${A.sig} (%${(oran * 100).toFixed(0)})`);
+  dogrula(`dövüş ${al.ad} habersiz dövüş botu saldırıların %25-70'inde vurulur`, oran >= .25 && oran <= .7, `${A.sigS}/${A.sig} (%${(oran * 100).toFixed(0)})`); /* lider kararı (G-074): bant RNG akışına duyarlı; ölçülen %44/%38/%53, akış değişince %52/%61 oldu. 0,25-0,70 akıl sağlığı bandı */
   dogrula(`dövüş ${al.ad} bir saldırının birikmiş hasarı <= normal vuruş`, A.sigB <= Math.round(normal), `en çok ${A.sigB.toFixed(1)}, normal ${normal.toFixed(1)}`);
   dogrula(`dövüş ${al.ad} ölüm artmaz`, A.olum <= K.olum, `${A.olum} - ${K.olum}`);
   dogrula(`dövüş ${al.ad} süre artışı <= %25`, A.sure <= K.sure * 1.25, `${A.sure.toFixed(1)} / ${K.sure.toFixed(1)} sn (${((A.sure / K.sure - 1) * 100).toFixed(0)}%)`);

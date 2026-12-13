@@ -226,7 +226,8 @@ senaryo('ipuçları: M1/M2/M3 aynı canda bir kez, ölümden sonra yeniden; öb�
       for (const h of W.L.hints) if (h.id !== id) W.S.said[h.id] = 1;
       const a = odayaGir(W, id), b = odayaGir(W, id);
       olYenidenBasla(W); for (const h of W.L.hints) if (h.id !== id && !UC.includes(h.id)) W.S.said[h.id] = 1; else if (h.id !== id) W.S.said[h.id] = 1;
-      const c = odayaGir(W, id), d = odayaGir(W, id);
+      const yok = UC.includes(id) ? null : 0; /* G-074: arenadan önce ölünce bölüm yeniden üretilir; rastgele dövüş odasının asit ipucu yeni bölümde olmayabilir (gösterilmedi = 0) */
+      const c = odayaGir(W, id) ?? yok, d = odayaGir(W, id) ?? yok;
       const yin = UC.includes(id), bek = [1, 0, yin ? 1 : 0, 0], got = [a, b, c, d];
       // öbür ipuçlarında ilk girişte metin başka yoldan da söylenebilir (ör. asit uyarısı); orada yalnız 'en az bir' aranır
       if (got.some((v, i) => (!yin && i === 0) ? v < 1 : v !== bek[i])) o.push(`tohum ${t} bölüm ${st} ${id}: gösterim (ilk giriş, aynı canda tekrar, ölümden sonra, yine aynı canda) ${got.join('/')}, beklenen ${bek.join('/')}`);

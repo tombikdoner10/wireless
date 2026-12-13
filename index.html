@@ -702,13 +702,13 @@ const RN=12;
 let KRG=0;const sol=v=>v===1||v===4||v===5||v===6&&!KRG; // 6: M3 kanal ızgarası; yalnız yönetilen Lora hareket ederken (KRG) geçilir
 function tAt(tx,ty){if(tx<0||tx>=L.cols)return 1;if(ty<0)return L.bi.ceil?1:0;if(ty>=L.rows)return 1;return L.t[ty*L.cols+tx];}
 const ZORD=['walker','runner','spitter','brute','bloater'];const zAllowed=k=>ZORD.indexOf(k)>=0&&ZORD.indexOf(k)<S.stage;
-function stagePick(rr,cnt){const st=S.stage,w0={walker:5,runner:2.4,spitter:2,brute:1.1,bloater:1.1},w={};for(const k in w0)if(zAllowed(k))w[k]=w0[k]*(ZORD.indexOf(k)===st-1?1.5:1);let sm=0;for(const k in w)sm+=w[k];
+function stagePick(rr,cnt,hi){const st=S.stage,w0={walker:5,runner:2.4,spitter:2,brute:1.1,bloater:1.1},w={};for(const k in w0)if(zAllowed(k))w[k]=w0[k]*(ZORD.indexOf(k)===st-1?1.5:1)*(hi&&(k==='spitter'||k==='brute')?1.6:1); /* G-075: çıkıntıda tükürücü/kalkanlı payı */let sm=0;for(const k in w)sm+=w[k];
 for(let tries=0;tries<8;tries++){let v=rr()*sm,pk='walker';for(const k in w){v-=w[k];if(v<=0){pk=k;break}}const cap={brute:2,bloater:2,spitter:3}[pk];if(cap!==undefined&&(cnt[pk]||0)>=cap)continue;cnt[pk]=(cnt[pk]||0)+1;return pk}cnt.walker=(cnt.walker||0)+1;return'walker'}
 const DECO={city:['car','barrel','crates','bags','sign','cone','skel','car','gore','gore'],sewer:['barrel','bones','shroom','grate','crates','pipe','shroom','gore','gore'],lab:['tank','console','crates','tube','bones','console','gore','gore']};
 function genLevel(stage){
 const bi=BIOMES[[0,1,1,2,2][Math.min(4,stage-1)]],boss=stage===5,rr=mulberry((Math.random()*1e9|0)^stage*7919);
 const list=['start'],SHOW=[null,null,'gallery','gauntlet','horde','swarm'][stage],n=stage===1?2:1,bag=POOL.slice().sort(()=>rr()-.5);
-if(SHOW)list.push(SHOW);if(stage===2)list.push('hook','climb','fork');else if(stage===3||stage===4)list.push('climb');if(stage===1||boss)list.push(bag.pop());if(!boss)list.push('arena');if(stage===2)list.push('duct');
+if(SHOW)list.push(SHOW);if(stage===2)list.push('hook','climb','fork');else if(stage===3||stage===4)list.push('climb');if(stage!==2)list.push(bag.pop()); /* G-074: 2-4. bölümde bir dövüş odası daha (2. bölümde kanaldan sonra); 1. bölüm aynı */if(!boss)list.push('arena');if(stage===2)list.push('duct',bag.pop());
 list.push(boss?'boss':'den');list.push('end');
 const rows=22;let cols=0;for(const k of list)cols+=RM[k].w;
 const t=new Uint8Array(cols*rows),spawns=[],its=[],lamps=[],arenas=[],hints=[],hooks=[],pools=[];let station=null,bossA=null,x0=0,m3=null,cg=null,vh=null;
@@ -719,7 +719,7 @@ if('wrsboc'.includes(ch)&&k!=='start'){let tp={w:'walker',r:'runner',s:'spitter'
 else if(ch==='R')spawns.push({x:(x0+i)*TS+8,y:(r+1)*TS,k:stagePick(rr,cnt)});
 else if(ch==='B')its.push({x:(x0+i)*TS+8,y:(r+1)*TS-10,k:'bat'});
 else if(ch==='L')lamps.push({x:(x0+i)*TS+8,y:(r+1)*TS});else if(ch==='H')hooks.push({x:(x0+i)*TS+8,y:r*TS+8,cd:0});}}
-if(POOL.includes(k)){const extra=2+Math.floor(rr()*(stage*.8+1.6));for(let e=0;e<extra;e++){const i=4+Math.floor(rr()*(w-8)),cx=x0+i;for(let r=3;r<rows-1;r++){const v=t[r*cols+cx],a=t[(r-1)*cols+cx];if((v===1||v===2||v===5)&&a===0){spawns.push({x:cx*TS+8,y:r*TS,k:stagePick(rr,cnt)});break}if(v===3)break}}}
+if(POOL.includes(k)){const extra=2+Math.floor(rr()*(stage*.8+1.6));for(let e=0;e<extra;e++){const i=4+Math.floor(rr()*(w-8)),cx=x0+i;for(let r=3;r<rows-1;r++){const v=t[r*cols+cx],a=t[(r-1)*cols+cx];if((v===1||v===2||v===5)&&a===0){spawns.push({x:cx*TS+8,y:r*TS,k:stagePick(rr,cnt,stage<5&&r<17)});break}if(v===3)break}}}
 if(rm.hint)hints.push({x:x0*TS,id:'show'+k,msg:kt(rm.hint),ban:kt(rm.ban)});if(rm.acidHint)hints.push({x:x0*TS+(rm.hint?140:0),id:'acid'+x0,msg:LINES.acid});
 if(rm.arena)arenas.push({x0:x0*TS,x1:(x0+w)*TS,gx0:x0,gx1:x0+w-1,y:17*TS,started:false,done:false,wave:0,waves:null,wt:0,g0:[],g1:[]});
 if(rm.boss)bossA={x0:x0*TS,x1:(x0+w)*TS,gx0:x0,gx1:x0+w-1,y:17*TS,started:false,dead:false,g0:[],g1:[]};
@@ -1533,7 +1533,7 @@ function updArenas(h){
 for(const a of L.arenas){
 if(a.done)continue;
 if(!a.started){if(P.x>a.x0+80&&P.x<a.x1-60&&Kr.x>a.x0+24&&Kr.x+Kr.w<a.x1-24){a.started=true;a.wave=0;a.wt=.7;setGate(a.gx0,true,a.g0);setGate(a.gx1,true,a.g1);sfx.gate();S.shake=Math.max(S.shake,5);const st=S.stage;
-a.waves=[['walker','walker','runner','walker','walker']];if(st>=3)a.waves.push(['spitter','runner','walker','brute','runner','walker']);sayNow(LINES.arena)}continue}
+a.waves=[['walker','walker','runner','walker','walker'].concat(st>=3?['runner']:[])];if(st>=3)a.waves.push(['spitter','runner','walker','brute','runner','walker','spitter']); /* G-075: 3. bölümden itibaren dalgalar 5→6, 6→7 */sayNow(LINES.arena)}continue}
 const alive=E.some(e=>e.arena&&e.alive);
 if(!alive){a.wt-=h;if(a.wt<=0){if(a.wave>=a.waves.length){a.done=true;setGate(a.gx0,false,a.g0);setGate(a.gx1,false,a.g1);sfx.gate();S.banner={s:'BÖLGE TEMİZLENDİ',t:0,c:'#5ff6ff'};S.bck={stage:S.stage,mid:a,P:JSON.stringify(P,ckRep),K:JSON.stringify(Kr,ckRep)};items.push({x:(a.x0+a.x1)/2,y:a.y-60,k:'bat',t:0,got:false,vy:0});sfx.up();continue}
 const list=a.waves[a.wave++].map(k=>zAllowed(k)?k:stagePick(Math.random,{}));S.banner={s:'DALGA '+a.wave+' / '+a.waves.length,t:0,c:'#ffb34a'};
